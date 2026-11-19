@@ -1,0 +1,14 @@
+bin/
+obj/
+logs/
+*.user
+*.suo
+.vs/
+appsettings.Production.json
+.env
+# local QA artifacts
+eligible-options-run/
+*.bak
+node_modules/
+dist/
+

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CarInterior.pk — pending orders (local queue)</title>
+  <link rel="stylesheet" href="/css/seo-pages.css">
+  <style>pre{ background:#111;padding:1rem;border-radius:8px;overflow:auto;font-size:0.8rem; }</style>
+</head>
+<body>
+  <header class="seo-header"><div class="wrap"><a class="brand" href="/">CarInterior<span>.pk</span></a></div></header>
+  <main class="wrap">
+    <h1>Dev only — not an order inbox</h1>
+    <p class="lead"><strong>Deprecated.</strong> Production orders live in Google Apps Script admin (<code>?page=admin</code>). This page only showed local test data and is blocked in <code>robots.txt</code>. Do not upload to production if possible.</p>
+    <p><button class="btn-primary" id="refreshBtn">Refresh</button> <button class="btn-secondary" id="clearBtn">Clear queue</button></p>
+    <pre id="out">Loading…</pre>
+  </main>
+  <script>
+    const KEY = 'cipk_incoming_orders';
+    function render() {
+      const list = JSON.parse(localStorage.getItem(KEY) || '[]');
+      document.getElementById('out').textContent = list.length ? JSON.stringify(list, null, 2) : 'No orders in local queue yet.';
+    }
+    document.getElementById('refreshBtn').onclick = render;
+    document.getElementById('clearBtn').onclick = () => {
+      if (confirm('Clear all locally queued orders?')) { localStorage.removeItem(KEY); render(); }
+    };
+    render();
+  </script>
+</body>
+</html>

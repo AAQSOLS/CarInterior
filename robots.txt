@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /ops/
+
+Sitemap: https://carinterior.pk/sitemap.xml
+
+# CarInterior.pk — automotive LED lighting Pakistan

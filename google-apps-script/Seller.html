@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarInterior.pk Seller Panel</title>
+  <style>
+    :root { --bg:#0a0c0f; --card:#181c24; --text:#eef2f7; --muted:#9aa3b2; --accent:#2ee7f0; --border:rgba(255,255,255,.1); }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--text); padding: 1rem; }
+    h1 { font-size: 1.2rem; margin: 0; }
+    .page { max-width: 760px; margin: 0 auto; }
+    input, select, button { font: inherit; padding: 0.55rem 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+    button { background: var(--accent); color: #041014; border: none; font-weight: 600; cursor: pointer; min-height: 44px; }
+    button.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .toolbar { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+    .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .filters button { background: transparent; border: 1px solid var(--border); color: var(--text); min-height: 36px; padding: 0.3rem 0.7rem; }
+    .filters button.on { background: var(--accent); color: #041014; }
+    .order { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: 0.75rem; }
+    .order h3 { margin: 0 0 0.25rem; font-size: 0.95rem; }
+    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; background: rgba(46,231,240,0.15); color: var(--accent); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .err { color: #ff6b6b; }
+    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    ul { margin: 0.4rem 0; padding-left: 1.1rem; }
+    a { color: var(--accent); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div id="loginView">
+      <h1>CarInterior.pk Seller Panel</h1>
+      <p class="muted">Enter the panel token CarInterior.pk gave you. Don't share it.</p>
+      <p><input type="password" id="tokenInput" placeholder="Panel token" style="width:100%" autocomplete="off" /></p>
+      <p><button type="button" id="loginBtn">Sign in</button></p>
+      <p id="loginErr" class="err" hidden></p>
+    </div>
+
+    <div id="appView" hidden>
+      <div class="toolbar">
+        <h1 style="flex:1" id="shopName">Orders</h1>
+        <button type="button" class="ghost" id="refreshBtn">Refresh</button>
+        <button type="button" class="ghost" id="logoutBtn">Logout</button>
+      </div>
+      <div class="filters" id="filters">
+        <button type="button" data-f="open" class="on">To do</button>
+        <button type="button" data-f="all">All</button>
+        <button type="button" data-f="delivered">Delivered</button>
+        <button type="button" data-f="closed">Cancelled / returned</button>
+      </div>
+      <p id="msg" class="err" hidden></p>
+      <div id="orders"></div>
+    </div>
+  </div>
+
+  <script>
+    const LABELS = { confirmed: "Confirm order", dispatched: "Mark dispatched", delivered: "Mark delivered", cancelled: "Cancel", returned: "Mark returned" };
+    let token = sessionStorage.getItem("ci_seller_token") || "";
+    let filter = "open";
+    let rows = [];
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function el(id) { return document.getElementById(id); }
+    function money(n) { return "Rs " + Number(n || 0).toLocaleString(); }
+
+    function fail(err) {
+      const m = err && err.message ? err.message : String(err);
+      if (m.indexOf("Unauthorized") >= 0) { sessionStorage.removeItem("ci_seller_token"); location.reload(); return; }
+      el("msg").textContent = m; el("msg").hidden = false;
+    }
+
+    function login() {
+      const t = el("tokenInput").value.trim();
+      google.script.run
+        .withSuccessHandler(function (s) { token = t; sessionStorage.setItem("ci_seller_token", t); start(s); })
+        .withFailureHandler(function () { el("loginErr").textContent = "Token not recognised, or your shop is paused."; el("loginErr").hidden = false; })
+        .sellerLogin(t);
+    }
+
+    function start(s) {
+      el("loginView").hidden = true;
+      el("appView").hidden = false;
+      el("shopName").textContent = s.name + " · orders";
+      load();
+    }
+
+    function load() {
+      el("msg").hidden = true;
+      google.script.run.withSuccessHandler(function (r) { rows = r; render(); }).withFailureHandler(fail).sellerOrders(token);
+    }
+
+    function visible(o) {
+      if (filter === "all") return true;
+      if (filter === "delivered") return o.status === "delivered";
+      if (filter === "closed") return o.status === "cancelled" || o.status === "returned";
+      return o.status === "new" || o.status === "confirmed" || o.status === "dispatched";
+    }
+
+    function render() {
+      const box = el("orders");
+      box.innerHTML = "";
+      const list = rows.filter(visible);
+      if (!list.length) { box.innerHTML = '<p class="muted">No orders here.</p>'; return; }
+      list.forEach(function (o) {
+        const card = document.createElement("div");
+        card.className = "order";
+        const items = (o.items || []).map(function (i) { return "<li>" + esc(i.name) + " × " + esc(i.qty) + " <span class=\"muted\">(" + esc(i.sku) + ")</span></li>"; }).join("");
+        card.innerHTML =
+          "<h3>" + esc(o.order_id) + " <span class=\"badge\">" + esc(o.status) + "</span></h3>" +
+          "<div class=\"muted\">" + esc(String(o.recorded_at || "").replace("T", " ").slice(0, 16)) + " · " + esc(o.payment_method) + "</div>" +
+          "<ul>" + items + "</ul>" +
+          "<div><strong>Collect " + esc(money(o.total)) + "</strong> <span class=\"muted\">(items " + esc(money(o.subtotal)) + " + delivery " + esc(money(o.shipping)) + ")</span></div>" +
+          "<div style=\"margin-top:0.5rem\">" + esc(o.customer_name) + " · <a href=\"tel:" + esc(o.customer_phone) + "\">" + esc(o.customer_phone) + "</a></div>" +
+          "<div class=\"muted\">" + esc(o.customer_address) + ", " + esc(o.customer_city) + (o.car_model ? " · Car: " + esc(o.car_model) : "") + "</div>" +
+          (o.notes ? "<div class=\"muted\" style=\"margin-top:0.4rem\">" + esc(o.notes) + "</div>" : "") +
+          "<div class=\"actions\"></div>";
+        const actions = card.querySelector(".actions");
+        (o.next || []).forEach(function (st) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = LABELS[st] || st;
+          if (st === "cancelled" || st === "returned") b.className = "ghost";
+          b.onclick = function () {
+            let reason = "";
+            if (st === "cancelled" || st === "returned") {
+              reason = prompt("Reason (required):") || "";
+              if (!reason.trim()) return;
+            }
+            b.disabled = true;
+            google.script.run.withSuccessHandler(load).withFailureHandler(function (e) { b.disabled = false; fail(e); })
+              .sellerUpdateStatus(token, o.order_id, st, reason);
+          };
+          actions.appendChild(b);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    el("loginBtn").onclick = login;
+    el("tokenInput").addEventListener("keydown", function (e) { if (e.key === "Enter") login(); });
+    el("refreshBtn").onclick = load;
+    el("logoutBtn").onclick = function () { sessionStorage.removeItem("ci_seller_token"); location.reload(); };
+    document.querySelectorAll("#filters button").forEach(function (b) {
+      b.onclick = function () {
+        filter = b.dataset.f;
+        document.querySelectorAll("#filters button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        render();
+      };
+    });
+    if (token) {
+      google.script.run.withSuccessHandler(start).withFailureHandler(function () { sessionStorage.removeItem("ci_seller_token"); }).sellerLogin(token);
+    }
+  </script>
+</body>
+</html>

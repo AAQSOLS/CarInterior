@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarInterior.pk Admin</title>
+  <style>
+    :root { --bg:#0a0c0f; --card:#181c24; --text:#eef2f7; --muted:#9aa3b2; --accent:#2ee7f0; --border:rgba(255,255,255,.1); --warn:#fbbf24; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--text); padding: 1rem; }
+    h1 { font-size: 1.25rem; margin: 0; }
+    h2 { font-size: 1rem; margin: 1.25rem 0 0.5rem; }
+    .login, .panel { max-width: 1200px; margin: 0 auto; }
+    input, select, button, textarea { font: inherit; padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+    button { background: var(--accent); color: #041014; border: none; font-weight: 600; cursor: pointer; }
+    button.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
+    .tabs button { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .tabs button.on { background: var(--accent); color: #041014; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .stat { background: var(--card); padding: 1rem; border-radius: 12px; border: 1px solid var(--border); }
+    .stat strong { display: block; font-size: 1.5rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 0.5rem; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    tr.parent td { background: rgba(46,231,240,0.06); font-weight: 600; }
+    .wrap { overflow-x: auto; background: var(--card); border-radius: 12px; border: 1px solid var(--border); }
+    .err { color: #ff6b6b; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .tokenbox { background: rgba(251,191,36,0.1); border: 1px solid var(--warn); border-radius: 10px; padding: 0.75rem; margin: 0.75rem 0; word-break: break-all; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.5rem; margin-bottom: 0.5rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login">
+    <h1>CarInterior.pk Admin</h1>
+    <p class="muted">Enter the admin token (Script property ADMIN_TOKEN).</p>
+    <p><input type="password" id="tokenInput" placeholder="Admin token" style="width:100%;max-width:320px" autocomplete="off" /></p>
+    <p><button type="button" id="loginBtn">Sign in</button></p>
+    <p id="loginErr" class="err" hidden></p>
+  </div>
+
+  <div id="appView" class="panel" hidden>
+    <div class="toolbar">
+      <h1 style="flex:1">CarInterior.pk Admin</h1>
+      <button type="button" class="ghost" id="refreshBtn">Refresh</button>
+      <button type="button" class="ghost" id="logoutBtn">Logout</button>
+    </div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-tab="orders" class="on">Orders</button>
+      <button type="button" data-tab="sellers">Sellers</button>
+      <button type="button" data-tab="applications">Applications</button>
+      <button type="button" data-tab="interest">Interest</button>
+      <button type="button" data-tab="settlements">Settlements</button>
+    </div>
+    <p id="msg" class="err" hidden></p>
+    <div id="tokenNotice" class="tokenbox" hidden></div>
+
+    <section data-panel="orders">
+      <div id="stats" class="stats"></div>
+      <div class="wrap"><table>
+        <thead><tr><th>Order</th><th>When</th><th>Seller</th><th>Status</th><th>Customer</th><th>Items</th><th>Total</th><th>Notify</th><th>Update</th></tr></thead>
+        <tbody id="orderBody"></tbody>
+      </table></div>
+    </section>
+
+    <section data-panel="sellers" hidden>
+      <h2>Add or edit seller</h2>
+      <div class="form-grid">
+        <input id="sId" placeholder="Seller ID (blank = new)" />
+        <input id="sName" placeholder="Shop name *" />
+        <input id="sWa" placeholder="WhatsApp 92XXXXXXXXXX" inputmode="numeric" />
+        <input id="sEmail" placeholder="Email (fallback)" />
+        <input id="sCity" placeholder="City" />
+        <input id="sAddress" placeholder="Address" />
+        <select id="sStatus"><option value="active">active</option><option value="paused">paused</option></select>
+        <input id="sCommission" placeholder="Commission %" value="0" inputmode="numeric" />
+      </div>
+      <button type="button" id="saveSellerBtn">Save seller</button>
+      <p class="muted">New sellers also need an entry in data/products.json + data/sellers.json (public fields) before their products appear on the site.</p>
+      <h2>Sellers</h2>
+      <div class="wrap"><table>
+        <thead><tr><th>ID</th><th>Name</th><th>WhatsApp</th><th>Email</th><th>City</th><th>Status</th><th>Commission</th><th>Panel token</th><th></th></tr></thead>
+        <tbody id="sellerBody"></tbody>
+      </table></div>
+    </section>
+
+    <section data-panel="applications" hidden>
+      <div class="wrap"><table>
+        <thead><tr><th>ID</th><th>When</th><th>Shop</th><th>Contact</th><th>City / area</th><th>Categories</th><th>Link</th><th>Status</th><th></th></tr></thead>
+        <tbody id="appBody"></tbody>
+      </table></div>
+    </section>
+
+    <section data-panel="interest" hidden>
+      <div class="toolbar" style="margin-bottom:0.75rem">
+        <label class="muted">Last <select id="interestDays"><option>1</option><option selected>7</option><option>30</option></select> days</label>
+      </div>
+      <div class="wrap"><table>
+        <thead><tr><th>SKU</th><th>Product</th><th>Seller</th><th>Views</th><th>Add to cart</th><th>Checkout</th><th>Orders</th><th>WhatsApp</th></tr></thead>
+        <tbody id="interestBody"></tbody>
+      </table></div>
+    </section>
+
+    <section data-panel="settlements" hidden>
+      <p class="muted">Weekly online-payment settlements start with Phase 1b (online payment). COD cash is collected by sellers directly.</p>
+      <div class="wrap"><table>
+        <thead><tr><th>Week</th><th>Seller</th><th>Online orders</th><th>Gross paid</th><th>Refunds</th><th>Payout due</th><th>Paid on</th><th>Reference</th></tr></thead>
+        <tbody id="settleBody"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <script>
+    const STATUSES = ["new", "confirmed", "dispatched", "delivered", "cancelled", "returned"];
+    let token = sessionStorage.getItem("ci_admin_token") || "";
+    let currentTab = "orders";
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function money(n) { return n === "" || n == null ? "" : "Rs " + Number(n).toLocaleString(); }
+    function formatDt(v) { return v ? String(v).replace("T", " ").slice(0, 16) : ""; }
+    function el(id) { return document.getElementById(id); }
+
+    function call(fn, args, onOk) {
+      el("msg").hidden = true;
+      google.script.run
+        .withSuccessHandler(onOk)
+        .withFailureHandler(function (err) {
+          const m = err && err.message ? err.message : String(err);
+          if (m.indexOf("Unauthorized") >= 0) { sessionStorage.removeItem("ci_admin_token"); location.reload(); return; }
+          el("msg").textContent = m; el("msg").hidden = false;
+        })[fn].apply(null, [token].concat(args || []));
+    }
+
+    function showToken(label, plain) {
+      const box = el("tokenNotice");
+      box.innerHTML = "<strong>" + esc(label) + "</strong><br/>Copy it now; it won't be shown again. " +
+        "Seller panel: open the web app URL with <code>?page=seller</code>.<br/><code>" + esc(plain) + "</code>";
+      box.hidden = false;
+    }
+
+    function login() {
+      token = el("tokenInput").value.trim();
+      google.script.run
+        .withSuccessHandler(function () { sessionStorage.setItem("ci_admin_token", token); showApp(); })
+        .withFailureHandler(function (err) { el("loginErr").textContent = err.message || String(err); el("loginErr").hidden = false; })
+        .adminStats(token);
+    }
+
+    function showApp() {
+      el("loginView").hidden = true;
+      el("appView").hidden = false;
+      loadTab();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab); });
+      document.querySelectorAll("[data-panel]").forEach(function (s) { s.hidden = s.dataset.panel !== tab; });
+      loadTab();
+    }
+
+    function loadTab() {
+      if (currentTab === "orders") { call("adminStats", [], renderStats); call("adminList", [], renderOrders); }
+      if (currentTab === "sellers") call("adminSellers", [], renderSellers);
+      if (currentTab === "applications") call("adminApplications", [], renderApps);
+      if (currentTab === "interest") call("adminInterest", [Number(el("interestDays").value)], renderInterest);
+      if (currentTab === "settlements") call("adminSettlements", [], renderSettlements);
+    }
+
+    function renderStats(s) {
+      var pending = Number(s.pending_notify_parents || 0);
+      var worker = s.last_worker_run ? String(s.last_worker_run).replace("T", " ").substring(0, 16) : "never";
+      el("stats").innerHTML =
+        '<div class="stat"><span class="muted">Orders today</span><strong>' + esc(s.today) + "</strong></div>" +
+        '<div class="stat"><span class="muted">Orders total</span><strong>' + esc(s.total) + "</strong></div>" +
+        '<div class="stat"><span class="muted">Shop sub-orders</span><strong>' + esc(s.sub_orders) + "</strong></div>" +
+        '<div class="stat"><span class="muted">New (to confirm)</span><strong>' + esc((s.byStatus && s.byStatus["new"]) || 0) + "</strong></div>" +
+        '<div class="stat"><span class="muted">Pending alerts</span><strong style="color:' + (pending > 0 ? "#f87171" : "") + '">' + esc(pending) + "</strong></div>" +
+        '<div class="stat"><span class="muted">Worker last ran</span><strong>' + esc(worker) + "</strong></div>" +
+        '<div class="stat"><span class="muted">From Meta ads</span><strong>' + esc((s.bySource && s.bySource.meta) || 0) + "</strong></div>";
+    }
+
+    function itemsOf(o) {
+      try { return JSON.parse(o.items_json).map(function (i) { return i.name + " ×" + i.qty; }).join(", "); }
+      catch (e) { return o.product || ""; }
+    }
+
+    function renderOrders(rows) {
+      const tb = el("orderBody");
+      tb.innerHTML = "";
+      const groups = [];
+      const byParent = {};
+      rows.forEach(function (o) {
+        const pid = o.parent_order_id || o.order_id;
+        if (!byParent[pid]) { byParent[pid] = []; groups.push(pid); }
+        byParent[pid].push(o);
+      });
+      groups.forEach(function (pid) {
+        const subs = byParent[pid];
+        const first = subs[0];
+        const total = subs.reduce(function (s, o) { return s + Number(o.total || 0); }, 0);
+        const head = document.createElement("tr");
+        head.className = "parent";
+        head.innerHTML = "<td>" + esc(pid) + "</td><td>" + esc(formatDt(first.recorded_at)) + "</td><td>" + subs.length +
+          " shop(s)</td><td></td><td>" + esc(first.customer_name) + "<br/><small>" + esc(first.customer_phone) + " · " +
+          esc(first.customer_city) + "</small></td><td></td><td>" + esc(money(total)) + "</td><td></td><td></td>";
+        tb.appendChild(head);
+        subs.forEach(function (o) {
+          const tr = document.createElement("tr");
+          const status = o.seller_status || o.status;
+          tr.innerHTML = "<td><small>" + esc(o.order_id) + "</small></td><td></td><td>" + esc(o.seller_id) + "</td><td>" +
+            esc(status) + "</td><td><small>" + esc(o.customer_address) + "</small></td><td>" + esc(itemsOf(o)) +
+            "</td><td>" + esc(money(o.total)) + "</td><td><small>" + esc(o.notify_status) + "</small></td><td></td>";
+          const sel = document.createElement("select");
+          STATUSES.forEach(function (st) {
+            const opt = document.createElement("option");
+            opt.value = st; opt.textContent = st;
+            if (st === status) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          const note = document.createElement("input");
+          note.placeholder = "Reason / note";
+          note.style.width = "120px";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = "Save";
+          btn.onclick = function () { call("adminUpdateStatus", [o.order_id, sel.value, note.value], loadTab); };
+          const cell = tr.lastElementChild;
+          cell.appendChild(sel); cell.appendChild(document.createTextNode(" "));
+          cell.appendChild(note); cell.appendChild(document.createTextNode(" "));
+          cell.appendChild(btn);
+          tb.appendChild(tr);
+        });
+      });
+      if (!groups.length) tb.innerHTML = '<tr><td colspan="9" class="muted">No orders yet.</td></tr>';
+    }
+
+    function renderSellers(rows) {
+      const tb = el("sellerBody");
+      tb.innerHTML = "";
+      rows.forEach(function (s) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = "<td>" + esc(s.seller_id) + "</td><td>" + esc(s.name) + "</td><td>" + esc(s.whatsapp_e164) +
+          "</td><td>" + esc(s.email) + "</td><td>" + esc(s.city) + "</td><td>" + esc(s.status) + "</td><td>" +
+          esc(s.commission_pct) + "%</td><td>" + (s.has_token ? "set" : "none") + "</td><td></td>";
+        const edit = document.createElement("button");
+        edit.type = "button"; edit.className = "ghost"; edit.textContent = "Edit";
+        edit.onclick = function () {
+          el("sId").value = s.seller_id; el("sName").value = s.name || ""; el("sWa").value = s.whatsapp_e164 || "";
+          el("sEmail").value = s.email || ""; el("sCity").value = s.city || ""; el("sAddress").value = s.address || "";
+          el("sStatus").value = s.status === "paused" ? "paused" : "active"; el("sCommission").value = s.commission_pct || 0;
+          window.scrollTo(0, 0);
+        };
+        const regen = document.createElement("button");
+        regen.type = "button"; regen.textContent = s.has_token ? "New token" : "Create token";
+        regen.onclick = function () {
+          if (s.has_token && !confirm("Replace " + s.name + "'s panel token? The old one stops working.")) return;
+          call("adminRegenerateSellerToken", [s.seller_id], function (r) { showToken("Panel token for " + s.name, r.token); loadTab(); });
+        };
+        tr.lastElementChild.appendChild(edit);
+        tr.lastElementChild.appendChild(document.createTextNode(" "));
+        tr.lastElementChild.appendChild(regen);
+        tb.appendChild(tr);
+      });
+    }
+
+    function saveSeller() {
+      call("adminSaveSeller", [{
+        seller_id: el("sId").value.trim(), name: el("sName").value, whatsapp_e164: el("sWa").value,
+        email: el("sEmail").value, city: el("sCity").value, address: el("sAddress").value,
+        status: el("sStatus").value, commission_pct: el("sCommission").value,
+      }], function () {
+        ["sId", "sName", "sWa", "sEmail", "sCity", "sAddress"].forEach(function (id) { el(id).value = ""; });
+        el("sCommission").value = 0;
+        loadTab();
+      });
+    }
+
+    function renderApps(rows) {
+      const tb = el("appBody");
+      tb.innerHTML = "";
+      rows.forEach(function (a) {
+        const tr = document.createElement("tr");
+        const link = /^https:\/\//i.test(a.social_link || "") ? '<a href="' + esc(a.social_link) + '" target="_blank" rel="noopener noreferrer">open</a>' : "";
+        tr.innerHTML = "<td><small>" + esc(a.application_id) + "</small></td><td>" + esc(formatDt(a.created_at)) + "</td><td>" +
+          esc(a.shop_name) + "</td><td>" + esc(a.contact_person) + "<br/><small>" + esc(a.contact_phone) + "</small></td><td>" +
+          esc(a.city) + "<br/><small>" + esc(a.area) + "</small></td><td>" + esc(a.categories) + "</td><td>" + link +
+          "</td><td>" + esc(a.status) + "</td><td></td>";
+        if (a.status === "new") {
+          const ok = document.createElement("button");
+          ok.type = "button"; ok.textContent = "Approve";
+          ok.onclick = function () {
+            call("adminDecideApplication", [a.application_id, "approved"], function (r) {
+              showToken("Approved as " + r.seller_id + " — panel token for " + a.shop_name, r.token);
+              loadTab();
+            });
+          };
+          const no = document.createElement("button");
+          no.type = "button"; no.className = "ghost"; no.textContent = "Reject";
+          no.onclick = function () { if (confirm("Reject " + a.shop_name + "?")) call("adminDecideApplication", [a.application_id, "rejected"], loadTab); };
+          tr.lastElementChild.appendChild(ok);
+          tr.lastElementChild.appendChild(document.createTextNode(" "));
+          tr.lastElementChild.appendChild(no);
+        }
+        tb.appendChild(tr);
+      });
+      if (!rows.length) tb.innerHTML = '<tr><td colspan="9" class="muted">No applications yet.</td></tr>';
+    }
+
+    function renderInterest(rows) {
+      el("interestBody").innerHTML = rows.length ? rows.map(function (r) {
+        return "<tr><td>" + esc(r.sku) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.seller_id) + "</td><td>" + esc(r.views) +
+          "</td><td>" + esc(r.add_to_cart) + "</td><td>" + esc(r.checkout_started) + "</td><td>" + esc(r.orders) + "</td><td>" +
+          esc(r.whatsapp_clicks) + "</td></tr>";
+      }).join("") : '<tr><td colspan="8" class="muted">No activity in this period.</td></tr>';
+    }
+
+    function renderSettlements(rows) {
+      el("settleBody").innerHTML = rows.length ? rows.map(function (s) {
+        return "<tr><td>" + esc(s.week_start) + "</td><td>" + esc(s.seller_id) + "</td><td>" + esc(s.online_orders) + "</td><td>" +
+          esc(money(s.gross_paid)) + "</td><td>" + esc(money(s.refunds)) + "</td><td>" + esc(money(s.payout_due)) + "</td><td>" +
+          esc(s.paid_on) + "</td><td>" + esc(s.reference) + "</td></tr>";
+      }).join("") : '<tr><td colspan="8" class="muted">No settlements yet.</td></tr>';
+    }
+
+    el("loginBtn").onclick = login;
+    el("tokenInput").addEventListener("keydown", function (e) { if (e.key === "Enter") login(); });
+    el("refreshBtn").onclick = loadTab;
+    el("saveSellerBtn").onclick = saveSeller;
+    el("interestDays").onchange = loadTab;
+    document.querySelectorAll("#tabs button").forEach(function (b) { b.onclick = function () { switchTab(b.dataset.tab); }; });
+    el("logoutBtn").onclick = function () { sessionStorage.removeItem("ci_admin_token"); location.reload(); };
+    if (token) showApp();
+  </script>
+</body>
+</html>

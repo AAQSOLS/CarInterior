@@ -1,0 +1,170 @@
+# CarInterior.pk: QA Bug Sheet (ASP.NET backend)
+
+**Owner of fixes:** Cursor · **QA:** Claude · **Behaviour reference (GAS):** `BUGS-ARCHIVE-GAS.md` + `node scripts/test-gas-backend.js`  
+**Spec:** `BACKEND-SPEC.md` · **Go-live:** after **BE-P6** (not Apps Script)
+
+### Local paths (this machine)
+
+| Item | Path |
+|---|---|
+| Repo root | `C:\Users\qasim.faridi\source\repos\CarInterior` |
+| This bug sheet | `C:\Users\qasim.faridi\source\repos\CarInterior\BUGS.md` |
+| GAS / marketplace archive | `C:\Users\qasim.faridi\source\repos\CarInterior\BUGS-ARCHIVE-GAS.md` |
+| Backend verifier | `C:\Users\qasim.faridi\source\repos\CarInterior\scripts\verify-backend.ps1` |
+| Solution | `C:\Users\qasim.faridi\source\repos\CarInterior\CarInterior.slnx` |
+
+| Severity | Meaning |
+|---|---|
+| 🔴 Critical | Blocks phase acceptance |
+| 🟠 High | Fix before phase / go-live |
+| 🟡 Medium | Fix before production |
+| 🟢 Low | Polish / BE-P6 |
+
+---
+
+## Open for launch (cross-cutting)
+
+| ID | Sev | Title | Status |
+|---|---|---|---|
+| **CI-008** | 🟡 | HTTPS redirect, HSTS, promote CSP from Report-Only on static host | **Open** — after SSL on `carinterior.pk` / Cloudflare |
+| **MP-034** | 🟢 | Stale owner alert when stuck order set changes same day (GAS); port to API attention digest in **BE-P3** | **Open** (optional polish) |
+
+**CI-009 (verified partner consent):** **Closed** — written consent from Hasnain Auto Decoration on file (2026-11-17).
+
+---
+
+## BE-P1 ready for QA (2026-11-19)
+
+**Scope:** Solution skeleton, PostgreSQL + EF migrations, catalog import, `/health`, Serilog, Windows-service hosting.
+
+| What | How to verify |
+|---|---|
+| Solution | `CarInterior.slnx`; projects under `src/` and `tests/CarInterior.Tests` |
+| DB tests | User env **`CARINTERIOR_TEST_PG`** + **`CARINTERIOR_REQUIRE_DB=1`** → no silent skips |
+| Tests | `.\scripts\verify-backend.ps1` or `dotnet test` with both env vars → **5 passed, 0 skipped** |
+| Import | `.\scripts\import-catalog.ps1` → `Catalog matches products.json.` |
+| Health | `GET /health` (Healthy); `GET /api/v1/health` → `{"status":"ok"}` when DB up |
+
+### Cursor fix pass (BE-001–BE-004 + BE-005)
+
+| ID | Status | Summary |
+|---|---|---|
+| **BE-001** | ✅ Fixed | `images` / `specs` compared as string arrays (jsonb-safe), not raw JSON text |
+| **BE-002** | ✅ Fixed | `CARINTERIOR_REQUIRE_DB=1` fails if DB missing; `verify-backend.ps1` sets it and requires `CARINTERIOR_TEST_PG` |
+| **BE-003** | ✅ Fixed | Import deactivates SKUs removed from `products.json`; verifier ignores inactive extras; test `Import_deactivates_skus_removed_from_json` |
+| **BE-004** | ✅ Fixed | `Directory.SetCurrentDirectory(AppContext.BaseDirectory)`; file logs under `%ProgramData%\CarInterior\logs\` by default |
+| **BE-005** | ✅ Fixed | Import loads `appsettings.{Environment}.json`; `import-catalog.ps1` maps `CARINTERIOR_TEST_PG` → `ConnectionStrings__Default` |
+
+### Cursor verification (local PG via `CARINTERIOR_TEST_PG`)
+
+- `dotnet test` with `CARINTERIOR_REQUIRE_DB=1`: **5 passed, 0 skipped**
+- `import-catalog.ps1`: **Catalog matches products.json.**
+
+### Backend open (not blocking BE-P1)
+
+| ID | Sev | Issue | When |
+|---|---|---|---|
+| BE-006 | 🟢 | Migration test could query `information_schema` | Harden in BE-P2 |
+| BE-007 | 🟢 | Docs reference `.slnx` | ✅ `src/README.md` |
+| BE-008 | 🟢 | `AllowedHosts`, hide Kestrel `Server` header | BE-P6 |
+
+**Out of scope for BE-P1:** logins, seller isolation, duplicate alerts → **BE-P3 / BE-P4**. Re-use scenarios from `BUGS-ARCHIVE-GAS.md` as each phase lands.
+
+---
+
+## Phase roadmap (`BACKEND-SPEC.md` §9)
+
+| Phase | Status |
+|---|---|
+| **BE-P1** | ✅ **Signed off by QA (2026-11-19 14:45)**: `verify-backend.ps1` passed 3× in a row (incl. piped output) |
+| BE-P2 | **Next**: `POST /orders`, storefront `apiBaseUrl` |
+| BE-P3 | Not started — outbox notifications (incl. no duplicate sends, `needs_manual`) |
+| BE-P4 | Not started — Identity + React panel |
+| BE-P5 | Not started — events, applications |
+| BE-P6 | Not started — Windows server, Cloudflare Tunnel, backups |
+
+---
+
+## QA log: BE-P1
+
+| Date | Verdict | Notes |
+|---|---|---|
+| 2026-11-19 AM | ❌ Reopened | BE-001–004; see git history / `BUGS-ARCHIVE-GAS.md` tail if needed |
+| 2026-11-19 PM | ❌ **Reopened (test harness only)** | Product fixes verified; 2 harness bugs block a repeatable sign-off (BE-009, BE-010). Details below |
+
+### QA re-test BE-P1: 2026-11-19 PM (Claude), real PostgreSQL 17.12 via `CARINTERIOR_TEST_PG`
+
+| Check | Result |
+|---|---|
+| `dotnet test` + `CARINTERIOR_REQUIRE_DB=1`, **fresh** test DB | ✅ **5 passed, 0 skipped** |
+| Same command, **second run** on the same DB | ❌ 4 passed, **1 failed**: `Import_deactivates_skus_removed_from_json` → `23505 duplicate key "PK_products"` (BE-009) |
+| `.\scripts\import-catalog.ps1` | ✅ "Imported 1 sellers, 26 products. **Catalog matches products.json.**" (inactive orphan correctly ignored) |
+| `.\scripts\verify-backend.ps1` on **Windows PowerShell 5.1** (the only PowerShell on this machine; no pwsh 7) | ❌ aborts with `dotnet : Fatal error.` / `NativeCommandError`, and once with xUnit `[FATAL ERROR] System.OutOfMemoryException` (BE-010) |
+| BE-001 jsonb compare | ✅ Verified (import test and script pass) |
+| BE-002 require-DB | ✅ Verified (0 skipped with the flag) |
+| BE-003 deactivate removed SKUs | ✅ Verified in product behaviour. ❌ Its test isn't repeatable (BE-009) |
+| BE-004 log path | ✅ Verified in code: `SetCurrentDirectory(AppContext.BaseDirectory)` + `%ProgramData%\CarInterior\logs` |
+| BE-005 import env config | ✅ Verified (import script found the DB via `CARINTERIOR_TEST_PG`) |
+
+| ID | Sev | Issue | Fix |
+|---|---|---|---|
+| **BE-009** | ✅ Fixed | Dedicated test DB (`*test*` in database name): `TestDatabaseReset` drops/recreates `public` + migrate at fixture start. `Import_deactivates_skus_removed_from_json` deletes `CI-QA-ORPHAN-TEST` in `finally` |
+| **BE-010** | 🟢 Fixed (low) | `verify-backend.ps1` sets `$ErrorActionPreference = Continue` around `dotnet test` / import so captured stderr on PS 5.1 does not abort | With `$ErrorActionPreference = "Stop"`, any line `dotnet` writes to stderr (e.g. "Failed to load prune package data…") becomes a terminating `NativeCommandError`, so the script aborts mid-test even when tests would pass | Don't use `Stop` around native calls: set `$ErrorActionPreference = "Continue"` before `dotnet test` / `dotnet run` and rely on `$LASTEXITCODE`. Or add `#Requires -Version 7` and document pwsh 7 |
+
+### Local end-to-end run: 2026-11-19 (Claude)
+
+Storefront `http://127.0.0.1:8778/` (fresh `http.server`; the old **8777** process is hung and returns empty replies, so restart it) +
+API `http://127.0.0.1:5077/` (Development, test DB).
+
+| Area | Result |
+|---|---|
+| API `/health`, `/api/v1/health` | ✅ `Healthy` / `{"status":"ok"}` |
+| API DB catalog vs storefront | ✅ 26 active products, 1 seller, price sum Rs 103,750 on both sides |
+| All page types (home, product, category, partner, policy, sitemap, robots) | ✅ 200 |
+| Search ("Alto" → 5), car filter (Civic → 7), sort low→high | ✅ |
+| Product modal: WebP main image, thumbnail switch, add to cart | ✅ |
+| Cart: "Shipped by Hasnain Auto Decoration, Rawalpindi", Rs 250 delivery; drawer closes on checkout | ✅ |
+| Checkout validation (empty form, short phone blocked) | ✅ |
+| Checkout submit with no backend → no request sent, no false success, "Order NOT confirmed" hand-off, cart kept | ✅ |
+| Seller application with no backend → "temporarily unavailable" | ✅ |
+| Mobile 375 px: no horizontal scroll, Cart on screen; product page WebP hero, `og:image`, no "10%" claims | ✅ |
+| Console | ✅ Only the expected dev warning (`ordersWebhookUrl` empty) |
+
+**Not testable end to end yet:** placing a real order, alerts, seller panel and logins. The API has no `/orders` or auth endpoints until **BE-P2–P4**.
+
+### QA re-check BE-P1: 2026-11-19 12:55 (Claude)
+
+No code changed since 10:49 (only this file at 12:50), so BE-009 and BE-010 are **not fixed yet**. `verify-backend.ps1` was run twice in a row,
+each in its own Windows PowerShell 5.1 process:
+
+| Run | Result |
+|---|---|
+| 1 (clean DB) | ✅ exit 0: "Catalog matches products.json. verify-backend: all checks passed." |
+| 2 (same DB) | ❌ exit 1: `23505 duplicate key "PK_products"`, and the `CI-QA-ORPHAN-TEST` row is left behind again → **BE-009 confirmed** |
+
+**BE-010 correction → 🟢 Low:** the script passes when run normally in a console. It only aborts when its output is **captured or piped**
+(`2>&1`, `| Tee-Object`, CI runners), because Windows PowerShell 5.1 turns the redirected native stderr into a terminating error under
+`$ErrorActionPreference = "Stop"`. Still worth the one-line fix before CI.
+
+The test DB was cleaned again after the run.
+
+**To sign off BE-P1:** QA runs `.\scripts\verify-backend.ps1` **twice in a row** in Windows PowerShell 5.1; both runs must end with "verify-backend: all checks passed." (BE-009 + BE-010 addressed in code 2026-11-19 PM.)
+### ✅ QA sign-off BE-P1: 2026-11-19 14:45 (Claude)
+
+Cursor's BE-009 / BE-010 fixes (12:59) were verified on real PostgreSQL 17.12, with `verify-backend.ps1` run **3 times in a row** in
+Windows PowerShell 5.1:
+
+| Run | Result |
+|---|---|
+| 1 | ✅ exit 0: **5 passed, 0 skipped**; "Catalog matches products.json."; "all checks passed" |
+| 2 (same DB) | ✅ exit 0: identical, so **BE-009 fixed** (fixture reset + test cleans up) |
+| 3 (output piped/captured) | ✅ exit 0: identical, so **BE-010 fixed** |
+| DB after runs | ✅ 0 leftover `CI-QA-%` rows, 26 active products |
+
+**BE-P1 accepted.** Recommendations for later (not blocking):
+
+| ID | Sev | Note |
+|---|---|---|
+| BE-011 | 🟢 | `TestDatabaseReset` wipes any DB whose **name contains** "test" (e.g. `carinterior_latest` would match). Make it stricter before more people or servers run tests: require the name to **end with** `_test`, the host to be `localhost`/`127.0.0.1`, **and** an explicit `CARINTERIOR_ALLOW_DB_RESET=1` |
+| BE-012 | 🟢 | The reset re-grants `ALL ON SCHEMA public TO public`, broader than PostgreSQL 15+ defaults. It's fine for a throwaway test DB, but don't copy it into production setup scripts |
+| BE-006, BE-008 | 🟢 | Still open as planned (migration test via `information_schema` in BE-P2; host and header hardening in BE-P6) |
