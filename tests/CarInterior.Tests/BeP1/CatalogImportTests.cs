@@ -8,7 +8,8 @@ using Xunit;
 
 namespace CarInterior.Tests.BeP1;
 
-public class CatalogImportTests(PostgresFixture pg) : IClassFixture<PostgresFixture>
+[Collection(DbCollection.Name)]
+public class CatalogImportTests(PostgresFixture pg)
 {
     [SkippableFact]
     public async Task Import_matches_products_json_exactly()

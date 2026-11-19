@@ -1007,6 +1007,7 @@
           <input type="checkbox" id="sellerConsent" required style="margin-top:0.2rem;">
           <span>I agree to be contacted by CarInterior.pk about this application.</span>
         </label>
+        <div class="ci-turnstile" id="sellerTurnstile" hidden></div>
         <button type="submit" class="btn-primary" id="sellerApplyBtn" style="width: 100%; padding: 0.85rem;">Submit Vendor Application</button>
       </form>
       <div id="sellerApplyDone" hidden style="text-align:center;padding:1rem 0;">
@@ -1177,6 +1178,7 @@
           </div>
         </div>
 
+        <div class="ci-turnstile" id="checkoutTurnstile" hidden></div>
         <button type="submit" class="btn-primary" id="btnPlaceOrderFinal" style="width: 100%; padding: 0.95rem;">
           Place COD Order
         </button>
@@ -1279,9 +1281,45 @@
       return groups;
     }
 
+    // Backend API (BACKEND-SPEC.md §4): js/config.js apiBaseUrl, e.g. https://api.carinterior.pk/api/v1
+    function ciApiBase() {
+      return String((window.CarInteriorConfig || {}).apiBaseUrl || '').trim().replace(/\/+$/, '');
+    }
+    function ciApiUrl(path) {
+      const base = ciApiBase();
+      return base ? base + path : '';
+    }
+
+    // Cloudflare Turnstile (bot check). Only loaded when js/config.js has turnstileSiteKey; the API verifies the token.
+    const ciTurnstileIds = {};
+    function initTurnstile() {
+      const key = String((window.CarInteriorConfig || {}).turnstileSiteKey || '').trim();
+      if (!key || !ciApiBase()) return;
+      window.ciTurnstileReady = () => {
+        ['checkoutTurnstile', 'sellerTurnstile'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && window.turnstile) {
+            el.hidden = false;
+            ciTurnstileIds[id] = window.turnstile.render(el, { sitekey: key, size: 'flexible' });
+          }
+        });
+      };
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ciTurnstileReady';
+      s.async = true;
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+    function turnstileToken(id) {
+      try { return window.turnstile && ciTurnstileIds[id] !== undefined ? (window.turnstile.getResponse(ciTurnstileIds[id]) || '') : ''; } catch (_) { return ''; }
+    }
+    function turnstileReset(id) {
+      try { if (window.turnstile && ciTurnstileIds[id] !== undefined) window.turnstile.reset(ciTurnstileIds[id]); } catch (_) {}
+    }
+
     // Anonymous interest events (no personal data): a random per-tab id, counted once per product per day.
     function ciTrack(event, sku) {
-      const url = ((window.CarInteriorConfig || {}).ordersWebhookUrl || '').trim();
+      const url = ciApiUrl('/events');
       if (!url || !sku) return;
       try {
         const day = new Date().toISOString().slice(0, 10);
@@ -1296,7 +1334,7 @@
           sid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
           sessionStorage.setItem('ci_sid', sid);
         }
-        const body = JSON.stringify({ action: 'track', event, sku, sid });
+        const body = JSON.stringify({ event, sku, sid });
         if (!(navigator.sendBeacon && navigator.sendBeacon(url, body))) {
           fetch(url, { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' } }).catch(() => {});
         }
@@ -1674,7 +1712,7 @@
     }
 
     function ordersBackendReady() {
-      return Boolean((__cfg.ordersWebhookUrl || '').trim());
+      return Boolean(ciApiBase());
     }
 
     function rememberReceiptId(orderId) {
@@ -1907,9 +1945,10 @@
         ...getOrderMarketingFields(),
         website: '',
         hp_website: honeypot ? honeypot.value : '',
+        turnstile_token: turnstileToken('checkoutTurnstile'),
       };
 
-      const webhook = (__cfg.ordersWebhookUrl || '').trim();
+      const webhook = ciApiUrl('/orders');
       btn.disabled = true;
       const oldLabel = btn.textContent;
       btn.textContent = 'Placing your order...';
@@ -1941,6 +1980,7 @@
       } finally {
         btn.disabled = false;
         btn.textContent = oldLabel;
+        turnstileReset('checkoutTurnstile');
       }
 
       if (!saved && data.error === 'price_changed' && data.prices) {
@@ -1958,7 +1998,7 @@
         showToast('An item in your cart is no longer available and was removed. Please review and confirm again.', 'warn');
         return;
       }
-      if (!saved && data.error && /^(Too many|We are receiving|customer_|Invalid quantity|Cart is empty)/.test(data.error)) {
+      if (!saved && data.error && /^(Too many|We are receiving|customer_|Invalid quantity|Cart is empty|Verification failed)/.test(data.error)) {
         showToast(data.error, 'warn');
         return;
       }
@@ -1998,7 +2038,7 @@
       }
       if (val('sellerWebsite')) return;
 
-      const url = (__cfg.ordersWebhookUrl || '').trim();
+      const url = ciApiUrl('/seller-applications');
       if (!url) { showToast(`Applications are temporarily unavailable. Email ${storeSettings.supportEmail}.`, 'err'); return; }
 
       const btn = document.getElementById('sellerApplyBtn');
@@ -2011,7 +2051,6 @@
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'apply_seller',
             shop_name: val('sellerShopName'),
             contact_person: val('sellerContact'),
             contact_phone: phone,
@@ -2022,6 +2061,7 @@
             consent: document.getElementById('sellerConsent').checked,
             website: '',
             hp_website: val('sellerWebsite'),
+            turnstile_token: turnstileToken('sellerTurnstile'),
           }),
         });
         data = await res.json().catch(() => ({}));
@@ -2030,6 +2070,7 @@
       } finally {
         btn.disabled = false;
         btn.textContent = oldLabel;
+        turnstileReset('sellerTurnstile');
       }
 
       if (!data.ok) {
@@ -2120,12 +2161,13 @@
         if (placeBtn && !on) { placeBtn.disabled = false; placeBtn.textContent = 'Place COD Order'; }
       }
       if (!webhookReady && isLocalDev() && typeof console !== 'undefined') {
-        console.warn('[CarInterior.pk] Dev mode: ordersWebhookUrl empty — submit shows email hand-off, not success.');
+        console.warn('[CarInterior.pk] Dev mode: apiBaseUrl empty — submit shows email hand-off, not success.');
       }
     }
 
     // Boot
     initTrackingPixels();
+    initTurnstile();
     applyStoreModeUI();
     renderProducts();
     applyDeepLinkParams();

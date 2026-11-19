@@ -2,7 +2,7 @@
  * CarInterior.pk — production config (edit before deploy)
  *
  * PUBLIC FILE: every visitor can read it. Never put passwords, PINs or secret keys here.
- * - Admin: use the Apps Script admin (WEB_APP_URL?page=admin) with ADMIN_TOKEN in Script Properties.
+ * - Admin/seller panel: panel.carinterior.pk (served by the API; logins there, never in this file).
  * - Safepay: online payment is disabled in the storefront until a server-side checkout session +
  *   verified webhook exist. Any Safepay key previously in this file should be confirmed public or rotated.
  */
@@ -13,18 +13,19 @@ window.CarInteriorConfig = {
   supportEmail: "info@carinterior.pk",
 
   /**
-   * Orders backend: Google Apps Script web app URL from google-apps-script/CarInteriorBackend.gs
-   * (Deploy → Web app → Execute as Me → Anyone). Looks like https://script.google.com/macros/s/XXXX/exec
-   * If empty or unreachable, checkout falls back to opening a pre-filled email to supportEmail.
+   * Backend API base (ASP.NET Core, BACKEND-SPEC.md §4), no trailing slash: "https://api.carinterior.pk/api/v1".
+   * Local dev: "http://127.0.0.1:5077/api/v1". Empty = checkout shows "temporarily unavailable" + the email hand-off.
    */
-  /** REQUIRED for go-live — see GO-LIVE-RUNBOOK.md (Google Apps Script /exec URL). */
-  ordersWebhookUrl: "",
+  apiBaseUrl: "",
+
+  /** Cloudflare Turnstile SITE key (public). Empty = no widget. The SECRET key goes only in the API's Turnstile__SecretKey. */
+  turnstileSiteKey: "",
 
   /** Kept for when Safepay is integrated server-side; the storefront currently ignores it (COD only). */
   enableOnlinePay: false,
   enableCOD: true,
   onlineDiscountPercent: 10,
-  /** Per shop: a cart with items from 2 shops pays 2 × this. Must match COD_DELIVERY_FEE in CarInteriorBackend.gs. */
+  /** Per shop: a cart with items from 2 shops pays 2 × this. Must match Orders:DeliveryFeePerSeller in the API appsettings. */
   codDeliveryFee: 250,
 
   /**

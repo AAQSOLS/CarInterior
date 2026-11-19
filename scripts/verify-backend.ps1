@@ -8,6 +8,8 @@ if (-not $env:CARINTERIOR_TEST_PG) {
   Write-Error "Set CARINTERIOR_TEST_PG to your PostgreSQL test connection string (see BUGS.md)."
 }
 $env:CARINTERIOR_REQUIRE_DB = "1"
+# BE-011: the fixture wipes the test DB only with this flag (plus a *_test name on localhost).
+$env:CARINTERIOR_ALLOW_DB_RESET = "1"
 Push-Location $root
 try {
   $prevEap = $ErrorActionPreference

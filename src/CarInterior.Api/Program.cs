@@ -1,3 +1,5 @@
+using CarInterior.Api.Endpoints;
+using CarInterior.Api.Web;
 using CarInterior.Infrastructure;
 using CarInterior.Infrastructure.Catalog;
 using CarInterior.Infrastructure.Persistence;
@@ -46,11 +48,13 @@ try
     });
 
     builder.Services.AddCarInteriorInfrastructure(builder.Configuration);
+    builder.AddCarInteriorWeb();
     builder.Services.AddHealthChecks()
         .AddNpgSql(builder.Configuration.GetConnectionString("Default")!);
 
     var app = builder.Build();
 
+    app.UseCarInteriorWeb();
     app.UseSerilogRequestLogging();
 
     app.MapHealthChecks("/health", new HealthCheckOptions
@@ -70,6 +74,8 @@ try
             return Results.StatusCode(503);
         }
     });
+
+    app.MapOrderEndpoints();
 
     if (app.Environment.IsDevelopment())
         app.MapGet("/", () => Results.Redirect("/api/v1/health"));

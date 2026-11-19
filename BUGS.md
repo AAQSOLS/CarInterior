@@ -1,6 +1,6 @@
 # CarInterior.pk: QA Bug Sheet (ASP.NET backend)
 
-**Owner of fixes:** Cursor · **QA:** Claude · **Behaviour reference (GAS):** `BUGS-ARCHIVE-GAS.md` + `node scripts/test-gas-backend.js`  
+**Builder (from BE-P2):** Claude · **QA:** Claude + owner (Cursor's BE-P1 fixes verified below) · **Behaviour reference (GAS):** `BUGS-ARCHIVE-GAS.md` + `node scripts/test-gas-backend.js`  
 **Spec:** `BACKEND-SPEC.md` · **Go-live:** after **BE-P6** (not Apps Script)
 
 ### Local paths (this machine)
@@ -64,7 +64,7 @@
 
 | ID | Sev | Issue | When |
 |---|---|---|---|
-| BE-006 | 🟢 | Migration test could query `information_schema` | Harden in BE-P2 |
+| BE-006 | ✅ | Migration test queries `information_schema` + `pg_indexes` | Fixed in BE-P2 |
 | BE-007 | 🟢 | Docs reference `.slnx` | ✅ `src/README.md` |
 | BE-008 | 🟢 | `AllowedHosts`, hide Kestrel `Server` header | BE-P6 |
 
@@ -77,7 +77,7 @@
 | Phase | Status |
 |---|---|
 | **BE-P1** | ✅ **Signed off by QA (2026-11-19 14:45)**: `verify-backend.ps1` passed 3× in a row (incl. piped output) |
-| BE-P2 | **Next**: `POST /orders`, storefront `apiBaseUrl` |
+| **BE-P2** | ✅ **Built + verified (2026-11-19)**: `POST /api/v1/orders`, storefront `apiBaseUrl`, see section below |
 | BE-P3 | Not started — outbox notifications (incl. no duplicate sends, `needs_manual`) |
 | BE-P4 | Not started — Identity + React panel |
 | BE-P5 | Not started — events, applications |
@@ -168,3 +168,39 @@ Windows PowerShell 5.1:
 | BE-011 | 🟢 | `TestDatabaseReset` wipes any DB whose **name contains** "test" (e.g. `carinterior_latest` would match). Make it stricter before more people or servers run tests: require the name to **end with** `_test`, the host to be `localhost`/`127.0.0.1`, **and** an explicit `CARINTERIOR_ALLOW_DB_RESET=1` |
 | BE-012 | 🟢 | The reset re-grants `ALL ON SCHEMA public TO public`, broader than PostgreSQL 15+ defaults. It's fine for a throwaway test DB, but don't copy it into production setup scripts |
 | BE-006, BE-008 | 🟢 | Still open as planned (migration test via `information_schema` in BE-P2; host and header hardening in BE-P6) |
+
+---
+
+## BE-P2: orders API (2026-11-19, built by Claude)
+
+**What shipped**
+- `POST /api/v1/orders` (`src/CarInterior.Infrastructure/Orders/OrderService.cs`, `src/CarInterior.Api/Endpoints/OrderEndpoints.cs`)
+  - Server re-prices from `products`. A stale item price or total gets `409 {error:"price_changed", prices, delivery_fee_per_seller, total}`.
+  - Split per seller, with `Orders:DeliveryFeePerSeller` (250) per sub-order.
+  - Idempotency key = client `order_id` + phone, so a retry gets the original `200` (`duplicate_retry:true`). A concurrent identical retry is caught by the unique index and answered the same way.
+  - The same `order_id` from another phone gets a new server id `CIPK-yyMMdd-HHmmss-XXXX`.
+  - Caps: 30 lines; qty 1–20 per merged SKU (fractional rejected); `unknown_sku: X` / `seller_unavailable: X`.
+  - Validation with the storefront's known messages; single-line cleaning (control characters and newlines stripped, length-capped); email format check.
+  - Honeypots `website` / `hp_website` / `company` reject the request.
+  - Limits are counted from the DB: per phone 3 / 10 min; global `Orders:GlobalPerHour` (60) is logged as a WARNING (the owner alert is wired in BE-P3). Per-IP limiter `RateLimits:OrdersPerIpPerMinute` (10).
+  - Order, sub-orders, items and outbox rows (`wa_seller` per sub-order, `wa_owner` per order) are written in **one** `SaveChanges` transaction.
+- **Cloudflare Turnstile:** verified server-side when `Turnstile:SecretKey` is set; fails closed.
+- **Client IP:** `CF-Connecting-IP` is trusted only from loopback (cloudflared).
+- **CORS:** only `Cors:AllowedOrigins` (Production: carinterior.pk + www; Development: localhost/127.0.0.1 on 8777/8778).
+- **Errors:** unknown errors return `500 {error:"server_error", correlation_id}`. Every response carries an `X-Correlation-Id` header plus nosniff, no-referrer and DENY; HSTS is on outside Development. The Kestrel `Server` header is removed.
+- **Storefront:**
+  - `js/config.js` `ordersWebhookUrl` becomes `apiBaseUrl` (+ `turnstileSiteKey`).
+  - Checkout posts to `/orders`, seller applications to `/seller-applications`, beacons to `/events`. The JSON is still sent as `text/plain`, so there's no preflight.
+  - Optional Turnstile widget. `.htaccess` CSP `connect-src` now `api.carinterior.pk`; Turnstile is allowed.
+- **Migration** `OrdersApiIndexes`: (phone, created_at), (created_at), outbox (status, next_attempt_at).
+- **Tests:**
+  - `tests/…/BeP2/OrderApiTests.cs`: **34 new tests, 40 total, real PostgreSQL**. They cover rollback (a trigger forces the outbox insert to fail, so no order, sub-order or item rows remain and no details leak), concurrency, limits, CORS, Turnstile, and the cases from `test-gas-backend.js`.
+  - All DB test classes now share **one** fixture (`[Collection("db")]`); before this they could reset the schema under each other in parallel.
+  - **BE-011 fixed:** the reset now needs a `*_test` DB on localhost **and** `CARINTERIOR_ALLOW_DB_RESET=1` (set by `verify-backend.ps1`).
+
+**Verification**
+- `verify-backend.ps1` ×2 in a row: ✅ 40 passed, 0 skipped, catalog matches.
+- Browser E2E (storefront :8778 → API :5077, test DB):
+  - Real UI order → "Order received" `CIPK-261119-193546-T05S`, Rs 10,250. DB: 1 order, 1 sub-order (S001), 2 items at catalog prices, outbox `wa_seller` + `wa_owner` pending.
+  - Stale cart price (Rs 999) → 409 → cart corrected to Rs 6,500 + "Prices updated" toast → resubmit → success.
+  - Console: only the expected 409 log and `/events` 404s (endpoint arrives in BE-P5).

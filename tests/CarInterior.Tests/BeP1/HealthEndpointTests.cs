@@ -4,7 +4,8 @@ using Xunit;
 
 namespace CarInterior.Tests.BeP1;
 
-public class HealthEndpointTests(PostgresFixture pg) : IClassFixture<PostgresFixture>
+[Collection(DbCollection.Name)]
+public class HealthEndpointTests(PostgresFixture pg)
 {
     [SkippableFact]
     public async Task Health_returns_ok_when_database_up()

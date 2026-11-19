@@ -59,6 +59,8 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.Property(x => x.Id).HasColumnName("id").HasMaxLength(64);
             e.Property(x => x.IdempotencyKey).HasColumnName("idempotency_key").HasMaxLength(64);
             e.HasIndex(x => x.IdempotencyKey).IsUnique();
+            e.HasIndex(x => new { x.CustomerPhone, x.CreatedAt });
+            e.HasIndex(x => x.CreatedAt);
             e.Property(x => x.PaymentMethod).HasColumnName("payment_method").HasMaxLength(16);
             e.Property(x => x.CreatedAt).HasColumnName("created_at");
         });
@@ -96,6 +98,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.Property(x => x.NextAttemptAt).HasColumnName("next_attempt_at");
             e.Property(x => x.ClaimedAt).HasColumnName("claimed_at");
             e.Property(x => x.CreatedAt).HasColumnName("created_at");
+            e.HasIndex(x => new { x.Status, x.NextAttemptAt });
         });
 
         modelBuilder.Entity<SellerApplication>(e =>

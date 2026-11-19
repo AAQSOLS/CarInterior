@@ -7,16 +7,22 @@ namespace CarInterior.Tests.Infrastructure;
 public static class TestDatabaseReset
 {
     /// <summary>
-    /// Wipes and re-migrates only when the connection string targets a database whose name contains "test".
+    /// BE-011: wipes and re-migrates ONLY when all three hold: the database name ends with "_test", the host is this machine
+    /// (localhost / 127.0.0.1 / ::1), and CARINTERIOR_ALLOW_DB_RESET=1 (set by scripts/verify-backend.ps1).
     /// </summary>
+    public static bool IsResetAllowed(string connectionString)
+    {
+        var b = new NpgsqlConnectionStringBuilder(connectionString);
+        var host = (b.Host ?? "").Trim().ToLowerInvariant();
+        return !string.IsNullOrWhiteSpace(b.Database)
+            && b.Database.EndsWith("_test", StringComparison.OrdinalIgnoreCase)
+            && host is "localhost" or "127.0.0.1" or "::1"
+            && Environment.GetEnvironmentVariable("CARINTERIOR_ALLOW_DB_RESET") == "1";
+    }
+
     public static async Task ResetIfDedicatedTestDatabaseAsync(string connectionString, CancellationToken ct = default)
     {
-        var builder = new NpgsqlConnectionStringBuilder(connectionString);
-        if (string.IsNullOrWhiteSpace(builder.Database)
-            || !builder.Database.Contains("test", StringComparison.OrdinalIgnoreCase))
-        {
-            return;
-        }
+        if (!IsResetAllowed(connectionString)) return;
 
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseNpgsql(connectionString, b => b.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName))

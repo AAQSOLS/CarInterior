@@ -173,8 +173,12 @@ namespace CarInterior.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CreatedAt");
+
                     b.HasIndex("IdempotencyKey")
                         .IsUnique();
+
+                    b.HasIndex("CustomerPhone", "CreatedAt");
 
                     b.ToTable("orders", (string)null);
                 });
@@ -271,6 +275,8 @@ namespace CarInterior.Infrastructure.Migrations
                     b.HasIndex("OrderId");
 
                     b.HasIndex("SubOrderId");
+
+                    b.HasIndex("Status", "NextAttemptAt");
 
                     b.ToTable("outbox_notifications", (string)null);
                 });

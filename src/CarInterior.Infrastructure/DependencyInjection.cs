@@ -1,4 +1,5 @@
 using CarInterior.Infrastructure.Catalog;
+using CarInterior.Infrastructure.Orders;
 using CarInterior.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -18,6 +19,8 @@ public static class DependencyInjection
 
         services.AddScoped<CatalogImportService>();
         services.AddScoped<CatalogVerifier>();
+        services.AddScoped<OrderService>();
+        services.AddSingleton(TimeProvider.System);
 
         return services;
     }
