@@ -20,6 +20,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<EventDaily> EventDaily => Set<EventDaily>();
     public DbSet<Settlement> Settlements => Set<Settlement>();
     public DbSet<AuditLogEntry> AuditLog => Set<AuditLogEntry>();
+    public DbSet<NotificationLog> NotificationLog => Set<NotificationLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -99,6 +100,23 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.Property(x => x.ClaimedAt).HasColumnName("claimed_at");
             e.Property(x => x.CreatedAt).HasColumnName("created_at");
             e.HasIndex(x => new { x.Status, x.NextAttemptAt });
+            e.Property(x => x.Payload).HasColumnName("payload").HasMaxLength(2000);
+            e.Property(x => x.SentVia).HasColumnName("sent_via").HasMaxLength(8);
+            e.Property(x => x.SentAt).HasColumnName("sent_at");
+            e.Property(x => x.AttentionAlertedAt).HasColumnName("attention_alerted_at");
+        });
+
+        modelBuilder.Entity<NotificationLog>(e =>
+        {
+            e.ToTable("notification_log");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.Kind).HasColumnName("kind").HasMaxLength(32);
+            e.Property(x => x.Via).HasColumnName("via").HasMaxLength(8);
+            e.Property(x => x.DedupeKey).HasColumnName("dedupe_key").HasMaxLength(128);
+            e.Property(x => x.SentAt).HasColumnName("sent_at");
+            e.HasIndex(x => x.DedupeKey).IsUnique();
+            e.HasIndex(x => new { x.Via, x.SentAt });
         });
 
         modelBuilder.Entity<SellerApplication>(e =>

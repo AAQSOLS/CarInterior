@@ -1,4 +1,5 @@
 using CarInterior.Infrastructure.Catalog;
+using CarInterior.Infrastructure.Notifications;
 using CarInterior.Infrastructure.Orders;
 using CarInterior.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,13 @@ public static class DependencyInjection
         services.AddScoped<CatalogVerifier>();
         services.AddScoped<OrderService>();
         services.AddSingleton(TimeProvider.System);
+
+        services.Configure<NotificationOptions>(configuration.GetSection(NotificationOptions.Section));
+        services.AddHttpClient<IWhatsAppSender, WhatsAppCloudSender>(c => c.Timeout = TimeSpan.FromSeconds(10));
+        services.AddScoped<IEmailSender, SmtpEmailSender>();
+        services.AddScoped<NotificationDispatcher>();
+        services.AddScoped<NotificationProcessor>();
+        services.AddSingleton<WorkerStatus>();
 
         return services;
     }

@@ -49,6 +49,7 @@ try
 
     builder.Services.AddCarInteriorInfrastructure(builder.Configuration);
     builder.AddCarInteriorWeb();
+    builder.Services.AddHostedService<CarInterior.Infrastructure.Notifications.NotificationWorker>();
     builder.Services.AddHealthChecks()
         .AddNpgSql(builder.Configuration.GetConnectionString("Default")!);
 

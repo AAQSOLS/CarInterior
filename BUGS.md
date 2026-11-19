@@ -27,7 +27,7 @@
 | ID | Sev | Title | Status |
 |---|---|---|---|
 | **CI-008** | 🟡 | HTTPS redirect, HSTS, promote CSP from Report-Only on static host | **Open** — after SSL on `carinterior.pk` / Cloudflare |
-| **MP-034** | 🟢 | Stale owner alert when stuck order set changes same day (GAS); port to API attention digest in **BE-P3** | **Open** (optional polish) |
+| **MP-034** | ✅ | Attention digest re-alerts only for NEW items (`attention_alerted_at`), max 1/h | **Closed in BE-P3** |
 
 **CI-009 (verified partner consent):** **Closed** — written consent from Hasnain Auto Decoration on file (2026-11-17).
 
@@ -78,7 +78,7 @@
 |---|---|
 | **BE-P1** | ✅ **Signed off by QA (2026-11-19 14:45)**: `verify-backend.ps1` passed 3× in a row (incl. piped output) |
 | **BE-P2** | ✅ **Built + verified (2026-11-19)**: `POST /api/v1/orders`, storefront `apiBaseUrl`, see section below |
-| BE-P3 | Not started — outbox notifications (incl. no duplicate sends, `needs_manual`) |
+| **BE-P3** | ✅ **Built + verified (2026-11-19)**: notification worker, see section below |
 | BE-P4 | Not started — Identity + React panel |
 | BE-P5 | Not started — events, applications |
 | BE-P6 | Not started — Windows server, Cloudflare Tunnel, backups |
@@ -204,3 +204,39 @@ Windows PowerShell 5.1:
   - Real UI order → "Order received" `CIPK-261119-193546-T05S`, Rs 10,250. DB: 1 order, 1 sub-order (S001), 2 items at catalog prices, outbox `wa_seller` + `wa_owner` pending.
   - Stale cart price (Rs 999) → 409 → cart corrected to Rs 6,500 + "Prices updated" toast → resubmit → success.
   - Console: only the expected 409 log and `/events` 404s (endpoint arrives in BE-P5).
+
+---
+
+## BE-P3: notification worker (2026-11-19, built by Claude)
+
+**What shipped** (`src/CarInterior.Infrastructure/Notifications/`)
+- `NotificationWorker` (hosted service) runs `NotificationProcessor` every `Notifications:PollSeconds` (15).
+  - Claims with `UPDATE … WHERE id IN (SELECT … FOR UPDATE SKIP LOCKED) RETURNING *`, then sends **outside** any transaction.
+  - `sending` older than 10 min is reclaimed (MP-032). The worker survives DB outages (logs and retries next tick).
+- **Seller new order:** WhatsApp template `new_order_seller` (order, items, amount COD, customer, mobile, city + address), else email with the full details + panel link. **Done when either succeeds** (MP-030).
+- **Owner:** one summary per parent order (`new_order_owner` WhatsApp, else email) (MP-005).
+- **Outcomes:**
+  - Permanent problems (channel not configured, no number/email, rejected token/number) on every channel → `needs_manual` (MP-033).
+  - Caps (`Notifications:Caps`, per channel, hourly + Pakistan-day) → `failed_retry` at the moment the window frees, **no attempt used** (MP-031).
+  - Transient → backoff 2/4/8/16 min; after 5 attempts → `gave_up`.
+- **Attention digest:** new `needs_manual` / `gave_up` / stuck (>15 min) rows → one owner message (WhatsApp `owner_attention`, else email "[Action needed]"), max 1/h. Each row is reported once (MP-023/034).
+- **Daily digest** at 21:00 Asia/Karachi to active sellers with activity: views, carts, orders, marked approximate. Idempotent through a unique `notification_log.dedupe_key` (MP-008). Sellers that can't be reached on any channel are recorded once, not retried all evening.
+- **Global order limit:** the API now queues one `alert_owner` message per hour when it starts refusing orders.
+- `notification_log` records every send (used by caps + digests). Template parameters are one line, ≤200 chars, never empty (MP-018).
+- **Secrets** come only from env vars / an ACL'd `appsettings.Production.json`: `Notifications__WhatsApp__AccessToken`, `Notifications__Email__Password`.
+- **Migration:** `NotificationWorker`.
+
+**Tests:** `tests/…/BeP3/NotificationTests.cs` (14). They use fake senders and a fake clock on real PostgreSQL:
+- no duplicates across runs, **3 parallel workers × 25 orders → each row sent exactly once**
+- email fallback counts as done
+- needs_manual + attention (once, 1/h, only new items), owner email fallback
+- backoff → gave_up at 5
+- caps don't burn attempts (zero cap and hourly window)
+- reclaim after 10 min
+- sanitised parameters
+- digest before/after 21:00 and idempotent; paused seller excluded
+- global-limit owner alert
+
+`verify-backend.ps1` ×2: ✅ **54 passed, 0 skipped**.
+
+**Not testable here (owner inputs):** real WhatsApp Cloud API delivery needs Meta-approved templates `new_order_seller`, `new_order_owner`, `owner_attention`, `daily_interest_seller`, plus a phone number ID and token. Real email needs the `orders@carinterior.pk` SMTP account. Both are on the go-live checklist.

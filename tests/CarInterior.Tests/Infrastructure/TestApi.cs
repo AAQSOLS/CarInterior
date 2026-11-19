@@ -28,6 +28,7 @@ public static class TestApi
             b.UseSetting("RateLimits:OrdersPerIpPerMinute", "100000");
             b.UseSetting("RateLimits:PublicPostsPerIpPerMinute", "100000");
             b.UseSetting("Orders:GlobalPerHour", "100000");
+            b.UseSetting("Notifications:WorkerEnabled", "false"); // tests drive NotificationProcessor directly
             b.UseSetting("CarInterior:LogDirectory", Path.Combine(Path.GetTempPath(), "carinterior-test-logs"));
             if (settings != null)
                 foreach (var kv in settings) b.UseSetting(kv.Key, kv.Value);

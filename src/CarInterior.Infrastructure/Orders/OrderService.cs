@@ -23,6 +23,8 @@ public sealed partial class OrderService(
 {
     public const string ChannelSeller = "wa_seller";
     public const string ChannelOwner = "wa_owner";
+    public const string ChannelOwnerAlert = "alert_owner";
+    public const string GlobalLimitAlertPrefix = "Global order limit hit";
 
     readonly OrderOptions _opt = options.Value;
 
@@ -123,6 +125,21 @@ public sealed partial class OrderService(
         if (globalCount >= _opt.GlobalPerHour)
         {
             log.LogWarning("GLOBAL ORDER LIMIT HIT: {Count} orders in the last hour (limit {Limit})", globalCount, _opt.GlobalPerHour);
+            // Owner alert, at most one per hour (spec §4 "owner-alerted when hit").
+            if (!await db.OutboxNotifications.AnyAsync(n => n.Channel == ChannelOwnerAlert && n.CreatedAt >= hourSince
+                                                             && n.Payload.StartsWith(GlobalLimitAlertPrefix), ct))
+            {
+                db.OutboxNotifications.Add(new OutboxNotification
+                {
+                    Channel = ChannelOwnerAlert,
+                    Status = "pending",
+                    NextAttemptAt = now,
+                    CreatedAt = now,
+                    Payload = $"{GlobalLimitAlertPrefix}: {globalCount} orders in the last hour (limit {_opt.GlobalPerHour}). "
+                              + "New orders are being refused. If this is real demand, raise Orders:GlobalPerHour and restart the API.",
+                });
+                await db.SaveChangesAsync(ct);
+            }
             return OrderOutcome.Fail(429, OrderErrors.GlobalLimit);
         }
 

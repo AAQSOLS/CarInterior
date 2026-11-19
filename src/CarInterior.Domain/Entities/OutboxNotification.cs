@@ -12,6 +12,13 @@ public class OutboxNotification
     public DateTimeOffset? ClaimedAt { get; set; }
     public string LastError { get; set; } = "";
     public DateTimeOffset CreatedAt { get; set; }
+    /// <summary>Free text for owner alerts (channel <c>alert_owner</c>); empty for order notifications.</summary>
+    public string Payload { get; set; } = "";
+    /// <summary>"wa" or "email": which channel actually delivered it.</summary>
+    public string SentVia { get; set; } = "";
+    public DateTimeOffset? SentAt { get; set; }
+    /// <summary>Set once the owner's attention digest has reported this row (needs_manual / gave_up / stuck).</summary>
+    public DateTimeOffset? AttentionAlertedAt { get; set; }
 
     public Order? Order { get; set; }
     public SubOrder? SubOrder { get; set; }
