@@ -1,0 +1,95 @@
+name: deploy-carinterior-dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: 'Specific image tag to deploy (e.g., dev-<sha> or leave empty for dev-<sha>)'
+        type: string
+        required: false
+        default: ''
+      skip_verification:
+        description: 'Skip HTTP endpoint health check verification'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-carinterior-dev
+  cancel-in-progress: false
+
+jobs:
+  # ============================================================================
+  # 1. BUILD & PUSH IMMUTABLE IMAGES TO GHCR
+  # ============================================================================
+  build-and-push:
+    name: Build & Push Container Images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Log In to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Docker Images
+        run: |
+          REPO_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          TAG_SHA="dev-${{ github.sha }}"
+          TAG_CUSTOM="${{ inputs.image_tag }}"
+          TARGET_TAG="${TAG_CUSTOM:-$TAG_SHA}"
+
+          echo "Building API image: ghcr.io/$REPO_LOWER/carinterior-api:dev and ghcr.io/$REPO_LOWER/carinterior-api:$TARGET_TAG"
+          docker build \
+            -t ghcr.io/$REPO_LOWER/carinterior-api:dev \
+            -t ghcr.io/$REPO_LOWER/carinterior-api:$TARGET_TAG \
+            -f ./infra/Dockerfile.api .
+
+          echo "Building Web image: ghcr.io/$REPO_LOWER/carinterior-web:dev and ghcr.io/$REPO_LOWER/carinterior-web:$TARGET_TAG"
+          docker build \
+            -t ghcr.io/$REPO_LOWER/carinterior-web:dev \
+            -t ghcr.io/$REPO_LOWER/carinterior-web:$TARGET_TAG \
+            -f ./infra/Dockerfile.web .
+
+          docker push ghcr.io/$REPO_LOWER/carinterior-api:dev
+          docker push ghcr.io/$REPO_LOWER/carinterior-api:$TARGET_TAG
+          docker push ghcr.io/$REPO_LOWER/carinterior-web:dev
+          docker push ghcr.io/$REPO_LOWER/carinterior-web:$TARGET_TAG
+
+  # ============================================================================
+  # 2. DEPLOY TO WINDOWS DEV SERVER VIA SELF-HOSTED RUNNER
+  # ============================================================================
+  deploy-server:
+    name: Deploy Containers to Dev Server
+    runs-on: [self-hosted, windows, dev-server]
+    needs: [build-and-push]
+    if: always() && !cancelled() && !contains(needs.*.result, 'failure')
+    steps:
+      - name: Log In to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Execute Server Deployment Automation
+        shell: powershell
+        run: |
+          $deployScript = Join-Path $env:TEMP "deploy-carinterior-${{ github.sha }}.ps1"
+          $headers = @{
+            "Accept" = "application/vnd.github.raw"
+            "Authorization" = "token ${{ secrets.GITHUB_TOKEN }}"
+          }
+          $tag = if ("${{ inputs.image_tag }}") { "${{ inputs.image_tag }}" } else { "dev-${{ github.sha }}" }
+          $skipVer = [bool]::Parse("${{ inputs.skip_verification }}")
+
+          Invoke-WebRequest -Uri "https://api.github.com/repos/${{ github.repository }}/contents/infra/deploy.ps1?ref=${{ github.sha }}" -Headers $headers -OutFile $deployScript -UseBasicParsing
+          & $deployScript -ImageTag $tag -RepoOwner "${{ github.repository_owner }}" -GitHubToken "${{ secrets.GITHUB_TOKEN }}" -CommitSha "${{ github.sha }}" -SkipVerification:$skipVer

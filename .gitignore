@@ -6,6 +6,8 @@ logs/
 .vs/
 appsettings.Production.json
 .env
+.env.deploy
+.env.deploy.*
 # local QA artifacts
 eligible-options-run/
 *.bak

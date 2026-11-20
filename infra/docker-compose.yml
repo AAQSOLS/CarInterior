@@ -1,0 +1,64 @@
+name: carinterior
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: carinterior-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: carinterior
+      POSTGRES_USER: carinterior_app
+      POSTGRES_PASSWORD: ${CARINTERIOR_DB_PASSWORD:-CarInteriorDev2026Secure!}
+    volumes:
+      - carinterior-db-data:/var/lib/postgresql/data
+    networks:
+      - carinterior-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carinterior_app -d carinterior"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    image: ${IMAGE_TAG_API:-ghcr.io/aaqsols/carinterior-api:dev}
+    container_name: carinterior-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=carinterior;Username=carinterior_app;Password=${CARINTERIOR_DB_PASSWORD:-CarInteriorDev2026Secure!}"
+      Serilog__WriteTo__0__Name: Console
+    networks:
+      - carinterior-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  web:
+    image: ${IMAGE_TAG_WEB:-ghcr.io/aaqsols/carinterior-web:dev}
+    container_name: carinterior-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:3004:80"
+    networks:
+      - carinterior-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+networks:
+  carinterior-net:
+    name: carinterior-net
+
+volumes:
+  carinterior-db-data:
+    name: carinterior-db-data
