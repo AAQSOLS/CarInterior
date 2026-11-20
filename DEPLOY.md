@@ -1,5 +1,8 @@
 # Deploy CarInterior.pk (static site)
 
+> **Superseded (2026-11-20):** the real backend is built. Follow **`ops/GO-LIVE-CHECKLIST.md`** (owner steps) and **`ops/WINDOWS-SERVER-RUNBOOK.md`** (server, Cloudflare, backups). The storefront config key is now `apiBaseUrl` (set by `scripts/deploy/build-storefront.ps1`), not `ordersWebhookUrl`. Never publish the repository root: it contains the backend source.
+
+
 **Source:** `C:\Users\qasim.faridi\source\repos\CarInterior`  
 **Full go-live steps:** `GO-LIVE-RUNBOOK.md`
 

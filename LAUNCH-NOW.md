@@ -1,5 +1,8 @@
 # CarInterior.pk — launch checklist
 
+> **Superseded (2026-11-20):** the real backend is built. Follow **`ops/GO-LIVE-CHECKLIST.md`** (owner steps) and **`ops/WINDOWS-SERVER-RUNBOOK.md`** (server, Cloudflare, backups). The storefront config key is now `apiBaseUrl` (set by `scripts/deploy/build-storefront.ps1`), not `ordersWebhookUrl`. Never publish the repository root: it contains the backend source.
+
+
 **Site folder:** `C:\Users\qasim.faridi\source\repos\CarInterior`  
 **Full runbook:** [`GO-LIVE-RUNBOOK.md`](./GO-LIVE-RUNBOOK.md) · Pre-flight: `.\scripts\verify-go-live.ps1`
 

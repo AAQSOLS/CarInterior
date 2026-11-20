@@ -26,7 +26,7 @@
 
 | ID | Sev | Title | Status |
 |---|---|---|---|
-| **CI-008** | 🟡 | HTTPS redirect, HSTS, promote CSP from Report-Only on static host | **Open** — after SSL on `carinterior.pk` / Cloudflare |
+| **CI-008** | 🟡 | HTTPS redirect, HSTS, promote CSP from Report-Only on static host | **Ready**: `_headers` for Cloudflare Pages has HSTS + CSP (Report-Only); Cloudflare 'Always Use HTTPS'. Owner promotes the CSP after a clean week (checklist D3) |
 | **MP-034** | ✅ | Attention digest re-alerts only for NEW items (`attention_alerted_at`), max 1/h | **Closed in BE-P3** |
 
 **CI-009 (verified partner consent):** **Closed** — written consent from Hasnain Auto Decoration on file (2026-11-17).
@@ -66,7 +66,7 @@
 |---|---|---|---|
 | BE-006 | ✅ | Migration test queries `information_schema` + `pg_indexes` | Fixed in BE-P2 |
 | BE-007 | 🟢 | Docs reference `.slnx` | ✅ `src/README.md` |
-| BE-008 | 🟢 | `AllowedHosts`, hide Kestrel `Server` header | BE-P6 |
+| BE-008 | ✅ | `AllowedHosts` in the production template + host filtering verified (400 for unknown hosts); `Server` header removed; Kestrel limits | Fixed in BE-P6 |
 
 **Out of scope for BE-P1:** logins, seller isolation, duplicate alerts → **BE-P3 / BE-P4**. Re-use scenarios from `BUGS-ARCHIVE-GAS.md` as each phase lands.
 
@@ -79,9 +79,9 @@
 | **BE-P1** | ✅ **Signed off by QA (2026-11-19 14:45)**: `verify-backend.ps1` passed 3× in a row (incl. piped output) |
 | **BE-P2** | ✅ **Built + verified (2026-11-19)**: `POST /api/v1/orders`, storefront `apiBaseUrl`, see section below |
 | **BE-P3** | ✅ **Built + verified (2026-11-19)**: notification worker, see section below |
-| **BE-P4** | 🟡 **API built + verified (2026-11-20)**; React panel source next (build needs npm on an unrestricted machine) |
+| **BE-P4** | ✅ **API built + verified; panel source written (2026-11-20)**: the panel build needs npm on an unrestricted machine |
 | **BE-P5** | ✅ **Built + verified (2026-11-20)**: `/events` + `/seller-applications` (Interest screen comes with the BE-P4 panel) |
-| BE-P6 | Not started — Windows server, Cloudflare Tunnel, backups |
+| **BE-P6** | ✅ **Built + dry-run verified (2026-11-20)**: scripts + runbook; the on-server walkthrough with the owner is still to do (`ops/GO-LIVE-CHECKLIST.md`) |
 
 ---
 
@@ -317,3 +317,48 @@ Windows PowerShell 5.1:
 - panel CSP + cookie flags
 
 `dotnet test`: ✅ **82 passed, 0 skipped**. `create-owner` smoke-tested (exit 0, link shape correct).
+
+---
+
+## BE-P6: deployment (2026-11-20, built by Claude)
+
+**What shipped**
+- `scripts/deploy/`:
+  - `publish.ps1`: package `app/data/deploy`; no dev settings; warns if the panel isn't built.
+  - `install-service.ps1`: Windows service as the virtual account `NT SERVICE\CarInteriorApi`, delayed auto-start, depends on PostgreSQL, restart on failure, least-privilege ACLs, config readable only by Administrators, SYSTEM and the service.
+  - `setup-database.ps1`:
+    - `carinterior_app` (no superuser/createdb) owns the DB; `carinterior_restore` (CREATEDB only).
+    - Random passwords go only into ACL'd files, sent on stdin, never on a command line. It warns if PostgreSQL listens beyond localhost.
+  - `update-service.ps1`: backup, rollback copy, migrate, health check, **automatic rollback**.
+  - `backup.ps1`: `pg_dump` + verify + 30-day retention + rclone (crypt) off-site.
+  - `restore-test.ps1`: restores into a scratch DB, checks it, drops it.
+  - `register-tasks.ps1`: 02:30 nightly backup, Sunday 04:00 restore test.
+  - `build-storefront.ps1`: public files only, sets `apiBaseUrl` / Turnstile site key in the copy; fails if any source/doc file would ship.
+- **API:**
+  - `migrate` and `reset-2fa <email>` commands.
+  - Kestrel limits.
+  - `X-Forwarded-Proto` trusted from loopback only.
+  - CLI commands default to Production like the service.
+- `_headers` for Cloudflare Pages (HSTS + CSP Report-Only). Docs: `ops/WINDOWS-SERVER-RUNBOOK.md`, `ops/GO-LIVE-CHECKLIST.md`. The old runbooks now point to these.
+
+**Bugs found by the production dry run (all fixed + regression-tested):**
+
+| ID | Sev | Bug | Fix |
+|---|---|---|---|
+| BE-013 | 🔴 | Behind Cloudflare Tunnel, Kestrel sees plain HTTP, so Secure-only antiforgery threw on **every** panel request (`GET /auth/csrf` → 500). Nobody could have logged in | `UseForwardedHeaders(XForwardedProto)` trusting loopback only. Tests: forwarded HTTPS from loopback → 200 + `secure; samesite=strict` cookie; the same header from a non-local peer is ignored |
+| BE-014 | 🟠 | `import-catalog` CLI defaulted to the *Development* environment, so on the server it would read the wrong settings | Defaults to Production (the dev script still sets Development explicitly) |
+| BE-015 | 🟠 | The old docs said "publish the repository root" to Pages, which would publish backend source, tests and `BUGS.md` | `build-storefront.ps1` + docs updated; the script refuses to output `.cs/.ps1/.md/appsettings*` |
+| BE-016 | 🟡 | A lost authenticator with no recovery codes had no way back in | `reset-2fa <email>` (server admin only); 2FA is required again on next sign-in |
+| BE-017 | 🟢 | Windows PowerShell 5.1 reads BOM-less scripts as ANSI, which garbled non-ASCII characters in log lines | All deploy scripts are ASCII-only; all 8 parse with zero errors on PS 5.1 |
+
+**Verification on this machine**
+- `dotnet test`: ✅ **85 passed, 0 skipped**, including 3 production-mode tests.
+- The published build ran from a server-style folder in Production mode against PostgreSQL:
+  - `migrate`, `import-catalog` ("Catalog matches products.json") and health all OK.
+  - HSTS present, no `Server` header, unknown Host → 400, CORS allows only `https://carinterior.pk`, panel CSP strict.
+  - Data-protection keys DPAPI-encrypted; logs in the configured folder.
+- `backup.ps1` → "Backup OK" (verified listing). `restore-test.ps1` → "RESTORE TEST OK: products=26 sellers=5 orders=85 migrations=3", scratch DB dropped; with no backups → exit 1.
+- `build-storefront.ps1` → 476 public files, `apiBaseUrl` set in the copy only.
+- `reset-2fa` → exit 0 for a known user, 2 for an unknown one.
+
+**Not verifiable here (needs the owner / server):** service install + scheduled tasks (admin rights), Cloudflare Tunnel/DNS/Pages/Turnstile, real WhatsApp/SMTP, reboot and power-cut drills, the panel `npm run build`. All of these are on `ops/GO-LIVE-CHECKLIST.md`.

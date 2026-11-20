@@ -1,5 +1,8 @@
 # CarInterior.pk — go-live runbook
 
+> **Superseded (2026-11-20):** the real backend is built. Follow **`ops/GO-LIVE-CHECKLIST.md`** (owner steps) and **`ops/WINDOWS-SERVER-RUNBOOK.md`** (server, Cloudflare, backups). The storefront config key is now `apiBaseUrl` (set by `scripts/deploy/build-storefront.ps1`), not `ordersWebhookUrl`. Never publish the repository root: it contains the backend source.
+
+
 **Decided 2026-11-19:** Production checkout uses the **ASP.NET + PostgreSQL** backend (`BACKEND-SPEC.md`, phase **BE-P6**).  
 **`google-apps-script/` is deprecated** — keep it for regression tests only (`node scripts/test-gas-backend.js`); do **not** deploy Apps Script for go-live.  
 Until BE-P6 passes QA, leave `apiBaseUrl` / `ordersWebhookUrl` **empty** in production `js/config.js` so checkout shows the hand-off.

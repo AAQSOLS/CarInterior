@@ -1,6 +1,7 @@
 using System.Threading.RateLimiting;
 using CarInterior.Infrastructure.Orders;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 using Serilog.Context;
 
@@ -26,7 +27,14 @@ public static class WebSetup
         var services = builder.Services;
         var config = builder.Configuration;
 
-        builder.WebHost.ConfigureKestrel(k => k.AddServerHeader = false);
+        builder.WebHost.ConfigureKestrel(k =>
+        {
+            k.AddServerHeader = false; // BE-008
+            k.Limits.MaxRequestBodySize = 64 * 1024; // public endpoints cap lower themselves; nothing needs more
+            k.Limits.MaxRequestHeadersTotalSize = 32 * 1024;
+            k.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(15);
+            k.Limits.KeepAliveTimeout = TimeSpan.FromSeconds(60);
+        });
 
         services.Configure<OrderOptions>(config.GetSection(OrderOptions.Section));
         services.Configure<TurnstileOptions>(config.GetSection(TurnstileOptions.Section));
@@ -74,6 +82,12 @@ public static class WebSetup
     public static WebApplication UseCarInteriorWeb(this WebApplication app)
     {
         var isDev = app.Environment.IsDevelopment();
+
+        // Behind Cloudflare Tunnel Kestrel sees plain HTTP from cloudflared on this machine. Trust X-Forwarded-Proto
+        // ONLY from loopback (the defaults: 127.0.0.0/8 and ::1) so Request.IsHttps is true for real HTTPS visitors.
+        // Without this, Secure-only antiforgery refuses every panel request (found in the BE-P6 production dry run).
+        var forwarded = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedProto };
+        app.UseForwardedHeaders(forwarded);
 
         // Correlation ID on every response and every log line of the request.
         app.Use(async (ctx, next) =>

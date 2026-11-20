@@ -11,4 +11,5 @@ eligible-options-run/
 *.bak
 node_modules/
 dist/
-
+# deploy packages + storefront builds (scripts/deploy)
+out/
