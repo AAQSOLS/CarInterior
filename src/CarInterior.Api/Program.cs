@@ -1,3 +1,4 @@
+using CarInterior.Api.Auth;
 using CarInterior.Api.Endpoints;
 using CarInterior.Api.Web;
 using CarInterior.Infrastructure;
@@ -49,6 +50,7 @@ try
 
     builder.Services.AddCarInteriorInfrastructure(builder.Configuration);
     builder.AddCarInteriorWeb();
+    builder.AddCarInteriorAuth();
     builder.Services.AddHostedService<CarInterior.Infrastructure.Notifications.NotificationWorker>();
     builder.Services.AddHostedService<CarInterior.Infrastructure.Events.EventFlushWorker>();
     builder.Services.AddHealthChecks()
@@ -56,8 +58,20 @@ try
 
     var app = builder.Build();
 
+    var createOwner = Array.FindIndex(args, a => string.Equals(a, "create-owner", StringComparison.OrdinalIgnoreCase));
+    if (createOwner >= 0)
+    {
+        await CreateOwnerAsync(app, createOwner + 1 < args.Length ? args[createOwner + 1] : "");
+        return;
+    }
+
+    await AuthSetup.EnsureRolesAsync(app.Services);
+
     app.UseCarInteriorWeb();
     app.UseSerilogRequestLogging();
+    app.UsePanelStaticFiles();
+    app.UseAuthentication();
+    app.UseAuthorization();
 
     app.MapHealthChecks("/health", new HealthCheckOptions
     {
@@ -79,9 +93,10 @@ try
 
     app.MapOrderEndpoints();
     app.MapPublicEndpoints();
+    app.MapAuthEndpoints();
+    app.MapPanelEndpoints();
 
-    if (app.Environment.IsDevelopment())
-        app.MapGet("/", () => Results.Redirect("/api/v1/health"));
+    app.MapGet("/", () => Results.Redirect("/panel/"));
 
     await app.RunAsync();
 }
@@ -137,4 +152,37 @@ static async Task RunCatalogImportAsync(string[] args)
     Console.WriteLine("Catalog matches products.json.");
     if (args.Any(a => string.Equals(a, "--verify-only", StringComparison.OrdinalIgnoreCase)))
         return;
+}
+// Owner bootstrap: `CarInterior.Api.exe create-owner owner@example.com` prints a one-time link to set the password.
+// No password ever goes on the command line or into logs. The owner then must enrol 2FA before owner screens open.
+static async Task CreateOwnerAsync(WebApplication app, string email)
+{
+    if (!email.Contains('@'))
+    {
+        Console.Error.WriteLine("Usage: CarInterior.Api create-owner <email>");
+        Environment.ExitCode = 2;
+        return;
+    }
+    await using (var migrateScope = app.Services.CreateAsyncScope())
+        await migrateScope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+    await AuthSetup.EnsureRolesAsync(app.Services);
+
+    await using var scope = app.Services.CreateAsyncScope();
+    var users = scope.ServiceProvider.GetRequiredService<Microsoft.AspNetCore.Identity.UserManager<CarInterior.Domain.Identity.ApplicationUser>>();
+    var opt = scope.ServiceProvider.GetRequiredService<Microsoft.Extensions.Options.IOptions<AuthOptions>>().Value;
+    var user = await users.FindByEmailAsync(email);
+    if (user == null)
+    {
+        user = new CarInterior.Domain.Identity.ApplicationUser { UserName = email, Email = email, LockoutEnabled = true };
+        var created = await users.CreateAsync(user);
+        if (!created.Succeeded)
+        {
+            Console.Error.WriteLine(string.Join("; ", created.Errors.Select(e => e.Description)));
+            Environment.ExitCode = 1;
+            return;
+        }
+    }
+    if (!await users.IsInRoleAsync(user, Roles.Owner)) await users.AddToRoleAsync(user, Roles.Owner);
+    Console.WriteLine($"Owner account ready. Open this link within {opt.InviteDays} day(s) to set the password, then set up 2FA:");
+    Console.WriteLine(await AuthEndpoints.InviteLinkAsync(users, user, opt));
 }

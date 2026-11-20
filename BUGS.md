@@ -79,7 +79,7 @@
 | **BE-P1** | ✅ **Signed off by QA (2026-11-19 14:45)**: `verify-backend.ps1` passed 3× in a row (incl. piped output) |
 | **BE-P2** | ✅ **Built + verified (2026-11-19)**: `POST /api/v1/orders`, storefront `apiBaseUrl`, see section below |
 | **BE-P3** | ✅ **Built + verified (2026-11-19)**: notification worker, see section below |
-| BE-P4 | Not started — Identity + React panel |
+| **BE-P4** | 🟡 **API built + verified (2026-11-20)**; React panel source next (build needs npm on an unrestricted machine) |
 | **BE-P5** | ✅ **Built + verified (2026-11-20)**: `/events` + `/seller-applications` (Interest screen comes with the BE-P4 panel) |
 | BE-P6 | Not started — Windows server, Cloudflare Tunnel, backups |
 
@@ -271,3 +271,49 @@ Windows PowerShell 5.1:
 - "Become a seller" form → `201` "Application received" with ref **APP-261120-0003**, plus a pending owner alert in the outbox.
 
 **Moved to BE-P4:** the "approve application → create seller" action (atomic, MP-011) and the Interest screen, because both need logins.
+
+---
+
+## BE-P4 (part 1): logins + panel API (2026-11-20, built by Claude)
+
+**What shipped** (`src/CarInterior.Api/Auth/`)
+- **Logins:** ASP.NET Core Identity, cookie `ci_panel` (HttpOnly, SameSite=Strict, Secure outside Development, 12 h sliding).
+  - Antiforgery header `X-CSRF-TOKEN` (from `GET /api/v1/auth/csrf`) is required on **every** POST/PUT.
+  - Lockout: 5 failures / 15 min **per account**; wrong 2FA codes count too. Unknown email and wrong password give the same answer.
+  - Passwords: 12+ characters.
+- **Owner 2FA is mandatory:**
+  - Owner screens need role `owner` **and** `amr=mfa`. An owner without 2FA can sign in only to enrol (`/auth/2fa/setup` → QR/`otpauth://` URI → `/auth/2fa/enable`), which also issues 8 one-time recovery codes.
+  - **Bug found and fixed while testing:** Identity's periodic security-stamp check dropped `amr=mfa`, which would have locked the owner out of owner screens about 5 minutes after every login. The claim is now carried across the refresh, and the invite test exercises it (stamp checked on every request).
+- **Owner bootstrap:** `CarInterior.Api.exe create-owner <email>` prints a one-time link to set the password (no password on the command line or in logs).
+- **Seller users:**
+  - The owner invites by email and gets a link (3 days, single use, token in the URL fragment so it never reaches server logs) to send by WhatsApp.
+  - Disable ends existing sessions (security stamp, checked every 5 min).
+- **Owner API** `/api/v1/owner/*`:
+  - dashboard
+  - orders (filters, detail with history + notifications), any-status change
+  - **CSV for couriers** (formula-injection safe)
+  - sellers (status, private WhatsApp/email, public WhatsApp, address, hours), invite/re-invite/disable/enable users
+  - applications: **approve atomically** (row lock; double click → 409; creates the seller `S00N` with WhatsApp `92…`) / reject
+  - products, catalog sync, interest
+  - notifications list / retry / mark handled
+- **Seller API** `/api/v1/seller/*`:
+  - Scoped by the `seller_id` **claim** only; query parameters are ignored. Other sellers' orders return 404, identical to missing ones.
+  - Orders (new first), detail with customer contact, status flow `new→confirmed→dispatched→delivered`, cancel/return with a reason, interest, profile.
+- **Audit log:** every status change, approval, seller edit, user invite/disable, catalog sync and notification action, written as `role:userId` with IDs only (no phone or email values).
+- **Panel hosting:** `/panel/` is served from `wwwroot/panel` with a strict CSP (no inline scripts, `frame-ancestors 'none'`); hashed assets cached, `index.html` no-cache. A placeholder page shows until the React build is copied in.
+
+**Tests:** `tests/…/BeP4/PanelAuthTests.cs`, 12 new:
+- anonymous 401
+- lockout + no enumeration
+- full owner 2FA enrolment + code required + recovery code single-use
+- CSRF refused
+- **cross-seller list/detail/status attempts → 404, seller on owner endpoints → 403**
+- status flow + audit (no PII)
+- owner sees all
+- **6 parallel approve clicks → exactly 1 seller created**
+- invite (weak/forged/reused token refused) → login → disable ends the live session
+- CSV formula neutralised
+- notification retry/resolve
+- panel CSP + cookie flags
+
+`dotnet test`: ✅ **82 passed, 0 skipped**. `create-owner` smoke-tested (exit 0, link shape correct).
