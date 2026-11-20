@@ -5,7 +5,7 @@ FROM node:22-alpine AS panel-build
 WORKDIR /app/panel
 
 COPY panel/package*.json ./
-RUN npm ci
+RUN npm install
 
 COPY panel/ ./
 RUN npm run build
