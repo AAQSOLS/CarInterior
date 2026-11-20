@@ -80,7 +80,7 @@
 | **BE-P2** | ✅ **Built + verified (2026-11-19)**: `POST /api/v1/orders`, storefront `apiBaseUrl`, see section below |
 | **BE-P3** | ✅ **Built + verified (2026-11-19)**: notification worker, see section below |
 | BE-P4 | Not started — Identity + React panel |
-| BE-P5 | Not started — events, applications |
+| **BE-P5** | ✅ **Built + verified (2026-11-20)**: `/events` + `/seller-applications` (Interest screen comes with the BE-P4 panel) |
 | BE-P6 | Not started — Windows server, Cloudflare Tunnel, backups |
 
 ---
@@ -240,3 +240,34 @@ Windows PowerShell 5.1:
 `verify-backend.ps1` ×2: ✅ **54 passed, 0 skipped**.
 
 **Not testable here (owner inputs):** real WhatsApp Cloud API delivery needs Meta-approved templates `new_order_seller`, `new_order_owner`, `owner_attention`, `daily_interest_seller`, plus a phone number ID and token. Real email needs the `orders@carinterior.pk` SMTP account. Both are on the go-live checklist.
+
+---
+
+## BE-P5: events + seller applications (2026-11-20, built by Claude)
+
+**What shipped**
+- `POST /api/v1/events` (`EventCounter`, `EventFlushWorker`) always answers `204`. The request path is **memory only** (no DB call), so a flood can't slow `/orders` (MP-006).
+  - Only the 4 known events and active SKUs count (MP-013).
+  - Counted once per tab id per event/SKU/day.
+  - Ceilings: 150 events per session per 6 h, 1,500/h globally, 500 per SKU per day (all in `Events` config).
+  - Counts are flushed every 60 s to `event_daily` with one upsert statement per key; a failed flush keeps the counts for the next one, and the last minute is flushed on shutdown.
+  - Orders are counted per SKU when an order is saved.
+  - No IP, user agent or customer data is stored; the tab id lives only in memory.
+- `POST /api/v1/seller-applications`
+  - Ports the GAS validation: required fields, 03 mobile, `https://` Facebook/Instagram only (lookalike domains rejected), consent, honeypot.
+  - Turnstile; 1 per phone per 10 min, 50 per Pakistan day (MP-020).
+  - Returns `201 {ok, application_id:"APP-yyMMdd-NNNN"}` and queues **one** owner alert (`alert_owner` through the BE-P3 worker).
+- The storefront needs no further change (BE-P2 already points beacons and the form at these endpoints).
+
+**Tests:** `tests/…/BeP5/EventsAndApplicationsTests.cs`, 16 new:
+- dedupe, junk ignored, ceilings, order counting, flush failure → retry
+- **event flood (8 parallel loops, hundreds of beacons) while placing orders: every order 201 and < 2 s**
+- application validation/limits/owner alert
+
+`verify-backend.ps1` ×2: ✅ **70 passed, 0 skipped**.
+
+**Browser E2E (storefront :8778 → API :5077):**
+- 3 beacons → `204`, flushed to `event_daily` (CI-HL-005: 1 view, 1 cart, 1 WhatsApp click).
+- "Become a seller" form → `201` "Application received" with ref **APP-261120-0003**, plus a pending owner alert in the outbox.
+
+**Moved to BE-P4:** the "approve application → create seller" action (atomic, MP-011) and the Interest screen, because both need logins.

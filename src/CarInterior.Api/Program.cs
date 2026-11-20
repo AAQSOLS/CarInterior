@@ -50,6 +50,7 @@ try
     builder.Services.AddCarInteriorInfrastructure(builder.Configuration);
     builder.AddCarInteriorWeb();
     builder.Services.AddHostedService<CarInterior.Infrastructure.Notifications.NotificationWorker>();
+    builder.Services.AddHostedService<CarInterior.Infrastructure.Events.EventFlushWorker>();
     builder.Services.AddHealthChecks()
         .AddNpgSql(builder.Configuration.GetConnectionString("Default")!);
 
@@ -77,6 +78,7 @@ try
     });
 
     app.MapOrderEndpoints();
+    app.MapPublicEndpoints();
 
     if (app.Environment.IsDevelopment())
         app.MapGet("/", () => Results.Redirect("/api/v1/health"));

@@ -1,4 +1,6 @@
+using CarInterior.Infrastructure.Applications;
 using CarInterior.Infrastructure.Catalog;
+using CarInterior.Infrastructure.Events;
 using CarInterior.Infrastructure.Notifications;
 using CarInterior.Infrastructure.Orders;
 using CarInterior.Infrastructure.Persistence;
@@ -29,6 +31,11 @@ public static class DependencyInjection
         services.AddScoped<NotificationDispatcher>();
         services.AddScoped<NotificationProcessor>();
         services.AddSingleton<WorkerStatus>();
+
+        services.Configure<EventOptions>(configuration.GetSection(EventOptions.Section));
+        services.AddSingleton<EventCounter>();
+        services.Configure<ApplicationOptions>(configuration.GetSection(ApplicationOptions.Section));
+        services.AddScoped<SellerApplicationService>();
 
         return services;
     }

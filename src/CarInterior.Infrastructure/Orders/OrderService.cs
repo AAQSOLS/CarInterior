@@ -19,7 +19,8 @@ public sealed partial class OrderService(
     AppDbContext db,
     IOptions<OrderOptions> options,
     TimeProvider clock,
-    ILogger<OrderService> log)
+    ILogger<OrderService> log,
+    CarInterior.Infrastructure.Events.EventCounter? events = null)
 {
     public const string ChannelSeller = "wa_seller";
     public const string ChannelOwner = "wa_owner";
@@ -238,6 +239,7 @@ public sealed partial class OrderService(
                 continue;
             }
 
+            events?.RecordOrder(groups.SelectMany(g => g.Lines.Select(l => (l.Product.Sku, g.Seller.Id))));
             log.LogInformation("Order {OrderId} created: {SubOrders} sub-order(s), total {Total}, phone {Phone}",
                 order.Id, groups.Count, grandTotal, TextClean.MaskPhone(phone));
             return new OrderOutcome(201, new OrderCreatedResponse(true, order.Id, grandTotal, deliveryTotal, subResponses));
