@@ -78,7 +78,11 @@ export function OwnerApplications() {
         <ReasonDialog
           title={`Reject ${rejecting.shop_name}`}
           busy={reject.isPending}
-          onCancel={() => setRejecting(null)}
+          error={reject.error}
+          onCancel={() => {
+            reject.reset();
+            setRejecting(null);
+          }}
           onSubmit={(reason) => reject.mutate({ a: rejecting, reason })}
         />
       )}

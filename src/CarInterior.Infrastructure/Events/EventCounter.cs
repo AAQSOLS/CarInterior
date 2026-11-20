@@ -62,10 +62,14 @@ public sealed class EventCounter(IServiceScopeFactory scopes, IOptions<EventOpti
         if (cleanSid.Length < 12) return false;
 
         var now = clock.GetUtcNow();
-        if (!SessionAllowed(cleanSid, now) || !GlobalAllowed(now)) return false;
-
         var day = TimeZoneHelper.PakistanToday(now);
-        if (!_dedupe.TryAdd($"{day:yyyyMMdd}|{cleanSid}|{column}|{sku}", 0)) return false;
+        var dedupeKey = $"{day:yyyyMMdd}|{cleanSid}|{column}|{sku}";
+        // Duplicates are dropped BEFORE they touch any counter, so repeats can't use up the hourly budget. The global cap
+        // is checked before a session entry is created, and the session table is size-capped, so a flood of random tab
+        // ids can't grow memory without limit or starve real visitors for long.
+        if (_dedupe.ContainsKey(dedupeKey)) return false;
+        if (!GlobalAllowed(now) || !SessionAllowed(cleanSid, now)) return false;
+        if (!_dedupe.TryAdd(dedupeKey, 0)) return false;
         var total = _skuDay.AddOrUpdate((day, sku), 1, (_, n) => n + 1);
         if (total > Opt.MaxPerSkuPerDay) return false;
 
@@ -81,8 +85,11 @@ public sealed class EventCounter(IServiceScopeFactory scopes, IOptions<EventOpti
             _buffer.AddOrUpdate(new BufferKey(day, sku, sellerId, OrdersColumn), 1, (_, n) => n + 1);
     }
 
+    const int MaxTrackedSessions = 50_000;
+
     bool SessionAllowed(string sid, DateTimeOffset now)
     {
+        if (_sessions.Count >= MaxTrackedSessions && !_sessions.ContainsKey(sid)) return false;
         var entry = _sessions.AddOrUpdate(sid, (now, 1), (_, e) => now - e.Start > TimeSpan.FromHours(6) ? (now, 1) : (e.Start, e.Count + 1));
         return entry.Count <= Opt.PerSessionPer6Hours;
     }
@@ -155,7 +162,7 @@ public sealed class EventCounter(IServiceScopeFactory scopes, IOptions<EventOpti
             await tx.CommitAsync(ct);
             return batch.Sum(b => b.Count);
         }
-        catch (Exception ex) when (ex is NpgsqlException or DbUpdateException or InvalidOperationException or TimeoutException or OperationCanceledException)
+        catch (Exception ex) // any failure: put the counts back so nothing is lost (the batch was already removed from the buffer)
         {
             foreach (var (key, count) in batch) _buffer.AddOrUpdate(key, count, (_, n) => n + count);
             log.LogWarning(ex, "Event flush failed; {Keys} counters kept in memory for the next flush", batch.Count);

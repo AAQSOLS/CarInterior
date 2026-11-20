@@ -91,7 +91,11 @@ export function SellerOrderDetailPage() {
         <ReasonDialog
           title={needReason === "cancelled" ? "Why is it cancelled?" : "Why was it returned?"}
           busy={change.isPending}
-          onCancel={() => setNeedReason(null)}
+          error={change.error}
+          onCancel={() => {
+            change.reset();
+            setNeedReason(null);
+          }}
           onSubmit={(reason) => change.mutate({ status: needReason, reason })}
         />
       )}

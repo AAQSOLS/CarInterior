@@ -349,6 +349,63 @@ public class NotificationTests(PostgresFixture pg) : IAsyncLifetime
         Assert.Equal("sending", (await RowAsync(freshSub)).Status);
     }
 
+    [SkippableFact]
+    public async Task A_row_reported_as_stuck_is_reported_again_when_it_finally_gives_up()
+    {
+        Ready();
+        _wa.Behave[SellerWa] = SendResult.Transient("wa_http_500");
+        _mail.Behave[SellerMail] = SendResult.Transient("smtp_IOException");
+        var (_, subId) = await SeedOrderAsync();
+        await RunAsync();
+
+        _time.Advance(TimeSpan.FromMinutes(16)); // past StuckAfterMinutes: first alert says "stuck"
+        await RunAsync();
+        var first = Assert.Single(_wa.Sent, s => s.Template == "owner_attention");
+        Assert.Contains("[stuck]", first.Params[0]);
+
+        for (var i = 0; i < 10 && (await RowAsync(subId)).Status != "gave_up"; i++)
+        {
+            _time.Advance(TimeSpan.FromMinutes(20));
+            await RunAsync();
+        }
+        Assert.Equal("gave_up", (await RowAsync(subId)).Status);
+        _time.Advance(TimeSpan.FromMinutes(61)); // past the 1-per-hour attention limit
+        await RunAsync();
+
+        var alerts = _wa.Sent.Where(s => s.Template == "owner_attention").ToList();
+        Assert.True(alerts.Count >= 2, $"expected a second alert after give-up, got {alerts.Count}");
+        Assert.Contains(alerts.Skip(1), a => a.Params[0].Contains("[gave_up]") && a.Params[0].Contains(subId));
+    }
+
+    [SkippableFact]
+    public async Task Reclaimed_rows_use_an_attempt_and_a_crash_looping_row_gives_up()
+    {
+        Ready();
+        var (_, looping) = await SeedOrderAsync();
+        var (_, once) = await SeedOrderAsync();
+        await using (var db = TestApi.Db(pg))
+        {
+            var now = _time.GetUtcNow();
+            await db.OutboxNotifications.Where(n => n.SubOrderId == looping).ExecuteUpdateAsync(u => u
+                .SetProperty(n => n.Status, "sending").SetProperty(n => n.ClaimedAt, now.AddMinutes(-11))
+                .SetProperty(n => n.Attempts, _opt.MaxAttempts - 1));
+            await db.OutboxNotifications.Where(n => n.SubOrderId == once).ExecuteUpdateAsync(u => u
+                .SetProperty(n => n.Status, "sending").SetProperty(n => n.ClaimedAt, now.AddMinutes(-11)));
+        }
+        var run = await RunAsync();
+        Assert.Equal(2, run.Reclaimed);
+
+        var dead = await RowAsync(looping);
+        Assert.Equal("gave_up", dead.Status);
+        Assert.Equal(_opt.MaxAttempts, dead.Attempts);
+        Assert.DoesNotContain(_wa.Sent, s => s.Template == "new_order_seller" && s.Params[0] == looping); // not re-sent
+
+        var retried = await RowAsync(once);
+        Assert.Equal("sent", retried.Status);
+        Assert.Equal(1, retried.Attempts);
+        Assert.Contains(_wa.Sent, s => s.Template == "owner_attention" && s.Params[0].Contains(looping));
+    }
+
     // ------------------------------------------------------------------ sanitising (MP-018)
 
     [SkippableFact]

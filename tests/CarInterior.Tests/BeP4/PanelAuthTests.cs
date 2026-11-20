@@ -107,11 +107,12 @@ public class PanelAuthTests(PostgresFixture pg) : IAsyncLifetime
             Assert.Equal("invalid_login", (await Json(r)).GetProperty("error").GetString());
         }
         var fifth = await c.LoginAsync(email, "wrong password 5");
-        Assert.Equal((HttpStatusCode)429, fifth.StatusCode);
-        Assert.Equal("locked_out", (await Json(fifth)).GetProperty("error").GetString());
+        Assert.Equal(HttpStatusCode.Unauthorized, fifth.StatusCode);
 
+        // Locked: even the right password fails, with the SAME answer as a wrong one (a lockout reveals nothing).
         var correct = await c.LoginAsync(email, PanelUsers.Password);
-        Assert.Equal((HttpStatusCode)429, correct.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, correct.StatusCode);
+        Assert.Equal("invalid_login", (await Json(correct)).GetProperty("error").GetString());
         Assert.Equal(HttpStatusCode.Unauthorized, (await c.GetAsync("/api/v1/seller/orders")).StatusCode);
     }
 
@@ -158,6 +159,68 @@ public class PanelAuthTests(PostgresFixture pg) : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, (await c2.GetAsync("/api/v1/owner/dashboard")).StatusCode);
         var c3 = For(app);
         Assert.Equal(HttpStatusCode.Unauthorized, (await c3.LoginAsync(email, PanelUsers.Password, recovery: recovery[0])).StatusCode);
+    }
+
+    [SkippableFact]
+    public async Task Wrong_password_spam_cannot_lock_out_an_owner_with_2fa()
+    {
+        Ready();
+        await using var app = App(pg);
+        var email = PanelUsers.Email("dosowner");
+        var owner = await PanelUsers.CreateAsync(app, email, "owner", twoFactor: true);
+        var key = await PanelUsers.AuthenticatorKeyAsync(app, owner.Id);
+        var attacker = For(app);
+        for (var i = 0; i < 12; i++)
+            Assert.Equal(HttpStatusCode.Unauthorized, (await attacker.LoginAsync(email, "guess " + i)).StatusCode);
+
+        var real = For(app);
+        Assert.Equal(HttpStatusCode.OK, (await real.LoginAsync(email, PanelUsers.Password, PanelUsers.Totp(key))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await real.GetAsync("/api/v1/owner/dashboard")).StatusCode);
+    }
+
+    [SkippableFact]
+    public async Task Switching_phones_keeps_the_old_authenticator_until_the_new_one_is_confirmed()
+    {
+        Ready();
+        await using var app = App(pg, new Dictionary<string, string?> { ["Auth:SecurityStampMinutes"] = "0" });
+        var email = PanelUsers.Email("rekey");
+        var owner = await PanelUsers.CreateAsync(app, email, "owner", twoFactor: true);
+        var oldKey = await PanelUsers.AuthenticatorKeyAsync(app, owner.Id);
+        var c = For(app);
+        Assert.Equal(HttpStatusCode.OK, (await c.LoginAsync(email, PanelUsers.Password, PanelUsers.Totp(oldKey))).StatusCode);
+
+        var setup = await Json(await c.PostAsync("/api/v1/auth/2fa/setup"));
+        var newKey = setup.GetProperty("shared_key").GetString()!;
+        Assert.NotEqual(oldKey, newKey);
+        // Setup alone changes nothing: this session still works and the OLD phone still signs in.
+        Assert.Equal(HttpStatusCode.OK, (await c.GetAsync("/api/v1/owner/dashboard")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await For(app).LoginAsync(email, PanelUsers.Password, PanelUsers.Totp(oldKey))).StatusCode);
+
+        Assert.Equal(HttpStatusCode.BadRequest, (await c.PostAsync("/api/v1/auth/2fa/enable", new { code = PanelUsers.Totp(oldKey) })).StatusCode);
+        var enabled = await c.PostAsync("/api/v1/auth/2fa/enable", new { code = PanelUsers.Totp(newKey) });
+        Assert.Equal(HttpStatusCode.OK, enabled.StatusCode);
+        await c.RefreshCsrfAsync();
+        Assert.Equal(HttpStatusCode.OK, (await c.GetAsync("/api/v1/owner/dashboard")).StatusCode);
+
+        // Now only the new phone works.
+        Assert.Equal(HttpStatusCode.Unauthorized, (await For(app).LoginAsync(email, PanelUsers.Password, PanelUsers.Totp(oldKey))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await For(app).LoginAsync(email, PanelUsers.Password, PanelUsers.Totp(newKey))).StatusCode);
+        Assert.Equal(newKey, await PanelUsers.AuthenticatorKeyAsync(app, owner.Id));
+    }
+
+    [SkippableFact]
+    public async Task Wrong_current_password_on_change_counts_towards_lockout()
+    {
+        Ready();
+        await using var app = App(pg);
+        var email = PanelUsers.Email("pwchange");
+        await PanelUsers.CreateAsync(app, email, "seller", SellerA);
+        var c = For(app);
+        Assert.Equal(HttpStatusCode.OK, (await c.LoginAsync(email, PanelUsers.Password)).StatusCode);
+        for (var i = 0; i < 5; i++)
+            await c.PostAsync("/api/v1/auth/password", new { current_password = "nope " + i, new_password = "another long password 123" });
+        var locked = await c.PostAsync("/api/v1/auth/password", new { current_password = PanelUsers.Password, new_password = "another long password 123" });
+        Assert.Equal((HttpStatusCode)429, locked.StatusCode);
     }
 
     [SkippableFact]
@@ -323,7 +386,7 @@ public class PanelAuthTests(PostgresFixture pg) : IAsyncLifetime
 
         Assert.Equal(HttpStatusCode.OK, (await owner.PostAsync($"/api/v1/owner/users/{userId}/disable")).StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await shop.GetAsync("/api/v1/seller/orders")).StatusCode); // existing session ended
-        Assert.Equal((HttpStatusCode)429, (await For(app).LoginAsync(email, PanelUsers.Password)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await For(app).LoginAsync(email, PanelUsers.Password)).StatusCode);
     }
 
     // ------------------------------------------------------------------ CSV, notifications, panel hosting

@@ -48,6 +48,8 @@ public static class PanelEndpoints
         [JsonPropertyName("reason")] public string? Reason { get; set; }
     }
 
+    const int CsvMaxRows = 5000;
+
     static IResult Json(PanelResult r) => Results.Json(r.Body, statusCode: r.Status);
     static IResult Fail(int status, string error) => Results.Json(new { ok = false, error }, statusCode: status);
 
@@ -153,8 +155,16 @@ public static class PanelEndpoints
                 .Where(s => string.IsNullOrEmpty(seller_id) || s.SellerId == seller_id)
                 .Include(s => s.Order).Include(s => s.Seller).Include(s => s.Items)
                 .AsNoTracking().AsSplitQuery()
-                .OrderBy(s => s.Order!.CreatedAt).Take(5000).ToListAsync(ct);
+                // Newest first so a capped export never drops the latest orders the courier needs; then oldest-first for the file.
+                .OrderByDescending(s => s.Order!.CreatedAt).ThenByDescending(s => s.Id).Take(CsvMaxRows).ToListAsync(ct);
+            var truncated = subs.Count == CsvMaxRows;
+            subs.Reverse();
             var sb = new StringBuilder();
+            if (truncated)
+            {
+                sb.AppendLine(Csv.Row($"NOTE: only the newest {CsvMaxRows} rows are included. Narrow the dates or status filter to export older orders."));
+                ctx.Response.Headers["X-CarInterior-Truncated"] = "true";
+            }
             sb.AppendLine(Csv.Row("order_id", "sub_order_id", "created_at_pkt", "seller", "status", "customer_name", "customer_phone",
                 "city", "address", "items", "cod_amount"));
             foreach (var s in subs)

@@ -16,7 +16,12 @@ $pkg = Split-Path -Parent $PSScriptRoot
 if (-not (Test-Path (Join-Path $pkg 'app\CarInterior.Api.exe'))) { throw "Run this from the package folder (it must contain app\CarInterior.Api.exe)." }
 $account = "NT SERVICE\$ServiceName"
 
-foreach ($d in 'app', 'data', 'logs', 'keys', 'backups', 'config', 'deploy') { New-Item -ItemType Directory -Force -Path (Join-Path $Root $d) | Out-Null }
+foreach ($d in 'app', 'data', 'logs', 'keys', 'backups', 'config', 'deploy', 'releases') { New-Item -ItemType Directory -Force -Path (Join-Path $Root $d) | Out-Null }
+# Lock the whole tree first. On Windows 11 (and many server images) C:\ lets every signed-in user MODIFY new
+# sub-folders, which would let any local user replace the service's program files or read old copies. Only
+# Administrators and SYSTEM own C:\CarInterior; the service gets exactly the extra rights granted below.
+& icacls $Root /inheritance:r /grant:r "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" | Out-Null
+if ($LASTEXITCODE -ne 0) { throw "Could not set permissions on $Root" }
 
 & robocopy (Join-Path $pkg 'app') (Join-Path $Root 'app') /MIR /XF appsettings.Production.json /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "robocopy app failed ($LASTEXITCODE)" }

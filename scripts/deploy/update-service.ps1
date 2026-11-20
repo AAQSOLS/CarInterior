@@ -23,14 +23,37 @@ if (-not $SkipBackup) {
 }
 
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$rollback = Join-Path $Root "releases\app-$stamp"
-New-Item -ItemType Directory -Force -Path (Split-Path -Parent $rollback) | Out-Null
+$releases = Join-Path $Root 'releases'
+$rollback = Join-Path $releases "app-$stamp"
+if (-not (Test-Path $releases)) {
+  New-Item -ItemType Directory -Force -Path $releases | Out-Null
+  # Old app copies: Administrators and SYSTEM only.
+  & icacls $releases /inheritance:r /grant:r "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F" | Out-Null
+}
 
-Stop-Service $ServiceName -ErrorAction SilentlyContinue
-(Get-Service $ServiceName).WaitForStatus('Stopped', [TimeSpan]::FromSeconds(30))
-& robocopy (Join-Path $Root 'app') $rollback /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
+try {
+  Stop-Service $ServiceName -ErrorAction Stop
+  (Get-Service $ServiceName).WaitForStatus('Stopped', [TimeSpan]::FromSeconds(90))
+} catch {
+  Write-Log $log "Service did not stop ($($_.Exception.Message)); nothing was changed. Starting it again."
+  Start-Service $ServiceName -ErrorAction SilentlyContinue
+  exit 1
+}
+
+# The rollback copy never contains the secrets file (the restore below never touches it either).
+& robocopy (Join-Path $Root 'app') $rollback /MIR /XF appsettings.Production.json /NFL /NDL /NJH /NJS /NP | Out-Null
+if ($LASTEXITCODE -ge 8) {
+  Write-Log $log "Could not make the rollback copy (robocopy $LASTEXITCODE); nothing was changed. Starting the service again."
+  Start-Service $ServiceName
+  exit 1
+}
 & robocopy (Join-Path $pkg 'app') (Join-Path $Root 'app') /MIR /XF appsettings.Production.json /NFL /NDL /NJH /NJS /NP | Out-Null
-if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)" }
+if ($LASTEXITCODE -ge 8) {
+  Write-Log $log "Copying the new app failed (robocopy $LASTEXITCODE): restoring the previous app."
+  & robocopy $rollback (Join-Path $Root 'app') /MIR /XF appsettings.Production.json /NFL /NDL /NJH /NJS /NP | Out-Null
+  Start-Service $ServiceName
+  exit 1
+}
 Copy-Item (Join-Path $pkg 'data\*') (Join-Path $Root 'data') -Force
 Copy-Item (Join-Path $PSScriptRoot '*') (Join-Path $Root 'deploy') -Recurse -Force
 

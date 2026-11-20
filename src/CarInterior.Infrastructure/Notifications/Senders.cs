@@ -112,11 +112,14 @@ public sealed class SmtpEmailSender(IOptions<NotificationOptions> options, ILogg
     {
         var mail = options.Value.Email;
         if (!mail.Configured) return SendResult.Permanent("email_not_configured");
-        if (string.IsNullOrWhiteSpace(to) || !TextClean.IsEmail(to)) return SendResult.Permanent("no_email_address");
+        if (string.IsNullOrWhiteSpace(to) || !TextClean.IsEmail(to) || !MailboxAddress.TryParse(to, out var recipient))
+            return SendResult.Permanent("no_email_address");
+        if (!MailboxAddress.TryParse(mail.From, out var sender)) return SendResult.Permanent("email_from_invalid");
+        sender.Name = mail.FromName;
 
         var msg = new MimeMessage();
-        msg.From.Add(new MailboxAddress(mail.FromName, mail.From));
-        msg.To.Add(MailboxAddress.Parse(to));
+        msg.From.Add(sender);
+        msg.To.Add(recipient);
         msg.Subject = TextClean.Line(subject, 200);
         msg.Body = new TextPart("plain") { Text = textBody };
 
@@ -129,8 +132,6 @@ public sealed class SmtpEmailSender(IOptions<NotificationOptions> options, ILogg
             await smtp.ConnectAsync(mail.Host, mail.Port, security, ct);
             if (!string.IsNullOrEmpty(mail.Username)) await smtp.AuthenticateAsync(mail.Username, mail.Password, ct);
             await smtp.SendAsync(msg, ct);
-            await smtp.DisconnectAsync(true, ct);
-            return SendResult.Ok;
         }
         catch (AuthenticationException)
         {
@@ -141,11 +142,32 @@ public sealed class SmtpEmailSender(IOptions<NotificationOptions> options, ILogg
         {
             return SendResult.Permanent("smtp_recipient_rejected");
         }
-        catch (Exception ex) when (ex is SmtpCommandException or SmtpProtocolException or IOException
-                                       or System.Net.Sockets.SocketException or OperationCanceledException or SslHandshakeException)
+        catch (SmtpCommandException ex) when (ex.ErrorCode is SmtpErrorCode.SenderNotAccepted)
         {
+            log.LogError("SMTP server refused the sender address {From}", mail.From);
+            return SendResult.Permanent("smtp_sender_rejected");
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            // Network, TLS, protocol or anything else: retry later. Every failure is classified here so the
+            // processor keeps the WhatsApp result next to it (no generic "internal_error").
             log.LogWarning("SMTP send failed: {Error}", ex.GetType().Name);
             return SendResult.Transient("smtp_" + ex.GetType().Name);
         }
+
+        // Delivered. Servers often drop the connection on QUIT; that must not turn a sent email into a retry (duplicate).
+        try
+        {
+            await smtp.DisconnectAsync(true, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            log.LogDebug("SMTP disconnect after a successful send failed: {Error}", ex.GetType().Name);
+        }
+        return SendResult.Ok;
     }
 }

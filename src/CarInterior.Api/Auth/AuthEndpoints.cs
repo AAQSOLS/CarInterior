@@ -38,6 +38,12 @@ public static class AuthEndpoints
         [JsonPropertyName("new_password")] public string? New { get; set; }
     }
 
+    // Identity's own UserStore keeps the active authenticator key as this token; a pending key sits next to it.
+    const string IdentityStoreProvider = "[AspNetUserStore]";
+    const string AuthenticatorKeyName = "AuthenticatorKey";
+    const string PendingKeyProvider = "[CarInterior]";
+    const string PendingKeyName = "PendingAuthenticatorKey";
+
     static IResult Fail(int status, string error, object? extra = null) =>
         Results.Json(extra == null ? new { ok = false, error } : new { ok = false, error, detail = extra }, statusCode: status);
 
@@ -88,11 +94,14 @@ public static class AuthEndpoints
                 return Fail(401, "invalid_login");
             }
 
-            var pw = await signIn.CheckPasswordSignInAsync(user, req.Password, lockoutOnFailure: true);
-            if (pw.IsLockedOut) return Fail(429, "locked_out");
-            if (!pw.Succeeded)
+            // Accounts with 2FA: a wrong password does NOT count towards the lockout, so nobody can lock the owner out
+            // by spamming bad passwords (the password alone can't sign in anyway: the code is still required, and wrong
+            // codes DO count). Accounts without 2FA (shops) keep the 5-tries / 15-minute lockout.
+            var pw = await signIn.CheckPasswordSignInAsync(user, req.Password, lockoutOnFailure: !user.TwoFactorEnabled);
+            if (pw.IsLockedOut || !pw.Succeeded)
             {
-                log.LogInformation("Failed panel login for user {UserId}", user.Id);
+                // Locked and wrong-password give the SAME answer, so a lockout never confirms that an account exists.
+                log.LogInformation("Failed panel login for user {UserId} (locked={Locked})", user.Id, pw.IsLockedOut);
                 return Fail(401, "invalid_login");
             }
 
@@ -108,8 +117,8 @@ public static class AuthEndpoints
                     : (await users.RedeemTwoFactorRecoveryCodeAsync(user, recovery)).Succeeded;
                 if (!valid)
                 {
-                    await users.AccessFailedAsync(user); // wrong codes count towards the account lockout too
-                    return await users.IsLockedOutAsync(user) ? Fail(429, "locked_out") : Fail(401, "invalid_code");
+                    await users.AccessFailedAsync(user); // wrong codes count towards the account lockout
+                    return Fail(401, "invalid_code");
                 }
                 await users.ResetAccessFailedCountAsync(user);
                 mfa = true;
@@ -137,8 +146,10 @@ public static class AuthEndpoints
             if (user == null) return Results.Unauthorized();
             // Once 2FA is on, re-keying needs a session that already passed 2FA.
             if (user.TwoFactorEnabled && !ctx.User.HasClaim(PanelClaims.Amr, PanelClaims.Mfa)) return Fail(403, "mfa_required");
-            await users.ResetAuthenticatorKeyAsync(user);
-            var key = await users.GetAuthenticatorKeyAsync(user) ?? "";
+            // The new key is only stored as "pending"; the current authenticator keeps working (and the session and
+            // security stamp stay as they are) until /2fa/enable confirms a code from the new one. Safe phone switch.
+            var key = Totp.NewKey();
+            await users.SetAuthenticationTokenAsync(user, PendingKeyProvider, PendingKeyName, key);
             var issuer = UrlEncoder.Default.Encode(opt.Value.TotpIssuer);
             var account = UrlEncoder.Default.Encode(user.Email ?? user.UserName ?? "user");
             var uri = $"otpauth://totp/{issuer}:{account}?secret={key}&issuer={issuer}&digits=6";
@@ -149,14 +160,22 @@ public static class AuthEndpoints
         {
             var user = await users.GetUserAsync(ctx.User);
             if (user == null) return Results.Unauthorized();
+            if (user.TwoFactorEnabled && !ctx.User.HasClaim(PanelClaims.Amr, PanelClaims.Mfa)) return Fail(403, "mfa_required");
+            if (await users.IsLockedOutAsync(user)) return Fail(429, "locked_out");
+            var pending = await users.GetAuthenticationTokenAsync(user, PendingKeyProvider, PendingKeyName);
+            if (string.IsNullOrEmpty(pending)) return Fail(400, "setup_first");
             var body = await JsonBody.ReadAsync<CodeRequest>(ctx.Request, 1024, ct);
             var code = new string((body.Value?.Code ?? "").Where(char.IsAsciiDigit).ToArray());
-            if (code.Length == 0 || !await users.VerifyTwoFactorTokenAsync(user, TokenOptions.DefaultAuthenticatorProvider, code))
+            if (!Totp.Verify(pending, code, DateTimeOffset.UtcNow))
             {
                 await users.AccessFailedAsync(user);
                 return Fail(400, "invalid_code");
             }
-            await users.SetTwoFactorEnabledAsync(user, true);
+            // Promote the confirmed key to the active authenticator key (the slot Identity's own store uses).
+            await users.SetAuthenticationTokenAsync(user, IdentityStoreProvider, AuthenticatorKeyName, pending);
+            await users.RemoveAuthenticationTokenAsync(user, PendingKeyProvider, PendingKeyName);
+            await users.ResetAccessFailedCountAsync(user);
+            await users.SetTwoFactorEnabledAsync(user, true); // also rotates the security stamp: other sessions end
             var recovery = await users.GenerateNewTwoFactorRecoveryCodesAsync(user, 8) ?? [];
             await signIn.SignInWithClaimsAsync(user, isPersistent: false, [new Claim(PanelClaims.Amr, PanelClaims.Mfa)]);
             return Results.Json(new { ok = true, recovery_codes = recovery });
@@ -188,6 +207,12 @@ public static class AuthEndpoints
             var body = await JsonBody.ReadAsync<PasswordChangeRequest>(ctx.Request, 4096, ct);
             var req = body.Value;
             if (req == null || string.IsNullOrEmpty(req.Current) || string.IsNullOrEmpty(req.New)) return Fail(400, "invalid_request");
+            if (await users.IsLockedOutAsync(user)) return Fail(429, "locked_out");
+            if (!await users.CheckPasswordAsync(user, req.Current))
+            {
+                await users.AccessFailedAsync(user); // a stolen session can't brute-force the real password here
+                return Fail(400, "password_change_failed", new[] { "The current password is wrong." });
+            }
             var res = await users.ChangePasswordAsync(user, req.Current, req.New);
             if (!res.Succeeded) return Fail(400, "password_change_failed", res.Errors.Select(e => e.Description).ToList());
             var mfa = ctx.User.HasClaim(PanelClaims.Amr, PanelClaims.Mfa);

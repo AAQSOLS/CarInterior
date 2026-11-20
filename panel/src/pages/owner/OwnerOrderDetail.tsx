@@ -108,7 +108,11 @@ export function OwnerOrderDetailPage() {
         <ReasonDialog
           title={`Mark ${pending.status}`}
           busy={change.isPending}
-          onCancel={() => setPending(null)}
+          error={change.error}
+          onCancel={() => {
+            change.reset();
+            setPending(null);
+          }}
           onSubmit={(reason) => change.mutate({ ...pending, reason })}
         />
       )}

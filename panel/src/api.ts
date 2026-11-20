@@ -55,7 +55,8 @@ export async function api<T = Record<string, unknown>>(path: string, method: Met
 }
 
 const messages: Record<string, string> = {
-  invalid_login: "Email or password is wrong.",
+  invalid_login: "Email or password is wrong. After 5 wrong tries, sign-in is paused for 15 minutes.",
+  setup_first: "Start the setup again.",
   locked_out: "Too many attempts. This account is locked for 15 minutes.",
   code_required: "Enter the 6-digit code from your authenticator app.",
   invalid_code: "That code is wrong or expired.",
@@ -69,7 +70,7 @@ const messages: Record<string, string> = {
 export function errorText(e: unknown): string {
   if (e instanceof ApiError) {
     if (e.status === 401 && !(e.code in messages)) return "Please sign in again.";
-    if (e.status === 403) return "You don't have access to this.";
+    if (e.status === 403) return messages[e.code] ?? "You don't have access to this.";
     const detail = e.data.detail;
     if (Array.isArray(detail) && detail.length > 0) return detail.join(" ");
     return messages[e.code] ?? e.code;

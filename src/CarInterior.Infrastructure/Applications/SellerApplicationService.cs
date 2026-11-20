@@ -52,6 +52,9 @@ public sealed partial class SellerApplicationService(
     public const string PerPhone = "We already received an application from this number in the last 10 minutes";
     public const string Paused = "Applications are temporarily paused; please try again later";
 
+    /// <summary>pg_advisory_xact_lock key that serialises application intake ("CIAPPLY").</summary>
+    const long ApplicationLockKey = 0x43494150504C59;
+
     public static string PublicId(SellerApplication a) => $"APP-{TimeZoneHelper.ToPakistan(a.CreatedAt):yyMMdd}-{a.Id:D4}";
 
     public async Task<OrderOutcome> CreateAsync(SellerApplicationRequest req, CancellationToken ct = default)
@@ -82,6 +85,11 @@ public sealed partial class SellerApplicationService(
         }
 
         var now = clock.GetUtcNow();
+        // Checks, the application row and its owner alert happen in ONE transaction under an advisory lock: a double
+        // click can't create two applications, the daily cap holds under bursts, and the application is never saved
+        // without its owner alert.
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock({0})", [ApplicationLockKey], ct);
         var phoneSince = now.AddMinutes(-options.Value.PerPhoneWindowMinutes);
         if (await db.SellerApplications.AnyAsync(a => a.Phone == app.Phone && a.CreatedAt >= phoneSince, ct))
             return OrderOutcome.Fail(429, PerPhone);
@@ -109,6 +117,7 @@ public sealed partial class SellerApplicationService(
                 + $"categories: {app.Categories}{linkText}. Review it in the panel.", 1900),
         });
         await db.SaveChangesAsync(ct);
+        await tx.CommitAsync(ct);
         log.LogInformation("Seller application {Id} received from {Phone}", publicId, TextClean.MaskPhone(app.Phone));
         return new OrderOutcome(201, new ApplicationCreatedResponse(true, publicId));
     }

@@ -92,7 +92,8 @@ try {
   & $exe import-catalog; if ($LASTEXITCODE -ne 0) { throw "import-catalog failed (catalog differs from data\products.json)" }
 } finally { Pop-Location; $ErrorActionPreference = $prev }
 
-Start-Service $ServiceName
+# A RUNNING service still holds the old DB password in memory: after a rotation it must restart to pick up the new one.
+if ((Get-Service $ServiceName).Status -eq 'Running') { Restart-Service $ServiceName } else { Start-Service $ServiceName }
 if (Wait-Healthy) { Write-Host "API is up: http://127.0.0.1:5077/api/v1/health" }
 else { throw "API did not become healthy within 60 s. Check $Root\logs and the Windows Event Log." }
 Write-Host "NEXT: .\deploy\register-tasks.ps1 (backups) and, for the first owner login: & '$exe' create-owner you@example.com"

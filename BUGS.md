@@ -362,3 +362,41 @@ Windows PowerShell 5.1:
 - `reset-2fa` → exit 0 for a known user, 2 for an unknown one.
 
 **Not verifiable here (needs the owner / server):** service install + scheduled tasks (admin rights), Cloudflare Tunnel/DNS/Pages/Turnstile, real WhatsApp/SMTP, reboot and power-cut drills, the panel `npm run build`. All of these are on `ops/GO-LIVE-CHECKLIST.md`.
+
+---
+
+## End-to-end review: 2026-11-20 (7 parallel reviewers + spot checks), high + medium fixed
+
+34 findings: 6 high, 13 medium, 15 low. The 10 most serious were checked against the code before fixing; all were real.
+Every fix below is done, with a regression test where it can be tested here. `verify-backend.ps1` ×2: ✅ **94 passed, 0 skipped**.
+
+| ID | Sev | Issue | Fix | Test |
+|---|---|---|---|---|
+| RV-01 | 🟠 High | Storefront made a new `order_id` on every click: a lost reply + retry created a **duplicate order** | One id per checkout attempt (sessionStorage, survives reload); new id only on cart/phone change or after success | Browser check: same id on retry/reload; new on cart change, phone change and after success |
+| RV-02 | 🟠 High | `update-service.ps1` copied `appsettings.Production.json` (all secrets) into an **unprotected** `releases\` folder | Rollback copy excludes the config; `releases\` is Administrators + SYSTEM only | Parse check (needs a server to run) |
+| RV-03 | 🟠 High | `C:\CarInterior` kept the inherited `C:\` ACL, so on Windows 11 any signed-in user could **replace the service binaries** | `install-service.ps1` resets the tree to Administrators + SYSTEM first, then grants the service only what it needs | Parse check |
+| RV-04 | 🟠 High | `setup-database.ps1 -RotatePasswords` changed the DB password but left the running API on the old one, so it **broke later** | Restarts the service when it is running | Parse check |
+| RV-05 | 🟠 High | `/2fa/setup` replaced the **live** authenticator key before the new one was confirmed (phone switch could lock the owner out) | New key kept as *pending*; the old key works until a code from the new key is confirmed in `/2fa/enable` | `Switching_phones_keeps_the_old_authenticator_until_the_new_one_is_confirmed` |
+| RV-06 | 🟠 High | A notification reported as "stuck" was **never re-reported** when it finally gave up | Moving to `gave_up` / `needs_manual` re-queues it for the owner's attention digest | `A_row_reported_as_stuck_is_reported_again_when_it_finally_gives_up` |
+| RV-07 | 🟡 Med | SMTP servers that drop the line on QUIT turned a **delivered** email into a retry (duplicates) | Delivered = done; disconnect errors ignored; every SMTP error classified (sender rejected → needs_manual) | Code review |
+| RV-08 | 🟡 Med | Rows stuck in `sending` were reclaimed without using an attempt, so a crash loop was **re-sent forever** | Reclaim counts an attempt; at the max it becomes `gave_up` and the owner is told | `Reclaimed_rows_use_an_attempt_and_a_crash_looping_row_gives_up` |
+| RV-09 | 🟡 Med | A failed `notification_log` write after a delivered message caused a resend and poisoned the rest of the batch | Failure is logged, the row is detached, the send still counts as delivered | Code review |
+| RV-10 | 🟡 Med | Anyone could **lock the owner out** with 5 wrong passwords, and the 429 revealed that the account exists | 2FA accounts don't lock on wrong passwords (the code is still required; wrong codes do count); locked = same 401 as a wrong password | `Wrong_password_spam_cannot_lock_out_an_owner_with_2fa`, lockout test updated |
+| RV-11 | 🟡 Med | Wrong current passwords on `/auth/password` weren't counted; wrong codes on `/2fa/enable` ignored the lockout | Both count towards the lockout and respect it | `Wrong_current_password_on_change_counts_towards_lockout` |
+| RV-12 | 🟡 Med | Courier CSV over 5,000 rows dropped the **newest** orders silently | Newest 5,000 kept, with a note row + `X-CarInterior-Truncated` header | Code review |
+| RV-13 | 🟡 Med | Per-phone and global order limits were check-then-insert: parallel requests exceeded them | Limits + insert run under a PostgreSQL advisory lock in one transaction | `Parallel_orders_from_one_phone_cannot_exceed_the_per_phone_limit` |
+| RV-14 | 🟡 Med | With Turnstile on, a resend of a **saved** order got "Verification failed" (token already spent) | Saved-order replay is checked before bot verification | `A_resent_order_gets_its_saved_answer_even_after_the_turnstile_token_was_spent` |
+| RV-15 | 🟡 Med | Seller application and its owner alert were two separate saves; a double click made two | One transaction under an advisory lock | `Double_clicked_seller_application_is_saved_once_with_one_owner_alert` |
+| RV-16 | 🟡 Med | Duplicate beacons used up the hourly event budget; random tab ids grew memory without limit | Duplicates dropped before any counter; global cap checked first; session table capped at 50,000; flush keeps counts on any error | `Duplicate_beacons_do_not_use_up_the_hourly_event_budget` |
+| RV-17 | 🟡 Med | Panel: no paging past 50 seller orders; errors hidden behind the reason dialog; failed sign-out silently went back in; specific 403 messages masked | Paging, errors shown inside the dialog, sign-out failure shown, specific messages first | Not compiled here (npm blocked) |
+| RV-18 | 🟢 Low | 5 id collisions ended in a non-JSON 500 | JSON 503 the storefront understands | Code review |
+
+**Low findings still open (polish):**
+- raw error codes on the seller application form
+- the invite text hard-codes "3 days"
+- the order search box drifts from the URL
+- reinvite isn't audited
+- `create-owner` on a seller email makes a dual-role user
+- the digest has no catch-up after downtime between 21:00 and midnight
+- some Meta 400 codes are classified as transient
+- no global 401 redirect in the panel

@@ -2,6 +2,7 @@ using CarInterior.Domain.Entities;
 using CarInterior.Infrastructure.Common;
 using CarInterior.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Npgsql;
 
@@ -16,7 +17,8 @@ public sealed class NotificationDispatcher(
     IWhatsAppSender whatsApp,
     IEmailSender email,
     IOptions<NotificationOptions> options,
-    TimeProvider clock)
+    TimeProvider clock,
+    ILogger<NotificationDispatcher> log)
 {
     public const string ViaWhatsApp = "wa";
     public const string ViaEmail = "email";
@@ -94,9 +96,13 @@ public sealed class NotificationDispatcher(
         {
             await db.SaveChangesAsync(ct);
         }
-        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            db.Entry(row).State = EntityState.Detached; // already recorded by an earlier run
+            // The message WAS delivered: never let a bookkeeping failure turn that into a retry (a duplicate send),
+            // and never leave the failed row in the context to poison the next SaveChanges in this batch.
+            db.Entry(row).State = EntityState.Detached;
+            if (ex is not DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation } })
+                log.LogError(ex, "Sent {Kind} via {Via} but could not record it in notification_log (caps may undercount)", kind, via);
         }
     }
 }

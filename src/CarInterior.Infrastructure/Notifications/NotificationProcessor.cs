@@ -83,12 +83,24 @@ public sealed class NotificationProcessor(
 
     // ------------------------------------------------------------------ claim / reclaim
 
-    Task<int> ReclaimStuckSendingAsync(DateTimeOffset now, CancellationToken ct)
+    async Task<int> ReclaimStuckSendingAsync(DateTimeOffset now, CancellationToken ct)
     {
+        // A row left in 'sending' means the worker died or hung mid-send. That counts as an attempt, so a row that keeps
+        // crashing the worker ends as gave_up (and the owner hears about it) instead of being re-sent forever.
         var before = now.AddMinutes(-Opt.ReclaimSendingAfterMinutes);
-        return db.OutboxNotifications
-            .Where(n => n.Status == OutboxStatus.Sending && n.ClaimedAt < before)
-            .ExecuteUpdateAsync(u => u.SetProperty(n => n.Status, OutboxStatus.Pending).SetProperty(n => n.ClaimedAt, (DateTimeOffset?)null), ct);
+        var max = Opt.MaxAttempts;
+        var stuck = db.OutboxNotifications.Where(n => n.Status == OutboxStatus.Sending && n.ClaimedAt < before);
+        var gaveUp = await stuck.Where(n => n.Attempts + 1 >= max).ExecuteUpdateAsync(u => u
+            .SetProperty(n => n.Status, OutboxStatus.GaveUp)
+            .SetProperty(n => n.Attempts, n => n.Attempts + 1)
+            .SetProperty(n => n.ClaimedAt, (DateTimeOffset?)null)
+            .SetProperty(n => n.AttentionAlertedAt, (DateTimeOffset?)null)
+            .SetProperty(n => n.LastError, "worker stopped while sending; may have been delivered"), ct);
+        var retried = await stuck.Where(n => n.Attempts + 1 < max).ExecuteUpdateAsync(u => u
+            .SetProperty(n => n.Status, OutboxStatus.Pending)
+            .SetProperty(n => n.Attempts, n => n.Attempts + 1)
+            .SetProperty(n => n.ClaimedAt, (DateTimeOffset?)null), ct);
+        return gaveUp + retried;
     }
 
     async Task<List<OutboxNotification>> ClaimAsync(DateTimeOffset now, CancellationToken ct)
@@ -230,6 +242,7 @@ public sealed class NotificationProcessor(
             log.LogWarning("Outbox row {Id} ({Channel}) needs manual handling: {Errors}", row.Id, row.Channel, errors);
             await q.ExecuteUpdateAsync(u => u
                 .SetProperty(n => n.Status, OutboxStatus.NeedsManual)
+                .SetProperty(n => n.AttentionAlertedAt, (DateTimeOffset?)null)
                 .SetProperty(n => n.LastError, errors), ct);
             return false;
         }
@@ -253,6 +266,7 @@ public sealed class NotificationProcessor(
             await q.ExecuteUpdateAsync(u => u
                 .SetProperty(n => n.Status, OutboxStatus.GaveUp)
                 .SetProperty(n => n.Attempts, attempts)
+                .SetProperty(n => n.AttentionAlertedAt, (DateTimeOffset?)null)
                 .SetProperty(n => n.LastError, errors), ct);
             return false;
         }

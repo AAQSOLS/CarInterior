@@ -23,15 +23,23 @@ export function Layout({ role, children }: { role: "owner" | "seller"; children:
   const sessionChanged = useSessionChanged();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoutError, setLogoutError] = useState<unknown>(null);
   const nav = role === "owner" ? ownerNav : sellerNav;
 
   async function logout() {
+    setLogoutError(null);
     try {
       await api("/auth/logout", "POST");
-    } finally {
-      await sessionChanged();
-      navigate("/login", { replace: true });
+    } catch (e) {
+      // Only leave if the server really ended the session; otherwise say so (shared shop phones!).
+      const current = await api<{ authenticated: boolean }>("/auth/me").catch(() => null);
+      if (current?.authenticated !== false) {
+        setLogoutError(e);
+        return;
+      }
     }
+    await sessionChanged();
+    navigate("/login", { replace: true });
   }
 
   return (
@@ -54,7 +62,14 @@ export function Layout({ role, children }: { role: "owner" | "seller"; children:
           Sign out
         </button>
       </nav>
-      <main className="content">{children}</main>
+      <main className="content">
+        {logoutError ? (
+          <p className="error" role="alert">
+            Sign-out failed: {errorText(logoutError)} You are still signed in.
+          </p>
+        ) : null}
+        {children}
+      </main>
     </div>
   );
 }
@@ -87,7 +102,19 @@ export function Card({ title, children, actions }: { title?: ReactNode; children
 }
 
 /** Reason prompt for cancel / return (required by the API). */
-export function ReasonDialog({ title, onSubmit, onCancel, busy }: { title: string; onSubmit: (reason: string) => void; onCancel: () => void; busy: boolean }) {
+export function ReasonDialog({
+  title,
+  onSubmit,
+  onCancel,
+  busy,
+  error,
+}: {
+  title: string;
+  onSubmit: (reason: string) => void;
+  onCancel: () => void;
+  busy: boolean;
+  error?: unknown;
+}) {
   const [reason, setReason] = useState("");
   return (
     <div className="dialog-backdrop" role="dialog" aria-modal="true" aria-label={title}>
@@ -103,6 +130,7 @@ export function ReasonDialog({ title, onSubmit, onCancel, busy }: { title: strin
           Reason
           <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} required autoFocus />
         </label>
+        <ErrorBox error={error} />
         <div className="row gap">
           <button type="submit" className="btn danger" disabled={busy || !reason.trim()}>
             {busy ? "Saving…" : "Confirm"}

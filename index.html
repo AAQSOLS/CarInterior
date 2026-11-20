@@ -1876,6 +1876,24 @@
 
     // Handle Order Submission: POST to the Orders backend (Google Apps Script → Sheet).
     // The browser never marks an order "paid"; the backend always records status "new".
+    // One order id per checkout attempt (survives a page reload in this tab). If the reply is lost after the server saved
+    // the order, pressing "Place order" again re-sends the SAME id and the server answers with the saved order instead of
+    // creating a duplicate. A new id is made only when the cart or phone changes, or after a successful order.
+    const PENDING_ORDER_KEY = 'ci_pending_order';
+    function checkoutOrderId(phone) {
+      const sig = phone + '|' + cart.map(i => `${i.sku}:${i.qty}:${i.price}`).join(',');
+      let pending = null;
+      try { pending = JSON.parse(sessionStorage.getItem(PENDING_ORDER_KEY) || 'null'); } catch (_) {}
+      if (!pending || pending.sig !== sig || !pending.id) {
+        pending = { id: newOrderId(), sig };
+        try { sessionStorage.setItem(PENDING_ORDER_KEY, JSON.stringify(pending)); } catch (_) {}
+      }
+      return pending.id;
+    }
+    function clearPendingOrderId() {
+      try { sessionStorage.removeItem(PENDING_ORDER_KEY); } catch (_) {}
+    }
+
     function newOrderId() {
       const d = new Date();
       const pad = n => String(n).padStart(2, '0');
@@ -1924,7 +1942,7 @@
 
       const order = {
         action: 'create_order',
-        order_id: newOrderId(),
+        order_id: checkoutOrderId(phone),
         channel: 'website',
         payment_method: 'Cash on Delivery',
         product: cart.map(i => i.name).join(' | '),
@@ -2013,6 +2031,7 @@
       order.order_id = serverOrderId;
       order.sub_orders = data.sub_orders || [];
       rememberReceiptId(order.order_id);
+      clearPendingOrderId();
       trackEvent('Purchase', { value: total, currency: 'PKR', content_ids: cart.map(i => i.sku), order_id: order.order_id });
 
       cart = [];
