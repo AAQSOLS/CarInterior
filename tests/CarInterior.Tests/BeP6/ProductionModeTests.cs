@@ -28,8 +28,9 @@ public class ProductionModeTests(PostgresFixture pg)
         };
     }
 
-    WebApplicationFactory<Program> App(IPAddress peer) => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
+    WebApplicationFactory<Program> App(IPAddress peer, params string[] trustedProxies) => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
     {
+        for (var i = 0; i < trustedProxies.Length; i++) b.UseSetting($"Network:TrustedProxies:{i}", trustedProxies[i]);
         b.UseEnvironment("Testing"); // non-Development: Secure-only cookies + HSTS; key persistence skipped for tests
         b.UseSetting("ConnectionStrings:Default", pg.ConnectionString);
         b.UseSetting("Notifications:WorkerEnabled", "false");
@@ -70,6 +71,27 @@ public class ProductionModeTests(PostgresFixture pg)
         var res = await app.CreateClient().SendAsync(Csrf("https"));
         Assert.NotEqual(HttpStatusCode.OK, res.StatusCode); // treated as plain HTTP → Secure-only antiforgery refuses
         Assert.DoesNotContain(res.Headers.TryGetValues("Set-Cookie", out var c) ? c : [], x => x.StartsWith("ci_csrf="));
+    }
+
+    // Docker: nginx in another container is the TCP peer; Kestrel on http://+:8080 reports it as ::ffff:172.18.0.5.
+    static readonly IPAddress NginxContainer = IPAddress.Parse("172.18.0.5").MapToIPv6();
+
+    [SkippableFact]
+    public async Task Https_forwarded_by_nginx_on_a_trusted_docker_network_gets_secure_cookies()
+    {
+        Ready();
+        await using var app = App(NginxContainer, "172.16.0.0/12");
+        var res = await app.CreateClient().SendAsync(Csrf("https"));
+        Assert.Equal(HttpStatusCode.OK, res.StatusCode);
+        Assert.Contains(res.Headers.GetValues("Set-Cookie"), c => c.StartsWith("ci_csrf=") && c.Contains("secure", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [SkippableFact]
+    public async Task Docker_network_is_not_trusted_unless_configured()
+    {
+        Ready();
+        await using var app = App(NginxContainer);
+        Assert.NotEqual(HttpStatusCode.OK, (await app.CreateClient().SendAsync(Csrf("https"))).StatusCode);
     }
 
     [SkippableFact]

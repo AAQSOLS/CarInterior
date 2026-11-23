@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: carinterior
       POSTGRES_USER: carinterior_app
-      POSTGRES_PASSWORD: ${CARINTERIOR_DB_PASSWORD:-CarInteriorDev2026Secure!}
+      POSTGRES_PASSWORD: ${CARINTERIOR_DB_PASSWORD:?Set CARINTERIOR_DB_PASSWORD in .env}
     volumes:
       - carinterior-db-data:/var/lib/postgresql/data
     networks:
@@ -29,8 +29,17 @@ services:
     environment:
       ASPNETCORE_URLS: http://+:8080
       ASPNETCORE_ENVIRONMENT: Production
-      ConnectionStrings__Default: "Host=db;Port=5432;Database=carinterior;Username=carinterior_app;Password=${CARINTERIOR_DB_PASSWORD:-CarInteriorDev2026Secure!}"
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=carinterior;Username=carinterior_app;Password=${CARINTERIOR_DB_PASSWORD:?Set CARINTERIOR_DB_PASSWORD in .env}"
       Serilog__WriteTo__0__Name: Console
+      # nginx (web) reaches the API over this Docker network; trust its X-Forwarded-Proto / CF-Connecting-IP.
+      # The API has no published port, so only containers on carinterior-net can connect to it.
+      Network__TrustedProxies__0: 172.16.0.0/12
+      Network__TrustedProxies__1: 192.168.0.0/16
+      # Login/antiforgery keys and logs must survive redeploys, or every deploy signs everyone out.
+      Auth__KeysDirectory: /var/lib/carinterior/keys
+      CarInterior__LogDirectory: /var/lib/carinterior/logs
+    volumes:
+      - carinterior-api-data:/var/lib/carinterior
     networks:
       - carinterior-net
     healthcheck:
@@ -62,3 +71,5 @@ networks:
 volumes:
   carinterior-db-data:
     name: carinterior-db-data
+  carinterior-api-data:
+    name: carinterior-api-data

@@ -69,13 +69,28 @@ $envPath = Join-Path $DeployRoot ".env"
 $imageTagApi = "ghcr.io/$repoLower/carinterior-api:$ImageTag"
 $imageTagWeb = "ghcr.io/$repoLower/carinterior-web:$ImageTag"
 
+# Keep the database password from the existing .env: the Postgres volume was initialised with it, and a new one
+# would lock the API out. On a fresh server generate a random one. The password never lives in the repository.
+$dbPassword = ""
+if (Test-Path $envPath) {
+    $line = Get-Content -Path $envPath | Where-Object { $_ -match '^\s*CARINTERIOR_DB_PASSWORD=' } | Select-Object -First 1
+    if ($line) { $dbPassword = ($line -replace '^\s*CARINTERIOR_DB_PASSWORD=', '').Trim() }
+}
+if ([string]::IsNullOrWhiteSpace($dbPassword)) {
+    $bytes = New-Object byte[] 24
+    [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+    $dbPassword = ([Convert]::ToBase64String($bytes)) -replace '[+/=]', 'x'
+    Write-Host "  Generated a new database password (stored only in $envPath)." -ForegroundColor Yellow
+}
+
 $envContent = @"
 IMAGE_TAG_API=$imageTagApi
 IMAGE_TAG_WEB=$imageTagWeb
 PORT=$Port
-CARINTERIOR_DB_PASSWORD=CarInteriorDev2026Secure!
+CARINTERIOR_DB_PASSWORD=$dbPassword
 "@
-Set-Content -Path $envPath -Value $envContent -Encoding UTF8
+# No BOM: with one, docker compose misreads the first key (IMAGE_TAG_API).
+[System.IO.File]::WriteAllText($envPath, $envContent, (New-Object System.Text.UTF8Encoding($false)))
 Write-Host "  [OK] Staged .env at $envPath." -ForegroundColor Green
 
 # 4. Pull and Start (Strictly Scoped by Project Name)

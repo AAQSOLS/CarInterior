@@ -40,6 +40,7 @@ public static class WebSetup
         services.Configure<TurnstileOptions>(config.GetSection(TurnstileOptions.Section));
         services.Configure<RateLimitOptions>(config.GetSection(RateLimitOptions.Section));
 
+        services.AddSingleton(TrustedProxies.FromConfig(config)); // fails at startup on a bad CIDR, not on first request
         services.AddHttpClient<TurnstileVerifier>(c => c.Timeout = TimeSpan.FromSeconds(10));
 
         var origins = config.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
@@ -83,10 +84,15 @@ public static class WebSetup
     {
         var isDev = app.Environment.IsDevelopment();
 
-        // Behind Cloudflare Tunnel Kestrel sees plain HTTP from cloudflared on this machine. Trust X-Forwarded-Proto
-        // ONLY from loopback (the defaults: 127.0.0.0/8 and ::1) so Request.IsHttps is true for real HTTPS visitors.
-        // Without this, Secure-only antiforgery refuses every panel request (found in the BE-P6 production dry run).
+        // Behind Cloudflare Tunnel Kestrel sees plain HTTP from cloudflared (or from nginx in Docker). Trust
+        // X-Forwarded-Proto ONLY from loopback (the defaults: 127.0.0.0/8 and ::1) plus Network:TrustedProxies, so
+        // Request.IsHttps is true for real HTTPS visitors. Without this, Secure-only antiforgery refuses every panel
+        // request (found in the BE-P6 production dry run).
         var forwarded = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedProto };
+        var trusted = app.Services.GetRequiredService<TrustedProxies>();
+        foreach (var net in trusted.Networks) forwarded.KnownIPNetworks.Add(net);
+        if (trusted.Networks.Count > 0)
+            app.Logger.LogInformation("Trusting proxy headers from loopback and {Networks}", string.Join(", ", trusted.Networks));
         app.UseForwardedHeaders(forwarded);
 
         // Correlation ID on every response and every log line of the request.

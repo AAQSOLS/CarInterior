@@ -326,11 +326,12 @@ public class PanelAuthTests(PostgresFixture pg) : IAsyncLifetime
     {
         Ready();
         long appId;
+        var shop = "QA Double Click Motors " + Guid.NewGuid().ToString("N")[..6]; // unique: safe on a re-used test DB
         await using (var db = TestApi.Db(pg))
         {
             var a = new SellerApplication
             {
-                ShopName = "QA Double Click Motors", ContactPerson = "QA", Phone = "03211234567", City = "Multan", Area = "Cantt",
+                ShopName = shop, ContactPerson = "QA", Phone = "03211234567", City = "Multan", Area = "Cantt",
                 Categories = "LED", Consent = true, CreatedAt = DateTimeOffset.UtcNow,
             };
             db.SellerApplications.Add(a);
@@ -345,7 +346,7 @@ public class PanelAuthTests(PostgresFixture pg) : IAsyncLifetime
 
         await using (var db = TestApi.Db(pg))
         {
-            var created = await db.Sellers.AsNoTracking().Where(s => s.Name == "QA Double Click Motors").ToListAsync();
+            var created = await db.Sellers.AsNoTracking().Where(s => s.Name == shop).ToListAsync();
             var seller = Assert.Single(created);
             Assert.Equal("923211234567", seller.WhatsappE164);
             Assert.Equal("approved", (await db.SellerApplications.AsNoTracking().SingleAsync(x => x.Id == appId)).Status);
