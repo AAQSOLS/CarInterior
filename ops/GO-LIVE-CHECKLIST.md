@@ -3,6 +3,8 @@
 The code is built and tested (BE-P1…P6; see `BUGS.md`). What remains needs **your** accounts, server or money, so only you can do it.
 Step-by-step details for each line: `ops/WINDOWS-SERVER-RUNBOOK.md` (section numbers in brackets).
 
+**Testing first on your home PC?** Follow `ops/HOME-PC-TEST-SERVER.md` (test addresses `test.`, `test-api.`, `test-panel.carinterior.pk`).
+
 ## A. Accounts and secrets (do first, they take days)
 
 | # | Step | Done |
