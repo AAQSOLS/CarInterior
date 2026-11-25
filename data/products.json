@@ -349,10 +349,10 @@
     "price": 3500,
     "tier": "Standard",
     "images": [
-      "images/017/017 (1).jpg",
-      "images/017/017 (2).jpg",
-      "images/017/017 (3).jpg",
-      "images/017/017 (4).jpg"
+      "images/025/025 (1).jpg",
+      "images/025/025 (2).jpg",
+      "images/025/025 (3).jpg",
+      "images/025/025 (4).jpg"
     ],
     "specs": [
       "6500W rating",
@@ -414,8 +414,10 @@
     "price": 700,
     "tier": "Standard",
     "images": [
-      "images/020/020 (1).jpg",
-      "images/020/020 (2).jpg"
+      "images/017/017 (1).jpg",
+      "images/017/017 (2).jpg",
+      "images/017/017 (3).jpg",
+      "images/017/017 (4).jpg"
     ],
     "specs": [
       "Dual high-density SMD panel",
@@ -519,10 +521,8 @@
     "price": 1200,
     "tier": "Premium",
     "images": [
-      "images/025/025 (1).jpg",
-      "images/025/025 (2).jpg",
-      "images/025/025 (3).jpg",
-      "images/025/025 (4).jpg"
+      "images/020/020 (1).jpg",
+      "images/020/020 (2).jpg"
     ],
     "specs": [
       "21-LED dense SMD matrix",
