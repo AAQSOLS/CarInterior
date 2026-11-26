@@ -114,7 +114,8 @@ plug-and-play installation — no headlight opening required on most projector k
 """
 
 
-def page_shell(title: str, desc: str, canonical: str, body: str, extra_schema: str = "", og_image: str = "") -> str:
+def page_shell(title: str, desc: str, canonical: str, body: str, extra_schema: str = "", og_image: str = "",
+               track: str = "") -> str:
     og_tags = ""
     if og_image:
         og_tags = (f'<meta property="og:image" content="{html_lib.escape(og_image)}">\n'
@@ -136,6 +137,8 @@ def page_shell(title: str, desc: str, canonical: str, body: str, extra_schema: s
   <meta property="og:locale" content="en_PK">
   {og_tags}<link rel="stylesheet" href="/css/seo-pages.css">
   <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+  <script src="/js/config.js"></script>
+  <script src="/js/tracking.js"></script>{track}
   {extra_schema}
 </head>
 <body>
@@ -228,7 +231,12 @@ def product_page(p: dict, slug: str) -> str:
       {seo_body(p)}
     </article>
 """
-    return page_shell(title, desc, canonical, body, schema, og_image=img_abs)
+    # Meta Pixel ViewContent (tracking.js starts the Pixel only when js/config.js has metaPixelId).
+    view = json.dumps({"content_name": p["name"], "content_ids": [p["sku"]], "content_type": "product",
+                       "value": p["price"], "currency": "PKR"}).replace("</", "<\\/")
+    track = ("\n  <script>window.CarInteriorTracking && CarInteriorTracking.metaTrack(\"ViewContent\", "
+             + view + ");</script>")
+    return page_shell(title, desc, canonical, body, schema, og_image=img_abs, track=track)
 
 
 def category_page(cat_key: str, products: list[dict]) -> str:
