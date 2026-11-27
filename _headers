@@ -18,3 +18,9 @@ https://:project.pages.dev/*
 
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# The same for the Worker's own addresses: carinterior.<account>.workers.dev and its preview copies
+# (<version>-carinterior.<account>.workers.dev).
+# Pattern from Cloudflare's docs: https://developers.cloudflare.com/workers/static-assets/headers/
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

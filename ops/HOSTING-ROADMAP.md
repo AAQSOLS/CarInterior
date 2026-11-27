@@ -12,6 +12,7 @@ Details for the backend steps are in `ops/WINDOWS-SERVER-RUNBOOK.md` and `ops/GO
 | Website code | Ready (pre-launch fixes built and checked on 2026-11-27). `scripts/deploy/build-storefront.ps1 -NoApi` builds a clean public folder: 479 files, about 260 MB, largest file 3.3 MB (the Pages limit is 25 MB per file). |
 | Backend (API + PostgreSQL + seller panel) | Built and tested; runs today only on the dev server. |
 | Config | WhatsApp `923181771714` and Meta Pixel `2181646119125332` are in `js/config.js` (pushed). GA4 ID still empty. |
+| Hosting, as set up on 2026-11-27 | A Cloudflare **Worker** named `carinterior` (static files), not a Pages project. Cloudflare builds it from GitHub `main` on every push and `carinterior.pk` is attached to it. `wrangler.jsonc` makes it publish only `out/storefront`; the Worker's build command must be `node scripts/test-storefront.js && node scripts/deploy/build-storefront.mjs --no-api`. Where this file says "Pages" or "upload", read "push to `main`". |
 | Checkout | With no backend, the cart offers **"Order on WhatsApp"** to 0318 1771714 (built 2026-11-27). With a backend (Phase 5) it places a real cash-on-delivery order. |
 
 ## Target setup (all free)

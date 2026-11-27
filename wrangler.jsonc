@@ -1,0 +1,18 @@
+// Cloudflare Worker "carinterior" (static files only), built from this repository by Cloudflare's Git build.
+// It publishes ONLY out/storefront. Without this file Cloudflare published the whole repository
+// (backend code, data/ and notes), which is what happened on 27 Nov 2026.
+//
+// Build settings in the Cloudflare dashboard (Worker > Settings > Builds):
+//   Build command:   node scripts/test-storefront.js && node scripts/deploy/build-storefront.mjs --no-api
+//   Deploy command:  npx wrangler deploy
+// If the build command is missing, out/storefront does not exist and the deploy fails; it never falls back
+// to the repository root.
+{
+  "name": "carinterior",
+  "compatibility_date": "2026-11-23",
+  "assets": {
+    "directory": "./out/storefront",
+    // Unknown URLs get 404.html with a real 404 status, not the home page.
+    "not_found_handling": "404-page"
+  }
+}
