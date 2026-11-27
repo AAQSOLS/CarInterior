@@ -70,7 +70,10 @@ HAND_REGIONS = ("HEADER", "FOOTER")
 SELLER_PUBLIC_FIELDS = ("seller_id", "name", "slug", "city", "area", "public_whatsapp")
 # Product fields the home page script uses (window.CI_CATALOG). image_alt is optional (photoAlt() in index.html).
 CATALOG_FIELDS = ("id", "sku", "name", "brand", "seller_id", "category", "socket", "price", "tier", "images", "specs",
-                  "cars", "seller", "seller_city", "seller_slug", "url", "image_alt")
+                  "cars", "seller", "seller_city", "seller_slug", "url", "image_alt", "car_slugs", "fit")
+# The home page's car finder shows a product for a chosen car when the shop's fitment note names that car
+# (car_slugs) or says the item is universal. Bike items are never universal for cars.
+UNIVERSAL_FIT_RE = re.compile(r"\buniversal\b|fits 98%", re.I)
 # A shop's SKU ends up inside onclick="addToCart('...')" on the home page, where HTML escaping does not help (the
 # browser decodes &#x27; back to ' before the script runs), so only plain letters, digits, '.', '_' and '-' are allowed.
 SKU_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
@@ -536,6 +539,10 @@ class Site:
         self.car_by_slug = {m["slug"]: m for m in self.cars}
         for p in self.products:
             p["car_slugs"] = [s for s in p["car_slugs"] if s in self.car_by_slug]
+            universal = bool(UNIVERSAL_FIT_RE.search(p.get("cars", ""))) and p["category"] != "motorcycle_leds"
+            p["fit"] = "listed" if p["car_slugs"] else ("universal" if universal else "other")
+            if p["car_slugs"] and universal:
+                p["fit"] = "universal"
 
         # Shop pages: active shops are indexed when they have a live listing; paused shops keep a noindex page.
         self.shops = []
@@ -1275,6 +1282,7 @@ def build_index_html(site: Site) -> str:
     payload = {
         "products": [{k: p[k] for k in CATALOG_FIELDS if k in p} for p in site.products],
         "sellers": [{k: s.get(k, "") for k in SELLER_PUBLIC_FIELDS} for s in site.active_sellers],
+        "cars": [{"slug": m["slug"], "make": m["make"], "model": m["model"]} for m in site.cars],
     }
     js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     text = replace_region(text, "CATALOG", f"<script>window.CI_CATALOG = {js};</script>")
