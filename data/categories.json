@@ -5,14 +5,14 @@
     "name": "LED headlights",
     "one": "LED headlight",
     "many": "LED headlights",
-    "title": "LED Headlights Price in Pakistan – H4 Bulbs, REGO & LENSO",
+    "title": "H4 LED Headlights in Pakistan",
     "h1": "LED headlights in Pakistan",
     "intro": [
       "Every LED headlight in this category fits the H4 socket, the dual-beam bulb that gives both high and low beam. Check that your car uses H4 before you order; each product page shows the cars the shop lists it for.",
       "The kits differ mostly in cooling and CANBUS support. Some cool with a fan (the REGO Racing Rose Gold Edition and MOTHER kits), others with copper heat pipes (B Pro and LENSO). Two support CANBUS: the B Pro kit has it built in, and the Professional Gold kit comes with six external resistor blocks. Where the colour is listed, it runs from 6000K to 8500K white. The KTM kit adds Bluetooth app control.",
       "On the confirmation call, tell us your car. If the kit does not fit it, we exchange it and pay both courier legs."
     ],
-    "intro_checked": false
+    "intro_checked": true
   },
   {
     "key": "projectors",
@@ -20,10 +20,14 @@
     "name": "Projector headlights",
     "one": "projector headlight",
     "many": "projector headlights",
-    "title": "Projector Headlights Price in Pakistan – Y6 H4 & H11 Mini Lenses",
+    "title": "H4 & H11 Projector Lights in Pakistan",
     "h1": "Projector headlights in Pakistan",
-    "intro": [],
-    "intro_checked": false
+    "intro": [
+      "Choose a projector kit by the bulb socket already fitted to your car. The H4 option has a high and low beam in one assembly, while the H11 option is listed for low-beam and fog-light positions.",
+      "The H4 Y6 mini projector is listed for Alto, Cultus, WagonR, Corolla and Mehran. The H11 smart projector kit is listed for Civic, Yaris, Swift and BR-V applications. Check the product page and confirm the socket and car details before ordering.",
+      "Cash on delivery is available across Pakistan. If the product does not fit the car and position confirmed during the call, the shop's free-exchange policy applies."
+    ],
+    "intro_checked": true
   },
   {
     "key": "interior_leds",
@@ -31,14 +35,14 @@
     "name": "Car interior LED lights",
     "one": "car interior LED light",
     "many": "car interior LED lights",
-    "title": "Car Interior LED Lights Price in Pakistan – T10, Festoon & SMD",
+    "title": "T10 & Festoon Interior LEDs in Pakistan",
     "h1": "Car interior LED lights in Pakistan",
     "intro": [
       "Car interior LED lights here come in two bulb types. T10, also sold as W5W, is the small wedge bulb; the shop lists its T10 bulbs for cabin, parking and number-plate lights. Festoon bulbs are the tube-shaped bulbs used in roof and cabin lights, and the festoon bulbs here are 31mm long. Before you order, take out the old bulb and match its shape and length.",
       "Most items come as a pair. Two T10 pairs support CANBUS, and one of them is listed as giving zero dashboard error warnings. For a brighter roof light there are two SMD dome panels: one is listed as replacing the dim factory bulb, and the other comes with festoon and T10 connectors and adhesive backing.",
       "On the confirmation call, tell us your car. If the item does not fit it, we exchange it and pay both courier legs."
     ],
-    "intro_checked": false
+    "intro_checked": true
   },
   {
     "key": "offroad_lights",
@@ -46,10 +50,13 @@
     "name": "LED light bars",
     "one": "LED light bar",
     "many": "LED light bars",
-    "title": "LED Light Bars Price in Pakistan – Off-Road & Bull Bar",
+    "title": "Off-Road LED Light Bars in Pakistan",
     "h1": "LED light bars in Pakistan",
-    "intro": [],
-    "intro_checked": false
+    "intro": [
+      "Off-road LED light bars use external mounting hardware rather than a factory bulb socket. The available products include a dual-colour five-lens pair and a heavy-duty bull-bar bar with deep projector optics.",
+      "Before ordering, check the intended mounting position, power connection and available clearance on your vehicle. These products are listed for 4x4 and off-road applications rather than as direct headlight replacements."
+    ],
+    "intro_checked": true
   },
   {
     "key": "motorcycle_leds",
@@ -57,9 +64,12 @@
     "name": "Bike LED lights",
     "one": "bike LED light",
     "many": "bike LED lights",
-    "title": "Bike LED Lights Price in Pakistan – Projector Fog Lights",
+    "title": "Bike LED Projector Fog Lights Pakistan",
     "h1": "Bike LED lights in Pakistan",
-    "intro": [],
-    "intro_checked": false
+    "intro": [
+      "The available bike LED kit is a handlebar-mounted dual projector pair with a white high beam and amber low beam. It includes a switch and clamp and is listed for common 125 cc and 150 cc motorcycles.",
+      "Check the motorcycle's available mounting space and electrical system before ordering. The listed 12V to 80V range is a shop-provided specification and should be confirmed for the exact bike."
+    ],
+    "intro_checked": true
   }
 ]

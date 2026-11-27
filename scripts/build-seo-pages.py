@@ -955,7 +955,7 @@ def car_page(site: Site, m: dict) -> dict:
     items = m["items"]
     cat_names = [in_sentence(c["name"]) for c in m["cats"]]
     count = plural(len(items), "product", "products")
-    title = f"{m['name']} Accessories Price List in Pakistan | CarInterior.pk"
+    title = f"{m['name']} LED Lights Pakistan | CarInterior.pk"
     desc = (f"{plural(len(items), m['name'] + ' accessory', m['name'] + ' accessories')} {from_to(items)}: "
             f"{join_words(cat_names)}. Cash on delivery across Pakistan.")
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), ("Cars", "/cars/"), (m["name"], m["url"])])

@@ -1,7 +1,7 @@
 {
   "https://carinterior.pk/": {
     "lastmod": "2026-11-28",
-    "sha256": "bf49b88537a2f388ef2b2c1bf3627d04c11739f88cbb5a92a1aea6f08710fed1"
+    "sha256": "b5368df98a84ef4b12bc14edba633ed46971409d2071b140bd2ec30304763cfc"
   },
   "https://carinterior.pk/about/": {
     "lastmod": "2026-11-28",
@@ -12,60 +12,60 @@
     "sha256": "5d006677ea1190d402967bfaaa54662f432787bec7be2957dd760e85dc648f7f"
   },
   "https://carinterior.pk/cars/honda-city/": {
-    "lastmod": "2026-11-27",
-    "sha256": "feed4ec890c2f38964b723e7cf4f69dc182b5ddee7a5a46144a930999e449811"
+    "lastmod": "2026-11-28",
+    "sha256": "cac4fe9c16c64fe9f656168e50695ba8706774726aaa351adc8c0962216bd7a1"
   },
   "https://carinterior.pk/cars/honda-civic/": {
-    "lastmod": "2026-11-27",
-    "sha256": "ea07636721e9ba8ea11371e1711a00875b50835ba0989c881adc929bc8cea01b"
+    "lastmod": "2026-11-28",
+    "sha256": "98b07cde5115b245bf3933393f7cb3d13670e9bc54a0ed52fa1435848fdd6088"
   },
   "https://carinterior.pk/cars/suzuki-alto/": {
-    "lastmod": "2026-11-27",
-    "sha256": "78d4c0baa1f59186f7d5737c3e00c36dd6e05dd18ea62835c5640f719228b2fb"
+    "lastmod": "2026-11-28",
+    "sha256": "40cf49049adbe42fab6682b0e3b7915a6a36ad3f9890315ab9f378f47adc3cad"
   },
   "https://carinterior.pk/cars/suzuki-cultus/": {
-    "lastmod": "2026-11-27",
-    "sha256": "7e59b92f154f2a6ddcda0e17826fa67818e8f62b2cc2d30b1e0e82d4069b6fda"
+    "lastmod": "2026-11-28",
+    "sha256": "df3e63c6469bd7e2cc988d367d3dae87b1c4f6cefd88e32f287720464f7f9ec2"
   },
   "https://carinterior.pk/cars/suzuki-mehran/": {
-    "lastmod": "2026-11-27",
-    "sha256": "2a4cf0db8071dae6bec53a74d0eddb2d9819c3fd9375c86d308f2e9db55d05bd"
+    "lastmod": "2026-11-28",
+    "sha256": "03aa970d971de47e684fb68b51d63e22fadbc5cb668ac4573e0ac545c1e4ce56"
   },
   "https://carinterior.pk/cars/suzuki-swift/": {
-    "lastmod": "2026-11-27",
-    "sha256": "ce0c9771a6f42d8c793231734143b7f61309008de899b89626a9cbaa60cc1425"
+    "lastmod": "2026-11-28",
+    "sha256": "c35a6830d12f8d6639efac68782d8d3289c8d43d09d65259af2e5568d07e8b78"
   },
   "https://carinterior.pk/cars/toyota-corolla/": {
-    "lastmod": "2026-11-27",
-    "sha256": "6910b0fbbbf39a9daa860ea06112737ca6359dd2adbd2dd209b5694d09875131"
+    "lastmod": "2026-11-28",
+    "sha256": "aeec527171f9bb504ab2b31ef2e4fc613cafb3a14a780ffb0e4af90d4e36be18"
   },
   "https://carinterior.pk/cars/toyota-yaris/": {
-    "lastmod": "2026-11-27",
-    "sha256": "6e964aefda8e2c392e73702de7404e6bb217dee6ea2c48fe396f1c7b018a925b"
+    "lastmod": "2026-11-28",
+    "sha256": "ae135bae66d6c4c5455954d610955bb240757c97d08e7a2ecc41dd7e2fc47254"
   },
   "https://carinterior.pk/categories/": {
     "lastmod": "2026-11-27",
     "sha256": "d57376f0d3b316eb21eb759a37ea326a2431ef37545b1d0b11fa7d17b22efcef"
   },
   "https://carinterior.pk/categories/bike-lights/": {
-    "lastmod": "2026-11-27",
-    "sha256": "b4f95ac72c23f718c4c2053f946b9ffe09197dcd42d67371afb3cb595497764d"
+    "lastmod": "2026-11-28",
+    "sha256": "4a9646ed7f32a17bc769acc4b68b3b02cc42ff751a5168c74b4397431c91fb29"
   },
   "https://carinterior.pk/categories/interior-lights/": {
-    "lastmod": "2026-11-27",
-    "sha256": "7e16c5a50cab57c4a5817ea15b2f93934c93a0135575f7f228e406b9d56270ee"
+    "lastmod": "2026-11-28",
+    "sha256": "156a7dd6a9297729383e1a45ca8831ef25f956b8c570afffcc5a937bec455ba1"
   },
   "https://carinterior.pk/categories/led-headlights/": {
-    "lastmod": "2026-11-27",
-    "sha256": "2fecc06e6a77eddc3c84ebd2e7de20e12166d7815987f7b8b42109618aab4873"
+    "lastmod": "2026-11-28",
+    "sha256": "eb9c85f44daab846c1b58af514759ed3582f794a9205cdbe37ae021031160499"
   },
   "https://carinterior.pk/categories/light-bars/": {
-    "lastmod": "2026-11-27",
-    "sha256": "81fab3ce750a294a5bfc384227415e4c1641bf97d070c05a25ddab45dd9dd74c"
+    "lastmod": "2026-11-28",
+    "sha256": "0154b125125f150ee50cd1bc92e90f906652079ad627ba415de37fb92839c234"
   },
   "https://carinterior.pk/categories/projector-headlights/": {
-    "lastmod": "2026-11-27",
-    "sha256": "c05bcab52dbbb19920d7522851dd11580a31ec2c6426cdf0a9f176adecda9fc7"
+    "lastmod": "2026-11-28",
+    "sha256": "bade9860a0cb5b3a1f489c05eeb089fc942d7ae641685154f8d39e33b130e195"
   },
   "https://carinterior.pk/p/31mm-festoon-21-led-gold-tip-luxury-interior-bulbs-pair-1021/": {
     "lastmod": "2026-11-28",
