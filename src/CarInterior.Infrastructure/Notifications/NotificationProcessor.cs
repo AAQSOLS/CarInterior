@@ -158,7 +158,7 @@ public sealed class NotificationProcessor(
             .AppendLine()
             .AppendLine($"Order: {sub.Id}")
             .AppendLine($"Items: {items}")
-            .AppendLine($"Goods: {Rs(sub.Subtotal)} + delivery {Rs(sub.Shipping)} = collect {Rs(sub.Total)} on delivery")
+            .AppendLine($"Goods: {Rs(sub.Subtotal)} + {Delivery(sub.Shipping)} = collect {Rs(sub.Total)} on delivery")
             .AppendLine()
             .AppendLine($"Customer: {o.CustomerName}")
             .AppendLine($"Mobile: {o.CustomerPhone}")
@@ -193,7 +193,7 @@ public sealed class NotificationProcessor(
         }
 
         var sb = new StringBuilder()
-            .AppendLine($"New order {o.Id}: {Rs(o.Total)} COD ({o.SubOrders.Count} shop(s), delivery {Rs(o.DeliveryTotal)}).")
+            .AppendLine($"New order {o.Id}: {Rs(o.Total)} COD ({o.SubOrders.Count} shop(s), {Delivery(o.DeliveryTotal)}).")
             .AppendLine($"Customer: {o.CustomerName}, {o.CustomerPhone}, {o.City}")
             .AppendLine($"Address: {o.Address}")
             .AppendLine($"Source: {(o.UtmSource.Length > 0 ? o.UtmSource : "(direct)")}{(o.Affiliate.Length > 0 ? ", affiliate " + o.Affiliate : "")}")
@@ -376,6 +376,9 @@ public sealed class NotificationProcessor(
     }
 
     static string Rs(int amount) => "Rs " + amount.ToString("N0", CultureInfo.InvariantCulture);
+
+    /// <summary>The saved delivery fee in words: a sub-order whose shop's items reached the free-delivery threshold has 0.</summary>
+    static string Delivery(int fee) => fee == 0 ? "free delivery" : "delivery " + Rs(fee);
 
     static string Truncate(string s, int max) => s.Length <= max ? s : s[..max];
 }

@@ -1,0 +1,65 @@
+[
+  {
+    "key": "headlights",
+    "slug": "led-headlights",
+    "name": "LED headlights",
+    "one": "LED headlight",
+    "many": "LED headlights",
+    "title": "LED Headlights Price in Pakistan – H4 Bulbs, REGO & LENSO",
+    "h1": "LED headlights in Pakistan",
+    "intro": [
+      "Every LED headlight in this category fits the H4 socket, the dual-beam bulb that gives both high and low beam. Check that your car uses H4 before you order; each product page shows the cars the shop lists it for.",
+      "The kits differ mostly in cooling and CANBUS support. Some cool with a fan (the REGO Racing Rose Gold Edition and MOTHER kits), others with copper heat pipes (B Pro and LENSO). Two support CANBUS: the B Pro kit has it built in, and the Professional Gold kit comes with six external resistor blocks. Where the colour is listed, it runs from 6000K to 8500K white. The KTM kit adds Bluetooth app control.",
+      "On the confirmation call, tell us your car. If the kit does not fit it, we exchange it and pay both courier legs."
+    ],
+    "intro_checked": false
+  },
+  {
+    "key": "projectors",
+    "slug": "projector-headlights",
+    "name": "Projector headlights",
+    "one": "projector headlight",
+    "many": "projector headlights",
+    "title": "Projector Headlights Price in Pakistan – Y6 H4 & H11 Mini Lenses",
+    "h1": "Projector headlights in Pakistan",
+    "intro": [],
+    "intro_checked": false
+  },
+  {
+    "key": "interior_leds",
+    "slug": "interior-lights",
+    "name": "Car interior LED lights",
+    "one": "car interior LED light",
+    "many": "car interior LED lights",
+    "title": "Car Interior LED Lights Price in Pakistan – T10, Festoon & SMD",
+    "h1": "Car interior LED lights in Pakistan",
+    "intro": [
+      "Car interior LED lights here come in two bulb types. T10, also sold as W5W, is the small wedge bulb; the shop lists its T10 bulbs for cabin, parking and number-plate lights. Festoon bulbs are the tube-shaped bulbs used in roof and cabin lights, and the festoon bulbs here are 31mm long. Before you order, take out the old bulb and match its shape and length.",
+      "Most items come as a pair. Two T10 pairs support CANBUS, and one of them is listed as giving zero dashboard error warnings. For a brighter roof light there are two SMD dome panels: one is listed as replacing the dim factory bulb, and the other comes with festoon and T10 connectors and adhesive backing.",
+      "On the confirmation call, tell us your car. If the item does not fit it, we exchange it and pay both courier legs."
+    ],
+    "intro_checked": false
+  },
+  {
+    "key": "offroad_lights",
+    "slug": "light-bars",
+    "name": "LED light bars",
+    "one": "LED light bar",
+    "many": "LED light bars",
+    "title": "LED Light Bars Price in Pakistan – Off-Road & Bull Bar",
+    "h1": "LED light bars in Pakistan",
+    "intro": [],
+    "intro_checked": false
+  },
+  {
+    "key": "motorcycle_leds",
+    "slug": "bike-lights",
+    "name": "Bike LED lights",
+    "one": "bike LED light",
+    "many": "bike LED lights",
+    "title": "Bike LED Lights Price in Pakistan – Projector Fog Lights",
+    "h1": "Bike LED lights in Pakistan",
+    "intro": [],
+    "intro_checked": false
+  }
+]

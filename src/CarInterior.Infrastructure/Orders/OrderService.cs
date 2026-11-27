@@ -12,8 +12,9 @@ namespace CarInterior.Infrastructure.Orders;
 
 /// <summary>
 /// POST /api/v1/orders (spec §4). Ports the verified Apps Script rules: server re-pricing (never trusts the browser's
-/// price or seller), one sub-order per seller with its own delivery fee, idempotent retry (MP-010), caps (MP-014),
-/// per-phone and global limits, and the order + sub-orders + items + outbox rows saved in ONE transaction (MP-021/022).
+/// price or seller), one sub-order per seller with its own delivery fee (free when that seller's items reach
+/// Orders:FreeDeliveryFromPerSeller), idempotent retry (MP-010), caps (MP-014), per-phone and global limits, and the
+/// order + sub-orders + items + outbox rows saved in ONE transaction (MP-021/022).
 /// </summary>
 public sealed partial class OrderService(
     AppDbContext db,
@@ -30,6 +31,17 @@ public sealed partial class OrderService(
     const long OrderLockKey = 0x43494F52444552;
 
     readonly OrderOptions _opt = options.Value;
+
+    /// <summary>
+    /// Delivery fee for one seller's sub-order (owner decision 5): 0 when that seller's items total at least
+    /// FreeDeliveryFromPerSeller (0 or less = never free), otherwise DeliveryFeePerSeller. Example: shop A Rs 4,500
+    /// (free) + shop B Rs 900 (Rs 250) = Rs 250 delivery. The storefront must apply the same rule to its total.
+    /// </summary>
+    public static int DeliveryFeeFor(int sellerSubtotal, OrderOptions opt) =>
+        opt.FreeDeliveryFromPerSeller > 0 && sellerSubtotal >= opt.FreeDeliveryFromPerSeller ? 0 : opt.DeliveryFeePerSeller;
+
+    /// <summary>The free-delivery threshold as sent to the storefront: 0 means delivery is never free.</summary>
+    public static int FreeDeliveryThreshold(OrderOptions opt) => Math.Max(0, opt.FreeDeliveryFromPerSeller);
 
     public async Task<OrderOutcome> CreateAsync(OrderRequest req, CancellationToken ct = default)
     {
@@ -92,18 +104,26 @@ public sealed partial class OrderService(
             if (p.Seller == null || p.Seller.Status != "active") return OrderOutcome.Fail(400, OrderErrors.SellerUnavailable(sku));
         }
 
+        // One sub-order per seller (each shop ships its own parcel). Each group's goods total and delivery fee are worked
+        // out once here, so the totals, the price check, the saved sub-orders and the notifications all agree.
         var groups = skuOrder
             .GroupBy(sku => products[sku].SellerId)
-            .Select(g => new
+            .Select(g =>
             {
-                Seller = products[g.First()].Seller!,
-                Lines = g.Select(sku => (Product: products[sku], Qty: merged[sku])).ToList(),
+                var lines = g.Select(sku => (Product: products[sku], Qty: merged[sku])).ToList();
+                var goods = lines.Sum(l => l.Product.Price * l.Qty);
+                return new
+                {
+                    Seller = products[g.First()].Seller!,
+                    Lines = lines,
+                    Subtotal = goods,
+                    Shipping = DeliveryFeeFor(goods, _opt),
+                };
             })
             .ToList();
 
-        var fee = _opt.DeliveryFeePerSeller;
-        var subtotal = groups.Sum(g => g.Lines.Sum(l => l.Product.Price * l.Qty));
-        var deliveryTotal = fee * groups.Count;
+        var subtotal = groups.Sum(g => g.Subtotal);
+        var deliveryTotal = groups.Sum(g => g.Shipping);
         var grandTotal = subtotal + deliveryTotal;
 
         var priceChanged = claimedPrice.Any(kv => kv.Value != products[kv.Key].Price);
@@ -111,7 +131,8 @@ public sealed partial class OrderService(
         if (priceChanged || totalOff)
         {
             var prices = skuOrder.ToDictionary(s => s, s => products[s].Price, StringComparer.Ordinal);
-            return new OrderOutcome(409, new PriceChangedResponse(false, OrderErrors.PriceChanged, prices, fee, grandTotal));
+            return new OrderOutcome(409, new PriceChangedResponse(false, OrderErrors.PriceChanged, prices,
+                _opt.DeliveryFeePerSeller, FreeDeliveryThreshold(_opt), grandTotal));
         }
 
         var shared = new
@@ -169,14 +190,13 @@ public sealed partial class OrderService(
             var subResponses = new List<SubOrderResponse>();
             foreach (var g in groups)
             {
-                var gSubtotal = g.Lines.Sum(l => l.Product.Price * l.Qty);
                 var sub = new SubOrder
                 {
                     Id = parentId + "-" + g.Seller.Id,
                     SellerId = g.Seller.Id,
-                    Subtotal = gSubtotal,
-                    Shipping = fee,
-                    Total = gSubtotal + fee,
+                    Subtotal = g.Subtotal,
+                    Shipping = g.Shipping,
+                    Total = g.Subtotal + g.Shipping,
                     Status = "new",
                 };
                 foreach (var (product, qty) in g.Lines)
@@ -227,8 +247,8 @@ public sealed partial class OrderService(
             }
 
             events?.RecordOrder(groups.SelectMany(g => g.Lines.Select(l => (l.Product.Sku, g.Seller.Id))));
-            log.LogInformation("Order {OrderId} created: {SubOrders} sub-order(s), total {Total}, phone {Phone}",
-                order.Id, groups.Count, grandTotal, TextClean.MaskPhone(phone));
+            log.LogInformation("Order {OrderId} created: {SubOrders} sub-order(s), total {Total} incl. delivery {Delivery}, phone {Phone}",
+                order.Id, groups.Count, grandTotal, deliveryTotal, TextClean.MaskPhone(phone));
             return new OrderOutcome(201, new OrderCreatedResponse(true, order.Id, grandTotal, deliveryTotal, subResponses));
         }
 

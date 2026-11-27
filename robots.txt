@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /ops/
 
 Sitemap: https://carinterior.pk/sitemap.xml
 

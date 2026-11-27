@@ -1,6 +1,8 @@
 [
   {
+    "id": 1001,
     "sku": "CI-HL-001",
+    "status": "active",
     "name": "REGO Racing LED Headlight Kit (Rose Gold Edition)",
     "brand": "REGO Racing",
     "seller_id": "S001",
@@ -24,9 +26,11 @@
     "cars": "Toyota Corolla, Suzuki Alto, WagonR, Cultus, Mehran"
   },
   {
+    "id": 1002,
     "sku": "CI-HL-002",
+    "status": "active",
     "name": "Professional Gold LED Headlight with 6x CANBUS Resistors",
-    "brand": "Professional Series",
+    "brand": "",
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
@@ -48,7 +52,9 @@
     "cars": "Honda Civic, City, Toyota Yaris, Swift"
   },
   {
+    "id": 1003,
     "sku": "CI-HL-003",
+    "status": "active",
     "name": "B Pro 8 Copper 30,000W CANBUS High Power Kit",
     "brand": "B Pro",
     "seller_id": "S001",
@@ -73,7 +79,9 @@
     "cars": "Civic X/XI, Corolla Grande, Sportage, Tucson, Vezel"
   },
   {
+    "id": 1004,
     "sku": "CI-HL-004",
+    "status": "active",
     "name": "MOTHER Auto LED Headlight System (Green Racing Series)",
     "brand": "MOTHER",
     "seller_id": "S001",
@@ -99,7 +107,9 @@
     "cars": "Toyota Corolla, Suzuki Swift, Cultus, City"
   },
   {
+    "id": 1005,
     "sku": "CI-HL-005",
+    "status": "active",
     "name": "KTM AI Bluetooth Smart LED Headlight Kit",
     "brand": "KTM",
     "seller_id": "S001",
@@ -123,7 +133,9 @@
     "cars": "Fits 98% of Pakistani passenger cars"
   },
   {
+    "id": 1006,
     "sku": "CI-HL-007",
+    "status": "active",
     "name": "REGO Racing 6500W H4 LED (Collector's Tin Box)",
     "brand": "REGO Racing",
     "seller_id": "S001",
@@ -145,9 +157,11 @@
     "cars": "Corolla, Alto, Cultus, WagonR, City"
   },
   {
+    "id": 1025,
     "sku": "CI-PJ-008",
+    "status": "active",
     "name": "Y6 H4 Mini LED Projector Lens Headlight (Pair)",
-    "brand": "Y6",
+    "brand": "",
     "seller_id": "S001",
     "category": "projectors",
     "socket": "H4",
@@ -167,9 +181,11 @@
     "cars": "Alto, Cultus, WagonR, Corolla, Mehran"
   },
   {
+    "id": 1026,
     "sku": "CI-PJ-009",
+    "status": "active",
     "name": "H11 Mini Projector Lens Smart Kit 2022",
-    "brand": "Smart Kit",
+    "brand": "",
     "seller_id": "S001",
     "category": "projectors",
     "socket": "H11",
@@ -189,7 +205,9 @@
     "cars": "Civic, Yaris, Swift, BR-V fog and low beams"
   },
   {
+    "id": 1007,
     "sku": "CI-HL-010",
+    "status": "active",
     "name": "REGO Racing Gold Edition H4 in Embossed Tin Case",
     "brand": "REGO Racing",
     "seller_id": "S001",
@@ -211,9 +229,11 @@
     "cars": "Toyota Corolla, Hilux Revo, Honda BR-V"
   },
   {
+    "id": 1008,
     "sku": "CI-HL-011",
+    "status": "active",
     "name": "Premium LED Headlight (Luxury Wood Box Edition)",
-    "brand": "Premium Quality",
+    "brand": "",
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
@@ -233,9 +253,11 @@
     "cars": "Luxury sedans, Prado, Land Cruiser, Civic"
   },
   {
+    "id": 1023,
     "sku": "CI-OR-012",
+    "status": "active",
     "name": "5-Lens Dual Color Off-Road LED Light Bar (Pair)",
-    "brand": "LED Off-Road",
+    "brand": "",
     "seller_id": "S001",
     "category": "offroad_lights",
     "socket": "Universal",
@@ -255,9 +277,11 @@
     "cars": "Toyota Hilux Revo, Fortuner, Vigo, Suzuki Jimny"
   },
   {
+    "id": 1024,
     "sku": "CI-OR-013",
+    "status": "active",
     "name": "Heavy Duty Off-Road LED Bull Bar Light Bar",
-    "brand": "LED Off-Road",
+    "brand": "",
     "seller_id": "S001",
     "category": "offroad_lights",
     "socket": "Universal",
@@ -276,7 +300,9 @@
     "cars": "SUVs, 4x4 Pickups, Off-road rigs"
   },
   {
+    "id": 1022,
     "sku": "CI-MC-014",
+    "status": "active",
     "name": "REGO Motorcycle Dual Projector Fog Lights (Pair)",
     "brand": "REGO Racing",
     "seller_id": "S001",
@@ -298,9 +324,11 @@
     "cars": "Yamaha YBR 125, Suzuki GS150, Honda CB150F, CD70"
   },
   {
+    "id": 1012,
     "sku": "CI-IL-015",
+    "status": "active",
     "name": "T10 Super Bright High-Power LED Bulb (Pair)",
-    "brand": "Auto Lighting",
+    "brand": "",
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
@@ -319,9 +347,11 @@
     "cars": "Universal fit for all Pakistani cars"
   },
   {
+    "id": 1013,
     "sku": "CI-IL-016",
+    "status": "active",
     "name": "Interior LED Dome Panel Light System",
-    "brand": "CarInterior.pk",
+    "brand": "",
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "Universal",
@@ -340,9 +370,11 @@
     "cars": "Universal interior roof dome and trunk light"
   },
   {
+    "id": 1009,
     "sku": "CI-HL-017",
+    "status": "active",
     "name": "V-150 High Power 6500W Auto LED Headlight Kit",
-    "brand": "V-150",
+    "brand": "",
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
@@ -363,9 +395,11 @@
     "cars": "Mehran, Bolan, Alto, Cultus, Hiace"
   },
   {
+    "id": 1014,
     "sku": "CI-IL-018",
+    "status": "active",
     "name": "T10 W5W Ultra Bright 12V Clear Lens LED (Pair)",
-    "brand": "Premium LED",
+    "brand": "",
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
@@ -384,9 +418,11 @@
     "cars": "Universal fit"
   },
   {
+    "id": 1015,
     "sku": "CI-IL-019",
+    "status": "active",
     "name": "T10 Ultra Bright Gold Base COB LED (Pair)",
-    "brand": "Premium LED",
+    "brand": "",
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
@@ -405,9 +441,11 @@
     "cars": "Universal fit"
   },
   {
+    "id": 1016,
     "sku": "CI-IL-020",
-    "name": "Dual SMD Roof Dome Light Panel (Installed Real Shot)",
-    "brand": "CarInterior.pk",
+    "status": "active",
+    "name": "Dual SMD Roof Dome Light Panel",
+    "brand": "",
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "Festoon",
@@ -425,12 +463,17 @@
       "Instant daylight interior clarity",
       "Spring loaded plug"
     ],
-    "cars": "Suzuki Alto, Cultus, WagonR, Toyota Corolla"
+    "cars": "Suzuki Alto, Cultus, WagonR, Toyota Corolla",
+    "image_alt": [
+      "Dual SMD Roof Dome Light Panel installed in a car's roof light, cover open"
+    ]
   },
   {
+    "id": 1017,
     "sku": "CI-IL-021",
+    "status": "active",
     "name": "Festoon COB Cabin LED Bulb (Pair)",
-    "brand": "Premium LED",
+    "brand": "",
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "Festoon",
@@ -449,9 +492,11 @@
     "cars": "Honda Civic, City, Corolla cabin lights"
   },
   {
+    "id": 1018,
     "sku": "CI-IL-022",
+    "status": "active",
     "name": "T10 CANBUS 8K Error-Free High Performance LED (Pair)",
-    "brand": "Premium LED",
+    "brand": "",
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
@@ -470,9 +515,11 @@
     "cars": "European & modern Japanese imported cars"
   },
   {
+    "id": 1019,
     "sku": "CI-IL-023",
+    "status": "active",
     "name": "T10 Ceramic Heat-Proof LED Bulbs (Pair)",
-    "brand": "Premium LED",
+    "brand": "",
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
@@ -491,9 +538,11 @@
     "cars": "Universal parking & interior"
   },
   {
+    "id": 1020,
     "sku": "CI-IL-024",
+    "status": "active",
     "name": "T10 CANBUS 15-SMD High-Output LED (Pair)",
-    "brand": "T10 LED",
+    "brand": "",
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
@@ -512,9 +561,11 @@
     "cars": "Universal parking, license plate, cabin"
   },
   {
+    "id": 1021,
     "sku": "CI-IL-025",
+    "status": "active",
     "name": "31mm Festoon 21-LED Gold Tip Luxury Interior Bulbs (Pair)",
-    "brand": "AUTOMOTIVE",
+    "brand": "",
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "Festoon",
@@ -533,7 +584,9 @@
     "cars": "Premium sedans, Civic, Corolla, Vezel"
   },
   {
+    "id": 1010,
     "sku": "CI-HL-026",
+    "status": "active",
     "name": "LENSO M120-PRO 3600W High Power (Five Copper Pipes)",
     "brand": "LENSO",
     "seller_id": "S001",
@@ -556,7 +609,9 @@
     "cars": "Universal high power replacement"
   },
   {
+    "id": 1011,
     "sku": "CI-HL-027",
+    "status": "active",
     "name": "SH PRo M82 High Power 600W (2 Years Warranty Edition)",
     "brand": "SH PRo",
     "seller_id": "S001",

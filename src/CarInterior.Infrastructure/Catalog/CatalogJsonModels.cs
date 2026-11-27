@@ -73,6 +73,20 @@ public sealed class ProductJsonDto
     [JsonPropertyName("cars")]
     public string Cars { get; set; } = "";
 
+    /// <summary>Older on/off flag; products.json now uses <see cref="Status"/>.</summary>
     [JsonPropertyName("active")]
     public bool? Active { get; set; }
+
+    /// <summary>"active" or "inactive". The site builds pages only for "active" products (scripts/build-seo-pages.py).</summary>
+    [JsonPropertyName("status")]
+    public string? Status { get; set; }
+
+    /// <summary>
+    /// Whether the product can be ordered: the same rule as the site build, so the API sells exactly what the site shows.
+    /// A missing status means active; any other status than "active" means inactive; "active": false also switches it off.
+    /// </summary>
+    [JsonIgnore]
+    public bool IsActive =>
+        (Active ?? true)
+        && (string.IsNullOrWhiteSpace(Status) || string.Equals(Status.Trim(), "active", StringComparison.OrdinalIgnoreCase));
 }

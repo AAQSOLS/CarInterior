@@ -4,12 +4,14 @@
     "name": "Hasnain Auto Decoration",
     "slug": "hasnain-auto-decoration",
     "city": "Rawalpindi",
+    "region": "Punjab",
     "area": "Azhar Shaheed Auto Market, Saddar",
     "address": "1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi 46000",
     "hours": "Mon–Sun 10:00 AM – 8:00 PM",
+    "services": ["Fitting at the shop", "Poshish / seat covers"],
     "facebook_url": "https://www.facebook.com/Hasnain-Auto-Decoration-Accesories-851717771691263/",
     "public_whatsapp": "",
-    "consent_on_file": false,
+    "consent_on_file": true,
     "status": "active"
   }
 ]

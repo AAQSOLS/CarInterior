@@ -14,19 +14,23 @@ window.CarInteriorConfig = {
 
   /**
    * Backend API base (ASP.NET Core, BACKEND-SPEC.md §4), no trailing slash: "https://api.carinterior.pk/api/v1".
-   * Local dev: "http://127.0.0.1:5077/api/v1". Empty = checkout shows "temporarily unavailable" + the email hand-off.
+   * Local dev: "http://127.0.0.1:5077/api/v1". Empty = no order API: checkout offers "Order on WhatsApp" to
+   * whatsappE164 below (on localhost and 127.0.0.1 it shows the email hand-off instead, for testing); with no
+   * whatsappE164 either, checkout shows "temporarily unavailable" + the email hand-off.
    */
   apiBaseUrl: "",
 
   /** Cloudflare Turnstile SITE key (public). Empty = no widget. The SECRET key goes only in the API's Turnstile__SecretKey. */
   turnstileSiteKey: "",
 
-  /** Kept for when Safepay is integrated server-side; the storefront currently ignores it (COD only). */
-  enableOnlinePay: false,
-  enableCOD: true,
-  onlineDiscountPercent: 10,
-  /** Per shop: a cart with items from 2 shops pays 2 × this. Must match Orders:DeliveryFeePerSeller in the API appsettings. */
+  /* Payment: cash on delivery only (owner decision 4). There is no online-payment switch: card or wallet payment needs a
+     server-side checkout and a verified webhook first. */
+  /** Delivery fee per shop in the cart (each shop sends its own parcel), unless that shop's items reach
+   *  freeDeliveryFromPerSeller. Must match Orders:DeliveryFeePerSeller in the API appsettings. */
   codDeliveryFee: 250,
+  /** Per shop: free delivery when that shop's items total at least this (0 = never free). Must match
+   *  Orders:FreeDeliveryFromPerSeller in the API. */
+  freeDeliveryFromPerSeller: 3000,
 
   /**
    * CarInterior.pk's own business WhatsApp (digits only, format 92XXXXXXXXXX) for the "Ask the shop on WhatsApp"
@@ -42,7 +46,7 @@ window.CarInteriorConfig = {
   trackUtm: true,
   orderIdPrefix: "CIPK",
 
-  /** Verified partner — all 26 LED SKUs ship from this Saddar shop */
+  /** Verified partner shop (today every product ships from this Saddar shop) */
   primarySeller: "Hasnain Auto Decoration",
   primarySellerShort: "Hasnain Auto Decoration (Azhar Shaheed Market, Rawalpindi)",
   primarySellerAddress: "1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi 46000",

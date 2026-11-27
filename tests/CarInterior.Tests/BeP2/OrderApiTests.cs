@@ -33,6 +33,9 @@ public class OrderApiTests(PostgresFixture pg) : IAsyncLifetime
 
     Product P(int i) => _catalog[i];
 
+    /// <summary>Owner decision 5, written out on its own: a shop's delivery is Rs 250, or free from Rs 3,000 of its items.</summary>
+    static int Delivery(int shopGoods) => shopGoods >= 3000 ? 0 : 250;
+
     void Ready() => Skip.IfNot(pg.IsReady, pg.SkipReason ?? "PostgreSQL not available");
 
     // ---------------------------------------------------------------- schema (BE-006)
@@ -72,29 +75,30 @@ public class OrderApiTests(PostgresFixture pg) : IAsyncLifetime
         var id = OrderId();
         var body = Order(phone, id, (P(0).Sku, 2, P(0).Price), (P(1).Sku, 1, P(1).Price));
         var expectedSubtotal = P(0).Price * 2 + P(1).Price;
-        body["total"] = expectedSubtotal + 250;
+        var fee = Delivery(expectedSubtotal);
+        body["total"] = expectedSubtotal + fee;
 
         var res = await PostOrderAsync(client, body);
         Assert.Equal(HttpStatusCode.Created, res.StatusCode);
         var json = await JsonAsync(res);
         Assert.True(json.GetProperty("ok").GetBoolean());
         Assert.Equal(id, json.GetProperty("order_id").GetString());
-        Assert.Equal(expectedSubtotal + 250, json.GetProperty("total").GetInt32());
-        Assert.Equal(250, json.GetProperty("delivery_fee_total").GetInt32());
+        Assert.Equal(expectedSubtotal + fee, json.GetProperty("total").GetInt32());
+        Assert.Equal(fee, json.GetProperty("delivery_fee_total").GetInt32());
         var sub = Assert.Single(json.GetProperty("sub_orders").EnumerateArray());
         Assert.Equal(id + "-S001", sub.GetProperty("order_id").GetString());
         Assert.Equal("S001", sub.GetProperty("seller_id").GetString());
         Assert.False(string.IsNullOrEmpty(sub.GetProperty("seller_name").GetString()));
         Assert.Equal(expectedSubtotal, sub.GetProperty("subtotal").GetInt32());
-        Assert.Equal(250, sub.GetProperty("shipping").GetInt32());
-        Assert.Equal(expectedSubtotal + 250, sub.GetProperty("total").GetInt32());
+        Assert.Equal(fee, sub.GetProperty("shipping").GetInt32());
+        Assert.Equal(expectedSubtotal + fee, sub.GetProperty("total").GetInt32());
         Assert.False(json.TryGetProperty("duplicate_retry", out _));
 
         await using var db = Db(pg);
         var order = await db.Orders.Include(o => o.SubOrders).ThenInclude(s => s.Items).SingleAsync(o => o.Id == id);
         Assert.Equal(phone, order.CustomerPhone);
         Assert.Equal("COD", order.PaymentMethod);
-        Assert.Equal(expectedSubtotal + 250, order.Total);
+        Assert.Equal(expectedSubtotal + fee, order.Total);
         var so = Assert.Single(order.SubOrders);
         Assert.Equal("new", so.Status);
         Assert.Equal(2, so.Items.Count);
@@ -145,17 +149,19 @@ public class OrderApiTests(PostgresFixture pg) : IAsyncLifetime
             await using var app = Create(pg);
             var id = OrderId();
             var body = Order(Phone(), id, (P(0).Sku, 1, P(0).Price), (SecondSku, 2, SecondPrice));
-            var expected = P(0).Price + SecondPrice * 2 + 500;
+            // Each shop's fee depends only on its own items (today Rs 4,500 ships free, Rs 2,468 pays Rs 250).
+            var delivery = Delivery(P(0).Price) + Delivery(SecondPrice * 2);
+            var expected = P(0).Price + SecondPrice * 2 + delivery;
             body["total"] = expected;
             var res = await PostOrderAsync(app.CreateClient(), body);
             Assert.Equal(HttpStatusCode.Created, res.StatusCode);
             var json = await JsonAsync(res);
             Assert.Equal(expected, json.GetProperty("total").GetInt32());
-            Assert.Equal(500, json.GetProperty("delivery_fee_total").GetInt32());
+            Assert.Equal(delivery, json.GetProperty("delivery_fee_total").GetInt32());
             var subs = json.GetProperty("sub_orders").EnumerateArray().ToList();
             Assert.Equal(2, subs.Count);
             Assert.Contains(subs, s => s.GetProperty("order_id").GetString() == id + "-" + SecondSellerId
-                                       && s.GetProperty("total").GetInt32() == SecondPrice * 2 + 250);
+                                       && s.GetProperty("total").GetInt32() == SecondPrice * 2 + Delivery(SecondPrice * 2));
 
             await using var db = Db(pg);
             Assert.Equal(2, await db.SubOrders.CountAsync(s => s.OrderId == id));
@@ -187,7 +193,8 @@ public class OrderApiTests(PostgresFixture pg) : IAsyncLifetime
         Assert.Equal(P(0).Price, json.GetProperty("prices").GetProperty(P(0).Sku).GetInt32());
         Assert.Equal(P(1).Price, json.GetProperty("prices").GetProperty(P(1).Sku).GetInt32());
         Assert.Equal(250, json.GetProperty("delivery_fee_per_seller").GetInt32());
-        Assert.Equal(P(0).Price + P(1).Price + 250, json.GetProperty("total").GetInt32());
+        Assert.Equal(3000, json.GetProperty("free_delivery_from_per_seller").GetInt32());
+        Assert.Equal(P(0).Price + P(1).Price + Delivery(P(0).Price + P(1).Price), json.GetProperty("total").GetInt32());
         await using var db = Db(pg);
         Assert.False(await db.Orders.AnyAsync(o => o.Id == id));
     }
@@ -197,8 +204,10 @@ public class OrderApiTests(PostgresFixture pg) : IAsyncLifetime
     {
         Ready();
         await using var app = Create(pg);
-        var body = Order(Phone(), OrderId(), (P(0).Sku, 1, P(0).Price));
-        body["total"] = P(0).Price; // client forgot the delivery fee
+        // A shop under Rs 3,000 still pays delivery, and this client forgot it.
+        var cheap = _catalog.Where(p => p.Price < 3000).OrderBy(p => p.Price).First();
+        var body = Order(Phone(), OrderId(), (cheap.Sku, 1, cheap.Price));
+        body["total"] = cheap.Price;
         var res = await PostOrderAsync(app.CreateClient(), body);
         Assert.Equal(HttpStatusCode.Conflict, res.StatusCode);
         Assert.Equal("price_changed", (await JsonAsync(res)).GetProperty("error").GetString());

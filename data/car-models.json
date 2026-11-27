@@ -1,0 +1,10 @@
+[
+  { "slug": "toyota-corolla", "make": "Toyota", "model": "Corolla", "match": ["Corolla"] },
+  { "slug": "honda-civic", "make": "Honda", "model": "Civic", "match": ["Civic"] },
+  { "slug": "suzuki-mehran", "make": "Suzuki", "model": "Mehran", "match": ["Mehran"] },
+  { "slug": "honda-city", "make": "Honda", "model": "City", "match": ["City"] },
+  { "slug": "suzuki-cultus", "make": "Suzuki", "model": "Cultus", "match": ["Cultus"] },
+  { "slug": "suzuki-alto", "make": "Suzuki", "model": "Alto", "match": ["Alto"] },
+  { "slug": "suzuki-swift", "make": "Suzuki", "model": "Swift", "match": ["Swift"] },
+  { "slug": "toyota-yaris", "make": "Toyota", "model": "Yaris", "match": ["Yaris"] }
+]

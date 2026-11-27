@@ -73,7 +73,7 @@ public sealed class CatalogImportService(AppDbContext db)
 
             var imagesJson = JsonSerializer.Serialize(dto.Images ?? []);
             var specsJson = JsonSerializer.Serialize(dto.Specs ?? []);
-            var active = dto.Active ?? true;
+            var active = dto.IsActive;
 
             var entity = await db.Products.FindAsync([dto.Sku], ct);
             if (entity == null)

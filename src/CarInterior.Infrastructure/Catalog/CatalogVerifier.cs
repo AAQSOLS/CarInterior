@@ -69,7 +69,7 @@ public sealed class CatalogVerifier(AppDbContext db)
             Cmp("tier", dto.Tier, row.Tier);
             Cmp("price", dto.Price.ToString(), row.Price.ToString());
             Cmp("cars", dto.Cars, row.Cars);
-            Cmp("active", (dto.Active ?? true).ToString(), row.Active.ToString());
+            Cmp("active", dto.IsActive.ToString(), row.Active.ToString());
 
             if (!StringArraysEqual(dto.Images ?? [], row.ImagesJson))
                 result.Mismatches.Add(new CatalogMismatch

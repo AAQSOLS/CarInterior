@@ -92,7 +92,7 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-IL-020": {
-    "name": "Dual SMD Roof Dome Light Panel (Installed Real Shot)",
+    "name": "Dual SMD Roof Dome Light Panel",
     "price": 700,
     "seller_id": "S001"
   },

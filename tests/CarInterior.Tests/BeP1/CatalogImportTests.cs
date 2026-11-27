@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using CarInterior.Domain.Entities;
 using CarInterior.Infrastructure.Catalog;
 using CarInterior.Infrastructure.Persistence;
@@ -93,6 +95,52 @@ public class CatalogImportTests(PostgresFixture pg)
                 await db.SaveChangesAsync();
             }
         }
+    }
+
+    [SkippableFact]
+    public async Task Import_makes_status_inactive_products_unorderable()
+    {
+        Skip.IfNot(pg.IsReady, pg.SkipReason ?? "PostgreSQL not available");
+
+        await using var provider = BuildProvider(pg.ConnectionString);
+        await using var scope = provider.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var import = scope.ServiceProvider.GetRequiredService<CatalogImportService>();
+
+        // The repo's products.json with its first product retired the way the site build reads it.
+        var products = JsonNode.Parse(File.ReadAllText(CatalogPathResolver.ResolveRepoDataFile("products.json")))!.AsArray();
+        var sku = products[0]!["sku"]!.GetValue<string>();
+        products[0]!["status"] = "inactive";
+        var retiredJson = Path.Combine(Path.GetTempPath(), $"ci-products-{Guid.NewGuid():N}.json");
+        await File.WriteAllTextAsync(retiredJson, products.ToJsonString());
+        try
+        {
+            await import.ImportAsync(CatalogPathResolver.ResolveRepoDataFile("sellers.json"), retiredJson);
+            var row = await db.Products.AsNoTracking().SingleAsync(p => p.Sku == sku);
+            Assert.False(row.Active);
+        }
+        finally
+        {
+            File.Delete(retiredJson);
+            await import.ImportFromDefaultPathsAsync(); // back to the repo catalogue for the other tests
+        }
+
+        var restored = await db.Products.AsNoTracking().SingleAsync(p => p.Sku == sku);
+        Assert.True(restored.Active);
+    }
+
+    [Theory]
+    [InlineData("""{"sku":"X"}""", true)]
+    [InlineData("""{"sku":"X","status":"active"}""", true)]
+    [InlineData("""{"sku":"X","status":" Active "}""", true)]
+    [InlineData("""{"sku":"X","status":"inactive"}""", false)]
+    [InlineData("""{"sku":"X","status":"paused"}""", false)]
+    [InlineData("""{"sku":"X","status":"active","active":false}""", false)]
+    [InlineData("""{"sku":"X","status":"inactive","active":true}""", false)]
+    public void Product_status_decides_whether_it_can_be_ordered(string json, bool orderable)
+    {
+        var dto = JsonSerializer.Deserialize<ProductJsonDto>(json)!;
+        Assert.Equal(orderable, dto.IsActive);
     }
 
     [Fact]

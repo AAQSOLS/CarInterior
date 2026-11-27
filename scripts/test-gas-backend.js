@@ -456,7 +456,10 @@ console.log("§9 repo hygiene");
 const gasAll = fs.readdirSync(GAS_DIR).map((f) => fs.readFileSync(path.join(GAS_DIR, f), "utf8")).join("\n");
 check("no Logger/console calls that could leak tokens", !/\b(Logger\.log|console\.(log|info|warn|error))\b/.test(gasAll));
 check("no hard-coded sheet id or tokens", !/openById\(\s*["']/.test(gasAll) && !/EAA[A-Za-z0-9]{20,}/.test(gasAll));
-const pub = ["index.html", "js/config.js", "data/sellers.json", "data/products.json"].map((f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8")).join("\n");
+let pub = ["index.html", "js/config.js", "data/sellers.json", "data/products.json"].map((f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8")).join("\n");
+// CarInterior.pk's own business WhatsApp (js/config.js whatsappE164) is public by design; any other number is a leak.
+const bizNumber = (/whatsappE164:\s*"(92\d{10})"/.exec(pub) || [])[1];
+if (bizNumber) pub = pub.split(bizNumber).join("").split("0" + bizNumber.slice(2)).join("");
 check("no phone numbers or personal emails in public files", !/\b03\d{9}\b|\b92\d{10}\b/.test(pub) &&
   !/@(gmail|yahoo|hotmail)\.com/.test(pub.replace(/placeholder="e\.g\. farhan@gmail\.com"/, "")));
 

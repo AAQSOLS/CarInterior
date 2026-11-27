@@ -24,18 +24,13 @@ a { color: var(--cyan); }
   top: 0;
   z-index: 10;
 }
-.seo-header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.seo-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
 .brand { font-weight: 800; font-size: 1.25rem; color: #fff; text-decoration: none; }
 .brand span { color: var(--cyan); }
-.btn-shop {
-  background: linear-gradient(135deg, var(--cyan), #0088cc);
-  color: #000;
-  font-weight: 700;
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 0.9rem;
-}
+/* The menu on every page except the home page (written by scripts/build-seo-pages.py). */
+.seo-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; font-size: 0.95rem; }
+.seo-nav a { color: #fff; text-decoration: none; }
+.seo-nav a:hover { color: var(--cyan); }
 main { padding: 2rem 0 3rem; }
 h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); margin-bottom: 0.75rem; line-height: 1.2; }
 h2 { font-size: 1.15rem; margin: 1.75rem 0 0.65rem; color: #fff; }
@@ -79,4 +74,13 @@ h2 { font-size: 1.15rem; margin: 1.75rem 0 0.65rem; color: #fff; }
 .card h3 { font-size: 0.95rem; margin: 0.5rem 0; }
 .card h3 a { color: #fff; text-decoration: none; }
 .fitment-list { margin-left: 1.25rem; }
+/* The buying promises line, link lists (cars, categories) and price-list tables on generated pages. */
+.policy-line { color: var(--muted); font-size: 0.92rem; margin: 0 0 1.25rem; }
+.link-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.25rem 0 1rem; }
+.price-list { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.25rem; font-size: 0.95rem; }
+.price-list th,
+.price-list td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
+.price-list .num { text-align: right; white-space: nowrap; }
 .seo-footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 1.5rem 0; color: var(--muted); font-size: 0.85rem; }
+.seo-footer p { margin: 0.3rem 0; }
+.seo-footer a { color: var(--muted); }

@@ -17,6 +17,9 @@
  *   4. Owner admin: WEB_APP_URL?page=admin · Seller panel: WEB_APP_URL?page=seller
  */
 
+// Legacy: the storefront now sends orders to the API (js/config.js apiBaseUrl) or, with no API, on WhatsApp. This flat
+// fee has no free-delivery rule (free when one shop's items total Rs 3,000; OrderService.DeliveryFeeFor in the API).
+// Add that rule before pointing any storefront at this backend again.
 var COD_DELIVERY_FEE = 250;      // per seller sub-order (each shop ships separately)
 var MAX_CART_LINES = 30;
 var MAX_LINE_QTY = 20;

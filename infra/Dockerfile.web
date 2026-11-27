@@ -5,21 +5,21 @@ RUN apk add --no-cache curl sed
 
 WORKDIR /usr/share/nginx/html
 
-# Copy Storefront static directories
+# Copy Storefront static directories: the same list as scripts/deploy/build-storefront.ps1.
+# Not data/ (no page reads it at runtime), fitment/ or partners/ (old URLs, replaced by cars/ and shops/).
 COPY assets/ ./assets/
 COPY css/ ./css/
 COPY js/ ./js/
-COPY data/ ./data/
 COPY images/ ./images/
 COPY images-opt/ ./images-opt/
 COPY p/ ./p/
 COPY categories/ ./categories/
-COPY fitment/ ./fitment/
-COPY partners/ ./partners/
+COPY cars/ ./cars/
+COPY shops/ ./shops/
 COPY policies/ ./policies/
 
-# Copy Storefront root files
-COPY index.html sitemap.xml robots.txt ./
+# Copy Storefront root files (nginx serves 404.html for every unknown URL: see infra/nginx.conf)
+COPY index.html 404.html sitemap.xml robots.txt ./
 COPY favicon.ico* site.webmanifest* ./
 
 # Configure apiBaseUrl in js/config.js to route to /api/v1

@@ -13,5 +13,7 @@ eligible-options-run/
 *.bak
 node_modules/
 dist/
+# Python bytecode (scripts/build-seo-pages.py, the video engine)
+__pycache__/
 # deploy packages + storefront builds (scripts/deploy)
 out/

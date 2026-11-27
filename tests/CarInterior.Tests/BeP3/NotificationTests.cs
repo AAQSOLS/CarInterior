@@ -92,17 +92,18 @@ public class NotificationTests(PostgresFixture pg) : IAsyncLifetime
     }
 
     /// <summary>Same shape OrderService writes: order + 1 sub-order + item + wa_seller + wa_owner rows.</summary>
-    async Task<(string OrderId, string SubId)> SeedOrderAsync(string customerName = "QA Customer", string address = "House 1, Saddar")
+    async Task<(string OrderId, string SubId)> SeedOrderAsync(string customerName = "QA Customer", string address = "House 1, Saddar",
+        int goods = 4500, int shipping = 250)
     {
         var now = _time.GetUtcNow();
         var id = "CIPK-QA3-" + Guid.NewGuid().ToString("N")[..10].ToUpperInvariant();
         var order = new Order
         {
             Id = id, IdempotencyKey = "qa3|" + id, CustomerName = customerName, CustomerPhone = "03001234567",
-            City = "Rawalpindi", Address = address, Subtotal = 4500, DeliveryTotal = 250, Total = 4750, CreatedAt = now,
+            City = "Rawalpindi", Address = address, Subtotal = goods, DeliveryTotal = shipping, Total = goods + shipping, CreatedAt = now,
         };
-        var sub = new SubOrder { Id = id + "-" + SellerId, SellerId = SellerId, Subtotal = 4500, Shipping = 250, Total = 4750 };
-        sub.Items.Add(new OrderItem { Sku = _sku, Name = "QA Bulb", Qty = 1, UnitPrice = 4500, LineTotal = 4500 });
+        var sub = new SubOrder { Id = id + "-" + SellerId, SellerId = SellerId, Subtotal = goods, Shipping = shipping, Total = goods + shipping };
+        sub.Items.Add(new OrderItem { Sku = _sku, Name = "QA Bulb", Qty = 1, UnitPrice = goods, LineTotal = goods });
         sub.OutboxNotifications.Add(new OutboxNotification { Order = order, Channel = OutboxChannels.WaSeller, NextAttemptAt = now, CreatedAt = now });
         order.SubOrders.Add(sub);
         order.OutboxNotifications.Add(new OutboxNotification { Channel = OutboxChannels.WaOwner, NextAttemptAt = now, CreatedAt = now });
@@ -163,6 +164,26 @@ public class NotificationTests(PostgresFixture pg) : IAsyncLifetime
         await RunAsync();
         Assert.Single(_mail.Sent, m => m.To == SellerMail);
         Assert.Single(_wa.Sent, s => s.To == SellerWa); // the one failed attempt, no retry after email succeeded
+    }
+
+    [SkippableFact]
+    public async Task Emails_say_free_delivery_when_the_saved_fee_is_0()
+    {
+        Ready();
+        // The WhatsApp templates carry only the amount to collect; the email fallback spells out goods + delivery.
+        _wa.Behave[SellerWa] = SendResult.Permanent("wa_test_off");
+        _wa.Behave[OwnerWa] = SendResult.Permanent("wa_test_off");
+        var (freeOrder, freeSub) = await SeedOrderAsync(goods: 4500, shipping: 0);   // the shop's items reached Rs 3,000
+        var (paidOrder, paidSub) = await SeedOrderAsync(goods: 2500, shipping: 250); // below Rs 3,000
+        await RunAsync();
+
+        var mails = _mail.Sent;
+        Assert.Contains("Goods: Rs 4,500 + free delivery = collect Rs 4,500 on delivery",
+            Assert.Single(mails, m => m.To == SellerMail && m.Subject.Contains(freeSub)).Body);
+        Assert.Contains("Goods: Rs 2,500 + delivery Rs 250 = collect Rs 2,750 on delivery",
+            Assert.Single(mails, m => m.To == SellerMail && m.Subject.Contains(paidSub)).Body);
+        Assert.Contains("(1 shop(s), free delivery)", Assert.Single(mails, m => m.To == OwnerMail && m.Subject.Contains(freeOrder)).Body);
+        Assert.Contains("(1 shop(s), delivery Rs 250)", Assert.Single(mails, m => m.To == OwnerMail && m.Subject.Contains(paidOrder)).Body);
     }
 
     [SkippableFact]
@@ -507,8 +528,10 @@ public class NotificationTests(PostgresFixture pg) : IAsyncLifetime
         {
             var alert = Assert.Single(await db.OutboxNotifications.Where(n => n.Channel == "alert_owner").ToListAsync());
             Assert.StartsWith("Global order limit hit", alert.Payload);
-            // Created with the real clock; let the fake clock catch up so it is due.
-            _time.SetUtcNow(DateTimeOffset.UtcNow.AddSeconds(5));
+            // Created with the real clock; let the fake clock catch up so it is due. The fake clock starts at 10:00
+            // Pakistan time, so before 10:00 it is already ahead (the alert is due) and must not be moved back.
+            var due = DateTimeOffset.UtcNow.AddSeconds(5);
+            if (due > _time.GetUtcNow()) _time.SetUtcNow(due);
         }
         await RunAsync();
         Assert.Single(_wa.Sent, s => s.To == OwnerWa && s.Template == "owner_attention" && s.Params[0].StartsWith("Global order limit hit"));

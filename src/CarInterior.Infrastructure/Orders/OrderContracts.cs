@@ -50,11 +50,16 @@ public sealed record OrderCreatedResponse(
     [property: JsonPropertyName("duplicate_retry")]
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool DuplicateRetry = false);
 
+/// <summary>
+/// 409 body. Each shop in the cart pays delivery_fee_per_seller, or nothing when that shop's items total at least
+/// free_delivery_from_per_seller (0 = delivery is never free). total is the server's total with that rule applied.
+/// </summary>
 public sealed record PriceChangedResponse(
     [property: JsonPropertyName("ok")] bool Ok,
     [property: JsonPropertyName("error")] string Error,
     [property: JsonPropertyName("prices")] IReadOnlyDictionary<string, int> Prices,
     [property: JsonPropertyName("delivery_fee_per_seller")] int DeliveryFeePerSeller,
+    [property: JsonPropertyName("free_delivery_from_per_seller")] int FreeDeliveryFromPerSeller,
     [property: JsonPropertyName("total")] int Total);
 
 public sealed record ErrorResponse(
