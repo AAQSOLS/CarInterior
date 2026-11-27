@@ -1229,7 +1229,7 @@ def home_card(site: Site, p: dict) -> str:
     </div>
     <div class="card-brand">{esc(p.get('brand', ''))}</div>
     <h3 class="card-title"><a href="{p['url']}">{esc(p['name'])}</a></h3>
-    <div class="card-fitment">🚗 <span>{esc(fit)}...</span></div>
+    <div class="card-fitment"><span>{esc(fit)}...</span></div>
     <div class="card-footer">
       <div class="card-price">
         Rs. {p['price']:,}
@@ -1258,7 +1258,7 @@ def build_index_html(site: Site) -> str:
     text = replace_region(text, "JSONLD", home_jsonld(site))
     text = replace_region(text, "CARDS", "\n".join(home_card(site, p) for p in site.products))
     text = replace_region(text, "SEOLINKS", "\n".join(
-        f'<a href="{url}" style="color:var(--accent-cyan)">{esc(label)}</a>' for url, label in home_links(site)))
+        f'<a href="{url}">{esc(label)}</a>' for url, label in home_links(site)))
     text = replace_region(text, "FOOTERLINKS", "\n".join(
         f'<li><a href="{url}">{esc(label)}</a></li>' for url, label in home_links(site)))
     payload = {

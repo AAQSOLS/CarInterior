@@ -1,86 +1,113 @@
+/* Styles for every page except the home page: products, categories, cars, shops, policies and the 404 page.
+   Theme: white, black and lime (same rules as the home page's stylesheet in index.html). Lime is a fill with
+   black text on it, never text on white. */
 :root {
-  --bg: #0a0a0a;
-  --surface: #171717;
-  --cyan: #c6e02b;
-  --gold: #e3f56b;
-  --text: #f3f4f6;
-  --muted: #9ca3af;
-  --font: "Inter", system-ui, sans-serif;
+  --white: #ffffff;
+  --ink: #0a0a0a;
+  --lime: #c6e02b;
+  --paper: #f5f6f1;
+  --line: #e3e5da;
+  --line-strong: #c9ccbd;
+  --muted: #5b6053;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--white);
+  color: var(--ink);
   font-family: var(--font);
   line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
+::selection { background: var(--lime); color: var(--ink); }
 .wrap { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; }
-a { color: var(--cyan); }
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+a:hover { background: var(--lime); }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--lime); }
+
 .seo-header {
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  padding: 1rem 0;
-  background: rgba(10, 10, 10,0.95);
+  border-top: 6px solid var(--lime);
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
+  background: rgba(255, 255, 255, 0.95);
   position: sticky;
   top: 0;
   z-index: 10;
 }
-.seo-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-.brand { font-weight: 800; font-size: 1.25rem; color: #fff; text-decoration: none; }
-.brand span { color: var(--cyan); }
+.seo-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; }
+.brand { font-weight: 900; font-size: 1.25rem; letter-spacing: -0.03em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+.brand:hover { background: none; }
+.brand span { background: var(--lime); color: var(--ink); padding: 0.04em 0.3em; border-radius: 0.3em; margin-left: 0.3em; }
 /* The menu on every page except the home page (written by scripts/build-seo-pages.py). */
-.seo-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; font-size: 0.95rem; }
-.seo-nav a { color: #fff; text-decoration: none; }
-.seo-nav a:hover { color: var(--cyan); }
-main { padding: 2rem 0 3rem; }
-h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); margin-bottom: 0.75rem; line-height: 1.2; }
-h2 { font-size: 1.15rem; margin: 1.75rem 0 0.65rem; color: #fff; }
-.lead { color: var(--muted); margin-bottom: 1.25rem; font-size: 1.05rem; }
-.breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.25rem; }
+.seo-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; font-size: 0.9rem; }
+.seo-nav a { color: var(--ink); font-weight: 700; text-decoration: none; padding: 0.35rem 0.8rem; border-radius: 999px; }
+.seo-nav a:hover { background: var(--ink); color: var(--white); }
+
+main { padding: 2rem 0 3.5rem; }
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.75rem; }
+h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; margin: 2rem 0 0.65rem; color: var(--ink); }
+.lead { color: #2c3026; margin-bottom: 1.25rem; font-size: 1.08rem; font-weight: 500; }
+.breadcrumb { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.25rem; }
+.breadcrumb a { color: var(--muted); text-decoration-thickness: 2px; }
 .sold-by { color: var(--muted); font-size: 0.95rem; margin: -0.5rem 0 1.25rem; }
-.breadcrumb a { color: var(--muted); }
 .hero-img img {
   width: 100%;
+  height: auto;
   max-height: 480px;
   object-fit: contain;
-  background: var(--surface);
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.08);
+  background: var(--paper);
+  border-radius: 18px;
 }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
 .btn-primary {
-  background: linear-gradient(135deg, var(--cyan), #9dbb14);
-  color: #000;
-  font-weight: 700;
-  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 800;
+  padding: 0.85rem 1.6rem;
   border-radius: 999px;
   text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
 }
+.btn-primary:hover { background: var(--lime); color: var(--ink); }
 .btn-secondary {
-  border: 1px solid rgba(255,255,255,0.15);
-  color: #fff;
-  padding: 0.75rem 1.25rem;
+  background: var(--white);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0.85rem 1.4rem;
   border-radius: 999px;
   text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
 }
-.specs { margin-left: 1.25rem; color: var(--muted); }
+.btn-secondary:hover { background: var(--ink); color: var(--white); }
+.specs { margin-left: 1.25rem; color: #2c3026; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
 .card {
-  background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
   padding: 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.card img { width: 100%; border-radius: 8px; aspect-ratio: 1; object-fit: cover; }
-.card h3 { font-size: 0.95rem; margin: 0.5rem 0; }
-.card h3 a { color: #fff; text-decoration: none; }
+.card:hover { border-color: var(--ink); box-shadow: 0 14px 34px rgba(10, 10, 10, 0.1); }
+.card a:hover { background: none; }
+.card img { width: 100%; height: auto; border-radius: 12px; aspect-ratio: 1; object-fit: cover; background: var(--paper); }
+.card h3 { font-size: 0.95rem; font-weight: 700; line-height: 1.35; margin: 0.5rem 0 0.25rem; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card p { font-weight: 800; }
 .fitment-list { margin-left: 1.25rem; }
 /* The buying promises line, link lists (cars, categories) and price-list tables on generated pages. */
 .policy-line { color: var(--muted); font-size: 0.92rem; margin: 0 0 1.25rem; }
-.link-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.25rem 0 1rem; }
+.link-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 1.25rem; }
+.link-list a { display: inline-block; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+.link-list a:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .price-list { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.25rem; font-size: 0.95rem; }
 .price-list th,
-.price-list td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
-.price-list .num { text-align: right; white-space: nowrap; }
-.seo-footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 1.5rem 0; color: var(--muted); font-size: 0.85rem; }
-.seo-footer p { margin: 0.3rem 0; }
-.seo-footer a { color: var(--muted); }
+.price-list td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.price-list th { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); border-bottom-color: var(--ink); }
+.price-list .num { text-align: right; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+.seo-footer { background: var(--ink); color: #b9bdaf; border-top: 8px solid var(--lime); padding: 2.25rem 0; font-size: 0.85rem; }
+.seo-footer p { margin: 0.4rem 0; }
+.seo-footer strong { color: var(--white); }
+.seo-footer a { color: #d6d9cd; text-decoration: none; }
+.seo-footer a:hover { background: none; color: var(--lime); }

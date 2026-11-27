@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c6e02b">
   
   <!-- Primary SEO Meta Tags -->
   <title id="seoTitle">Car Accessories &amp; LED Lights Online in Pakistan | CarInterior.pk</title>
@@ -160,62 +161,101 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <script src="/js/config.js"></script>
   <script src="/js/tracking.js"></script>
   <!-- Online payment (Safepay) is disabled until a server-side checkout + webhook exists. See audit C2. -->
 
   <style>
+    /* CarInterior.pk theme: white, black and lime (owner's choice, 27 Nov 2026).
+       How the three colours are used: the page is white and the text is black. Lime is a FILL (the top bar,
+       the hero, chips and highlights) with black text on it; it is never used as text on white, where it is
+       too faint to read. Black is for the main buttons, the cart and the footer. */
     :root {
-      --bg-dark: #0a0a0a;
-      --bg-surface: #121212;
-      --bg-card: #171717;
-      --bg-card-hover: #212121;
-      --accent-cyan: #c6e02b;
-      --accent-gold: #e3f56b;
-      --accent-green: #10b981;
-      --accent-red: #ef4444;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(198, 224, 43, 0.4);
-      --font-body: 'Inter', -apple-system, sans-serif;
-      --font-display: 'Orbitron', sans-serif;
+      --white: #ffffff;
+      --ink: #0a0a0a;
+      --lime: #c6e02b;
+      --lime-soft: #f3f8d2;
+      --lime-ink: #3f4a05;      /* dark shade of the lime, for small positive notes on white */
+      --paper: #f5f6f1;         /* off-white for tiles and quiet panels */
+      --line: #e3e5da;
+      --line-strong: #c9ccbd;
+      --muted: #5b6053;         /* secondary text: 6.5:1 on white */
+      --placeholder: #6b7062;
+      --red: #b91c1c;
+      --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.06);
+      --shadow-md: 0 14px 34px rgba(10, 10, 10, 0.10);
+      --shadow-lg: 0 30px 80px rgba(10, 10, 10, 0.24);
+      --radius: 18px;
+      --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+      --font-display: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+
+      /* Older names, still used by inline styles in this file and by the scripts below. */
+      --bg-dark: var(--white);
+      --bg-surface: var(--paper);
+      --bg-card: var(--white);
+      --bg-card-hover: var(--paper);
+      --accent-cyan: var(--lime);
+      --accent-gold: var(--ink);
+      --accent-green: var(--lime-ink);
+      --accent-red: var(--red);
+      --text-main: var(--ink);
+      --text-muted: var(--muted);
+      --border-color: var(--line);
+      --border-hover: var(--ink);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--white);
+      color: var(--ink);
       font-family: var(--font-body);
       line-height: 1.5;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
+    ::selection { background: var(--lime); color: var(--ink); }
     a { color: inherit; text-decoration: none; }
     button { cursor: pointer; font-family: inherit; border: none; outline: none; transition: all 0.2s ease; }
     input, select, textarea { font-family: inherit; }
+    input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); }
+    /* Keyboard focus is always visible: a black ring with a lime halo. */
+    a:focus-visible, button:focus-visible, summary:focus-visible,
+    input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--lime);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
 
     .container { max-width: 1260px; margin: 0 auto; padding: 0 1.25rem; }
 
     /* Top Announcement Bar */
     .top-bar {
-      background: linear-gradient(90deg, #101010, #2a3300, #101010);
-      border-bottom: 1px solid var(--border-color);
-      font-size: 0.8rem;
-      padding: 0.5rem 0;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.55rem 0;
       text-align: center;
-      color: #cbd5e1;
     }
-    .top-bar strong { color: var(--accent-cyan); }
+    .top-bar strong { font-weight: 800; }
     .top-bar span.badge-promo {
-      background: var(--accent-green);
-      color: #000;
+      display: inline-block;
+      background: var(--ink);
+      color: var(--lime);
       font-weight: 800;
-      padding: 0.15rem 0.45rem;
-      border-radius: 4px;
-      font-size: 0.72rem;
-      margin-left: 0.4rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      margin-left: 0.5rem;
     }
 
     /* Navbar */
@@ -223,10 +263,11 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(10, 10, 10, 0.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-color);
-      padding: 0.85rem 0;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 0.8rem 0;
     }
     .nav-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .brand-logo {
@@ -234,206 +275,260 @@
       align-items: center;
       gap: 0.5rem;
       font-family: var(--font-display);
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--ink);
     }
-    .brand-logo span.dot { color: var(--accent-cyan); }
+    .brand-logo span.dot {
+      background: var(--lime);
+      color: var(--ink);
+      padding: 0.04em 0.3em;
+      border-radius: 0.3em;
+    }
     .brand-badge {
-      font-size: 0.65rem;
-      color: var(--accent-gold);
-      border: 1px solid rgba(198, 224, 43, 0.3);
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-      font-weight: 600;
-      letter-spacing: 1px;
+      font-size: 0.62rem;
+      color: var(--muted);
+      border: 1px solid var(--line-strong);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       font-family: var(--font-body);
     }
     .nav-search { flex: 1; max-width: 440px; position: relative; }
     .nav-search input {
       width: 100%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      padding: 0.6rem 1rem 0.6rem 2.4rem;
-      border-radius: 50px;
-      color: #fff;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0.65rem 1rem 0.65rem 2.5rem;
+      border-radius: 999px;
+      color: var(--ink);
       font-size: 0.88rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .nav-search input:focus { outline: none; border-color: var(--accent-cyan); background: rgba(198, 224, 43, 0.05); }
+    .nav-search input::placeholder { color: var(--placeholder); }
+    .nav-search input:focus { outline: none; background: var(--white); border-color: var(--ink); box-shadow: 0 0 0 4px var(--lime); }
     .nav-search svg {
-      position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; fill: var(--text-muted);
+      position: absolute; left: 0.95rem; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; fill: var(--muted);
     }
-    .nav-actions { display: flex; align-items: center; gap: 0.85rem; }
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
     .btn-seller-link {
-      background: rgba(198, 224, 43, 0.1);
-      border: 1px solid rgba(198, 224, 43, 0.3);
-      color: var(--accent-gold);
-      padding: 0.5rem 0.85rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .btn-seller-link:hover { background: rgba(198, 224, 43, 0.2); border-color: var(--accent-gold); }
-    .btn-admin-link {
       background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 0.5rem 0.85rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
-    .btn-admin-link:hover { color: #fff; border-color: var(--accent-cyan); }
+    .btn-seller-link:hover { background: var(--ink); color: var(--white); }
     .cart-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-color);
-      color: #fff;
-      padding: 0.55rem 1.1rem;
-      border-radius: 50px;
+      background: var(--ink);
+      border: 1.5px solid var(--ink);
+      color: var(--white);
+      padding: 0.5rem 0.55rem 0.5rem 1rem;
+      border-radius: 999px;
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      font-size: 0.9rem;
-      font-weight: 600;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
-    .cart-btn:hover { border-color: var(--accent-cyan); background: rgba(198, 224, 43, 0.1); }
+    .cart-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cart-btn:hover { background: var(--lime); border-color: var(--lime); color: var(--ink); }
     .cart-badge {
-      background: var(--accent-cyan);
-      color: #000;
+      background: var(--lime);
+      color: var(--ink);
       font-size: 0.72rem;
       font-weight: 800;
-      border-radius: 50%;
-      width: 20px; height: 20px;
+      border-radius: 999px;
+      min-width: 22px; height: 22px; padding: 0 0.35rem;
       display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease;
     }
+    .cart-btn:hover .cart-badge { background: var(--ink); color: var(--lime); }
 
     /* Hero Section */
     .hero {
       position: relative;
-      padding: 3.5rem 0 2.5rem;
-      background: radial-gradient(circle at 75% 20%, rgba(198, 224, 43, 0.12) 0%, transparent 45%),
-                  radial-gradient(circle at 20% 80%, rgba(198, 224, 43, 0.08) 0%, transparent 40%);
-      border-bottom: 1px solid var(--border-color);
+      background: var(--lime);
+      color: var(--ink);
+      padding: 4.5rem 0 3.75rem;
+      overflow: hidden;
     }
-    .hero h1 { font-family: var(--font-display); font-size: 2.6rem; font-weight: 900; line-height: 1.18; margin-bottom: 1rem; }
-    .hero h1 span.gradient {
-      background: linear-gradient(135deg, var(--accent-cyan), #ffffff, var(--accent-gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1.1rem;
     }
-    .hero p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.75rem; line-height: 1.6; max-width: 760px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .hero-eyebrow::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 6.2vw, 4.4rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      max-width: 1050px;
+    }
+    .hero h1 span.gradient { color: var(--white); }
+    .hero p { color: #1d2206; font-size: 1.05rem; font-weight: 500; margin-bottom: 2rem; line-height: 1.6; max-width: 700px; }
+    .hero p strong { font-weight: 800; color: var(--ink); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+
+    /* Buttons */
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent-cyan), #9dbb14);
-      color: #000;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.9rem;
+      border-radius: 999px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover { background: var(--lime); color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-primary.btn-wa { background: #25d366; color: #052e14; }
+    .btn-primary.btn-wa:hover { background: #1fbb59; color: #052e14; }
+    .btn-secondary {
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
       font-weight: 700;
       font-size: 0.95rem;
-      padding: 0.8rem 1.8rem;
-      border-radius: 50px;
-      box-shadow: 0 4px 18px rgba(198, 224, 43, 0.3);
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      text-align: center;
+      transition: all 0.2s ease;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(198, 224, 43, 0.45); }
-    .btn-primary.btn-wa { background: linear-gradient(135deg, #25d366, #128c7e); box-shadow: 0 4px 18px rgba(37, 211, 102, 0.3); }
-    .btn-primary.btn-wa:hover { box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45); }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-color);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.8rem 1.6rem;
-      border-radius: 50px;
-    }
+    .btn-secondary:hover { background: var(--ink); color: var(--white); }
+    /* On the lime hero: the main button stays black, the car shortcuts are white. */
+    .hero .btn-primary::after { content: "\2192"; display: inline-block; margin-left: 0.6rem; transition: transform 0.2s ease; }
+    .hero .btn-primary:hover { background: var(--white); color: var(--ink); }
+    .hero .btn-primary:hover::after { transform: translateX(4px); }
+    .hero .btn-secondary { border-color: var(--white); padding: 0.85rem 1.4rem; box-shadow: var(--shadow-sm); }
+    .hero .btn-secondary:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
 
     /* Trust Highlights */
     .trust-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1rem;
-      padding: 1.75rem 0;
-      border-bottom: 1px solid var(--border-color);
+      padding: 2rem 0 0.5rem;
     }
     .trust-card {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem;
-      background: rgba(255, 255, 255, 0.02);
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      gap: 0.9rem;
+      padding: 1rem 1.1rem;
+      background: var(--paper);
+      border-radius: var(--radius);
     }
-    .trust-icon { font-size: 1.6rem; }
-    .trust-title { font-weight: 700; font-size: 0.88rem; }
-    .trust-desc { font-size: 0.75rem; color: var(--text-muted); }
+    .trust-icon {
+      flex: none;
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      background: var(--lime);
+      color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .trust-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .trust-title { font-weight: 800; font-size: 0.9rem; letter-spacing: -0.01em; }
+    .trust-title a { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+    .trust-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.4; margin-top: 0.1rem; }
 
     /* Catalog Layout with Side Filters */
     .catalog-wrapper {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 264px 1fr;
       gap: 2rem;
-      padding: 3rem 0;
+      padding: 2.5rem 1.25rem 3.5rem;
+      scroll-margin-top: 4.5rem;
     }
 
     /* Sidebar Filters */
     .filter-sidebar {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 1.25rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem;
       height: fit-content;
       position: sticky;
       top: 5.5rem;
     }
     .filter-group {
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 1.4rem;
+      padding-bottom: 1.3rem;
+      border-bottom: 1px solid var(--line);
     }
     .filter-group:last-child { margin-bottom: 0; padding-bottom: 0; border: none; }
     .filter-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.1em;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .filter-options { display: flex; flex-direction: column; gap: 0.45rem; }
+    .filter-chip {
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+    .filter-options { display: flex; flex-direction: column; gap: 0.5rem; }
     .filter-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      font-size: 0.88rem;
+      color: #2c3026;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       cursor: pointer;
       user-select: none;
     }
-    .filter-label input { accent-color: var(--accent-cyan); width: 15px; height: 15px; }
-    .filter-label:hover { color: #fff; }
+    .filter-label input { accent-color: var(--ink); width: 16px; height: 16px; }
+    .filter-label:hover { color: var(--ink); }
+    .filter-label [data-cat-count] { color: var(--muted); font-size: 0.8rem; }
     .filter-select {
       width: 100%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-color);
-      color: #fff;
-      padding: 0.55rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 0.6rem 0.7rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
     }
+    .filter-select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px var(--lime); }
     .btn-reset-filters {
       width: 100%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 0.5rem;
-      border-radius: 6px;
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      padding: 0.6rem;
+      border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-top: 0.5rem;
     }
-    .btn-reset-filters:hover { background: rgba(239, 68, 68, 0.15); color: #ef4444; border-color: rgba(239, 68, 68, 0.4); }
+    .btn-reset-filters:hover { background: var(--ink); color: var(--white); }
 
     /* Main Products Area */
     .catalog-header {
@@ -444,9 +539,9 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-    .catalog-counter { font-size: 0.95rem; color: var(--text-muted); }
-    .catalog-counter strong { color: #fff; }
-    .sort-wrap { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--text-muted); }
+    .catalog-counter { font-size: 0.95rem; color: var(--muted); }
+    .catalog-counter strong { color: var(--ink); font-weight: 800; }
+    .sort-wrap { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--muted); }
 
     .product-grid {
       display: grid;
@@ -455,25 +550,25 @@
     }
 
     .product-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: all 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       position: relative;
     }
     .product-card:hover {
       transform: translateY(-4px);
-      border-color: var(--border-hover);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(198, 224, 43, 0.1);
+      border-color: var(--ink);
+      box-shadow: var(--shadow-md);
     }
     .card-img-wrap {
       position: relative;
       width: 100%;
-      height: 210px;
-      background: #0e0e0e;
+      height: 220px;
+      background: var(--paper);
       overflow: hidden;
       cursor: pointer;
     }
@@ -485,98 +580,110 @@
 
     .card-tag {
       position: absolute;
-      top: 0.6rem;
-      left: 0.6rem;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      font-size: 0.68rem;
-      font-weight: 700;
+      top: 0.7rem;
+      left: 0.7rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.08em;
     }
-    .tag-premium { background: rgba(198, 224, 43, 0.95); color: #000; }
-    .tag-flagship { background: linear-gradient(135deg, #c6e02b, #7f9a0d); color: #000; }
-    .tag-ultra { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
-    .tag-standard { background: rgba(255, 255, 255, 0.15); color: #fff; }
+    .tag-premium { background: var(--lime); color: var(--ink); }
+    .tag-flagship { background: var(--ink); color: var(--lime); }
+    .tag-ultra { background: var(--ink); color: var(--white); }
+    .tag-standard { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
 
     .seller-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
       font-size: 0.7rem;
-      color: var(--accent-gold);
-      margin-bottom: 0.2rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
     }
-    .seller-badge svg { width: 12px; height: 12px; fill: var(--accent-cyan); }
+    .seller-badge svg { flex: none; width: 13px; height: 13px; fill: var(--ink); }
 
     .card-socket {
       position: absolute;
-      bottom: 0.6rem;
-      right: 0.6rem;
-      background: rgba(0, 0, 0, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #e2e8f0;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.18rem 0.45rem;
-      border-radius: 4px;
+      bottom: 0.7rem;
+      right: 0.7rem;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      box-shadow: 0 1px 4px rgba(10, 10, 10, 0.2);
     }
 
-    .card-body { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
-    .card-brand { font-size: 0.72rem; color: var(--accent-cyan); text-transform: uppercase; font-weight: 700; }
+    .card-body { padding: 1rem 1rem 1.05rem; display: flex; flex-direction: column; flex: 1; }
+    .card-brand { font-size: 0.68rem; color: var(--ink); text-transform: uppercase; font-weight: 800; letter-spacing: 0.1em; margin-bottom: 0.15rem; }
     .card-brand:empty { display: none; } /* most products have no real box brand (decision 12) */
     .card-title {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 700;
       line-height: 1.35;
+      letter-spacing: -0.01em;
       margin-bottom: 0.45rem;
-      color: #fff;
+      color: var(--ink);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 2.5rem;
+      min-height: 2.55rem;
     }
-    .card-fitment { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .card-fitment { font-size: 0.76rem; color: var(--muted); margin-bottom: 0.85rem; }
     .card-footer {
       margin-top: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border-color);
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
     }
-    .card-price { font-size: 1.1rem; font-weight: 800; color: #fff; }
-    .card-price small { font-size: 0.7rem; color: var(--accent-green); display: block; font-weight: 600; margin-top: -2px; }
+    .card-price { font-size: 1.12rem; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .card-price small { font-size: 0.68rem; color: var(--lime-ink); display: block; font-weight: 700; letter-spacing: 0; margin-top: -1px; }
     .card-actions { display: flex; gap: 0.4rem; }
     .btn-view {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-color);
-      color: #fff;
-      padding: 0.4rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .btn-view:hover { background: rgba(255, 255, 255, 0.15); }
-    a.btn-view { display: inline-block; line-height: normal; } /* the pre-rendered cards use a link here */
-    .btn-add {
-      background: var(--accent-cyan);
-      color: #000;
-      padding: 0.4rem 0.75rem;
-      border-radius: 6px;
+      background: var(--white);
+      border: 1.5px solid var(--line-strong);
+      color: var(--ink);
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
     }
-    .btn-add:hover { background: #d8f04a; box-shadow: 0 0 12px rgba(198, 224, 43, 0.4); }
+    .btn-view:hover { border-color: var(--ink); }
+    a.btn-view { display: inline-block; line-height: normal; } /* the pre-rendered cards use a link here */
+    .btn-add {
+      background: var(--ink);
+      border: 1.5px solid var(--ink);
+      color: var(--white);
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .btn-add:hover { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--paper);
+      border-radius: var(--radius);
+    }
+    .empty-state h3 { font-weight: 900; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+    .empty-state p { color: var(--muted); font-size: 0.9rem; }
 
     /* Modals & Drawers */
     .modal-overlay {
       position: fixed;
       top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
+      background: rgba(10, 10, 10, 0.6);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
       z-index: 200;
       display: none;
       align-items: center;
@@ -585,24 +692,36 @@
     }
     .modal-overlay.active { display: flex; }
     .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 22px;
       max-width: 820px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
       position: relative;
+      box-shadow: var(--shadow-lg);
     }
+    .modal-box h3 { font-weight: 900; letter-spacing: -0.02em; }
     .modal-close {
       position: absolute;
       top: 1rem; right: 1rem;
-      background: rgba(255, 255, 255, 0.1);
+      background: var(--paper);
       border-radius: 50%;
-      width: 32px; height: 32px;
+      width: 36px; height: 36px;
       display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 1.2rem; z-index: 10;
+      color: var(--ink); font-size: 1.3rem; line-height: 1; z-index: 10;
     }
+    .modal-close:hover { background: var(--ink); color: var(--white); }
+    .success-mark {
+      width: 64px; height: 64px;
+      margin: 0 auto 0.85rem;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .success-mark svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
     .site-toast {
       position: fixed;
       top: 1rem;
@@ -610,15 +729,14 @@
       transform: translateX(-50%) translateY(-120%);
       z-index: 500;
       max-width: min(92vw, 420px);
-      padding: 0.75rem 1.1rem;
-      border-radius: 10px;
+      padding: 0.8rem 1.2rem;
+      border-radius: 14px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       text-align: center;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-main);
+      box-shadow: var(--shadow-lg);
+      background: var(--ink);
+      color: var(--white);
       transition: transform 0.28s ease, opacity 0.28s ease;
       opacity: 0;
       pointer-events: none;
@@ -627,168 +745,113 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
-    .site-toast.ok { border-color: rgba(16, 185, 129, 0.5); color: #a7f3d0; }
-    .site-toast.warn { border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
-    .site-toast.err { border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
+    .site-toast.ok { color: var(--lime); }
+    .site-toast.warn { color: #fde68a; }
+    .site-toast.err { color: #fecaca; }
 
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; padding: 2rem; }
-    .gallery-main { width: 100%; height: 320px; border-radius: 10px; overflow: hidden; background: #000; margin-bottom: 0.75rem; }
+    .gallery-main { width: 100%; height: 320px; border-radius: 16px; overflow: hidden; background: var(--paper); margin-bottom: 0.75rem; }
     .gallery-main img { width: 100%; height: 100%; object-fit: contain; }
     .gallery-thumbs { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; }
-    .gallery-thumb { width: 55px; height: 55px; border-radius: 6px; overflow: hidden; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; }
-    .gallery-thumb.active { border-color: var(--accent-cyan); }
+    .gallery-thumb { width: 58px; height: 58px; border-radius: 12px; overflow: hidden; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; background: var(--paper); }
+    .gallery-thumb.active { border-color: var(--ink); }
     .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-details h2 { font-size: 1.45rem; font-weight: 900; line-height: 1.15; letter-spacing: -0.025em; margin: 0.2rem 0 0.4rem; }
+    .modal-sku { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .modal-price { font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 1rem; font-variant-numeric: tabular-nums; }
+    .modal-specs-list { list-style: none; display: grid; gap: 0.35rem; margin-bottom: 1.25rem; font-size: 0.9rem; }
+    .modal-specs-list strong { font-weight: 600; }
 
     /* Cart Drawer */
     .cart-drawer {
       position: fixed;
       top: 0; right: -420px;
       width: 100%; max-width: 400px; height: 100vh;
-      background: #121212;
-      border-left: 1px solid var(--border-color);
+      background: var(--white);
+      color: var(--ink);
+      border-left: 1px solid var(--line);
       z-index: 250;
       transition: right 0.35s ease;
       display: flex; flex-direction: column;
     }
-    .cart-drawer.open { right: 0; }
-    .cart-header { padding: 1.25rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+    .cart-drawer.open { right: 0; box-shadow: -24px 0 60px rgba(10, 10, 10, 0.18); }
+    .cart-header { padding: 1.25rem; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+    .cart-header h3 { font-size: 1.15rem; font-weight: 900; letter-spacing: -0.02em; }
     .cart-items { flex: 1; overflow-y: auto; padding: 1.25rem; }
-    .cart-item { display: flex; gap: 0.85rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-    .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+    .cart-shop-head { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); margin: 0.75rem 0 0.5rem; }
+    .cart-item { display: flex; gap: 0.85rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; background: var(--paper); }
     .cart-item-info { flex: 1; }
-    .cart-item-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
-    .cart-item-price { font-size: 0.85rem; color: var(--accent-cyan); font-weight: 600; }
-    .cart-item-qty { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.35rem; }
-    .qty-btn { background: rgba(255, 255, 255, 0.1); width: 22px; height: 22px; border-radius: 4px; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
-    .cart-footer { padding: 1.25rem; border-top: 1px solid var(--border-color); background: rgba(0, 0, 0, 0.3); }
-    .btn-checkout { width: 100%; background: linear-gradient(135deg, var(--accent-cyan), #9dbb14); color: #000; font-weight: 800; padding: 0.9rem; border-radius: 8px; font-size: 1rem; }
+    .cart-item-title { font-size: 0.86rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.2rem; }
+    .cart-item-price { font-size: 0.9rem; color: var(--ink); font-weight: 800; }
+    .cart-item-qty { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; font-size: 0.88rem; font-weight: 700; }
+    .qty-btn { background: var(--paper); border: 1px solid var(--line); width: 26px; height: 26px; border-radius: 8px; color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .qty-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .cart-footer { padding: 1.25rem; border-top: 1px solid var(--line); background: var(--paper); }
+    .cart-total-row { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; margin-bottom: 0.4rem; }
+    .btn-checkout { width: 100%; background: var(--ink); color: var(--white); font-weight: 800; padding: 0.95rem; border-radius: 999px; font-size: 1rem; }
+    .btn-checkout:hover { background: var(--lime); color: var(--ink); }
 
-    /* Admin Panel View */
-    .admin-container {
-      display: none;
-      background: #0e0e0e;
-      min-height: 100vh;
-      padding: 2rem 0;
-    }
-    .admin-container.active { display: block; }
-    .admin-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 1rem;
-      margin-bottom: 2rem;
-    }
-    .admin-tab-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.88rem;
-    }
-    .admin-tab-btn.active {
-      background: rgba(198, 224, 43, 0.12);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-    }
-    .admin-panel { display: none; }
-    .admin-panel.active { display: block; }
-
-    .data-table-wrap {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow-x: auto;
-    }
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      text-align: left;
-    }
-    .data-table th {
-      background: rgba(255, 255, 255, 0.04);
-      padding: 0.85rem 1rem;
-      font-weight: 700;
-      color: #fff;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .data-table td {
-      padding: 0.85rem 1rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
-    }
-    .status-badge {
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .status-pending { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
-    .status-paid { background: rgba(16, 185, 129, 0.2); color: #10b981; }
-    .status-dispatched { background: rgba(198, 224, 43, 0.2); color: #d8f04a; }
-    .status-delivered { background: rgba(198, 224, 43, 0.2); color: var(--accent-cyan); }
-
-    /* Admin Settings Form */
-    .settings-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-    .settings-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-    .settings-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.35rem; color: #fff; }
-    .settings-card p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem; }
-
+    /* Forms (checkout and seller application) */
     .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.35rem; font-weight: 600; }
+    .form-group label { display: block; font-size: 0.8rem; color: var(--ink); margin-bottom: 0.35rem; font-weight: 700; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      color: #fff;
-      font-size: 0.9rem;
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      color: var(--ink);
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--placeholder); }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      outline: none; border-color: var(--accent-cyan);
+      outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px var(--lime);
     }
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.65rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
+
+    /* Guides and questions under the catalogue */
+    .seo-guides { padding-top: 3rem; padding-bottom: 3.5rem; border-top: 1px solid var(--line); }
+    .seo-guides h2 { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 1rem; }
+    .seo-guides .seo-lead { color: var(--muted); max-width: 900px; line-height: 1.7; margin-bottom: 1.25rem; }
+    .seo-guides .seo-lead strong { color: var(--ink); }
+    .seo-guides a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+    .seo-guides a:hover { background: var(--lime); }
+    .seo-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
+    .seo-links a { text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 1rem; font-size: 0.86rem; font-weight: 700; }
+    .seo-links a:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .seo-guides h3 { font-size: 1.05rem; font-weight: 900; letter-spacing: -0.01em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .seo-guides details { border-bottom: 1px solid var(--line); max-width: 900px; }
+    .seo-guides summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.95rem 0; font-weight: 700; color: var(--ink); }
+    .seo-guides summary::-webkit-details-marker { display: none; }
+    .seo-guides summary::after { content: "+"; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .seo-guides details[open] summary::after { content: "\2212"; background: var(--lime); }
+    .seo-guides details p { color: var(--muted); line-height: 1.65; padding: 0 2.5rem 1rem 0; }
 
     /* Footer */
     footer {
-      background: #060606;
-      border-top: 1px solid var(--border-color);
-      padding: 3.5rem 0 1.5rem;
-      font-size: 0.88rem;
+      background: var(--ink);
+      color: var(--white);
+      border-top: 8px solid var(--lime);
+      padding: 4rem 0 1.75rem;
+      font-size: 0.9rem;
     }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
-    .footer-col p { color: var(--text-muted); margin-top: 0.75rem; line-height: 1.6; max-width: 380px; }
-    .footer-col h4 { font-family: var(--font-display); font-size: 0.95rem; margin-bottom: 1rem; color: #fff; }
+    footer .brand-logo { color: var(--white); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.75rem; }
+    .footer-col p { color: #b9bdaf; margin-top: 0.9rem; line-height: 1.65; max-width: 400px; }
+    .footer-col h4 { font-family: var(--font-display); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1.1rem; color: var(--lime); }
     .footer-links { list-style: none; }
-    .footer-links li { margin-bottom: 0.5rem; }
-    .footer-links a { color: var(--text-muted); transition: color 0.2s; }
-    .footer-links a:hover { color: var(--accent-cyan); }
+    .footer-links li { margin-bottom: 0.6rem; }
+    .footer-links a { color: #d6d9cd; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--lime); }
     .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding-top: 1.5rem;
       display: flex;
       justify-content: space-between;
-      color: rgba(156, 163, 175, 0.6);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      color: #9a9e90;
       font-size: 0.8rem;
     }
 
@@ -797,10 +860,10 @@
       .filter-sidebar { position: static; }
       .trust-bar { grid-template-columns: repeat(2, 1fr); }
       .modal-grid { grid-template-columns: 1fr; }
-      .settings-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
+      .top-bar { font-size: 0.66rem; letter-spacing: 0.04em; }
       .trust-bar { grid-template-columns: 1fr; }
       /* Header: row 1 = logo + cart (always visible), row 2 = full-width search. Seller link moves to footer. */
       .navbar { padding: 0.6rem 0; }
@@ -810,8 +873,11 @@
       .nav-search { order: 3; flex: 1 0 100%; max-width: none; }
       .nav-search input { padding-top: 0.7rem; padding-bottom: 0.7rem; font-size: 16px; } /* 16px stops iOS zoom-on-focus */
       .btn-seller-link { display: none; }
-      .cart-btn { padding: 0.6rem 0.9rem; min-height: 44px; }
-      .hero h1 { font-size: 1.65rem; }
+      .cart-btn { min-height: 44px; }
+      .hero { padding: 2.75rem 0 2.5rem; }
+      .modal-grid { padding: 1.25rem; gap: 1.25rem; }
+      .seo-guides details p { padding-right: 0; }
+      .footer-bottom { flex-direction: column; }
     }
   </style>
 </head>
@@ -821,7 +887,7 @@
   <!-- Top Announcement Bar -->
   <div class="top-bar" id="topPromoBar">
     <div class="container">
-      📦 <strong id="topPromoText">NATIONWIDE CASH ON DELIVERY — ORDER ONLINE IN 2 MINUTES</strong>
+      <strong id="topPromoText">NATIONWIDE CASH ON DELIVERY — ORDER ONLINE IN 2 MINUTES</strong>
       <span class="badge-promo" id="topPromoBadge">LED LIGHTS IN STOCK</span>
     </div>
   </div>
@@ -841,9 +907,10 @@
       </div>
 
       <div class="nav-actions">
-        <button class="btn-seller-link" id="openSellerApplyBtn">🤝 Become a Seller</button>
+        <button class="btn-seller-link" id="openSellerApplyBtn">Become a Seller</button>
         <button class="cart-btn" id="openCartBtn">
-          🛒 Cart
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Cart
           <span class="cart-badge" id="cartCount">0</span>
         </button>
       </div>
@@ -856,16 +923,16 @@
     <!-- Hero Section -->
     <header class="hero">
       <div class="container">
-        <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.75rem;">
-          ⚡️ Pakistan's Dedicated Automotive Lighting & Interior Platform
+        <div class="hero-eyebrow">
+          Pakistan's Dedicated Automotive Lighting & Interior Platform
         </div>
         <h1>Car accessories and LED lights, <span class="gradient">cash on delivery across Pakistan</span></h1>
-        <p id="heroLead">Direct plug-and-play LED conversions, mini projector lenses with razor-sharp cutoff beams, and ultra-bright white interior cabin lighting. <strong>Nationwide cash on delivery</strong> — pay the courier when your parcel arrives. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span> We call you on <strong>03xx</strong> to confirm before dispatch.</p>
+        <p id="heroLead">Direct plug-and-play LED conversions, mini projector lenses with razor-sharp cutoff beams, and ultra-bright white interior cabin lighting. <strong>Nationwide cash on delivery</strong> — pay the courier when your parcel arrives. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span> We call your mobile to confirm before dispatch.</p>
         <div class="hero-ctas">
           <a href="#catalogSection" class="btn-primary" id="browseAllBtn">Browse All Products</a>
-          <button class="btn-secondary" onclick="quickFilterCar('Alto')">🚗 Suzuki Alto</button>
-          <button class="btn-secondary" onclick="quickFilterCar('Corolla')">🚗 Corolla</button>
-          <button class="btn-secondary" onclick="quickFilterCar('Civic')">🚗 Civic</button>
+          <button class="btn-secondary" onclick="quickFilterCar('Alto')">Suzuki Alto</button>
+          <button class="btn-secondary" onclick="quickFilterCar('Corolla')">Corolla</button>
+          <button class="btn-secondary" onclick="quickFilterCar('Civic')">Civic</button>
         </div>
       </div>
     </header>
@@ -874,28 +941,28 @@
     <section class="container">
       <div class="trust-bar">
         <div class="trust-card" id="trustOnlineCard">
-          <div class="trust-icon">📞</div>
+          <div class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
           <div>
             <div class="trust-title" id="trustOnlineTitle">Order confirmation call</div>
             <div class="trust-desc" id="trustOnlineDesc">We confirm every COD order on your mobile before shipping</div>
           </div>
         </div>
         <div class="trust-card">
-          <div class="trust-icon">📦</div>
+          <div class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
           <div>
             <div class="trust-title">COD Available</div>
             <div class="trust-desc">Pay upon delivery anywhere in Pakistan</div>
           </div>
         </div>
         <div class="trust-card">
-          <div class="trust-icon">⚡️</div>
+          <div class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
           <div>
             <div class="trust-title">Hasnain Auto Decoration</div>
             <div class="trust-desc">Azhar Shaheed Auto Market, Kashmir Rd Saddar Rawalpindi</div>
           </div>
         </div>
         <div class="trust-card">
-          <div class="trust-icon">🛡️</div>
+          <div class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
           <div>
             <div class="trust-title"><a href="/policies/returns/">14-Day Returns</a></div>
             <div class="trust-desc">Faulty or changed your mind · free exchange if it doesn't fit the car you named</div>
@@ -912,7 +979,7 @@
         <div class="filter-group">
           <div class="filter-title">
             <span>Shop By Car</span>
-            <span style="font-size: 0.75rem; color: var(--accent-cyan); font-weight: 400;">Fitment</span>
+            <span class="filter-chip">Fitment</span>
           </div>
           <select class="filter-select" id="carModelFilter">
             <option value="">All Vehicles</option>
@@ -1004,7 +1071,7 @@
               </div>
               <div class="card-brand">REGO Racing</div>
               <h3 class="card-title"><a href="/p/rego-racing-led-headlight-kit-rose-gold-edition-1001/">REGO Racing LED Headlight Kit (Rose Gold Edition)</a></h3>
-              <div class="card-fitment">🚗 <span>Toyota Corolla, Suzuki Alto...</span></div>
+              <div class="card-fitment"><span>Toyota Corolla, Suzuki Alto...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 4,500
@@ -1030,7 +1097,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/professional-gold-led-headlight-with-6x-canbus-resistors-1002/">Professional Gold LED Headlight with 6x CANBUS Resistors</a></h3>
-              <div class="card-fitment">🚗 <span>Honda Civic, City...</span></div>
+              <div class="card-fitment"><span>Honda Civic, City...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 5,500
@@ -1056,7 +1123,7 @@
               </div>
               <div class="card-brand">B Pro</div>
               <h3 class="card-title"><a href="/p/b-pro-8-copper-30000w-canbus-high-power-kit-1003/">B Pro 8 Copper 30,000W CANBUS High Power Kit</a></h3>
-              <div class="card-fitment">🚗 <span>Civic X/XI, Corolla Grande...</span></div>
+              <div class="card-fitment"><span>Civic X/XI, Corolla Grande...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 6,500
@@ -1082,7 +1149,7 @@
               </div>
               <div class="card-brand">MOTHER</div>
               <h3 class="card-title"><a href="/p/mother-auto-led-headlight-system-green-racing-series-1004/">MOTHER Auto LED Headlight System (Green Racing Series)</a></h3>
-              <div class="card-fitment">🚗 <span>Toyota Corolla, Suzuki Swift...</span></div>
+              <div class="card-fitment"><span>Toyota Corolla, Suzuki Swift...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 5,000
@@ -1108,7 +1175,7 @@
               </div>
               <div class="card-brand">KTM</div>
               <h3 class="card-title"><a href="/p/ktm-ai-bluetooth-smart-led-headlight-kit-1005/">KTM AI Bluetooth Smart LED Headlight Kit</a></h3>
-              <div class="card-fitment">🚗 <span>Fits 98% of Pakistani passenger cars...</span></div>
+              <div class="card-fitment"><span>Fits 98% of Pakistani passenger cars...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 8,500
@@ -1134,7 +1201,7 @@
               </div>
               <div class="card-brand">REGO Racing</div>
               <h3 class="card-title"><a href="/p/rego-racing-6500w-h4-led-collectors-tin-box-1006/">REGO Racing 6500W H4 LED (Collector&#x27;s Tin Box)</a></h3>
-              <div class="card-fitment">🚗 <span>Corolla, Alto...</span></div>
+              <div class="card-fitment"><span>Corolla, Alto...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 5,000
@@ -1160,7 +1227,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/y6-h4-mini-led-projector-lens-headlight-pair-1025/">Y6 H4 Mini LED Projector Lens Headlight (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>Alto, Cultus...</span></div>
+              <div class="card-fitment"><span>Alto, Cultus...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 6,000
@@ -1186,7 +1253,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/h11-mini-projector-lens-smart-kit-2022-1026/">H11 Mini Projector Lens Smart Kit 2022</a></h3>
-              <div class="card-fitment">🚗 <span>Civic, Yaris...</span></div>
+              <div class="card-fitment"><span>Civic, Yaris...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 5,500
@@ -1212,7 +1279,7 @@
               </div>
               <div class="card-brand">REGO Racing</div>
               <h3 class="card-title"><a href="/p/rego-racing-gold-edition-h4-in-embossed-tin-case-1007/">REGO Racing Gold Edition H4 in Embossed Tin Case</a></h3>
-              <div class="card-fitment">🚗 <span>Toyota Corolla, Hilux Revo...</span></div>
+              <div class="card-fitment"><span>Toyota Corolla, Hilux Revo...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 5,500
@@ -1238,7 +1305,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/premium-led-headlight-luxury-wood-box-edition-1008/">Premium LED Headlight (Luxury Wood Box Edition)</a></h3>
-              <div class="card-fitment">🚗 <span>Luxury sedans, Prado...</span></div>
+              <div class="card-fitment"><span>Luxury sedans, Prado...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 7,500
@@ -1264,7 +1331,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/5-lens-dual-color-off-road-led-light-bar-pair-1023/">5-Lens Dual Color Off-Road LED Light Bar (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>Toyota Hilux Revo, Fortuner...</span></div>
+              <div class="card-fitment"><span>Toyota Hilux Revo, Fortuner...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 8,500
@@ -1290,7 +1357,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/heavy-duty-off-road-led-bull-bar-light-bar-1024/">Heavy Duty Off-Road LED Bull Bar Light Bar</a></h3>
-              <div class="card-fitment">🚗 <span>SUVs, 4x4 Pickups...</span></div>
+              <div class="card-fitment"><span>SUVs, 4x4 Pickups...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 9,000
@@ -1316,7 +1383,7 @@
               </div>
               <div class="card-brand">REGO Racing</div>
               <h3 class="card-title"><a href="/p/rego-motorcycle-dual-projector-fog-lights-pair-1022/">REGO Motorcycle Dual Projector Fog Lights (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>Yamaha YBR 125, Suzuki GS150...</span></div>
+              <div class="card-fitment"><span>Yamaha YBR 125, Suzuki GS150...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 3,500
@@ -1342,7 +1409,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/t10-super-bright-high-power-led-bulb-pair-1012/">T10 Super Bright High-Power LED Bulb (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>Universal fit for all Pakistani cars...</span></div>
+              <div class="card-fitment"><span>Universal fit for all Pakistani cars...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 800
@@ -1368,7 +1435,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/interior-led-dome-panel-light-system-1013/">Interior LED Dome Panel Light System</a></h3>
-              <div class="card-fitment">🚗 <span>Universal interior roof dome and trunk light...</span></div>
+              <div class="card-fitment"><span>Universal interior roof dome and trunk light...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 900
@@ -1394,7 +1461,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/v-150-high-power-6500w-auto-led-headlight-kit-1009/">V-150 High Power 6500W Auto LED Headlight Kit</a></h3>
-              <div class="card-fitment">🚗 <span>Mehran, Bolan...</span></div>
+              <div class="card-fitment"><span>Mehran, Bolan...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 3,500
@@ -1420,7 +1487,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/t10-w5w-ultra-bright-12v-clear-lens-led-pair-1014/">T10 W5W Ultra Bright 12V Clear Lens LED (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>Universal fit...</span></div>
+              <div class="card-fitment"><span>Universal fit...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 750
@@ -1446,7 +1513,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/t10-ultra-bright-gold-base-cob-led-pair-1015/">T10 Ultra Bright Gold Base COB LED (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>Universal fit...</span></div>
+              <div class="card-fitment"><span>Universal fit...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 850
@@ -1472,7 +1539,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/dual-smd-roof-dome-light-panel-1016/">Dual SMD Roof Dome Light Panel</a></h3>
-              <div class="card-fitment">🚗 <span>Suzuki Alto, Cultus...</span></div>
+              <div class="card-fitment"><span>Suzuki Alto, Cultus...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 700
@@ -1498,7 +1565,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/festoon-cob-cabin-led-bulb-pair-1017/">Festoon COB Cabin LED Bulb (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>Honda Civic, City...</span></div>
+              <div class="card-fitment"><span>Honda Civic, City...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 650
@@ -1524,7 +1591,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/t10-canbus-8k-error-free-high-performance-led-pair-1018/">T10 CANBUS 8K Error-Free High Performance LED (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>European &amp; modern Japanese imported cars...</span></div>
+              <div class="card-fitment"><span>European &amp; modern Japanese imported cars...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 1,100
@@ -1550,7 +1617,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/t10-ceramic-heat-proof-led-bulbs-pair-1019/">T10 Ceramic Heat-Proof LED Bulbs (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>Universal parking &amp; interior...</span></div>
+              <div class="card-fitment"><span>Universal parking &amp; interior...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 800
@@ -1576,7 +1643,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/t10-canbus-15-smd-high-output-led-pair-1020/">T10 CANBUS 15-SMD High-Output LED (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>Universal parking, license plate...</span></div>
+              <div class="card-fitment"><span>Universal parking, license plate...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 1,000
@@ -1602,7 +1669,7 @@
               </div>
               <div class="card-brand"></div>
               <h3 class="card-title"><a href="/p/31mm-festoon-21-led-gold-tip-luxury-interior-bulbs-pair-1021/">31mm Festoon 21-LED Gold Tip Luxury Interior Bulbs (Pair)</a></h3>
-              <div class="card-fitment">🚗 <span>Premium sedans, Civic...</span></div>
+              <div class="card-fitment"><span>Premium sedans, Civic...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 1,200
@@ -1628,7 +1695,7 @@
               </div>
               <div class="card-brand">LENSO</div>
               <h3 class="card-title"><a href="/p/lenso-m120-pro-3600w-high-power-five-copper-pipes-1010/">LENSO M120-PRO 3600W High Power (Five Copper Pipes)</a></h3>
-              <div class="card-fitment">🚗 <span>Universal high power replacement...</span></div>
+              <div class="card-fitment"><span>Universal high power replacement...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 5,500
@@ -1654,7 +1721,7 @@
               </div>
               <div class="card-brand">SH PRo</div>
               <h3 class="card-title"><a href="/p/sh-pro-m82-high-power-600w-2-years-warranty-edition-1011/">SH PRo M82 High Power 600W (2 Years Warranty Edition)</a></h3>
-              <div class="card-fitment">🚗 <span>Civic, City...</span></div>
+              <div class="card-fitment"><span>Civic, City...</span></div>
               <div class="card-footer">
                 <div class="card-price">
                   Rs. 5,500
@@ -1674,29 +1741,29 @@
     </div>
 
     <!-- SEO content (crawlable guides) -->
-    <section class="container" id="seoGuides" style="padding: 2.5rem 0 1rem; border-top: 1px solid var(--border-color);">
-      <h2 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 1rem;">Car LED lights &amp; projector lenses in Pakistan</h2>
-      <p style="color: var(--text-muted); max-width: 900px; line-height: 1.7; margin-bottom: 1rem;">
+    <section class="container seo-guides" id="seoGuides">
+      <h2>Car LED lights &amp; projector lenses in Pakistan</h2>
+      <p class="seo-lead">
         CarInterior.pk sells <strong>plug-and-play LED headlights</strong>, <strong>Y6 H4 mini projector lenses</strong>, <strong>CANBUS error-free bulbs</strong> and <strong>white interior cabin LEDs</strong>, delivered by courier across Pakistan.
-        All items are sold and delivered by <strong><a href="/shops/hasnain-auto-decoration/" style="color:var(--accent-cyan)">Hasnain Auto Decoration</a></strong> (Azhar Shaheed Auto Market, Saddar Rawalpindi). You pay <strong>cash on delivery</strong>. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span>
+        All items are sold and delivered by <strong><a href="/shops/hasnain-auto-decoration/">Hasnain Auto Decoration</a></strong> (Azhar Shaheed Auto Market, Saddar Rawalpindi). You pay <strong>cash on delivery</strong>. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span>
       </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;font-size:0.88rem;margin-bottom:1.5rem;">
+      <div class="seo-links">
         <!-- SEOLINKS:START (generated by scripts/build-seo-pages.py; do not edit) -->
-        <a href="/cars/toyota-corolla/" style="color:var(--accent-cyan)">Toyota Corolla accessories</a>
-        <a href="/cars/honda-civic/" style="color:var(--accent-cyan)">Honda Civic accessories</a>
-        <a href="/cars/suzuki-cultus/" style="color:var(--accent-cyan)">Suzuki Cultus accessories</a>
-        <a href="/shops/hasnain-auto-decoration/" style="color:var(--accent-cyan)">Hasnain Auto Decoration, Rawalpindi</a>
-        <a href="/categories/" style="color:var(--accent-cyan)">All categories</a>
-        <a href="/cars/" style="color:var(--accent-cyan)">All car models</a>
+        <a href="/cars/toyota-corolla/">Toyota Corolla accessories</a>
+        <a href="/cars/honda-civic/">Honda Civic accessories</a>
+        <a href="/cars/suzuki-cultus/">Suzuki Cultus accessories</a>
+        <a href="/shops/hasnain-auto-decoration/">Hasnain Auto Decoration, Rawalpindi</a>
+        <a href="/categories/">All categories</a>
+        <a href="/cars/">All car models</a>
         <!-- SEOLINKS:END -->
       </div>
-      <h3 style="font-size:1rem;margin-bottom:0.75rem;">Frequently asked questions</h3>
-      <details style="margin-bottom:0.5rem;color:var(--text-muted)"><summary style="cursor:pointer;color:#fff">Do you deliver all over Pakistan?</summary><p style="margin-top:0.5rem;">Yes. Each shop sends its own parcel by courier, and you pay cash on delivery. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span> Items from different shops arrive as separate parcels.</p></details>
-      <details style="margin-bottom:0.5rem;color:var(--text-muted)"><summary style="cursor:pointer;color:#fff">How long does delivery take?</summary><p style="margin-top:0.5rem;">Orders confirmed before 4&nbsp;PM, Monday to Saturday, are dispatched within 1–2 business days. After dispatch, the courier takes about 2–3 days to big cities and 3–5 days to other areas. See <a href="/policies/shipping/">shipping and cash on delivery</a>.</p></details>
-      <details style="margin-bottom:0.5rem;color:var(--text-muted)"><summary style="cursor:pointer;color:#fff">What is the Y6 H4 mini projector?</summary><p style="margin-top:0.5rem;">It upgrades reflector headlights to a sharp projector beam without opening the headlight shell — popular for Alto, Cultus, and Corolla.</p></details>
-      <details style="margin-bottom:0.5rem;color:var(--text-muted)"><summary style="cursor:pointer;color:#fff">How do I pay?</summary><p style="margin-top:0.5rem;"><strong>Cash on delivery only</strong>: you pay the courier in cash when your parcel arrives. We call your mobile to confirm your order before dispatch.</p></details>
-      <details style="margin-bottom:0.5rem;color:var(--text-muted)"><summary style="cursor:pointer;color:#fff">Can I return an item?</summary><p style="margin-top:0.5rem;">Yes, within 14 days of delivery. If it is faulty, the shop pays the courier both ways. If you changed your mind, the item must be unused and in its original packing, and you pay the courier both ways. If it does not fit the car you named on the confirmation call, we exchange it and pay the courier both ways. See the <a href="/policies/returns/">returns policy</a>.</p></details>
-      <details style="color:var(--text-muted)"><summary style="cursor:pointer;color:#fff">How do I contact support?</summary><p style="margin-top:0.5rem;">Email <a href="mailto:info@carinterior.pk">info@carinterior.pk</a> or message <a href="https://www.instagram.com/carinterior.pk/" target="_blank" rel="noopener">@carinterior.pk</a> on Instagram.</p></details>
+      <h3>Frequently asked questions</h3>
+      <details><summary>Do you deliver all over Pakistan?</summary><p>Yes. Each shop sends its own parcel by courier, and you pay cash on delivery. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span> Items from different shops arrive as separate parcels.</p></details>
+      <details><summary>How long does delivery take?</summary><p>Orders confirmed before 4&nbsp;PM, Monday to Saturday, are dispatched within 1–2 business days. After dispatch, the courier takes about 2–3 days to big cities and 3–5 days to other areas. See <a href="/policies/shipping/">shipping and cash on delivery</a>.</p></details>
+      <details><summary>What is the Y6 H4 mini projector?</summary><p>It upgrades reflector headlights to a sharp projector beam without opening the headlight shell — popular for Alto, Cultus, and Corolla.</p></details>
+      <details><summary>How do I pay?</summary><p><strong>Cash on delivery only</strong>: you pay the courier in cash when your parcel arrives. We call your mobile to confirm your order before dispatch.</p></details>
+      <details><summary>Can I return an item?</summary><p>Yes, within 14 days of delivery. If it is faulty, the shop pays the courier both ways. If you changed your mind, the item must be unused and in its original packing, and you pay the courier both ways. If it does not fit the car you named on the confirmation call, we exchange it and pay the courier both ways. See the <a href="/policies/returns/">returns policy</a>.</p></details>
+      <details><summary>How do I contact support?</summary><p>Email <a href="mailto:info@carinterior.pk">info@carinterior.pk</a> or message <a href="https://www.instagram.com/carinterior.pk/" target="_blank" rel="noopener">@carinterior.pk</a> on Instagram.</p></details>
     </section>
 
   </div> <!-- End Store View -->
@@ -1749,7 +1816,7 @@
         <button type="submit" class="btn-primary" id="sellerApplyBtn" style="width: 100%; padding: 0.85rem;">Submit Vendor Application</button>
       </form>
       <div id="sellerApplyDone" hidden style="text-align:center;padding:1rem 0;">
-        <div style="font-size:2.5rem;">✅</div>
+        <div class="success-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
         <p style="font-weight:700;margin:0.5rem 0;">Application received</p>
         <p style="color:var(--text-muted);font-size:0.9rem;">We'll contact you within 48 hours. Reference: <span id="sellerApplyRef"></span></p>
       </div>
@@ -1781,14 +1848,14 @@
 
           <div style="margin-bottom: 1.25rem;">
             <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem;">Direct Car Fitment:</div>
-            <div id="modalCars" style="font-size: 0.88rem; color: var(--accent-cyan); font-weight: 600;"></div>
+            <div id="modalCars" style="font-size: 0.88rem; font-weight: 600;"></div>
           </div>
 
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-            <button class="btn-primary" id="modalAddToCartBtn" style="flex: 1;">Add to Cart 🛒</button>
-            <a id="modalEmailInquiryBtn" href="#" class="btn-secondary" style="display: flex; align-items: center; justify-content: center;">Email Inquire ✉️</a>
+            <button class="btn-primary" id="modalAddToCartBtn" style="flex: 1;">Add to Cart</button>
+            <a id="modalEmailInquiryBtn" href="#" class="btn-secondary" style="display: flex; align-items: center; justify-content: center;">Email us</a>
           </div>
-          <a id="modalAskWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" hidden style="display:flex;align-items:center;justify-content:center;margin-top:0.75rem;">Ask the shop on WhatsApp 💬</a>
+          <a id="modalAskWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" hidden style="display:flex;align-items:center;justify-content:center;margin-top:0.75rem;">Ask the shop on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -1811,7 +1878,7 @@
         <span id="cartDeliveryAmount">Rs. 0</span>
       </div>
       <div id="cartPromoLine" style="font-size: 0.75rem; color: var(--accent-green); margin-bottom: 0.85rem;">
-        📦 Cash on delivery. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span>
+        Cash on delivery. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span>
       </div>
       <button class="btn-checkout" id="proceedCheckoutBtn">Proceed to Checkout</button>
     </div>
@@ -1873,19 +1940,19 @@
           Online checkout is temporarily unavailable. Email <a href="mailto:info@carinterior.pk">info@carinterior.pk</a> to place your order.
         </p>
         <div id="orderHandoffPanel" hidden style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.35);border-radius:8px;padding:1rem;margin-bottom:1rem;text-align:left;">
-          <p id="orderHandoffLead" style="font-size:0.88rem;line-height:1.55;margin-bottom:0.75rem;color:#fecaca;"></p>
+          <p id="orderHandoffLead" style="font-size:0.88rem;line-height:1.55;margin-bottom:0.75rem;color:#7f1d1d;font-weight:600;"></p>
           <button type="button" class="btn-secondary" id="emailOrderHandoffBtn" style="width:100%;">Email order to shop (required)</button>
           <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Your order is <strong>not</strong> placed until we receive your email.</p>
         </div>
         <!-- WhatsApp order (no order API on this build): shown after WhatsApp opens with the order typed out. -->
         <div id="whatsAppOrderPanel" hidden style="background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.35);border-radius:8px;padding:1rem;margin-bottom:1rem;text-align:left;">
-          <p id="whatsAppOrderLead" style="font-size:0.88rem;line-height:1.55;margin-bottom:0.75rem;color:#bbf7d0;font-weight:700;"></p>
-          <a id="whatsAppOrderLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display:flex;align-items:center;justify-content:center;">Open WhatsApp again 💬</a>
+          <p id="whatsAppOrderLead" style="font-size:0.88rem;line-height:1.55;margin-bottom:0.75rem;color:#0b3d1e;font-weight:700;"></p>
+          <a id="whatsAppOrderLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display:flex;align-items:center;justify-content:center;">Open WhatsApp again</a>
           <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">If WhatsApp did not open, use the button above. Your order is placed only when you send the message.</p>
         </div>
 
         <!-- Dynamic Price Summary Box -->
-        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem;">
+        <div style="background: var(--bg-surface); border-radius: 14px; padding: 1rem; margin-bottom: 1.25rem;">
           <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.35rem;">
             <span>Items Subtotal:</span>
             <span id="summarySubtotal">Rs. 0</span>
@@ -1897,7 +1964,7 @@
           <div id="summaryShops" style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.5;"></div>
           <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.15rem; border-top: 1px solid var(--border-color); padding-top: 0.5rem;">
             <span>Total Payable:</span>
-            <span id="summaryFinalTotal" style="color: var(--accent-cyan);">Rs. 0</span>
+            <span id="summaryFinalTotal">Rs. 0</span>
           </div>
         </div>
 
@@ -1914,10 +1981,10 @@
   <!-- Order success -->
   <div class="modal-overlay" id="orderSuccessModal">
     <div class="modal-box" style="max-width: 480px; padding: 2rem; text-align: center;">
-      <div style="font-size: 3rem; margin-bottom: 0.5rem;">✅</div>
+      <div class="success-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
       <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.5rem;">Order received</h3>
       <p id="orderSuccessLead" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.55; margin-bottom: 1rem;"></p>
-      <p id="orderSuccessId" style="font-weight: 800; color: var(--accent-cyan); font-size: 1.1rem; margin-bottom: 1rem;"></p>
+      <p id="orderSuccessId" style="font-weight: 800; font-size: 1.1rem; margin-bottom: 1rem;"></p>
       <ul id="orderSuccessShops" style="list-style:none;padding:0;margin:0 0 1rem;font-size:0.85rem;color:var(--text-muted);line-height:1.6;text-align:left;"></ul>
       <button type="button" class="btn-secondary" id="copyOrderBtn" style="width: 100%; margin-bottom: 0.5rem;">Copy order details</button>
       <button type="button" class="btn-primary" id="closeSuccessBtn" style="width: 100%;">Continue shopping</button>
@@ -1964,7 +2031,7 @@
     </div>
     <div class="container footer-bottom">
       <div>&copy; 2026 CarInterior.pk. All Rights Reserved.</div>
-      <div id="footerTagline">Cash on Delivery Pakistan-wide 🇵🇰 · 14-day returns</div>
+      <div id="footerTagline">Cash on delivery across Pakistan · 14-day returns</div>
     </div>
   </footer>
 
@@ -2269,10 +2336,9 @@
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div style="grid-column: 1/-1; text-align: center; padding: 3rem; background: var(--bg-surface); border-radius: 12px; border: 1px solid var(--border-color);">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔍</div>
-            <h3 style="color: #fff; margin-bottom: 0.25rem;">No matching products found</h3>
-            <p style="color: var(--text-muted); font-size: 0.88rem;">Try clearing your filters or selecting another car model.</p>
+          <div class="empty-state">
+            <h3>No matching products found</h3>
+            <p>Try clearing your filters or selecting another car model.</p>
             <button class="btn-primary" onclick="resetFilters()" style="margin-top: 1rem; font-size: 0.85rem; padding: 0.5rem 1.25rem;">Reset All Filters</button>
           </div>
         `;
@@ -2299,7 +2365,7 @@
             </div>
             <div class="card-brand">${esc(p.brand)}</div>
             <h3 class="card-title"><a href="${url}" data-quick-view="${sku}">${esc(p.name)}</a></h3>
-            <div class="card-fitment">🚗 <span>${esc(p.cars.split(',').slice(0, 2).map(s => s.trim()).join(', '))}...</span></div>
+            <div class="card-fitment"><span>${esc(p.cars.split(',').slice(0, 2).map(s => s.trim()).join(', '))}...</span></div>
             <div class="card-footer">
               <div class="card-price">
                 Rs. ${p.price.toLocaleString()}
@@ -2479,7 +2545,7 @@
       }
 
       list.innerHTML = groups.map(g => `
-        <div class="cart-shop-head" style="font-size:0.78rem;color:var(--accent-cyan);font-weight:700;margin:0.75rem 0 0.35rem;">
+        <div class="cart-shop-head">
           Shipped by ${esc(g.seller)}, ${esc(g.seller_city)} · ${g.delivery > 0 ? `delivery ${esc(formatRs(g.delivery))}` : 'free delivery'}
         </div>
         ${freeDeliveryHint(g) ? `<div style="font-size:0.72rem;color:var(--accent-green);margin:-0.15rem 0 0.5rem;">${esc(freeDeliveryHint(g))}</div>` : ''}
@@ -2715,7 +2781,7 @@
       document.getElementById('summaryShippingLabel').textContent =
         groups.length > 1 ? `Delivery (${groups.length} shops):` : 'Delivery Fee:';
       shipVal.textContent = free ? 'FREE' : formatRs(totals.delivery);
-      shipVal.style.color = free ? 'var(--accent-green)' : '#fff';
+      shipVal.style.color = free ? 'var(--accent-green)' : '';
       document.getElementById('summaryShops').innerHTML = groups.length > 1
         ? 'Your items come from ' + groups.length + ' shops, so they arrive as separate parcels:<br>' +
           groups.map(g => `• ${esc(g.seller)}, ${esc(g.seller_city)}: ${esc(formatRs(g.subtotal))} + ` +
