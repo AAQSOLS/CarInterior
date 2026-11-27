@@ -1789,9 +1789,10 @@
       <details><summary>Do you deliver all over Pakistan?</summary><p>Yes. Each shop sends its own parcel by courier, and you pay cash on delivery. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span> Items from different shops arrive as separate parcels.</p></details>
       <details><summary>How long does delivery take?</summary><p>Orders confirmed before 4&nbsp;PM, Monday to Saturday, are dispatched within 1–2 business days. After dispatch, the courier takes about 2–3 days to big cities and 3–5 days to other areas. See <a href="/policies/shipping/">shipping and cash on delivery</a>.</p></details>
       <details><summary>What is the Y6 H4 mini projector?</summary><p>It upgrades reflector headlights to a sharp projector beam without opening the headlight shell — popular for Alto, Cultus, and Corolla.</p></details>
+      <details><summary>How do I order?</summary><p>Add items to your cart, press <strong>Proceed to Checkout</strong>, fill in your name, mobile number and address, then press <strong>Order on WhatsApp</strong>. WhatsApp opens with your order typed out; your order is placed when you send that message. We then call your mobile to confirm it.</p></details>
       <details><summary>How do I pay?</summary><p><strong>Cash on delivery only</strong>: you pay the courier in cash when your parcel arrives. We call your mobile to confirm your order before dispatch.</p></details>
       <details><summary>Can I return an item?</summary><p>Yes, within 14 days of delivery. If it is faulty, the shop pays the courier both ways. If you changed your mind, the item must be unused and in its original packing, and you pay the courier both ways. If it does not fit the car you named on the confirmation call, we exchange it and pay the courier both ways. See the <a href="/policies/returns/">returns policy</a>.</p></details>
-      <details><summary>How do I contact support?</summary><p>Email <a href="mailto:info@carinterior.pk">info@carinterior.pk</a> or message <a href="https://www.instagram.com/carinterior.pk/" target="_blank" rel="noopener">@carinterior.pk</a> on Instagram.</p></details>
+      <details><summary>How do I contact support?</summary><p>WhatsApp <a href="https://wa.me/923181771714">0318 1771714</a>, email <a href="mailto:info@carinterior.pk">info@carinterior.pk</a> or message <a href="https://www.instagram.com/carinterior.pk/" target="_blank" rel="noopener">@carinterior.pk</a> on Instagram.</p></details>
     </section>
 
   </div> <!-- End Store View -->
@@ -1964,13 +1965,11 @@
           <input type="text" id="custWebsite" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        <p id="checkoutMaintenanceNotice" hidden style="font-size:0.85rem;color:var(--accent-red);margin-bottom:1rem;line-height:1.5;">
-          Online checkout is temporarily unavailable. Email <a href="mailto:info@carinterior.pk">info@carinterior.pk</a> to place your order.
-        </p>
+        <p id="checkoutMaintenanceNotice" hidden style="font-size:0.85rem;color:var(--accent-red);margin-bottom:1rem;line-height:1.5;"></p>
         <div id="orderHandoffPanel" hidden style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.35);border-radius:8px;padding:1rem;margin-bottom:1rem;text-align:left;">
           <p id="orderHandoffLead" style="font-size:0.88rem;line-height:1.55;margin-bottom:0.75rem;color:#7f1d1d;font-weight:600;"></p>
-          <button type="button" class="btn-secondary" id="emailOrderHandoffBtn" style="width:100%;">Email order to shop (required)</button>
-          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;">Your order is <strong>not</strong> placed until we receive your email.</p>
+          <button type="button" class="btn-secondary" id="emailOrderHandoffBtn" style="width:100%;">Email your order details</button>
+          <p id="orderHandoffNote" style="font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;"></p>
         </div>
         <!-- WhatsApp order (no order API on this build): shown after WhatsApp opens with the order typed out. -->
         <div id="whatsAppOrderPanel" hidden style="background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.35);border-radius:8px;padding:1rem;margin-bottom:1rem;text-align:left;">
@@ -2646,7 +2645,12 @@
       const btn = document.getElementById('btnPlaceOrderFinal');
       const notice = document.getElementById('checkoutMaintenanceNotice');
       const intro = document.getElementById('checkoutIntro');
-      if (notice) notice.hidden = mode !== 'unavailable';
+      // The wording is written only when it applies, so it is not in the page text on a working checkout.
+      if (notice) {
+        notice.hidden = mode !== 'unavailable';
+        notice.textContent = mode === 'unavailable'
+          ? `Online checkout is temporarily unavailable. Email ${storeSettings.supportEmail} to place your order.` : '';
+      }
       if (intro) {
         intro.textContent = mode === 'whatsapp'
           ? 'Cash on delivery — enter your details, then send your order to us on WhatsApp.'
@@ -2730,6 +2734,8 @@
       if (lead) {
         lead.textContent = `We could not submit your order automatically (ref ${order.order_id}). Your order is NOT confirmed until you email us the details.`;
       }
+      const note = document.getElementById('orderHandoffNote');
+      if (note) note.textContent = 'Your order is not placed until we receive your email.';
       if (panel) panel.hidden = false;
       showToast('Order not placed — use the email button below.', 'err');
     }
