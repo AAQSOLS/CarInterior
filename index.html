@@ -855,9 +855,19 @@
       font-size: 0.8rem;
     }
 
+    .filter-toggle { display: none; }
     @media (max-width: 990px) {
-      .catalog-wrapper { grid-template-columns: 1fr; }
-      .filter-sidebar { position: static; }
+      .catalog-wrapper { grid-template-columns: 1fr; gap: 1rem; padding-top: 1.5rem; }
+      .filter-toggle {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        width: 100%; min-height: 46px;
+        background: var(--white); border: 1.5px solid var(--ink); color: var(--ink);
+        border-radius: 999px; font-size: 0.92rem; font-weight: 800;
+      }
+      .filter-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+      .filter-toggle[aria-expanded="true"] { background: var(--ink); color: var(--white); }
+      .filter-sidebar { position: static; display: none; }
+      .filter-sidebar.open { display: block; }
       .trust-bar { grid-template-columns: repeat(2, 1fr); }
       .modal-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
@@ -878,6 +888,15 @@
       .btn-seller-link { display: none; }
       .cart-btn { min-height: 44px; }
       .hero { padding: 2.75rem 0 2.5rem; }
+      /* Two products per row on phones, with tighter cards. */
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+      .card-img-wrap { height: 150px; }
+      .card-body { padding: 0.75rem; }
+      .product-card .seller-badge { display: none; }
+      .card-title { font-size: 0.85rem; min-height: 2.3rem; }
+      .card-footer { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+      .card-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .card-actions .btn-view, .card-actions .btn-add { text-align: center; padding: 0.5rem 0; }
       .modal-grid { padding: 1.25rem; gap: 1.25rem; }
       .seo-guides details p { padding-right: 0; }
       .footer-bottom { flex-direction: column; }
@@ -978,7 +997,13 @@
     <div class="container catalog-wrapper" id="catalogSection">
       
       <!-- Side Filter Controls -->
-      <aside class="filter-sidebar">
+      <!-- Phones and tablets: the filters stay closed behind this button so products show first. -->
+      <button type="button" class="filter-toggle" id="filterToggleBtn" aria-expanded="false" aria-controls="filterSidebar"
+              onclick="var s=document.getElementById('filterSidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+        Filters
+      </button>
+      <aside class="filter-sidebar" id="filterSidebar">
         <div class="filter-group">
           <div class="filter-title">
             <span>Shop By Car</span>
