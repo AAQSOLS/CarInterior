@@ -62,7 +62,8 @@ OUTPUT_DIRS = ("p", "categories", "cars", "shops")  # rebuilt from scratch on ev
 OLD_DIRS = ("fitment", "partners")                   # pre-S1 folders, replaced by cars/ and shops/
 POLICY_PAGES = (("shipping", "Shipping & cash on delivery"), ("returns", "Returns"), ("privacy", "Privacy"))
 # Hand-written pages that get the generated menu and footer between their HEADER and FOOTER markers.
-HAND_PAGES = ("404.html",) + tuple(f"policies/{slug}/index.html" for slug, _label in POLICY_PAGES)
+ABOUT_PAGE = "about/index.html"  # who runs the site and how ordering works
+HAND_PAGES = ("404.html", ABOUT_PAGE) + tuple(f"policies/{slug}/index.html" for slug, _label in POLICY_PAGES)
 HAND_REGIONS = ("HEADER", "FOOTER")
 
 # Public seller fields that go into index.html. Order contacts live in the database, never in the repo.
@@ -666,6 +667,8 @@ def footer_html(site: Site) -> str:
     cats = " · ".join(f'<a href="{c["url"]}">{esc(c["name"])}</a>' for c in site.categories)
     cars = " · ".join(f'<a href="{m["url"]}">{esc(m["name"])}</a>' for m in site.cars)
     help_links = [f'<a href="/policies/{slug}/">{esc(label)}</a>' for slug, label in site.policies]
+    if (ROOT / ABOUT_PAGE).is_file():
+        help_links.insert(0, '<a href="/about/">About</a>')
     help_links.append(f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
     return f"""  <footer class="seo-footer">
     <div class="wrap">
@@ -823,11 +826,18 @@ def product_page(site: Site, p: dict) -> dict:
         product["brand"] = {"@type": "Brand", "name": p["brand"]}
 
     specs = [esc(s) for s in p.get("specs", []) if s.strip()]
+    # Facts table. "spec_table" in data/products.json is optional: {"Colour temperature": "6000K", ...}, filled only
+    # with figures the shop has confirmed (they are printed as given).
+    rows = [("Type", cat["name"])]
     if socket_of(p):
-        specs.append(f"Socket: {esc(socket_of(p))}")
+        rows.append(("Socket", socket_of(p)))
     if p.get("brand"):
-        specs.append(f"Brand: {esc(p['brand'])}")
-    specs.append(f"Item no. {p['id']} (shop code {esc(p['sku'])})")
+        rows.append(("Brand", p["brand"]))
+    rows += [(str(k), str(v)) for k, v in (p.get("spec_table") or {}).items() if str(v).strip()]
+    rows += [("Sold and delivered by", f"{shop['name']}, {shop['city']}"),
+             ("Item no.", f"{p['id']} (shop code {p['sku']})")]
+    spec_table = ('<table class="price-list spec-table">'
+                  + "".join(f'<tr><th scope="row">{esc(k)}</th><td>{esc(v)}</td></tr>' for k, v in rows) + "</table>")
 
     car_links = " · ".join(f'<a href="{site.car_by_slug[s]["url"]}">{esc(site.car_by_slug[s]["name"])}</a>'
                            for s in p["car_slugs"])
@@ -870,6 +880,7 @@ def product_page(site: Site, p: dict) -> dict:
       {policy_line(site)}
       <h2>Specifications</h2>
       <ul class="specs">{"".join(f"<li>{s}</li>" for s in specs)}</ul>
+      {spec_table}
       <h2>Fitment</h2>
       {fitment}{more_photos}{related_html}
       <p>Questions about this item? Email <a href="mailto:{EMAIL}">{EMAIL}</a> and quote item no. {p['id']}.</p>
@@ -1548,6 +1559,10 @@ def main() -> int:
             fingerprints[f"{SITE}/policies/{slug}/"] = page_fingerprint(text)
             if not is_noindex(text):
                 policy_urls.append(f"{SITE}/policies/{slug}/")
+        if ABOUT_PAGE in hand_pages:
+            fingerprints[f"{SITE}/about/"] = page_fingerprint(hand_pages[ABOUT_PAGE])
+            if not is_noindex(hand_pages[ABOUT_PAGE]):
+                policy_urls.append(f"{SITE}/about/")
         state = lastmod_dates(fingerprints, today)
         sitemap_urls = [SITE + "/"] + [SITE + pg["path"] for pg in pages if pg["index"]] + policy_urls
 
