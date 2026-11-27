@@ -1,8 +1,8 @@
 :root {
-  --bg: #0a0b10;
-  --surface: #151824;
-  --cyan: #00d4ff;
-  --gold: #c9a84c;
+  --bg: #0a0a0a;
+  --surface: #171717;
+  --cyan: #c6e02b;
+  --gold: #e3f56b;
   --text: #f3f4f6;
   --muted: #9ca3af;
   --font: "Inter", system-ui, sans-serif;
@@ -19,7 +19,7 @@ a { color: var(--cyan); }
 .seo-header {
   border-bottom: 1px solid rgba(255,255,255,0.08);
   padding: 1rem 0;
-  background: rgba(10,11,16,0.95);
+  background: rgba(10, 10, 10,0.95);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -48,7 +48,7 @@ h2 { font-size: 1.15rem; margin: 1.75rem 0 0.65rem; color: #fff; }
 }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
 .btn-primary {
-  background: linear-gradient(135deg, var(--cyan), #0088cc);
+  background: linear-gradient(135deg, var(--cyan), #9dbb14);
   color: #000;
   font-weight: 700;
   padding: 0.75rem 1.25rem;

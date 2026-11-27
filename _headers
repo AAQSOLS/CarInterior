@@ -1,12 +1,12 @@
 # Cloudflare Pages security headers (Pages ignores .htaccess). Keep in sync with .htaccess.
 # CI-008: CSP starts as Report-Only. After a week with no violations in the browser console on the live site,
-# rename the header to Content-Security-Policy. HSTS is safe because Cloudflare serves the site only over HTTPS.
+# rename the header to Content-Security-Policy. HSTS is not sent from here: switch it on in the Cloudflare
+# dashboard after the site has run well for a week (ops/HOSTING-ROADMAP.md, Phase 4).
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://www.googletagmanager.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://api.carinterior.pk https://www.google-analytics.com https://region1.google-analytics.com https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
 
 # Keep the Pages copies of the site out of Google (SEO plan T-02): carinterior.pages.dev, and every preview or
