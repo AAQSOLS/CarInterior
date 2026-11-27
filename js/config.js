@@ -37,7 +37,7 @@ window.CarInteriorConfig = {
    * button when a seller has no public number. Public by design — only set a number meant for customers.
    * Empty = button hidden unless the seller agreed to publish theirs (public_whatsapp in data/sellers.json).
    */
-  whatsappE164: "923181771714",
+  whatsappE164: "923120506070",
 
   metaPixelId: "2181646119125332",
   ga4Id: "",

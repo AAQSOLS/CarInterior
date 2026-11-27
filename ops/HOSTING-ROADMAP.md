@@ -11,9 +11,9 @@ Details for the backend steps are in `ops/WINDOWS-SERVER-RUNBOOK.md` and `ops/GO
 | Domain `carinterior.pk` | Registered at Nexus.pk. Its nameservers now point to Cloudflare (`jihoon` and `leia`, changed through a Nexus support ticket, confirmed 2026-11-26). There is no website record yet, so nothing opens until Phase 2. |
 | Website code | Ready (pre-launch fixes built and checked on 2026-11-27). `scripts/deploy/build-storefront.ps1 -NoApi` builds a clean public folder: 479 files, about 260 MB, largest file 3.3 MB (the Pages limit is 25 MB per file). |
 | Backend (API + PostgreSQL + seller panel) | Built and tested; runs today only on the dev server. |
-| Config | WhatsApp `923181771714` and Meta Pixel `2181646119125332` are in `js/config.js` (pushed). GA4 ID still empty. |
+| Config | WhatsApp `923120506070` and Meta Pixel `2181646119125332` are in `js/config.js` (pushed). GA4 ID still empty. |
 | Hosting, as set up on 2026-11-27 | A Cloudflare **Worker** named `carinterior` (static files), not a Pages project. Cloudflare builds it from GitHub `main` on every push and `carinterior.pk` is attached to it. `wrangler.jsonc` makes it publish only `out/storefront`; the Worker's build command must be `node scripts/test-storefront.js && node scripts/deploy/build-storefront.mjs --no-api`. Where this file says "Pages" or "upload", read "push to `main`". |
-| Checkout | With no backend, the cart offers **"Order on WhatsApp"** to 0318 1771714 (built 2026-11-27). With a backend (Phase 5) it places a real cash-on-delivery order. |
+| Checkout | With no backend, the cart offers **"Order on WhatsApp"** to 0312 0506070 (built 2026-11-27). With a backend (Phase 5) it places a real cash-on-delivery order. |
 
 ## Target setup (all free)
 
@@ -67,7 +67,7 @@ Customer ─► carinterior.pk / www ─► Cloudflare (DNS, HTTPS, CDN) ─► 
 
 **My code tasks (before you upload):**
 1. `build-storefront.ps1`: add a "no backend yet" mode. **Done (S1):** `-NoApi` writes `apiBaseUrl: ""` into the built `js/config.js` and skips the API address check; it refuses to build if `whatsappE164` is empty.
-2. **Checkout fallback. Done (S1):** when there's no backend, the cart offers **"Order on WhatsApp"**. It opens WhatsApp with the items, quantities, delivery fee, total, name, phone, city and address as a message to 0318 1771714. Nothing is sent until the customer presses send.
+2. **Checkout fallback. Done (S1):** when there's no backend, the cart offers **"Order on WhatsApp"**. It opens WhatsApp with the items, quantities, delivery fee, total, name, phone, city and address as a message to 0312 0506070. Nothing is sent until the customer presses send.
    - Meta records it as a lead (*Contact* event), not a Purchase.
    - The message is editable text, so check each WhatsApp order against the site on the confirmation call.
 3. `_headers` for Pages. **Done (S1):** the `pages.dev` copies of the site are kept out of Google. **Still to decide before the first upload:** `_headers` also sends HSTS from day one, while Phase 1 step 5 says to wait a week. Recommended: remove that line and switch HSTS on in Cloudflare in Phase 4.
