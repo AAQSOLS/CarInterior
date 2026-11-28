@@ -1,7 +1,7 @@
 {
   "https://carinterior.pk/": {
     "lastmod": "2026-11-28",
-    "sha256": "b5368df98a84ef4b12bc14edba633ed46971409d2071b140bd2ec30304763cfc"
+    "sha256": "8f2fa68401b2152e6ddb6252ebcafbecf97feeef1b1e75ba1d379d0cb4cc6970"
   },
   "https://carinterior.pk/about/": {
     "lastmod": "2026-11-28",
@@ -66,6 +66,10 @@
   "https://carinterior.pk/categories/projector-headlights/": {
     "lastmod": "2026-11-28",
     "sha256": "bade9860a0cb5b3a1f489c05eeb089fc942d7ae641685154f8d39e33b130e195"
+  },
+  "https://carinterior.pk/guides/led-vs-halogen-headlights/": {
+    "lastmod": "2026-11-28",
+    "sha256": "2a8058ee9cebd06bf478907a90f78d9419bf33e3e53741ba2754265535b3b72d"
   },
   "https://carinterior.pk/p/31mm-festoon-21-led-gold-tip-luxury-interior-bulbs-pair-1021/": {
     "lastmod": "2026-11-28",

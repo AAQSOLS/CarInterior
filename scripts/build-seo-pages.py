@@ -63,7 +63,9 @@ OLD_DIRS = ("fitment", "partners")                   # pre-S1 folders, replaced 
 POLICY_PAGES = (("shipping", "Shipping & cash on delivery"), ("returns", "Returns"), ("privacy", "Privacy"))
 # Hand-written pages that get the generated menu and footer between their HEADER and FOOTER markers.
 ABOUT_PAGE = "about/index.html"  # who runs the site and how ordering works
-HAND_PAGES = ("404.html", ABOUT_PAGE) + tuple(f"policies/{slug}/index.html" for slug, _label in POLICY_PAGES)
+# Hand-written buying guides: (folder under guides/, label for the footer). Add a guide here after writing its page.
+GUIDE_PAGES = (("led-vs-halogen-headlights", "LED vs halogen headlights"),)
+HAND_PAGES = ("404.html", ABOUT_PAGE) + tuple(f"guides/{slug}/index.html" for slug, _label in GUIDE_PAGES) + tuple(f"policies/{slug}/index.html" for slug, _label in POLICY_PAGES)
 HAND_REGIONS = ("HEADER", "FOOTER")
 
 # Public seller fields that go into index.html. Order contacts live in the database, never in the repo.
@@ -676,12 +678,15 @@ def footer_html(site: Site) -> str:
     help_links = [f'<a href="/policies/{slug}/">{esc(label)}</a>' for slug, label in site.policies]
     if (ROOT / ABOUT_PAGE).is_file():
         help_links.insert(0, '<a href="/about/">About</a>')
+    guide_links = [f'<a href="/guides/{slug}/">{esc(label)}</a>' for slug, label in GUIDE_PAGES
+                   if (ROOT / "guides" / slug / "index.html").is_file()]
+    guides_line = ("\n      <p><strong>Guides:</strong> " + " · ".join(guide_links) + "</p>") if guide_links else ""
     help_links.append(f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
     return f"""  <footer class="seo-footer">
     <div class="wrap">
       <p><strong>Categories:</strong> {cats}</p>
       <p><strong>Cars:</strong> {cars}</p>
-      <p><strong>Help:</strong> {" · ".join(help_links)}</p>
+      <p><strong>Help:</strong> {" · ".join(help_links)}</p>{guides_line}
       <p>© {site.year} CarInterior.pk · Cash on delivery across Pakistan</p>
     </div>
   </footer>"""
@@ -1567,6 +1572,12 @@ def main() -> int:
             fingerprints[f"{SITE}/policies/{slug}/"] = page_fingerprint(text)
             if not is_noindex(text):
                 policy_urls.append(f"{SITE}/policies/{slug}/")
+        for slug, _label in GUIDE_PAGES:
+            rel = f"guides/{slug}/index.html"
+            if rel in hand_pages:
+                fingerprints[f"{SITE}/guides/{slug}/"] = page_fingerprint(hand_pages[rel])
+                if not is_noindex(hand_pages[rel]):
+                    policy_urls.append(f"{SITE}/guides/{slug}/")
         if ABOUT_PAGE in hand_pages:
             fingerprints[f"{SITE}/about/"] = page_fingerprint(hand_pages[ABOUT_PAGE])
             if not is_noindex(hand_pages[ABOUT_PAGE]):
