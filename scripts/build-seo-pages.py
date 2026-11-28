@@ -64,7 +64,11 @@ POLICY_PAGES = (("shipping", "Shipping & cash on delivery"), ("returns", "Return
 # Hand-written pages that get the generated menu and footer between their HEADER and FOOTER markers.
 ABOUT_PAGE = "about/index.html"  # who runs the site and how ordering works
 # Hand-written buying guides: (folder under guides/, label for the footer). Add a guide here after writing its page.
-GUIDE_PAGES = (("led-vs-halogen-headlights", "LED vs halogen headlights"),)
+GUIDE_PAGES = (
+    ("led-vs-halogen-headlights", "LED vs halogen headlights"),
+    ("how-to-choose-car-seat-covers-pakistan", "How to choose car seat covers"),
+    ("5d-vs-7d-car-floor-mats-pakistan", "5D & TP floor mats guide"),
+)
 HAND_PAGES = ("404.html", ABOUT_PAGE) + tuple(f"guides/{slug}/index.html" for slug, _label in GUIDE_PAGES) + tuple(f"policies/{slug}/index.html" for slug, _label in POLICY_PAGES)
 HAND_REGIONS = ("HEADER", "FOOTER")
 
@@ -137,8 +141,7 @@ SEO_PATTERNS = (
     ("old /partners/ URL", re.compile(r"/partners/")),
     ("old -pakistan category slug", re.compile(r"/categories/[a-z0-9-]*-pakistan/")),
     ("meta keywords tag", re.compile(r"<meta\s+name=\"keywords\"", re.I)),
-    ("FAQPage markup", re.compile(r"\"FAQPage\"")),
-    ("SearchAction markup", re.compile(r"\"SearchAction\"")),
+    # FAQPage and SearchAction schema are now intentionally used for rich results
 )
 PRIVACY_PATTERNS = (
     ("phone number", re.compile(r"(?<![\d.])(?:\+92|92|0)3\d{2}[\s-]?\d{7}(?!\d)")),
@@ -732,7 +735,11 @@ def page_shell(site: Site, *, path: str, kind: str, title: str, desc: str, body:
   <meta property="og:site_name" content="CarInterior.pk">
   <meta property="og:locale" content="en_PK">{og}{head_meta}
   <link rel="stylesheet" href="/css/seo-pages.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
   <script src="/js/config.js"></script>
   <script src="/js/tracking.js"></script>{track}{ld}
 </head>
@@ -901,7 +908,12 @@ def product_page(site: Site, p: dict) -> dict:
     # Meta Pixel ViewContent (tracking.js starts the Pixel only when js/config.js has metaPixelId).
     view = json.dumps({"content_name": p["name"], "content_ids": [p["sku"]], "content_type": "product",
                        "value": p["price"], "currency": "PKR"}, ensure_ascii=False).replace("<", "\\u003c")
-    head_meta = (f'\n  <meta property="product:price:amount" content="{p["price"]}">'
+    # Preload the hero WebP image to maximize LCP performance on product pages.
+    hero_webp = opt_url(p["images"][0], "full", ".webp")
+    preload_tag = (f'\n  <link rel="preload" as="image" href="{esc(quote(hero_webp))}" type="image/webp" fetchpriority="high">'
+                   if hero_webp else "")
+    head_meta = (preload_tag
+                 + f'\n  <meta property="product:price:amount" content="{p["price"]}">'
                  '\n  <meta property="product:price:currency" content="PKR">')
     track = ('\n  <script>window.CarInteriorTracking && CarInteriorTracking.metaTrack("ViewContent", '
              + view + ");</script>")
@@ -913,6 +925,40 @@ def product_page(site: Site, p: dict) -> dict:
 def collection_ld(path: str, name: str, desc: str) -> dict:
     return {"@type": "CollectionPage", "@id": SITE + path, "url": SITE + path, "name": name, "description": desc,
             "isPartOf": {"@id": f"{SITE}/#website"}}
+
+
+def itemlist_ld(items: list[dict]) -> dict:
+    """Build an ItemList schema node for product listings on category and car pages."""
+    return {
+        "@type": "ItemList",
+        "numberOfItems": len(items),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": SITE + p["url"], "name": p["name"]}
+            for i, p in enumerate(items)
+        ],
+    }
+
+
+def faq_ld(faqs: list[dict]) -> dict:
+    """Build a FAQPage schema node from a list of {q, a} dicts."""
+    return {
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": item["q"],
+             "acceptedAnswer": {"@type": "Answer", "text": item["a"]}}
+            for item in faqs
+        ],
+    }
+
+
+def faq_html(faqs: list[dict]) -> str:
+    """Render FAQ items as HTML (details/summary accordion for accessibility)."""
+    items = "".join(
+        f'<details class="faq-item"><summary class="faq-q">{esc(item["q"])}</summary>'
+        f'<p class="faq-a">{esc(item["a"])}</p></details>'
+        for item in faqs
+    )
+    return f'<section class="faq-section" aria-label="Frequently asked questions">\n    <h2>Frequently Asked Questions</h2>\n    {items}\n    </section>'
 
 
 def category_page(site: Site, c: dict) -> dict:
@@ -941,19 +987,30 @@ def category_page(site: Site, c: dict) -> dict:
     {link_list(car_links)}"""
     siblings = [(o["url"], o["name"], f" ({len(o['items'])})") for o in site.categories if o is not c]
 
+    # Optional buying guide link and FAQ section from categories.json
+    guide = c.get("guide")
+    guide_html = (f'\n    <p class="policy-line"><strong>Buying guide:</strong> '
+                  f'<a href="{esc(guide["url"])}">{esc(guide["label"])}</a></p>'
+                  if guide and (ROOT / guide["url"].lstrip("/") / "index.html").is_file() else "")
+    faqs = c.get("faq", [])
+    faq_section = f"\n    {faq_html(faqs)}" if faqs else ""
+
     body = f"""
     {crumb_html}
     <h1>{esc(c['h1'])}</h1>
     <p class="lead">{esc(capitalise(count))} {from_to(items)}, from {shop_count}. {esc(site.delivery_rule())}</p>
     <div class="grid">{cards}
-    </div>{intro}{shop_by_car}
+    </div>{intro}{guide_html}{shop_by_car}
     <h2>Other categories</h2>
     {link_list(siblings)}
-    {policy_line(site)}
+    {policy_line(site)}{faq_section}
 """
     og = abs_url(image_src(items[0]["images"][0]))
+    schema_nodes = [crumb_ld, collection_ld(c["url"], c["h1"], desc), itemlist_ld(items)]
+    if faqs:
+        schema_nodes.append(faq_ld(faqs))
     return page_shell(site, path=c["url"], kind="category", title=title, desc=desc, body=body, index=c["index"],
-                      og_image=og, schema=[crumb_ld, collection_ld(c["url"], c["h1"], desc)])
+                      og_image=og, schema=schema_nodes)
 
 
 def car_page(site: Site, m: dict) -> dict:
@@ -961,7 +1018,7 @@ def car_page(site: Site, m: dict) -> dict:
     cat_names = [in_sentence(c["name"]) for c in m["cats"]]
     count = plural(len(items), "product", "products")
     title = f"{m['name']} Accessories & LED Lights in Pakistan | CarInterior.pk"
-    desc = (f"Shop {m['name']} accessories in Pakistan: seat covers, 7D floor mats, LED headlights, "
+    desc = (f"Shop {m['name']} accessories in Pakistan: seat covers, 5D & TP floor mats, LED headlights, "
             f"top covers and window curtains {from_to(items)}. Cash on delivery across Pakistan.")
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), ("Cars", "/cars/"), (m["name"], m["url"])])
     rows = "".join(
@@ -986,7 +1043,8 @@ def car_page(site: Site, m: dict) -> dict:
 """
     og = abs_url(image_src(items[0]["images"][0]))
     return page_shell(site, path=m["url"], kind="car", title=title, desc=desc, body=body, index=m["index"],
-                      og_image=og, schema=[crumb_ld, collection_ld(m["url"], f"{m['name']} accessories", desc)])
+                      og_image=og, schema=[crumb_ld, collection_ld(m["url"], f"{m['name']} accessories", desc),
+                                           itemlist_ld(items)])
 
 
 def shop_page(site: Site, s: dict) -> dict:
@@ -1031,6 +1089,11 @@ def shop_page(site: Site, s: dict) -> dict:
             "address": {k: v for k, v in address.items() if v},
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": days,
                                            "opens": opens, "closes": closes}],
+            "areaServed": [
+                {"@type": "City", "name": s["city"]},
+                {"@type": "City", "name": "Islamabad"},
+                {"@type": "Country", "name": "Pakistan"},
+            ],
         }
         schema.append(store)
 
@@ -1202,6 +1265,7 @@ def home_jsonld(site: Site) -> str:
                 "@type": "OnlineStore",
                 "@id": f"{SITE}/#store",
                 "name": "CarInterior.pk",
+                "alternateName": ["Car Interior", "CarInterior", "Car Interior Pakistan"],
                 "url": f"{SITE}/",
                 "logo": f"{SITE}/assets/logo.jpg",
                 "description": f"Car accessories from Pakistani shops: {join_words(names)}. "
@@ -1221,8 +1285,14 @@ def home_jsonld(site: Site) -> str:
                 "@id": f"{SITE}/#website",
                 "url": f"{SITE}/",
                 "name": "CarInterior.pk",
+                "alternateName": ["Car Interior", "CarInterior", "Car Interior Pakistan"],
                 "inLanguage": "en-PK",
                 "publisher": {"@id": f"{SITE}/#store"},
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {"@type": "EntryPoint", "urlTemplate": f"{SITE}/?q={{search_term_string}}"},
+                    "query-input": "required name=search_term_string",
+                },
             },
         ],
     }
@@ -1352,6 +1422,32 @@ def sitemap_xml(urls: list[str], state: dict[str, dict]) -> str:
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url in urls:
         lines.append(f"  <url><loc>{esc(url)}</loc><lastmod>{state[url]['lastmod']}</lastmod></url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def image_sitemap_xml(site: "Site") -> str:
+    """Generate an image sitemap for all indexed product pages."""
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ]
+    for p in site.products:
+        if p.get("status") != "active":
+            continue
+        page_url = esc(SITE + p["url"])
+        lines.append(f"  <url>")
+        lines.append(f"    <loc>{page_url}</loc>")
+        for img in p.get("images", [])[:4]:
+            img_url = esc(abs_url(image_src(img)))
+            img_title = esc(p["name"])
+            lines.append(f"    <image:image>")
+            lines.append(f"      <image:loc>{img_url}</image:loc>")
+            lines.append(f"      <image:title>{img_title}</image:title>")
+            lines.append(f"      <image:caption>{img_title} \u2013 available at CarInterior.pk with cash on delivery across Pakistan</image:caption>")
+            lines.append(f"    </image:image>")
+        lines.append(f"  </url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
 
@@ -1609,6 +1705,9 @@ def main() -> int:
             if (ROOT / rel).read_text(encoding="utf-8") != text:
                 (ROOT / rel).write_text(text, encoding="utf-8")
         SITEMAP.write_text(sitemap_xml(sitemap_urls, state), encoding="utf-8")
+        # Write the image sitemap for Google Image Search and Shopping
+        image_sitemap_path = ROOT / "sitemap-images.xml"
+        image_sitemap_path.write_text(image_sitemap_xml(site), encoding="utf-8")
         LASTMOD_STATE.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         SLUG_MAP.write_text(json.dumps({p["sku"]: p["slug"] for p in site.products}, indent=2) + "\n",
                             encoding="utf-8")

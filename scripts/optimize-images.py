@@ -74,6 +74,8 @@ def main():
     sq.resize((96, 96), Image.LANCZOS).save(os.path.join(ROOT, "assets", "logo-96.webp"), "WEBP", quality=85, method=6)
     sq.resize((64, 64), Image.LANCZOS).save(os.path.join(ROOT, "assets", "favicon-64.png"), "PNG", optimize=True)
     sq.resize((180, 180), Image.LANCZOS).save(os.path.join(ROOT, "assets", "apple-touch-icon.png"), "PNG", optimize=True)
+    sq.resize((192, 192), Image.LANCZOS).save(os.path.join(ROOT, "assets", "icon-192.png"), "PNG", optimize=True)
+    sq.resize((512, 512), Image.LANCZOS).save(os.path.join(ROOT, "assets", "icon-512.png"), "PNG", optimize=True)
 
     print(f"{count} photos: originals {before / 1048576:.1f} MB -> thumbnails {after / 1048576:.1f} MB")
 

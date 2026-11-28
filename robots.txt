@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://carinterior.pk/sitemap.xml
+Sitemap: https://carinterior.pk/sitemap-images.xml
 
-# CarInterior.pk — automotive LED lighting Pakistan
+# CarInterior.pk — Car interior accessories, seat covers, floor mats, window curtains & LED lighting Pakistan

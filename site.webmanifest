@@ -1,0 +1,22 @@
+{
+  "name": "CarInterior.pk",
+  "short_name": "CarInterior",
+  "description": "Car interior accessories, seat covers, 5D & TP floor mats, top covers, window curtains and LED headlights across Pakistan with cash on delivery.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c6e02b",
+  "lang": "en-PK",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

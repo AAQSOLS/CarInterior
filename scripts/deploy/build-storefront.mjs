@@ -26,8 +26,8 @@ if (turnstileSiteKey && !/^[0-9A-Za-z_-]{10,100}$/.test(turnstileSiteKey)) fail(
 
 // Exactly the public site. Never data/ (sellers.json holds shop details), fitment/ or partners/ (old URLs), or .htaccess.
 const dirs = ['assets', 'css', 'js', 'images', 'images-opt', 'p', 'categories', 'cars', 'shops', 'policies', 'about', 'guides'];
-const files = ['index.html', '404.html', 'sitemap.xml', 'robots.txt', '_headers', 'favicon.ico', 'site.webmanifest'];
-const required = ['index.html', '404.html', 'js', 'css', 'p', 'categories', 'cars', 'shops', 'policies', 'sitemap.xml', 'robots.txt', '_headers'];
+const files = ['index.html', '404.html', 'sitemap.xml', 'sitemap-images.xml', 'robots.txt', '_headers', 'favicon.ico', 'site.webmanifest'];
+const required = ['index.html', '404.html', 'js', 'css', 'p', 'categories', 'cars', 'shops', 'policies', 'sitemap.xml', 'sitemap-images.xml', 'robots.txt', '_headers'];
 const exists = (name) => fs.existsSync(path.join(repo, name));
 const missing = [...dirs, ...files].filter((n) => !exists(n));
 const fatal = missing.filter((n) => required.includes(n));

@@ -37,12 +37,12 @@ if ($TurnstileSiteKey -and $TurnstileSiteKey -notmatch '^[0-9A-Za-z_-]{10,100}$'
 # Exactly the public site. Never data/ (no page reads it at runtime, and sellers.json holds shop details),
 # fitment/ or partners/ (old URLs, replaced by cars/ and shops/), or .htaccess (the site is not on an Apache host).
 $dirs = 'assets', 'css', 'js', 'images', 'images-opt', 'p', 'categories', 'cars', 'shops', 'policies', 'about', 'guides'
-$files = 'index.html', '404.html', 'sitemap.xml', 'robots.txt', '_headers', 'favicon.ico', 'site.webmanifest'
+$files = 'index.html', '404.html', 'sitemap.xml', 'sitemap-images.xml', 'robots.txt', '_headers', 'favicon.ico', 'site.webmanifest'
 $optional = 'favicon.ico', 'site.webmanifest'
 $missing = @(($dirs + $files) | Where-Object { $_ -notin $optional -and -not (Test-Path (Join-Path $repo $_)) })
 # Without these the site is broken, so stop here: no 404.html = Pages answers unknown URLs with the home page; no
 # cars/ or shops/ = every page's menu links to a 404; no _headers = no noindex on *.pages.dev; no sitemap or robots.txt.
-$fatal = @($missing | Where-Object { $_ -in 'index.html', '404.html', 'js', 'css', 'p', 'categories', 'cars', 'shops', 'policies', 'sitemap.xml', 'robots.txt', '_headers' })
+$fatal = @($missing | Where-Object { $_ -in 'index.html', '404.html', 'js', 'css', 'p', 'categories', 'cars', 'shops', 'policies', 'sitemap.xml', 'sitemap-images.xml', 'robots.txt', '_headers' })
 if ($fatal) { throw "Missing from the repo: $($fatal -join ', '). Run python scripts\build-seo-pages.py first." }
 
 if (Test-Path -LiteralPath $Out) { Remove-Item -LiteralPath $Out -Recurse -Force }
