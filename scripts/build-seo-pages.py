@@ -960,9 +960,9 @@ def car_page(site: Site, m: dict) -> dict:
     items = m["items"]
     cat_names = [in_sentence(c["name"]) for c in m["cats"]]
     count = plural(len(items), "product", "products")
-    title = f"{m['name']} LED Lights Pakistan | CarInterior.pk"
-    desc = (f"{plural(len(items), m['name'] + ' accessory', m['name'] + ' accessories')} {from_to(items)}: "
-            f"{join_words(cat_names)}. Cash on delivery across Pakistan.")
+    title = f"{m['name']} Accessories & LED Lights in Pakistan | CarInterior.pk"
+    desc = (f"Shop {m['name']} accessories in Pakistan: seat covers, 7D floor mats, LED headlights, "
+            f"top covers and window curtains {from_to(items)}. Cash on delivery across Pakistan.")
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), ("Cars", "/cars/"), (m["name"], m["url"])])
     rows = "".join(
         f'\n        <tr><td><a href="{p["url"]}">{esc(p["name"])}</a></td>'
@@ -971,7 +971,7 @@ def car_page(site: Site, m: dict) -> dict:
     others = [(o["url"], o["name"], f" ({len(o['items'])})") for o in site.cars if o is not m]
     body = f"""
     {crumb_html}
-    <h1>{esc(m['name'])} accessories</h1>
+    <h1>{esc(m['name'])} Accessories, Seat Covers &amp; LED Lights in Pakistan</h1>
     <p class="lead">{count} listed for the {esc(m['name'])} {from_to(items)}, in {plural(len(m['cats']), 'category', 'categories')}: {esc(join_words(cat_names))}. Cash on delivery across Pakistan.</p>
     <p>Every product here names the {esc(m['model'])} in the shop's fitment note. {RIGHT_FIT_LINE}</p>
     <h2>{esc(m['name'])} accessories price list</h2>

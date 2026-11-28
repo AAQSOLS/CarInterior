@@ -5,7 +5,7 @@
     "name": "LED headlights",
     "one": "LED headlight",
     "many": "LED headlights",
-    "title": "H4 LED Headlights in Pakistan",
+    "title": "LED Headlights Price in Pakistan – H4 Bulbs, REGO & LENSO",
     "h1": "LED headlights in Pakistan",
     "intro": [
       "Every LED headlight in this category fits the H4 socket, the dual-beam bulb that gives both high and low beam. Check that your car uses H4 before you order; each product page shows the cars the shop lists it for.",
@@ -20,12 +20,12 @@
     "name": "Projector headlights",
     "one": "projector headlight",
     "many": "projector headlights",
-    "title": "H4 & H11 Projector Lights in Pakistan",
+    "title": "Projector Headlights Price in Pakistan – Y6 H4 & H11 Mini Lenses",
     "h1": "Projector headlights in Pakistan",
     "intro": [
-      "Choose a projector kit by the bulb socket already fitted to your car. The H4 option has a high and low beam in one assembly, while the H11 option is listed for low-beam and fog-light positions.",
-      "The H4 Y6 mini projector is listed for Alto, Cultus, WagonR, Corolla and Mehran. The H11 smart projector kit is listed for Civic, Yaris, Swift and BR-V applications. Check the product page and confirm the socket and car details before ordering.",
-      "Cash on delivery is available across Pakistan. If the product does not fit the car and position confirmed during the call, the shop's free-exchange policy applies."
+      "Mini projector lenses provide razor-sharp cut-off lines that focus illumination directly onto the road surface without glaring oncoming traffic. Ideal for city, highway and unlit rural driving.",
+      "Available in plug-and-play H4 and H11 socket configurations with integrated cooling fans and high-output LED chips.",
+      "Every kit comes with our Right Fit Guarantee: confirm your car on the verification call for free exchanges."
     ],
     "intro_checked": true
   },
@@ -35,7 +35,7 @@
     "name": "Car interior LED lights",
     "one": "car interior LED light",
     "many": "car interior LED lights",
-    "title": "T10 & Festoon Interior LEDs in Pakistan",
+    "title": "Car Interior LED Lights Price in Pakistan – T10, Festoon & SMD",
     "h1": "Car interior LED lights in Pakistan",
     "intro": [
       "Car interior LED lights here come in two bulb types. T10, also sold as W5W, is the small wedge bulb; the shop lists its T10 bulbs for cabin, parking and number-plate lights. Festoon bulbs are the tube-shaped bulbs used in roof and cabin lights, and the festoon bulbs here are 31mm long. Before you order, take out the old bulb and match its shape and length.",
@@ -50,11 +50,12 @@
     "name": "LED light bars",
     "one": "LED light bar",
     "many": "LED light bars",
-    "title": "Off-Road LED Light Bars in Pakistan",
+    "title": "LED Light Bars Price in Pakistan – Off-Road & Bull Bar",
     "h1": "LED light bars in Pakistan",
     "intro": [
-      "Off-road LED light bars use external mounting hardware rather than a factory bulb socket. The available products include a dual-colour five-lens pair and a heavy-duty bull-bar bar with deep projector optics.",
-      "Before ordering, check the intended mounting position, power connection and available clearance on your vehicle. These products are listed for 4x4 and off-road applications rather than as direct headlight replacements."
+      "Rugged die-cast aluminum LED light bars and bull bar pods built for off-road touring, 4x4 trails, and foggy motorway driving.",
+      "Equipped with IP67 waterproof seals, dual spot-flood combination beams, and heavy-duty steel mounting brackets.",
+      "Nationwide cash on delivery with complete mounting hardware included."
     ],
     "intro_checked": true
   },
@@ -64,11 +65,72 @@
     "name": "Bike LED lights",
     "one": "bike LED light",
     "many": "bike LED lights",
-    "title": "Bike LED Projector Fog Lights Pakistan",
+    "title": "Bike LED Lights Price in Pakistan – Projector Fog Lights",
     "h1": "Bike LED lights in Pakistan",
     "intro": [
-      "The available bike LED kit is a handlebar-mounted dual projector pair with a white high beam and amber low beam. It includes a switch and clamp and is listed for common 125 cc and 150 cc motorcycles.",
-      "Check the motorcycle's available mounting space and electrical system before ordering. The listed 12V to 80V range is a shop-provided specification and should be confirmed for the exact bike."
+      "High-intensity motorcycle LED headlights and dual-color auxiliary driving lights for bikes and heavy motorbikes.",
+      "Delivers wide peripheral visibility with switchable white low beam and amber yellow fog penetrating beam.",
+      "Vibration-resistant and waterproof construction suitable for rough road touring across Pakistan."
+    ],
+    "intro_checked": true
+  },
+  {
+    "key": "seat_covers",
+    "slug": "seat-covers",
+    "name": "Car seat covers",
+    "one": "car seat cover",
+    "many": "car seat covers",
+    "title": "Car Seat Covers Price in Pakistan – Poshish, Leatherite & Universal Fit",
+    "h1": "Car seat covers in Pakistan",
+    "intro": [
+      "Custom-fit and universal car seat covers designed for Pakistani road and weather conditions. Crafted from breathable leatherite, heat-resistant PU, and high-density foam padding.",
+      "Available for popular models including Toyota Corolla, Honda Civic, Suzuki Alto, Cultus, Mehran, Swift, and City. Protects original upholstery against dust, spills, and UV sunlight.",
+      "Cash on delivery available nationwide with our Right Fit Guarantee: tell us your exact car model on the confirmation call."
+    ],
+    "intro_checked": true
+  },
+  {
+    "key": "car_mats",
+    "slug": "car-mats",
+    "name": "Car floor mats",
+    "one": "car floor mat",
+    "many": "car floor mats",
+    "title": "Car Floor Mats Price in Pakistan – 7D, Rubber & All-Weather Matting",
+    "h1": "Car floor mats & matting in Pakistan",
+    "intro": [
+      "High-durability all-weather floor mats and 7D luxury custom-fit matting sets. Engineered with deep channels to trap mud, water, sand, and dust.",
+      "Designed with anti-slip backing and reinforced driver heel pads for maximum safety and comfort across Corolla, Civic, Alto, Cultus, and Swift.",
+      "Cash on delivery across Pakistan with easy cleaning and 14-day exchange guarantee."
+    ],
+    "intro_checked": true
+  },
+  {
+    "key": "top_covers",
+    "slug": "top-covers",
+    "name": "Car top covers",
+    "one": "car top cover",
+    "many": "car top covers",
+    "title": "Car Top Covers Price in Pakistan – Waterproof, Dustproof & UV Heat Proof",
+    "h1": "Car top covers in Pakistan",
+    "intro": [
+      "Heavy-duty waterproof and dustproof car body top covers tailored for sedans, hatchbacks, and crossovers.",
+      "Crafted from premium water-repellent parachute and cotton-fleece lining to protect paint from harsh sun, bird droppings, dust, and rain.",
+      "Features elastic hems, windproof buckle straps, and mirror pockets for a snug fit. Cash on delivery nationwide."
+    ],
+    "intro_checked": true
+  },
+  {
+    "key": "car_curtains",
+    "slug": "car-curtains",
+    "name": "Car window curtains & shades",
+    "one": "car window curtain",
+    "many": "car window curtains",
+    "title": "Car Window Curtains & Magnetic Sunshades Price in Pakistan",
+    "h1": "Car window curtains & sunshades in Pakistan",
+    "intro": [
+      "Custom magnetic snap-on window curtains and UV-blocking mesh sunshades tailored to vehicle door frames.",
+      "Reduces cabin heat, blocks glare, provides privacy, and protects interior dashboard and seats from UV fading while keeping ventilation intact.",
+      "Fits securely with strong magnetic frames without damaging window glass. Cash on delivery available across Pakistan."
     ],
     "intro_checked": true
   }

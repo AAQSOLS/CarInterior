@@ -130,6 +130,86 @@ var CATALOG = {
     "name": "SH PRo M82 High Power 600W (2 Years Warranty Edition)",
     "price": 5500,
     "seller_id": "S001"
+  },
+  "CI-PR-003": {
+    "name": "Bi-LED Mini Projector Lens Headlight Kit 2.5 Inch",
+    "price": 6800,
+    "seller_id": "S001"
+  },
+  "CI-LB-003": {
+    "name": "Slim Single-Row Ultra Bright LED Light Bar 32 Inch",
+    "price": 7500,
+    "seller_id": "S001"
+  },
+  "CI-BK-002": {
+    "name": "Dual Color Yellow/White Motorcycle Mini Driving Fog Lights Pair",
+    "price": 2800,
+    "seller_id": "S001"
+  },
+  "CI-BK-003": {
+    "name": "Motorcycle High-Power Auxiliary Spot LED Headlight Kit",
+    "price": 2400,
+    "seller_id": "S001"
+  },
+  "CI-SC-001": {
+    "name": "Luxury Breathable Leatherite Car Seat Cover Full Set",
+    "price": 7500,
+    "seller_id": "S001"
+  },
+  "CI-SC-002": {
+    "name": "Honeycomb Cushion Breathable Comfort Seat Covers Set",
+    "price": 5800,
+    "seller_id": "S001"
+  },
+  "CI-SC-003": {
+    "name": "Diamond Stitch VIP Poshish Leather Car Seat Cover Set",
+    "price": 8900,
+    "seller_id": "S001"
+  },
+  "CI-MAT-001": {
+    "name": "7D Custom Molded Waterproof Car Floor Matting Set",
+    "price": 6800,
+    "seller_id": "S001"
+  },
+  "CI-MAT-002": {
+    "name": "All-Weather Heavy Duty Deep Dish Rubber Floor Mats (5-Piece Set)",
+    "price": 3500,
+    "seller_id": "S001"
+  },
+  "CI-MAT-003": {
+    "name": "Luxury Dual-Tone Grass Loop Carpet Floor Mat Set",
+    "price": 4200,
+    "seller_id": "S001"
+  },
+  "CI-TC-001": {
+    "name": "Double-Layer Waterproof & Dustproof Parachute Car Top Cover",
+    "price": 3800,
+    "seller_id": "S001"
+  },
+  "CI-TC-002": {
+    "name": "Heat-Proof Silver Metallic UV Reflective Car Body Cover",
+    "price": 4600,
+    "seller_id": "S001"
+  },
+  "CI-TC-003": {
+    "name": "All-Weather Heavy Duty PVC Coated Outdoor Car Top Cover",
+    "price": 5400,
+    "seller_id": "S001"
+  },
+  "CI-CUR-001": {
+    "name": "Magnetic Custom-Fit Car Window Sunshade Curtains (4-Piece Set)",
+    "price": 2800,
+    "seller_id": "S001"
+  },
+  "CI-CUR-002": {
+    "name": "Snap-On Full Privacy Car Window Curtains (6-Piece Complete Set)",
+    "price": 3800,
+    "seller_id": "S001"
+  },
+  "CI-CUR-003": {
+    "name": "Retractable Automatic Roller Sunshade Blinds (Pair)",
+    "price": 1800,
+    "seller_id": "S001"
   }
 };
 

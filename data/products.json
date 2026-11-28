@@ -71,10 +71,10 @@
       "images/product 003/003 (6).jpg"
     ],
     "specs": [
-      "30000W / 90000LM Extreme Brightness",
-      "8 Copper Pipe Heat Transfer",
-      "Built-in intelligent CANBUS",
-      "Weather-resistant braided cable"
+      "Actual Power: 55W-65W safe electrical draw per bulb",
+      "Factory Rating: 30000W / 90000LM Class Output",
+      "8 Copper Pipe Vacuum Heat Transfer",
+      "Built-in CANBUS Error Canceller"
     ],
     "cars": "Civic X/XI, Corolla Grande, Sportage, Tucson, Vezel"
   },
@@ -632,5 +632,405 @@
       "Tested high stability"
     ],
     "cars": "Civic, City, Corolla, Sportage, Swift"
+  },
+  {
+    "id": 1027,
+    "sku": "CI-PR-003",
+    "status": "active",
+    "name": "Bi-LED Mini Projector Lens Headlight Kit 2.5 Inch",
+    "brand": "LENSO",
+    "seller_id": "S001",
+    "category": "projectors",
+    "socket": "H4",
+    "price": 6800,
+    "tier": "Premium",
+    "images": [
+      "images/028/028 (1).jpg",
+      "images/028/028 (2).jpg",
+      "images/028/028 (3).jpg",
+      "images/028/028 (4).jpg"
+    ],
+    "specs": [
+      "Clear HD optical glass lens for laser-sharp beam cutoff",
+      "Dual high-low beam solenoid shutter system",
+      "Dual copper heat dissipation pipes with silent micro-fan",
+      "Plug-and-play H4 socket installation"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Cultus, Suzuki Alto, Suzuki Mehran"
+  },
+  {
+    "id": 1028,
+    "sku": "CI-LB-003",
+    "status": "active",
+    "name": "Slim Single-Row Ultra Bright LED Light Bar 32 Inch",
+    "brand": "REGO Racing",
+    "seller_id": "S001",
+    "category": "offroad_lights",
+    "socket": "Universal",
+    "price": 7500,
+    "tier": "Heavy Duty",
+    "images": [
+      "images/029/029 (1).jpg",
+      "images/029/029 (2).jpg",
+      "images/029/029 (3).jpg",
+      "images/029/029 (4).jpg"
+    ],
+    "specs": [
+      "Single-row slim aero profile reduces wind whistling at high speeds",
+      "Combination spot/flood 6000K pure white illumination",
+      "Aviation-grade aluminum housing with IP68 waterproof rating",
+      "Adjustable 360-degree stainless steel mounting brackets"
+    ],
+    "cars": "Toyota Corolla, Suzuki Cultus, Suzuki Mehran, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1029,
+    "sku": "CI-BK-002",
+    "status": "active",
+    "name": "Dual Color Yellow/White Motorcycle Mini Driving Fog Lights Pair",
+    "brand": "MOTHER",
+    "seller_id": "S001",
+    "category": "motorcycle_leds",
+    "socket": "Universal 12V",
+    "price": 2800,
+    "tier": "Standard",
+    "images": [
+      "images/030/030 (1).jpg",
+      "images/030/030 (2).jpg",
+      "images/030/030 (3).jpg",
+      "images/030/030 (4).jpg"
+    ],
+    "specs": [
+      "Switchable dual color: 3000K yellow for fog/rain and 6000K white for night",
+      "Bifocal optical lens delivers wide road coverage",
+      "IP67 waterproof compact aluminum body",
+      "Universal handlebar mounting clamps included"
+    ],
+    "cars": "Universal for all motorcycles and bikes"
+  },
+  {
+    "id": 1030,
+    "sku": "CI-BK-003",
+    "status": "active",
+    "name": "Motorcycle High-Power Auxiliary Spot LED Headlight Kit",
+    "brand": "LENSO",
+    "seller_id": "S001",
+    "category": "motorcycle_leds",
+    "socket": "Universal 12V",
+    "price": 2400,
+    "tier": "Standard",
+    "images": [
+      "images/031/031 (1).jpg",
+      "images/031/031 (2).jpg",
+      "images/031/031 (3).jpg",
+      "images/031/031 (4).jpg"
+    ],
+    "specs": [
+      "High-output CREE LED chip with deep reflector cup",
+      "Low power consumption (15W draw) safe for bike batteries",
+      "All-weather sealed casing with crash guard bracket",
+      "Universal fit for 70cc, 125cc, 150cc and touring bikes"
+    ],
+    "cars": "Universal for all motorcycles and bikes"
+  },
+  {
+    "id": 1031,
+    "sku": "CI-SC-001",
+    "status": "active",
+    "name": "Luxury Breathable Leatherite Car Seat Cover Full Set",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "seat_covers",
+    "socket": "Custom Fit",
+    "price": 7500,
+    "tier": "Premium",
+    "images": [
+      "images/032/032 (1).jpg",
+      "images/032/032 (2).jpg",
+      "images/032/032 (3).jpg",
+      "images/032/032 (4).jpg"
+    ],
+    "specs": [
+      "Premium breathable PU leatherite material prevents heat buildup",
+      "High-density memory foam padding for lumbar and back support",
+      "Dust-resistant, spill-proof, and easy to wipe clean",
+      "Complete set: front bucket seats, rear bench, and headrest covers"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1032,
+    "sku": "CI-SC-002",
+    "status": "active",
+    "name": "Honeycomb Cushion Breathable Comfort Seat Covers Set",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "seat_covers",
+    "socket": "Universal Fit",
+    "price": 5800,
+    "tier": "Comfort",
+    "images": [
+      "images/033/033 (1).jpg",
+      "images/033/033 (2).jpg",
+      "images/033/033 (3).jpg",
+      "images/033/033 (4).jpg"
+    ],
+    "specs": [
+      "3D ventilated honeycomb mesh fabric for maximum airflow",
+      "Non-slip silicone backing prevents seat cover shifting while driving",
+      "Ergonomic cushion padding relieves driver fatigue on long journeys",
+      "Quick snap-buckle installation without removing original seats"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1033,
+    "sku": "CI-SC-003",
+    "status": "active",
+    "name": "Diamond Stitch VIP Poshish Leather Car Seat Cover Set",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "seat_covers",
+    "socket": "Luxury Edition",
+    "price": 8900,
+    "tier": "Ultra",
+    "images": [
+      "images/034/034 (1).jpg",
+      "images/034/034 (2).jpg",
+      "images/034/034 (3).jpg",
+      "images/034/034 (4).jpg"
+    ],
+    "specs": [
+      "Exquisite diamond quilted stitching with contrast piping",
+      "Multi-layer construction: leatherite, foam, non-woven fabric, backing",
+      "Side-airbag compatible seams for passenger safety",
+      "Includes front seat back pockets for magazine/mobile storage"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1034,
+    "sku": "CI-MAT-001",
+    "status": "active",
+    "name": "7D Custom Molded Waterproof Car Floor Matting Set",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "car_mats",
+    "socket": "7D Custom Molded",
+    "price": 6800,
+    "tier": "Premium",
+    "images": [
+      "images/035/035 (1).jpg",
+      "images/035/035 (2).jpg",
+      "images/035/035 (3).jpg",
+      "images/035/035 (4).jpg"
+    ],
+    "specs": [
+      "Full cabin edge-to-edge coverage with raised dirt containment walls",
+      "Heavy-duty anti-slip backing with floor locking clips",
+      "Reinforced metal/rubber driver heel wear pad",
+      "Waterproof, mud-proof, and easily washed with water hose"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1035,
+    "sku": "CI-MAT-002",
+    "status": "active",
+    "name": "All-Weather Heavy Duty Deep Dish Rubber Floor Mats (5-Piece Set)",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "car_mats",
+    "socket": "Universal Deep Dish",
+    "price": 3500,
+    "tier": "Heavy Duty",
+    "images": [
+      "images/036/036 (1).jpg",
+      "images/036/036 (2).jpg",
+      "images/036/036 (3).jpg",
+      "images/036/036 (4).jpg"
+    ],
+    "specs": [
+      "Thick odorless vulcanized rubber withstands extreme summer heat",
+      "Deep diamond channels trap spills, mud, melted water, and dust",
+      "Trimmable edges allow customized fit for any vehicle floor pan",
+      "Includes 2 front mats, 2 rear mats, and 1 center bridge piece"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1036,
+    "sku": "CI-MAT-003",
+    "status": "active",
+    "name": "Luxury Dual-Tone Grass Loop Carpet Floor Mat Set",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "car_mats",
+    "socket": "Luxury Matting",
+    "price": 4200,
+    "tier": "Comfort",
+    "images": [
+      "images/037/037 (1).jpg",
+      "images/037/037 (2).jpg",
+      "images/037/037 (3).jpg",
+      "images/037/037 (4).jpg"
+    ],
+    "specs": [
+      "High-density PVC coil wire loops conceal dust and dirt beneath surface",
+      "Cushioned underfoot feel provides pleasant barefoot cabin comfort",
+      "Waterproof rubber backing prevents moisture seeping into floor carpeting",
+      "Quick cleaning: simply shake out or rinse with water"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1037,
+    "sku": "CI-TC-001",
+    "status": "active",
+    "name": "Double-Layer Waterproof & Dustproof Parachute Car Top Cover",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "top_covers",
+    "socket": "All Weather",
+    "price": 3800,
+    "tier": "Heavy Duty",
+    "images": [
+      "images/038/038 (1).jpg",
+      "images/038/038 (2).jpg",
+      "images/038/038 (3).jpg",
+      "images/038/038 (4).jpg"
+    ],
+    "specs": [
+      "High-density water-repellent parachute exterior blocks rain and dust",
+      "Soft scratch-free inner cotton fleece protects car clearcoat",
+      "Heavy-duty elastic hems with windproof under-body center buckle",
+      "Tailored side-mirror pockets for secure, snug fit"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1038,
+    "sku": "CI-TC-002",
+    "status": "active",
+    "name": "Heat-Proof Silver Metallic UV Reflective Car Body Cover",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "top_covers",
+    "socket": "Heat Resistant",
+    "price": 4600,
+    "tier": "Premium",
+    "images": [
+      "images/039/039 (1).jpg",
+      "images/039/039 (2).jpg",
+      "images/039/039 (3).jpg",
+      "images/039/039 (4).jpg"
+    ],
+    "specs": [
+      "Aluminized UV-reflective coating keeps cabin cool in 45°C+ summer heat",
+      "Prevents paint fading, dashboard cracking, and seal drying",
+      "Reflective safety warning stripes for night-time roadside parking",
+      "Compact storage pouch included for easy trunk storage"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1039,
+    "sku": "CI-TC-003",
+    "status": "active",
+    "name": "All-Weather Heavy Duty PVC Coated Outdoor Car Top Cover",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "top_covers",
+    "socket": "Outdoor Shield",
+    "price": 5400,
+    "tier": "Ultra",
+    "images": [
+      "images/040/040 (1).jpg",
+      "images/040/040 (2).jpg",
+      "images/040/040 (3).jpg",
+      "images/040/040 (4).jpg"
+    ],
+    "specs": [
+      "Commercial grade PVC outer layer guarantees 100% waterproof protection",
+      "Resistant to bird droppings, acid rain, tree sap, and industrial fallout",
+      "Double-stitched welded heat seams prevent water leakage",
+      "Wheel tie-down straps ensure cover stays on during thunderstorm winds"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1040,
+    "sku": "CI-CUR-001",
+    "status": "active",
+    "name": "Magnetic Custom-Fit Car Window Sunshade Curtains (4-Piece Set)",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "car_curtains",
+    "socket": "Magnetic Fit",
+    "price": 2800,
+    "tier": "Standard",
+    "images": [
+      "images/041/041 (1).jpg",
+      "images/041/041 (2).jpg",
+      "images/041/041 (3).jpg",
+      "images/041/041 (4).jpg"
+    ],
+    "specs": [
+      "Strong embedded neodymium magnets snap firmly to vehicle window frame",
+      "High-density breathable UV-blocking polyester micro mesh",
+      "Reduces cabin heat up to 10°C and eliminates blinding sun glare",
+      "Windows can be rolled down freely for ventilation while shades stay in place"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1041,
+    "sku": "CI-CUR-002",
+    "status": "active",
+    "name": "Snap-On Full Privacy Car Window Curtains (6-Piece Complete Set)",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "car_curtains",
+    "socket": "Full Cabin Set",
+    "price": 3800,
+    "tier": "Privacy",
+    "images": [
+      "images/042/042 (1).jpg",
+      "images/042/042 (2).jpg",
+      "images/042/042 (3).jpg",
+      "images/042/042 (4).jpg"
+    ],
+    "specs": [
+      "Complete set includes 4 door windows, 2 quarter glass / rear window curtains",
+      "One-way optical see-through mesh: see outside clearly while maintaining outside-in privacy",
+      "Flexible memory wire frame retains original shape without sagging",
+      "Shields babies and rear passengers from harmful UV rays and heat"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
+  },
+  {
+    "id": 1042,
+    "sku": "CI-CUR-003",
+    "status": "active",
+    "name": "Retractable Automatic Roller Sunshade Blinds (Pair)",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "car_curtains",
+    "socket": "Universal Retractable",
+    "price": 1800,
+    "tier": "Standard",
+    "images": [
+      "images/028/028 (1).jpg",
+      "images/028/028 (2).jpg",
+      "images/028/028 (3).jpg",
+      "images/028/028 (4).jpg"
+    ],
+    "specs": [
+      "One-touch quick push button automatic rewind mechanism",
+      "Secure dual suction cup or window sill hook attachment",
+      "Blocks over 95% of direct sunlight and harsh road glare",
+      "Universal design fits rear passenger windows on all car models"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris"
   }
 ]
