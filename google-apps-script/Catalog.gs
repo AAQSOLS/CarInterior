@@ -167,23 +167,23 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-MAT-001": {
-    "name": "7D Custom Molded Waterproof Car Floor Matting Set",
-    "price": 6800,
+    "name": "5D Custom Molded All-Weather Floor Mats",
+    "price": 3850,
     "seller_id": "S001"
   },
   "CI-MAT-002": {
-    "name": "All-Weather Heavy Duty Deep Dish Rubber Floor Mats (5-Piece Set)",
-    "price": 3500,
+    "name": "TP Extreme Protection All-Weather Floor Mats",
+    "price": 8450,
     "seller_id": "S001"
   },
   "CI-MAT-003": {
-    "name": "Luxury Dual-Tone Grass Loop Carpet Floor Mat Set",
-    "price": 4200,
+    "name": "Custom-Fit Laser-Cut Velvet Dashboard Mat",
+    "price": 1850,
     "seller_id": "S001"
   },
   "CI-TC-001": {
-    "name": "Double-Layer Waterproof & Dustproof Parachute Car Top Cover",
-    "price": 3800,
+    "name": "All-Weather Custom-Fit Car Top Cover",
+    "price": 5499,
     "seller_id": "S001"
   },
   "CI-TC-002": {
@@ -192,23 +192,23 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-TC-003": {
-    "name": "All-Weather Heavy Duty PVC Coated Outdoor Car Top Cover",
-    "price": 5400,
-    "seller_id": "S001"
-  },
-  "CI-CUR-001": {
-    "name": "Magnetic Custom-Fit Car Window Sunshade Curtains (4-Piece Set)",
-    "price": 2800,
-    "seller_id": "S001"
-  },
-  "CI-CUR-002": {
-    "name": "Snap-On Full Privacy Car Window Curtains (6-Piece Complete Set)",
+    "name": "Double-Layer Waterproof & Dustproof Parachute Car Top Cover",
     "price": 3800,
     "seller_id": "S001"
   },
+  "CI-CUR-001": {
+    "name": "Flexible Dark-Mesh Window Sunshade Curtains (4-Piece Set)",
+    "price": 1250,
+    "seller_id": "S001"
+  },
+  "CI-CUR-002": {
+    "name": "Aura Luxury Retractable Roller Window Sunshades (2-Piece Set)",
+    "price": 5950,
+    "seller_id": "S001"
+  },
   "CI-CUR-003": {
-    "name": "Retractable Automatic Roller Sunshade Blinds (Pair)",
-    "price": 1800,
+    "name": "Snap-On Full Privacy Car Window Curtains (6-Piece Complete Set)",
+    "price": 2800,
     "seller_id": "S001"
   }
 };
