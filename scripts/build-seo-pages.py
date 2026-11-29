@@ -801,6 +801,8 @@ def product_meta_description(site: Site, p: dict) -> str:
                f"(free from {money(site.free_from)} per shop).")
     else:
         buy = f"{money(p['price'])}, cash on delivery across Pakistan, {money(site.fee)} delivery per shop."
+    if p.get("brand") == "REGO Racing":
+        return f"{p['name']} – Official REGO Racing LED light price: {buy}{fit}"
     return f"{p['name']}: {buy}{fit}"
 
 
@@ -816,7 +818,10 @@ def product_page(site: Site, p: dict) -> dict:
     cat, shop = p["cat"], p["shop"]
     canonical = SITE + p["url"]
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), (cat["name"], cat["url"]), (p["name"], p["url"])])
-    title = f"{p['name']} Price in Pakistan | CarInterior.pk"
+    if p.get("brand") == "REGO Racing":
+        title = f"{p['name']} – REGO Racing LED Light Price in Pakistan | CarInterior.pk"
+    else:
+        title = f"{p['name']} Price in Pakistan | CarInterior.pk"
     desc = product_meta_description(site, p)
     images = [abs_url(image_src(img)) for img in p["images"]]
 
@@ -1054,17 +1059,16 @@ def shop_page(site: Site, s: dict) -> dict:
     name = s["name"]
     consent = bool(s.get("consent_on_file"))
     locality = s["area"].split(",")[-1].strip()  # "Azhar Shaheed Auto Market, Saddar" -> "Saddar"
-    title = f"{name}, {locality} {s['city']} – Car Accessories Shop | CarInterior.pk"
+    title = f"{name} – Auto Decoration Shop in {locality}, {s['city']} | CarInterior.pk"
     services = [x.strip() for x in s.get("services", []) if x.strip()]
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), ("Shops", "/shops/"), (name, s["url"])])
 
     if items:
-        desc = (f"{name} in {locality}, {s['city']}: {plural(len(items), 'car accessory', 'car accessories')} on "
-                f"CarInterior.pk {from_to(items)}."
+        desc = (f"{name}: Premier auto decoration shop in {locality}, {s['city']}. Offering {plural(len(items), 'car accessory', 'car accessories')} on "
+                f"CarInterior.pk {from_to(items)} with walk-in fitting and nationwide COD."
                 + (f" Services: {join_words([in_sentence(x) for x in services])}." if services else ""))
-        lead = (f"{plural(len(items), 'product', 'products')} on CarInterior.pk {'is' if len(items) == 1 else 'are'} "
-                f"sold and delivered by {esc(name)}, {esc(s['city'])}. You order here and pay cash on delivery; "
-                "the shop ships your parcel, and CarInterior.pk handles returns and complaints.")
+        lead = (f"Looking for auto decoration shops in Saddar Rawalpindi? {plural(len(items), 'product', 'products')} on CarInterior.pk {'is' if len(items) == 1 else 'are'} "
+                f"sold and delivered by {esc(name)}, {esc(s['city'])}. Visit our shop in Azhar Shaheed Auto Market, Saddar Rawalpindi for walk-in installation, or order online for cash on delivery across Pakistan.")
     else:
         desc = f"{name} in {locality}, {s['city']} is not taking orders on CarInterior.pk at the moment."
         lead = f"{esc(name)} is not taking orders on CarInterior.pk at the moment."
@@ -1119,7 +1123,7 @@ def shop_page(site: Site, s: dict) -> dict:
 
     body = f"""
     {crumb_html}
-    <h1>{esc(name)}</h1>
+    <h1>{esc(name)} – Auto Decoration Shop in {esc(locality)}, {esc(s['city'])}</h1>
     <p class="lead">{lead}</p>
     <h2>Visit the shop</h2>
     <ul class="specs">{"".join(visit)}</ul>{services_html}{cats_html}{products_html}
