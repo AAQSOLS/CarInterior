@@ -96,5 +96,47 @@
       "WagonR",
       "Wagon R"
     ]
+  },
+  {
+    "slug": "toyota-fortuner",
+    "make": "Toyota",
+    "model": "Fortuner",
+    "match": [
+      "Fortuner"
+    ]
+  },
+  {
+    "slug": "toyota-revo",
+    "make": "Toyota",
+    "model": "Hilux Revo",
+    "match": [
+      "Hilux Revo",
+      "Revo"
+    ]
+  },
+  {
+    "slug": "honda-brv",
+    "make": "Honda",
+    "model": "BR-V",
+    "match": [
+      "BR-V",
+      "BRV"
+    ]
+  },
+  {
+    "slug": "suzuki-jimny",
+    "make": "Suzuki",
+    "model": "Jimny",
+    "match": [
+      "Jimny"
+    ]
+  },
+  {
+    "slug": "changan-alsvin",
+    "make": "Changan",
+    "model": "Alsvin",
+    "match": [
+      "Alsvin"
+    ]
   }
 ]

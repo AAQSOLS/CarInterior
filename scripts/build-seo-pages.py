@@ -68,6 +68,9 @@ GUIDE_PAGES = (
     ("led-vs-halogen-headlights", "LED vs halogen headlights"),
     ("how-to-choose-car-seat-covers-pakistan", "How to choose car seat covers"),
     ("5d-vs-7d-car-floor-mats-pakistan", "5D & TP floor mats guide"),
+    ("car-seat-covers-price-pakistan", "Car seat covers price in Pakistan"),
+    ("car-top-cover-price-pakistan", "Car top cover price in Pakistan"),
+    ("led-headlights-price-pakistan", "LED headlight prices in Pakistan"),
 )
 HAND_PAGES = ("404.html", ABOUT_PAGE) + tuple(f"guides/{slug}/index.html" for slug, _label in GUIDE_PAGES) + tuple(f"policies/{slug}/index.html" for slug, _label in POLICY_PAGES)
 HAND_REGIONS = ("HEADER", "FOOTER")

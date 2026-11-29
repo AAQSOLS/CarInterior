@@ -283,5 +283,63 @@
         "a": "Yes, all window sunshade and curtain sets are listed for Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Cultus, WagonR, Mehran, Swift, Kia Sportage, Hyundai Tucson, and MG HS."
       }
     ]
+  },
+  {
+    "key": "dashboard_mats",
+    "slug": "dashboard-mats",
+    "name": "Dashboard mats",
+    "one": "dashboard mat",
+    "many": "dashboard mats",
+    "title": "Dashboard Mat Price in Pakistan – Velvet & Anti-Glare | CarInterior.pk",
+    "h1": "Dashboard mats in Pakistan",
+    "intro": [
+      "A car dashboard mat protects your dashboard from UV fading, reduces windscreen glare, and prevents dust accumulation on instrument panels. Our laser-cut velvet mats are precision-cut to fit Pakistan's most popular car models including Toyota Corolla, Honda Civic, Suzuki Alto, and Suzuki Cultus.",
+      "Each mat features anti-slip backing, premium velvet top surface, and a custom-laser-cut precision fit for the exact year and model. No adhesive residue — the mat removes cleanly.",
+      "Order your dashboard mat online with Cash on Delivery across Pakistan. Walk-in fitting available at our Saddar Rawalpindi showroom."
+    ],
+    "intro_checked": true,
+    "faq": [
+      {
+        "q": "What is the price of a dashboard mat in Pakistan?",
+        "a": "Dashboard mat prices at CarInterior.pk start at Rs. 2,200 for custom laser-cut velvet dashboard mats. Prices vary by car model and mat size. Cash on delivery available Pakistan-wide."
+      },
+      {
+        "q": "Do dashboard mats reduce windscreen glare?",
+        "a": "Yes. A dark velvet dashboard mat significantly reduces reflected glare on the inside of your windscreen, especially in direct afternoon sunlight. It also protects the dashboard surface from UV fading and cracking."
+      },
+      {
+        "q": "Are CarInterior.pk dashboard mats custom-fit?",
+        "a": "Yes, the laser-cut velvet dashboard mat is precision-cut to fit specific car models including Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, and other popular Pakistani cars."
+      }
+    ]
+  },
+  {
+    "key": "airpress",
+    "slug": "car-airpress",
+    "name": "Car airpress & door visors",
+    "one": "car airpress",
+    "many": "car airpress & door visors",
+    "title": "Car Airpress & Door Visors Price in Pakistan | CarInterior.pk",
+    "h1": "Car airpress & door visors in Pakistan",
+    "intro": [
+      "Car airpress (also called door visors or wind deflectors) allow you to keep your windows partially open in rain without water entering the cabin. They reduce interior wind noise at highway speeds and improve ventilation during Rawalpindi's humid summer months.",
+      "Available in OEM-style clip-on design that requires no drilling or adhesive tape. Compatible with all major Pakistani car models.",
+      "Order with Cash on Delivery nationwide. Walk-in fitting at Hasnain Auto Decoration, Saddar Rawalpindi."
+    ],
+    "intro_checked": true,
+    "faq": [
+      {
+        "q": "What is the price of car airpress in Pakistan?",
+        "a": "Car airpress / door visor prices in Pakistan vary by car model and material. Clip-on OEM-style airpress typically range from Rs. 1,800 to Rs. 3,500. Available with Cash on Delivery nationwide at CarInterior.pk."
+      },
+      {
+        "q": "What is a car airpress / door visor?",
+        "a": "A car airpress (also called door visor or wind deflector) is a tinted acrylic shield that clips over the window frame. It deflects rain away from an open window, reduces cabin wind noise, and allows fresh air ventilation even during light rain."
+      },
+      {
+        "q": "Are clip-on airpress safe for car paint?",
+        "a": "Yes, OEM clip-on airpress fit without drilling and without adhesive tape. They clip directly onto the window frame rubber seal without touching the car's paint surface."
+      }
+    ]
   }
 ]

@@ -152,7 +152,7 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-SC-001": {
-    "name": "Luxury Breathable Leatherite Car Seat Cover Full Set",
+    "name": "Luxury Breathable Leatherite Car Seat Cover (Full Set)",
     "price": 7500,
     "seller_id": "S001"
   },
@@ -177,7 +177,7 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-MAT-003": {
-    "name": "Custom-Fit Laser-Cut Velvet Dashboard Mat",
+    "name": "Custom-Fit Laser-Cut Velvet Dashboard Mat – Anti-Glare Velvet",
     "price": 1850,
     "seller_id": "S001"
   },
