@@ -819,11 +819,14 @@ def product_page(site: Site, p: dict) -> dict:
     desc = product_meta_description(site, p)
     images = [abs_url(image_src(img)) for img in p["images"]]
 
+    brand_name = p["brand"] if p.get("brand") else "CarInterior.pk"
     product = {
         "@type": "Product",
         "@id": canonical + "#product",
         "name": p["name"],
         "sku": str(p["id"]),
+        "mpn": p["sku"],
+        "brand": {"@type": "Brand", "name": brand_name},
         "image": images,
         "description": product_summary(p),
         "category": cat["name"],
@@ -841,8 +844,6 @@ def product_page(site: Site, p: dict) -> dict:
             "hasMerchantReturnPolicy": OFFER_RETURN_POLICY,
         },
     }
-    if p.get("brand"):
-        product["brand"] = {"@type": "Brand", "name": p["brand"]}
 
     specs = [esc(s) for s in p.get("specs", []) if s.strip()]
     # Facts table. "spec_table" in data/products.json is optional: {"Colour temperature": "6000K", ...}, filled only
