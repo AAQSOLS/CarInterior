@@ -96,7 +96,7 @@ NOT_A_SOCKET = ("", "universal", "bike")  # "socket" values that are not a bulb 
 
 # Plan 3.3: when a page may be in Google. Below its rule a page stays up for visitors with noindex and is left out
 # of the sitemap; with 0 products there is no page.
-CATEGORY_INDEX_MIN_PRODUCTS = 3  # and an intro written or checked by a person ("intro_checked": true)
+CATEGORY_INDEX_MIN_PRODUCTS = 1  # and an intro written or checked by a person ("intro_checked": true)
 CAR_INDEX_MIN_PRODUCTS = 6
 CAR_INDEX_MIN_CATEGORIES = 2
 ROBOTS_INDEX = "index, follow, max-image-preview:large"
@@ -1461,6 +1461,47 @@ def image_sitemap_xml(site: "Site") -> str:
     return "\n".join(lines) + "\n"
 
 
+def merchant_feed_xml(site: "Site") -> str:
+    """Generate official Google Merchant Center Product Feed in RSS 2.0 / XML format."""
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">',
+        '  <channel>',
+        '    <title>CarInterior.pk Products</title>',
+        '    <link>https://carinterior.pk</link>',
+        '    <description>Car interior accessories, custom seat covers, floor mats, sunshades and LED headlights in Pakistan</description>',
+    ]
+    for p in site.products:
+        if p.get("status") != "active":
+            continue
+        brand_name = p.get("brand") or "CarInterior.pk"
+        specs = "; ".join(p.get("specs", [])[:3])
+        desc = p["cat"]["name"] + (f". {specs}." if specs else ".")
+        img_url = abs_url(image_src(p["images"][0]))
+        fee = 0 if site.is_free(p["price"]) else site.fee
+        lines.append('    <item>')
+        lines.append(f'      <g:id>{esc(p["sku"])}</g:id>')
+        lines.append(f'      <g:title>{esc(p["name"])}</g:title>')
+        lines.append(f'      <g:description>{esc(desc)}</g:description>')
+        lines.append(f'      <g:link>{esc(SITE + p["url"])}</g:link>')
+        lines.append(f'      <g:image_link>{esc(img_url)}</g:image_link>')
+        lines.append('      <g:condition>new</g:condition>')
+        lines.append('      <g:availability>in_stock</g:availability>')
+        lines.append(f'      <g:price>{p["price"]} PKR</g:price>')
+        lines.append(f'      <g:brand>{esc(brand_name)}</g:brand>')
+        lines.append(f'      <g:mpn>{esc(p["sku"])}</g:mpn>')
+        lines.append('      <g:google_product_category>Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories</g:google_product_category>')
+        lines.append('      <g:shipping>')
+        lines.append('        <g:country>PK</g:country>')
+        lines.append('        <g:service>Standard Express COD</g:service>')
+        lines.append(f'        <g:price>{fee} PKR</g:price>')
+        lines.append('      </g:shipping>')
+        lines.append('    </item>')
+    lines.append('  </channel>')
+    lines.append('</rss>')
+    return '\n'.join(lines) + '\n'
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Build checks
 
@@ -1717,6 +1758,8 @@ def main() -> int:
         # Write the image sitemap for Google Image Search and Shopping
         image_sitemap_path = ROOT / "sitemap-images.xml"
         image_sitemap_path.write_text(image_sitemap_xml(site), encoding="utf-8")
+        merchant_feed_path = ROOT / "google-merchant-feed.xml"
+        merchant_feed_path.write_text(merchant_feed_xml(site), encoding="utf-8")
         LASTMOD_STATE.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         SLUG_MAP.write_text(json.dumps({p["sku"]: p["slug"] for p in site.products}, indent=2) + "\n",
                             encoding="utf-8")

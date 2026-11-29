@@ -3,5 +3,6 @@ Allow: /
 
 Sitemap: https://carinterior.pk/sitemap.xml
 Sitemap: https://carinterior.pk/sitemap-images.xml
+# Google Merchant Center Product Feed: https://carinterior.pk/google-merchant-feed.xml
 
 # CarInterior.pk — Car interior accessories, seat covers, floor mats, window curtains & LED lighting Pakistan
