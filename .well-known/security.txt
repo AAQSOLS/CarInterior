@@ -1,0 +1,5 @@
+Contact: mailto:info@carinterior.pk
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, ur
+Canonical: https://carinterior.pk/.well-known/security.txt
+Policy: https://carinterior.pk/policies/terms/

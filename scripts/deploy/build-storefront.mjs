@@ -25,7 +25,7 @@ else if (!/^https:\/\/[a-z0-9.-]+\/api\/v1$/.test(apiBaseUrl)) fail('--api-base-
 if (turnstileSiteKey && !/^[0-9A-Za-z_-]{10,100}$/.test(turnstileSiteKey)) fail('--turnstile-site-key looks wrong (use the SITE key, never the secret).');
 
 // Exactly the public site. Never data/ (sellers.json holds shop details), fitment/ or partners/ (old URLs), or .htaccess.
-const dirs = ['assets', 'css', 'js', 'images', 'images-opt', 'p', 'categories', 'cars', 'shops', 'policies', 'about', 'guides'];
+const dirs = ['assets', 'css', 'js', 'images', 'images-opt', 'p', 'categories', 'cars', 'shops', 'policies', 'about', 'guides', '.well-known'];
 const files = ['index.html', '404.html', 'sitemap.xml', 'sitemap-images.xml', 'google-merchant-feed.xml', 'robots.txt', '_headers', 'favicon.ico', 'site.webmanifest'];
 const required = ['index.html', '404.html', 'js', 'css', 'p', 'categories', 'cars', 'shops', 'policies', 'sitemap.xml', 'sitemap-images.xml', 'robots.txt', '_headers'];
 const exists = (name) => fs.existsSync(path.join(repo, name));
