@@ -954,6 +954,295 @@
       .seo-guides details p { padding-right: 0; }
       .footer-bottom { flex-direction: column; }
     }
+
+    /* ==========================================================================
+       10-Section Homepage & Discovery Styles (Preserving Brand Identity)
+       ========================================================================== */
+    .section-header {
+      text-align: center;
+      margin: 3.5rem auto 1.75rem;
+      max-width: 720px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Section 2: Quick Car Search Bar */
+    .quick-car-section {
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 1.75rem 1.5rem;
+      margin-top: -1.75rem;
+      position: relative;
+      z-index: 10;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--line);
+    }
+    .quick-car-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .quick-car-head h2 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+    .quick-car-head p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .quick-car-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .car-pill-btn {
+      background: var(--white);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .car-pill-btn:hover {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Section 3: Visual Category Tiles */
+    .cat-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .cat-tile {
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 1.4rem 1.1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .cat-tile:hover {
+      border-color: var(--ink);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      background: var(--lime-soft);
+    }
+    .cat-tile-icon {
+      font-size: 2rem;
+      margin-bottom: 0.25rem;
+    }
+    .cat-tile-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .cat-tile-desc {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Section 5: All 17 Vehicle Models Grid */
+    .all-cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
+    }
+    .car-grid-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .car-grid-card:hover {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* Section 6: How Ordering Works */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.75rem 1.4rem;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+      color: var(--ink);
+    }
+    .step-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Section 7: Verified Customer Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .review-stars {
+      color: #f59e0b;
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+    }
+    .review-quote {
+      font-size: 0.9rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    .review-author {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .review-car {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Section 8 & 9: Partner Shop & Fitting Workshop */
+    .partner-feature-box {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 2.25rem;
+      margin-bottom: 3rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .partner-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .services-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .services-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .services-list li::before {
+      content: "✓";
+      color: var(--lime-ink);
+      font-weight: 900;
+    }
+
+    @media (max-width: 900px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .partner-feature-box { grid-template-columns: 1fr; padding: 1.5rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -1001,7 +1290,7 @@
         <div class="hero-eyebrow">
           CarInterior.pk · Car Interior Accessories &amp; Automotive Lighting in Pakistan
         </div>
-        <h1>Car interior accessories, seat covers, floor mats &amp; LED headlights <span class="gradient">with cash on delivery across Pakistan</span></h1>
+        <h1>Car accessories delivered across Pakistan <span class="gradient">with cash on delivery</span></h1>
         <p id="heroLead">Custom-fit car seat covers (poshish), 5D &amp; TP floor mats, waterproof top covers, window sunshade curtains, and plug-and-play LED &amp; projector headlights. <strong>Nationwide cash on delivery</strong> — pay the courier when your parcel arrives. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span> We call your mobile to confirm before dispatch.</p>
         <div class="hero-ctas">
           <a href="#catalogSection" class="btn-primary" id="browseAllBtn">Browse All Products</a>
@@ -1012,53 +1301,63 @@
       </div>
     </header>
 
-    <!-- Car finder: make and model come from data/car-models.json (window.CI_CATALOG.cars). No year: the data has none. -->
-    <section class="container car-finder" id="carFinder" aria-label="Find accessories for your car" hidden>
-      <form class="finder-card" onsubmit="applyCarFinder(true); return false;">
-        <div class="finder-head">
-          <h2>Find accessories for your car</h2>
-          <p>Pick your car to see what the shops list for it.</p>
+    
+    <!-- SECTION 2: Search by Car -->
+    <section class="container" style="margin-top:-2rem; position:relative; z-index:10;">
+      <div class="quick-car-section">
+        <div class="quick-car-head">
+          <div>
+            <h2>Search Accessories by Car</h2>
+            <p>Popular models in Pakistan — click your car to filter products instantly</p>
+          </div>
+          <div class="quick-car-pills">
+            <button class="car-pill-btn" onclick="quickFilterCar('Alto')">🚗 Suzuki Alto</button>
+            <button class="car-pill-btn" onclick="quickFilterCar('Cultus')">🚗 Suzuki Cultus</button>
+            <button class="car-pill-btn" onclick="quickFilterCar('Corolla')">🚗 Toyota Corolla</button>
+            <button class="car-pill-btn" onclick="quickFilterCar('Civic')">🚗 Honda Civic</button>
+            <button class="car-pill-btn" onclick="quickFilterCar('Yaris')">🚗 Toyota Yaris</button>
+          </div>
         </div>
-        <label class="finder-field">Make
-          <select id="finderMake" class="filter-select" required><option value="">Select make</option></select>
-        </label>
-        <label class="finder-field">Model
-          <select id="finderModel" class="filter-select" required disabled><option value="">Select model</option></select>
-        </label>
-        <button type="submit" class="btn-primary">Find accessories</button>
-      </form>
+      </div>
     </section>
 
-    <!-- Trust Highlights -->
+    <!-- SECTION 3: Shop by Category -->
     <section class="container">
-      <div class="trust-bar">
-        <div class="trust-card" id="trustOnlineCard">
-          <div class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-          <div>
-            <div class="trust-title" id="trustOnlineTitle">Order confirmation call</div>
-            <div class="trust-desc" id="trustOnlineDesc">We confirm every COD order on your mobile before shipping</div>
-          </div>
+      <div class="section-header">
+        <span class="section-eyebrow">Explore Our Catalog</span>
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-desc">From premium interior seat covers to high-output projector LEDs, discover accessories crafted for Pakistani roads.</p>
+      </div>
+      <div class="cat-tiles-grid">
+        <div class="cat-tile" onclick="quickFilterCategory('headlights')">
+          <div class="cat-tile-icon">💡</div>
+          <div class="cat-tile-name">LED Headlights</div>
+          <div class="cat-tile-desc">H4, Copper & Projectors</div>
         </div>
-        <div class="trust-card">
-          <div class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
-          <div>
-            <div class="trust-title">COD Available</div>
-            <div class="trust-desc">Pay upon delivery anywhere in Pakistan</div>
-          </div>
+        <div class="cat-tile" onclick="quickFilterCategory('seat_covers')">
+          <div class="cat-tile-icon">💺</div>
+          <div class="cat-tile-name">Seat Covers & Poshish</div>
+          <div class="cat-tile-desc">VIP Leather & Breathable</div>
         </div>
-        <div class="trust-card">
-          <div class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-          <div>
-            <div class="trust-title">Hasnain Auto Decoration</div>
-            <div class="trust-desc">Azhar Shaheed Auto Market, Kashmir Rd Saddar Rawalpindi</div>
-          </div>
+        <div class="cat-tile" onclick="quickFilterCategory('car_mats')">
+          <div class="cat-tile-icon">🛡️</div>
+          <div class="cat-tile-name">5D & TP Floor Mats</div>
+          <div class="cat-tile-desc">Custom-Molded All-Weather</div>
         </div>
-        <div class="trust-card">
-          <div class="trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
-          <div>
-            <div class="trust-title"><a href="/policies/returns/">14-Day Returns</a></div>
-            <div class="trust-desc">Faulty or changed your mind · free exchange if it doesn't fit the car you named</div>
-          </div>
+        <div class="cat-tile" onclick="quickFilterCategory('top_covers')">
+          <div class="cat-tile-icon">🌧️</div>
+          <div class="cat-tile-name">Car Top Covers</div>
+          <div class="cat-tile-desc">Waterproof Parachute & UV</div>
+        </div>
+        <div class="cat-tile" onclick="quickFilterCategory('car_curtains')">
+          <div class="cat-tile-icon">🪟</div>
+          <div class="cat-tile-name">Window Curtains</div>
+          <div class="cat-tile-desc">Magnetic Mesh & Snap-On</div>
+        </div>
+        <div class="cat-tile" onclick="quickFilterCategory('dashboard_mats')">
+          <div class="cat-tile-icon">📊</div>
+          <div class="cat-tile-name">Dashboard Mats</div>
+          <div class="cat-tile-desc">Laser-Cut Velvet Anti-Glare</div>
         </div>
       </div>
     </section>
@@ -3069,6 +3368,16 @@
       currentSort = e.target.value;
       renderProducts();
     });
+
+    
+    window.quickFilterCategory = function(catKey) {
+      currentCategory = catKey;
+      const radio = document.querySelector(`input[name="catRadio"][value="${catKey}"]`);
+      if (radio) radio.checked = true;
+      renderProducts();
+      const el = document.getElementById('catalogSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    };
 
     function quickFilterCar(carName) {
       setFinderCar(null);
