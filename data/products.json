@@ -737,76 +737,126 @@
     "id": 1031,
     "sku": "CI-SC-001",
     "status": "active",
-    "name": "Luxury Breathable Leatherite Car Seat Cover (Full Set)",
+    "name": "Plain Premium Poshish – Custom Fit Seat Covers (PP)",
     "brand": "",
     "seller_id": "S001",
     "category": "seat_covers",
     "socket": "Custom Fit",
-    "price": 7500,
-    "tier": "Premium",
+    "price": 9000,
+    "price_note": "Alto Rs 9,000 | Sedan Rs 10,000 — custom designs quoted separately",
+    "tier": "Standard",
     "images": [
-      "images/032/032 (1).jpg",
-      "images/032/032 (2).jpg",
-      "images/032/032 (3).jpg",
-      "images/032/032 (4).jpg"
+      "images/poshish/ai_pp-plain-beige-sedan.jpg",
+      "images/poshish/ai_pp-plain-beige-alto.jpg",
+      "images/poshish/ai_stitching-closeup-detail.jpg"
     ],
     "specs": [
-      "Premium breathable PU leatherite material prevents heat buildup",
-      "High-density memory foam padding for lumbar and back support",
-      "Dust-resistant, spill-proof, and easy to wipe clean",
-      "Complete set: front bucket seats, rear bench, and headrest covers"
+      "Smooth premium leatherite with clean panel design",
+      "Custom-fitted to your exact car model — original fitting",
+      "5-year warranty on stitching and fitting",
+      "Complete set: front seats, rear bench, headrests, armrest cover"
     ],
-    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
+    "cars": "Any car — custom made to order. Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, Suzuki WagonR, Suzuki Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V"
   },
   {
     "id": 1032,
     "sku": "CI-SC-002",
     "status": "active",
-    "name": "Honeycomb Cushion Breathable Comfort Seat Covers Set",
+    "name": "Leatherite 9-Panel Poshish – Custom Fit Seat Covers (LR9)",
     "brand": "",
     "seller_id": "S001",
     "category": "seat_covers",
-    "socket": "Universal Fit",
-    "price": 5800,
-    "tier": "Comfort",
+    "socket": "Custom Fit",
+    "price": 10500,
+    "price_note": "Alto Rs 10,500 | Sedan Rs 14,500 — custom designs quoted separately",
+    "tier": "Premium",
     "images": [
-      "images/033/033 (1).jpg",
-      "images/033/033 (2).jpg",
-      "images/033/033 (3).jpg",
-      "images/033/033 (4).jpg"
+      "images/poshish/ai_corolla-tan-diamond.jpg",
+      "images/poshish/ai_pp-plain-beige-sedan.jpg",
+      "images/poshish/ai_stitching-closeup-detail.jpg"
     ],
     "specs": [
-      "3D ventilated honeycomb mesh fabric for maximum airflow",
-      "Non-slip silicone backing prevents seat cover shifting while driving",
-      "Ergonomic cushion padding relieves driver fatigue on long journeys",
-      "Quick snap-buckle installation without removing original seats"
+      "9-panel leatherite design with contrast piping and two-tone finish",
+      "Custom-fitted to your exact car model — original fitting",
+      "5-year warranty on stitching and fitting",
+      "Complete set: front seats, rear bench, headrests, armrest cover"
     ],
-    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
+    "cars": "Any car — custom made to order. Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, Suzuki WagonR, Suzuki Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V"
   },
   {
     "id": 1033,
     "sku": "CI-SC-003",
     "status": "active",
-    "name": "Diamond Stitch VIP Poshish Leather Car Seat Cover Set",
+    "name": "Diamond Stitch 8-Panel Poshish – Custom Fit Seat Covers (St8)",
     "brand": "",
     "seller_id": "S001",
     "category": "seat_covers",
-    "socket": "Luxury Edition",
-    "price": 8900,
-    "tier": "Ultra",
+    "socket": "Custom Fit",
+    "price": 13000,
+    "price_note": "Alto Rs 13,000 | Sedan Rs 18,500 — custom designs quoted separately",
+    "tier": "Premium",
     "images": [
-      "images/034/034 (1).jpg",
-      "images/034/034 (2).jpg",
-      "images/034/034 (3).jpg",
-      "images/034/034 (4).jpg"
+      "images/poshish/ai_st8-red-black-swift.jpg",
+      "images/poshish/ai_civic-red-black-vsitch.jpg",
+      "images/poshish/ai_stitching-closeup-detail.jpg"
     ],
     "specs": [
-      "Exquisite diamond quilted stitching with contrast piping",
-      "Multi-layer construction: leatherite, foam, non-woven fabric, backing",
-      "Side-airbag compatible seams for passenger safety",
-      "Includes front seat back pockets for magazine/mobile storage"
+      "Diamond quilted stitching with 8-panel sporty design",
+      "Custom-fitted to your exact car model — original fitting",
+      "5-year warranty on stitching and fitting",
+      "Complete set: front seats, rear bench, headrests, armrest cover"
     ],
-    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
+    "cars": "Any car — custom made to order. Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, Suzuki WagonR, Suzuki Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V"
+  },
+  {
+    "id": 1050,
+    "sku": "CI-SC-004",
+    "status": "active",
+    "name": "Diamond Stitch 27-Panel Poshish – Custom Fit Seat Covers (St27)",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "seat_covers",
+    "socket": "Custom Fit",
+    "price": 14500,
+    "price_note": "Alto Rs 14,500 | Sedan Rs 21,500 — custom designs quoted separately",
+    "tier": "Ultra",
+    "images": [
+      "images/poshish/ai_st27-black-diamond-full.jpg",
+      "images/poshish/ai_corolla-tan-diamond.jpg",
+      "images/poshish/ai_stitching-closeup-detail.jpg"
+    ],
+    "specs": [
+      "Full 27-panel diamond stitch covering seats, headrests and armrests",
+      "Custom-fitted to your exact car model — original fitting",
+      "5-year warranty on stitching and fitting",
+      "Complete set: front seats, rear bench, headrests, armrest cover"
+    ],
+    "cars": "Any car — custom made to order. Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, Suzuki WagonR, Suzuki Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V"
+  },
+  {
+    "id": 1051,
+    "sku": "CI-SC-005",
+    "status": "active",
+    "name": "Nappa Style 3 Premium Poshish – Custom Fit Seat Covers (NS3)",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "seat_covers",
+    "socket": "Custom Fit",
+    "price": 16500,
+    "price_note": "Alto Rs 16,500 | Sedan Rs 25,000 — custom designs quoted separately",
+    "tier": "Ultra",
+    "images": [
+      "images/poshish/ai_ns3-nappa-cream-rear.jpg",
+      "images/poshish/ai_yaris-white-black-rear.jpg",
+      "images/poshish/ai_stitching-closeup-detail.jpg"
+    ],
+    "specs": [
+      "Premium nappa-style leather with elegant curved panel design",
+      "Custom-fitted to your exact car model — original fitting",
+      "5-year warranty on stitching and fitting",
+      "Complete set: front seats, rear bench, headrests, armrest cover"
+    ],
+    "cars": "Any car — custom made to order. Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, Suzuki WagonR, Suzuki Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V"
   },
   {
     "id": 1034,

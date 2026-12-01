@@ -152,18 +152,28 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-SC-001": {
-    "name": "Luxury Breathable Leatherite Car Seat Cover (Full Set)",
-    "price": 7500,
+    "name": "Plain Premium Poshish – Custom Fit Seat Covers (PP)",
+    "price": 9000,
     "seller_id": "S001"
   },
   "CI-SC-002": {
-    "name": "Honeycomb Cushion Breathable Comfort Seat Covers Set",
-    "price": 5800,
+    "name": "Leatherite 9-Panel Poshish – Custom Fit Seat Covers (LR9)",
+    "price": 10500,
     "seller_id": "S001"
   },
   "CI-SC-003": {
-    "name": "Diamond Stitch VIP Poshish Leather Car Seat Cover Set",
-    "price": 8900,
+    "name": "Diamond Stitch 8-Panel Poshish – Custom Fit Seat Covers (St8)",
+    "price": 13000,
+    "seller_id": "S001"
+  },
+  "CI-SC-004": {
+    "name": "Diamond Stitch 27-Panel Poshish – Custom Fit Seat Covers (St27)",
+    "price": 14500,
+    "seller_id": "S001"
+  },
+  "CI-SC-005": {
+    "name": "Nappa Style 3 Premium Poshish – Custom Fit Seat Covers (NS3)",
+    "price": 16500,
     "seller_id": "S001"
   },
   "CI-MAT-001": {
