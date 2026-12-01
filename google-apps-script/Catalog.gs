@@ -3,132 +3,132 @@
 var CATALOG = {
   "CI-HL-001": {
     "name": "REGO Racing LED Headlight Kit (Rose Gold Edition)",
-    "price": 4500,
+    "price": 14500,
     "seller_id": "S001"
   },
   "CI-HL-002": {
     "name": "Professional Gold LED Headlight with 6x CANBUS Resistors",
-    "price": 5500,
+    "price": 15500,
     "seller_id": "S001"
   },
   "CI-HL-003": {
     "name": "B Pro 8 Copper 30,000W CANBUS High Power Kit",
-    "price": 6500,
+    "price": 11500,
     "seller_id": "S001"
   },
   "CI-HL-004": {
     "name": "MOTHER Auto LED Headlight System (Green Racing Series)",
-    "price": 5000,
+    "price": 14500,
     "seller_id": "S001"
   },
   "CI-HL-005": {
     "name": "KTM AI Bluetooth Smart LED Headlight Kit",
-    "price": 8500,
+    "price": 7500,
     "seller_id": "S001"
   },
   "CI-HL-007": {
     "name": "REGO Racing 6500W H4 LED (Collector's Tin Box)",
-    "price": 5000,
+    "price": 8500,
     "seller_id": "S001"
   },
   "CI-PJ-008": {
     "name": "Y6 H4 Mini LED Projector Lens Headlight (Pair)",
-    "price": 6000,
+    "price": 8000,
     "seller_id": "S001"
   },
   "CI-PJ-009": {
     "name": "H11 Mini Projector Lens Smart Kit 2022",
-    "price": 5500,
+    "price": 7500,
     "seller_id": "S001"
   },
   "CI-HL-010": {
     "name": "REGO Racing Gold Edition H4 in Embossed Tin Case",
-    "price": 5500,
+    "price": 11500,
     "seller_id": "S001"
   },
   "CI-HL-011": {
     "name": "Premium LED Headlight (Luxury Wood Box Edition)",
-    "price": 7500,
+    "price": 15500,
     "seller_id": "S001"
   },
   "CI-OR-012": {
     "name": "5-Lens Dual Color Off-Road LED Light Bar (Pair)",
-    "price": 8500,
+    "price": 4500,
     "seller_id": "S001"
   },
   "CI-OR-013": {
     "name": "Heavy Duty Off-Road LED Bull Bar Light Bar",
-    "price": 9000,
+    "price": 4000,
     "seller_id": "S001"
   },
   "CI-MC-014": {
     "name": "REGO Motorcycle Dual Projector Fog Lights (Pair)",
-    "price": 3500,
+    "price": 2500,
     "seller_id": "S001"
   },
   "CI-IL-015": {
     "name": "T10 Super Bright High-Power LED Bulb (Pair)",
-    "price": 800,
+    "price": 1000,
     "seller_id": "S001"
   },
   "CI-IL-016": {
     "name": "Interior LED Dome Panel Light System",
-    "price": 900,
+    "price": 650,
     "seller_id": "S001"
   },
   "CI-HL-017": {
     "name": "V-150 High Power 6500W Auto LED Headlight Kit",
-    "price": 3500,
+    "price": 9500,
     "seller_id": "S001"
   },
   "CI-IL-018": {
     "name": "T10 W5W Ultra Bright 12V Clear Lens LED (Pair)",
-    "price": 750,
+    "price": 1000,
     "seller_id": "S001"
   },
   "CI-IL-019": {
     "name": "T10 Ultra Bright Gold Base COB LED (Pair)",
-    "price": 850,
+    "price": 1000,
     "seller_id": "S001"
   },
   "CI-IL-020": {
     "name": "Dual SMD Roof Dome Light Panel",
-    "price": 700,
+    "price": 650,
     "seller_id": "S001"
   },
   "CI-IL-021": {
     "name": "Festoon COB Cabin LED Bulb (Pair)",
-    "price": 650,
+    "price": 850,
     "seller_id": "S001"
   },
   "CI-IL-022": {
     "name": "T10 CANBUS 8K Error-Free High Performance LED (Pair)",
-    "price": 1100,
+    "price": 1250,
     "seller_id": "S001"
   },
   "CI-IL-023": {
     "name": "T10 Ceramic Heat-Proof LED Bulbs (Pair)",
-    "price": 800,
+    "price": 650,
     "seller_id": "S001"
   },
   "CI-IL-024": {
     "name": "T10 CANBUS 15-SMD High-Output LED (Pair)",
-    "price": 1000,
+    "price": 1250,
     "seller_id": "S001"
   },
   "CI-IL-025": {
     "name": "31mm Festoon 21-LED Gold Tip Luxury Interior Bulbs (Pair)",
-    "price": 1200,
+    "price": 850,
     "seller_id": "S001"
   },
   "CI-HL-026": {
     "name": "LENSO M120-PRO 3600W High Power (Five Copper Pipes)",
-    "price": 5500,
+    "price": 13500,
     "seller_id": "S001"
   },
   "CI-HL-027": {
     "name": "SH PRo M82 High Power 600W (2 Years Warranty Edition)",
-    "price": 5500,
+    "price": 7500,
     "seller_id": "S001"
   },
   "CI-PR-003": {

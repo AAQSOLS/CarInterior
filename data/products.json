@@ -8,7 +8,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 4500,
+    "price": 14500,
     "tier": "Premium",
     "images": [
       "images/product 001/001.jpg",
@@ -34,7 +34,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 5500,
+    "price": 15500,
     "tier": "Premium",
     "images": [
       "images/product 002/002.jpg",
@@ -60,7 +60,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 6500,
+    "price": 11500,
     "tier": "Ultra",
     "images": [
       "images/product 003/003.jpg",
@@ -87,7 +87,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 5000,
+    "price": 14500,
     "tier": "Premium",
     "images": [
       "images/product 004/004.jpg",
@@ -115,7 +115,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 8500,
+    "price": 7500,
     "tier": "Flagship",
     "images": [
       "images/005/005 (1).jpg",
@@ -141,7 +141,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 5000,
+    "price": 8500,
     "tier": "Premium",
     "images": [
       "images/007/007 (1).jpg",
@@ -165,7 +165,7 @@
     "seller_id": "S001",
     "category": "projectors",
     "socket": "H4",
-    "price": 6000,
+    "price": 8000,
     "tier": "Premium",
     "images": [
       "images/008/008 (1).jpg",
@@ -189,7 +189,7 @@
     "seller_id": "S001",
     "category": "projectors",
     "socket": "H11",
-    "price": 5500,
+    "price": 7500,
     "tier": "Premium",
     "images": [
       "images/009/009 (1).jpg",
@@ -213,7 +213,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 5500,
+    "price": 11500,
     "tier": "Premium",
     "images": [
       "images/010/010 (1).jpg",
@@ -237,7 +237,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 7500,
+    "price": 15500,
     "tier": "Ultra",
     "images": [
       "images/011/011 (1).jpg",
@@ -261,7 +261,7 @@
     "seller_id": "S001",
     "category": "offroad_lights",
     "socket": "Universal",
-    "price": 8500,
+    "price": 4500,
     "tier": "Ultra",
     "images": [
       "images/012/012 (1).jpg",
@@ -285,7 +285,7 @@
     "seller_id": "S001",
     "category": "offroad_lights",
     "socket": "Universal",
-    "price": 9000,
+    "price": 4000,
     "tier": "Ultra",
     "images": [
       "images/013/013 (1).jpg",
@@ -308,7 +308,7 @@
     "seller_id": "S001",
     "category": "motorcycle_leds",
     "socket": "Bike",
-    "price": 3500,
+    "price": 2500,
     "tier": "Premium",
     "images": [
       "images/014/014 (1).jpg",
@@ -332,7 +332,7 @@
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
-    "price": 800,
+    "price": 1000,
     "tier": "Standard",
     "images": [
       "images/015 (1)/015 (1).jpg",
@@ -355,7 +355,7 @@
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "Universal",
-    "price": 900,
+    "price": 650,
     "tier": "Standard",
     "images": [
       "images/016/016 (1).jpg",
@@ -378,7 +378,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 3500,
+    "price": 9500,
     "tier": "Standard",
     "images": [
       "images/025/025 (1).jpg",
@@ -403,7 +403,7 @@
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
-    "price": 750,
+    "price": 1000,
     "tier": "Standard",
     "images": [
       "images/018/018 (1).jpg",
@@ -426,7 +426,7 @@
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
-    "price": 850,
+    "price": 1000,
     "tier": "Standard",
     "images": [
       "images/019/019 (1).jpg",
@@ -449,7 +449,7 @@
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "Festoon",
-    "price": 700,
+    "price": 650,
     "tier": "Standard",
     "images": [
       "images/017/017 (1).jpg",
@@ -477,7 +477,7 @@
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "Festoon",
-    "price": 650,
+    "price": 850,
     "tier": "Standard",
     "images": [
       "images/021/021 (1).jpg",
@@ -500,7 +500,7 @@
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
-    "price": 1100,
+    "price": 1250,
     "tier": "Premium",
     "images": [
       "images/022/022 (1).jpg",
@@ -523,7 +523,7 @@
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
-    "price": 800,
+    "price": 650,
     "tier": "Standard",
     "images": [
       "images/023/023 (1).jpg",
@@ -546,7 +546,7 @@
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "T10",
-    "price": 1000,
+    "price": 1250,
     "tier": "Premium",
     "images": [
       "images/024/024 (1).jpg",
@@ -569,7 +569,7 @@
     "seller_id": "S001",
     "category": "interior_leds",
     "socket": "Festoon",
-    "price": 1200,
+    "price": 850,
     "tier": "Premium",
     "images": [
       "images/020/020 (1).jpg",
@@ -592,7 +592,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 5500,
+    "price": 13500,
     "tier": "Premium",
     "images": [
       "images/026/026 (1).jpg",
@@ -617,7 +617,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
-    "price": 5500,
+    "price": 7500,
     "tier": "Premium",
     "images": [
       "images/027/027 (1).jpg",
