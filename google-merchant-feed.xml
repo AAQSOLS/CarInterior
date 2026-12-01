@@ -760,5 +760,59 @@
         <g:price>250 PKR</g:price>
       </g:shipping>
     </item>
+    <item>
+      <g:id>CI-AP-001</g:id>
+      <g:title>OEM Clip-On Window Airpress / Rain Guards (4-Piece Set)</g:title>
+      <g:description>Car airpress &amp; door visors. Smoke-tinted acrylic door visors for all four doors; Held by stainless steel locking clips and automotive tape; Keeps rain out with the window slightly open and cuts wind noise.</g:description>
+      <g:link>https://carinterior.pk/p/oem-clip-on-window-airpress-rain-guards-4-piece-set-1043/</g:link>
+      <g:image_link>https://carinterior.pk/images-opt/og/044/044%20%281%29.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>3450 PKR</g:price>
+      <g:brand>CarInterior.pk</g:brand>
+      <g:mpn>CI-AP-001</g:mpn>
+      <g:google_product_category>Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories</g:google_product_category>
+      <g:shipping>
+        <g:country>PK</g:country>
+        <g:service>Standard Express COD</g:service>
+        <g:price>0 PKR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>CI-AP-002</g:id>
+      <g:title>TXR Premium Aerodynamic Airpress Door Visors (4-Piece Set)</g:title>
+      <g:description>Car airpress &amp; door visors. TXR injection-moulded acrylic door visors for all four doors; Slim aerodynamic shape that sits close to the door frame; Fixed with pre-applied high-bond tape, no drilling.</g:description>
+      <g:link>https://carinterior.pk/p/txr-premium-aerodynamic-airpress-door-visors-4-piece-set-1044/</g:link>
+      <g:image_link>https://carinterior.pk/images-opt/og/045/045%20%281%29.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>7450 PKR</g:price>
+      <g:brand>CarInterior.pk</g:brand>
+      <g:mpn>CI-AP-002</g:mpn>
+      <g:google_product_category>Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories</g:google_product_category>
+      <g:shipping>
+        <g:country>PK</g:country>
+        <g:service>Standard Express COD</g:service>
+        <g:price>0 PKR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>CI-PF-001</g:id>
+      <g:title>Volcano Lava Car Aroma Diffuser &amp; Ultrasonic Humidifier</g:title>
+      <g:description>Car air fresheners &amp; diffusers. Ultrasonic mist diffuser shaped like a volcano, for the dashboard or console; Two-colour LED glow under the mist; USB powered.</g:description>
+      <g:link>https://carinterior.pk/p/volcano-lava-car-aroma-diffuser-ultrasonic-humidifier-1045/</g:link>
+      <g:image_link>https://carinterior.pk/images-opt/og/046/046%20%281%29.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>6000 PKR</g:price>
+      <g:brand>CarInterior.pk</g:brand>
+      <g:mpn>CI-PF-001</g:mpn>
+      <g:google_product_category>Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories</g:google_product_category>
+      <g:shipping>
+        <g:country>PK</g:country>
+        <g:service>Standard Express COD</g:service>
+        <g:price>0 PKR</g:price>
+      </g:shipping>
+    </item>
   </channel>
 </rss>

@@ -210,6 +210,21 @@ var CATALOG = {
     "name": "Snap-On Full Privacy Car Window Curtains (6-Piece Complete Set)",
     "price": 2800,
     "seller_id": "S001"
+  },
+  "CI-AP-001": {
+    "name": "OEM Clip-On Window Airpress / Rain Guards (4-Piece Set)",
+    "price": 3450,
+    "seller_id": "S001"
+  },
+  "CI-AP-002": {
+    "name": "TXR Premium Aerodynamic Airpress Door Visors (4-Piece Set)",
+    "price": 7450,
+    "seller_id": "S001"
+  },
+  "CI-PF-001": {
+    "name": "Volcano Lava Car Aroma Diffuser & Ultrasonic Humidifier",
+    "price": 6000,
+    "seller_id": "S001"
   }
 };
 

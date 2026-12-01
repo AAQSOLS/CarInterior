@@ -1032,5 +1032,81 @@
       "Custom tailored to fit Pakistan's popular sedan and hatchback models"
     ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
+  },
+  {
+    "id": 1043,
+    "sku": "CI-AP-001",
+    "status": "active",
+    "name": "OEM Clip-On Window Airpress / Rain Guards (4-Piece Set)",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "airpress",
+    "socket": "Universal",
+    "price": 3450,
+    "tier": "OEM Style",
+    "images": [
+      "images/044/044 (1).jpg",
+      "images/044/044 (2).jpg",
+      "images/044/044 (3).jpg"
+    ],
+    "specs": [
+      "Smoke-tinted acrylic door visors for all four doors",
+      "Held by stainless steel locking clips and automotive tape",
+      "Keeps rain out with the window slightly open and cuts wind noise",
+      "Made per car model: tell us your car and year when you order"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
+  },
+  {
+    "id": 1044,
+    "sku": "CI-AP-002",
+    "status": "active",
+    "name": "TXR Premium Aerodynamic Airpress Door Visors (4-Piece Set)",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "airpress",
+    "socket": "Universal",
+    "price": 7450,
+    "tier": "Premium",
+    "images": [
+      "images/045/045 (1).jpg",
+      "images/045/045 (2).jpg",
+      "images/045/045 (3).jpg",
+      "images/045/045 (4).jpg"
+    ],
+    "specs": [
+      "TXR injection-moulded acrylic door visors for all four doors",
+      "Slim aerodynamic shape that sits close to the door frame",
+      "Fixed with pre-applied high-bond tape, no drilling",
+      "Made per car model: tell us your car and year when you order"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
+  },
+  {
+    "id": 1045,
+    "sku": "CI-PF-001",
+    "status": "active",
+    "name": "Volcano Lava Car Aroma Diffuser & Ultrasonic Humidifier",
+    "brand": "",
+    "seller_id": "S001",
+    "category": "car_perfumes",
+    "socket": "Universal",
+    "price": 6000,
+    "tier": "Premium",
+    "images": [
+      "images/046/046 (1).jpg",
+      "images/046/046 (2).jpg",
+      "images/046/046 (3).jpg",
+      "images/046/046 (4).jpg",
+      "images/046/046 (5).jpg",
+      "images/046/046 (6).jpg"
+    ],
+    "specs": [
+      "Ultrasonic mist diffuser shaped like a volcano, for the dashboard or console",
+      "Two-colour LED glow under the mist",
+      "USB powered",
+      "Works in any car with a USB port"
+    ],
+    "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   }
 ]

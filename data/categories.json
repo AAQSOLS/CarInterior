@@ -290,7 +290,7 @@
     "name": "Dashboard mats",
     "one": "dashboard mat",
     "many": "dashboard mats",
-    "title": "Dashboard Mat Price in Pakistan – Velvet & Anti-Glare | CarInterior.pk",
+    "title": "Dashboard Mat Price in Pakistan – Velvet & Anti-Glare",
     "h1": "Dashboard mats in Pakistan",
     "intro": [
       "A car dashboard mat protects your dashboard from UV fading, reduces windscreen glare, and prevents dust accumulation on instrument panels. Our laser-cut velvet mats are precision-cut to fit Pakistan's most popular car models including Toyota Corolla, Honda Civic, Suzuki Alto, and Suzuki Cultus.",
@@ -319,18 +319,18 @@
     "name": "Car airpress & door visors",
     "one": "car airpress",
     "many": "car airpress & door visors",
-    "title": "Car Airpress & Door Visors Price in Pakistan | CarInterior.pk",
+    "title": "Car Airpress & Door Visors Price in Pakistan",
     "h1": "Car airpress & door visors in Pakistan",
     "intro": [
       "Car airpress (also called door visors or wind deflectors) allow you to keep your windows partially open in rain without water entering the cabin. They reduce interior wind noise at highway speeds and improve ventilation during Rawalpindi's humid summer months.",
-      "Available in OEM-style clip-on design that requires no drilling or adhesive tape. Compatible with all major Pakistani car models.",
+      "Choose an OEM-style clip-on set or a slimmer TXR set fixed with high-bond tape. Neither needs drilling, and both are made per car model.",
       "Order with Cash on Delivery nationwide. Walk-in fitting at Hasnain Auto Decoration, Saddar Rawalpindi."
     ],
     "intro_checked": true,
     "faq": [
       {
         "q": "What is the price of car airpress in Pakistan?",
-        "a": "Car airpress / door visor prices in Pakistan vary by car model and material. Clip-on OEM-style airpress typically range from Rs. 1,800 to Rs. 3,500. Available with Cash on Delivery nationwide at CarInterior.pk."
+        "a": "Car airpress / door visor prices in Pakistan vary by car model and material. The sets on CarInterior.pk cost Rs. 3,450 (OEM-style clip-on) and Rs. 7,450 (TXR). Available with Cash on Delivery nationwide at CarInterior.pk."
       },
       {
         "q": "What is a car airpress / door visor?",
@@ -338,7 +338,32 @@
       },
       {
         "q": "Are clip-on airpress safe for car paint?",
-        "a": "Yes, OEM clip-on airpress fit without drilling and without adhesive tape. They clip directly onto the window frame rubber seal without touching the car's paint surface."
+        "a": "They fit without drilling. Clip-on sets hold onto the window frame with clips and automotive tape; tape-on sets stick to the door frame. Have them fitted on a clean, dry surface."
+      }
+    ]
+  },
+  {
+    "key": "car_perfumes",
+    "slug": "car-air-fresheners",
+    "name": "Car air fresheners & diffusers",
+    "one": "car air freshener",
+    "many": "car air fresheners & diffusers",
+    "title": "Car Air Fresheners & Aroma Diffusers Price in Pakistan",
+    "h1": "Car air fresheners & aroma diffusers in Pakistan",
+    "intro": [
+      "Car aroma diffusers turn water and a few drops of fragrance oil into a fine mist, so the cabin smells fresh without a hanging card or a vent clip.",
+      "The diffusers here run from a USB port and sit on the dashboard or centre console.",
+      "Order with Cash on Delivery nationwide, or see them at Hasnain Auto Decoration, Saddar Rawalpindi."
+    ],
+    "intro_checked": true,
+    "faq": [
+      {
+        "q": "How does a car aroma diffuser work?",
+        "a": "An ultrasonic plate turns water mixed with a little fragrance oil into a cool mist. It needs power from a USB port and a refill of water when the tank runs low."
+      },
+      {
+        "q": "Can I order a car air freshener with Cash on Delivery?",
+        "a": "Yes. CarInterior.pk delivers across Pakistan with Cash on Delivery."
       }
     ]
   }
