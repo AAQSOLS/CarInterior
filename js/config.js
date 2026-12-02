@@ -18,7 +18,7 @@ window.CarInteriorConfig = {
    * whatsappE164 below (on localhost and 127.0.0.1 it shows the email hand-off instead, for testing); with no
    * whatsappE164 either, checkout shows "temporarily unavailable" + the email hand-off.
    */
-  apiBaseUrl: "",
+  apiBaseUrl: "https://api.carinterior.pk/api/v1",
 
   /** Cloudflare Turnstile SITE key (public). Empty = no widget. The SECRET key goes only in the API's Turnstile__SecretKey. */
   turnstileSiteKey: "",
