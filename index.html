@@ -408,7 +408,7 @@
     /* Hero Section */
     .hero {
       position: relative;
-      background: var(--lime);
+      background: linear-gradient(165deg, var(--lime) 0%, #d4e85a 50%, #eef4b8 100%);
       color: var(--ink);
       padding: 4.5rem 0 3.75rem;
       overflow: hidden;
@@ -942,47 +942,166 @@
       .catalog-wrapper { grid-template-columns: 1fr; gap: 1rem; padding-top: 1.5rem; }
       .filter-toggle {
         display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-        width: 100%; min-height: 46px;
+        width: 100%; min-height: 50px;
         background: var(--white); border: 1.5px solid var(--ink); color: var(--ink);
         border-radius: 999px; font-size: 0.92rem; font-weight: 800;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.25s ease;
       }
+      .filter-toggle:active { transform: scale(0.97); }
       .filter-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
       .filter-toggle[aria-expanded="true"] { background: var(--ink); color: var(--white); }
-      .filter-sidebar { position: static; display: none; }
-      .filter-sidebar.open { display: block; }
+
+      /* Bottom-sheet filter drawer */
+      .filter-sidebar {
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        z-index: 210;
+        background: var(--white);
+        border-radius: 24px 24px 0 0;
+        padding: 0 1.25rem 2rem;
+        max-height: 82vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        box-shadow: 0 -10px 60px rgba(10, 10, 10, 0.25);
+        transform: translateY(100%);
+        transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+        display: block !important;
+        visibility: hidden;
+      }
+      .filter-sidebar.open {
+        transform: translateY(0);
+        visibility: visible;
+      }
+      .filter-sidebar::before {
+        content: "";
+        display: block;
+        width: 36px; height: 4px;
+        background: var(--line-strong);
+        border-radius: 999px;
+        margin: 0.75rem auto 1rem;
+        flex-shrink: 0;
+      }
+
+      /* Filter drawer overlay */
+      .filter-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 205;
+        background: rgba(10, 10, 10, 0.45);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .filter-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
       .trust-bar { grid-template-columns: repeat(2, 1fr); }
       .modal-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
+
+      /* Horizontal scroll car pills on tablet/phone */
+      .quick-car-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        padding-bottom: 0.5rem;
+        scrollbar-width: none;
+      }
+      .quick-car-pills::-webkit-scrollbar { display: none; }
+      .car-pill-btn {
+        flex-shrink: 0;
+        scroll-snap-align: start;
+      }
     }
     @media (max-width: 600px) {
       .top-bar { font-size: 0.66rem; letter-spacing: 0.04em; }
       .trust-bar { grid-template-columns: 1fr; }
-      /* Header: row 1 = logo + cart (always visible), row 2 = full-width search. Seller link moves to footer. */
       .navbar { padding: 0.6rem 0; }
       .nav-wrapper { flex-wrap: wrap; gap: 0.6rem; }
-      /* Sized so the logo and the cart share one row down to 360px wide. */
       .brand-logo { font-size: 1rem; gap: 0.4rem; min-width: 0; }
       .brand-logo img { width: 34px; height: 34px; }
       .nav-actions { margin-left: auto; }
       .brand-badge { display: none; }
       .nav-search { order: 3; flex: 1 0 100%; max-width: none; }
-      .nav-search input { padding-top: 0.7rem; padding-bottom: 0.7rem; font-size: 16px; } /* 16px stops iOS zoom-on-focus */
+      .nav-search input { padding-top: 0.7rem; padding-bottom: 0.7rem; font-size: 16px; }
       .btn-seller-link { display: none; }
       .cart-btn { min-height: 44px; }
       .hero { padding: 2.75rem 0 3.5rem; }
-      .finder-field .filter-select { font-size: 16px; } /* 16px stops iOS zoom-on-focus */
-      /* Two products per row on phones, with tighter cards. */
+      .finder-field .filter-select { font-size: 16px; }
+
+      /* Product grid: taller images, refined cards */
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-      .card-img-wrap { height: 150px; }
+      .card-img-wrap { height: 170px; }
       .card-body { padding: 0.75rem; }
+      .product-card { border-radius: 14px; }
       .product-card .seller-badge { display: none; }
-      .card-title { font-size: 0.85rem; min-height: 2.3rem; }
+      .card-title { font-size: 0.82rem; min-height: 2.3rem; letter-spacing: -0.01em; line-height: 1.35; }
       .card-footer { flex-direction: column; align-items: stretch; gap: 0.5rem; }
       .card-actions { display: grid; grid-template-columns: 1fr 1fr; }
-      .card-actions .btn-view, .card-actions .btn-add { text-align: center; padding: 0.5rem 0; }
+      .card-actions .btn-view, .card-actions .btn-add { text-align: center; padding: 0.5rem 0; font-size: 0.78rem; }
+
+      /* Premium section spacing */
+      .section-header { margin: 2.5rem auto 1.25rem; }
+      .section-eyebrow { font-size: 0.65rem; letter-spacing: 0.15em; }
+      .section-title { font-size: 1.35rem; }
+
+      /* Category tiles: 2-col on phones */
+      .cat-tiles-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+      .cat-tile { padding: 1rem 0.75rem; border-radius: 14px; }
+
       .modal-grid { padding: 1.25rem; gap: 1.25rem; }
       .seo-guides details p { padding-right: 0; }
       .footer-bottom { flex-direction: column; }
+    }
+
+    /* Mobile sticky category nav — only on phones */
+    .mobile-cat-nav {
+      display: none;
+    }
+    @media (max-width: 990px) {
+      .mobile-cat-nav {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0.75rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+        margin: 0 -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .mobile-cat-nav::-webkit-scrollbar { display: none; }
+      .mobile-cat-chip {
+        flex-shrink: 0;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        border: 1.5px solid var(--line);
+        background: var(--white);
+        color: var(--ink);
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+      .mobile-cat-chip.active,
+      .mobile-cat-chip:active {
+        background: var(--ink);
+        color: var(--white);
+        border-color: var(--ink);
+      }
     }
 
     /* ==========================================================================
@@ -1394,14 +1513,28 @@
 
     <!-- Main Catalog Section with Filters -->
     <div class="container catalog-wrapper" id="catalogSection">
-      
+
+      <!-- Mobile category nav — quick horizontal scroll on phones -->
+      <nav class="mobile-cat-nav" id="mobileCatNav">
+        <button class="mobile-cat-chip active" onclick="mobileCatFilter('all',this)">All</button>
+        <button class="mobile-cat-chip" onclick="mobileCatFilter('headlights',this)">💡 LED Lights</button>
+        <button class="mobile-cat-chip" onclick="mobileCatFilter('seat_covers',this)">💺 Poshish</button>
+        <button class="mobile-cat-chip" onclick="mobileCatFilter('car_mats',this)">🛡️ Floor Mats</button>
+        <button class="mobile-cat-chip" onclick="mobileCatFilter('top_covers',this)">☂️ Top Covers</button>
+        <button class="mobile-cat-chip" onclick="mobileCatFilter('car_curtains',this)">🪟 Curtains</button>
+        <button class="mobile-cat-chip" onclick="mobileCatFilter('dashboard_mats',this)">📐 Dash Mats</button>
+        <button class="mobile-cat-chip" onclick="mobileCatFilter('airpress',this)">💨 Airpress</button>
+      </nav>
+
       <!-- Side Filter Controls -->
       <!-- Phones and tablets: the filters stay closed behind this button so products show first. -->
       <button type="button" class="filter-toggle" id="filterToggleBtn" aria-expanded="false" aria-controls="filterSidebar"
-              onclick="var s=document.getElementById('filterSidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o);">
+              onclick="var s=document.getElementById('filterSidebar'),v=document.getElementById('filterOverlay'),o=s.classList.toggle('open');v.classList.toggle('active',o);this.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';">
         <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
         Filters
       </button>
+      <div class="filter-overlay" id="filterOverlay"
+           onclick="document.getElementById('filterSidebar').classList.remove('open');this.classList.remove('active');document.getElementById('filterToggleBtn').setAttribute('aria-expanded','false');document.body.style.overflow='';"></div>
       <aside class="filter-sidebar" id="filterSidebar">
         <div class="filter-group">
           <div class="filter-title">
@@ -3541,6 +3674,15 @@
       renderProducts();
       const el = document.getElementById('catalogSection');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.mobileCatFilter = function(catKey, btn) {
+      document.querySelectorAll('.mobile-cat-chip').forEach(function(c){ c.classList.remove('active'); });
+      btn.classList.add('active');
+      currentCategory = catKey;
+      var radio = document.querySelector('input[name="catRadio"][value="' + catKey + '"]');
+      if (radio) radio.checked = true;
+      renderProducts();
     };
 
     function quickFilterCar(carName) {
