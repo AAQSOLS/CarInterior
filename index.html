@@ -936,7 +936,9 @@
     }
 
     .filter-toggle { display: none; }
+    .filter-overlay { display: none; }
     @media (max-width: 990px) {
+      .filter-overlay { display: block; }
       .finder-card { grid-template-columns: 1fr 1fr; }
       .finder-head, .finder-card .btn-primary { grid-column: 1 / -1; }
       .catalog-wrapper { grid-template-columns: 1fr; gap: 1rem; padding-top: 1.5rem; }
