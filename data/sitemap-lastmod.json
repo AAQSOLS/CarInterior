@@ -1,7 +1,7 @@
 {
   "https://carinterior.pk/": {
-    "lastmod": "2026-12-01",
-    "sha256": "06a86d2027bdf73f61c56ce94dda751abea39ac6f153685ccfdb5db8824903bb"
+    "lastmod": "2026-12-02",
+    "sha256": "43aea43b2d5699de68aaa1f4e47734800c3c34cbe7633c15062047948e180fce"
   },
   "https://carinterior.pk/about/": {
     "lastmod": "2026-11-28",
@@ -360,7 +360,7 @@
     "sha256": "09f7b22892cd94ffe22764ed72ec323730858cf1fb3591ceafdc961d5dedac06"
   },
   "https://carinterior.pk/shops/hasnain-auto-decoration/": {
-    "lastmod": "2026-12-01",
-    "sha256": "8f695df780094b767070cce5a3652dc3fd77d77b8db91af06cce94b4a24215c8"
+    "lastmod": "2026-12-02",
+    "sha256": "b501e6ed82bcbd8024166a5432fca1940ebd5238ccef21c97174686b639171ab"
   }
 }

@@ -1099,9 +1099,14 @@ def shop_page(site: Site, s: dict) -> dict:
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": days,
                                            "opens": opens, "closes": closes}],
             "areaServed": [
+                {"@type": "Country", "name": "Pakistan"},
                 {"@type": "City", "name": s["city"]},
                 {"@type": "City", "name": "Islamabad"},
-                {"@type": "Country", "name": "Pakistan"},
+                {"@type": "City", "name": "Lahore"},
+                {"@type": "City", "name": "Karachi"},
+                {"@type": "City", "name": "Faisalabad"},
+                {"@type": "City", "name": "Multan"},
+                {"@type": "City", "name": "Peshawar"},
             ],
         }
         schema.append(store)
@@ -1285,7 +1290,16 @@ def home_jsonld(site: Site) -> str:
                 # (paymentAccepted, currenciesAccepted and priceRange belong to LocalBusiness; OnlineStore is not one).
                 "acceptedPaymentMethod": {"@type": "PaymentMethod", "name": "Cash on delivery",
                                           "paymentMethodType": "https://schema.org/COD"},
-                "areaServed": {"@type": "Country", "name": "Pakistan"},
+                "areaServed": [
+                    {"@type": "Country", "name": "Pakistan"},
+                    {"@type": "City", "name": "Rawalpindi"},
+                    {"@type": "City", "name": "Islamabad"},
+                    {"@type": "City", "name": "Lahore"},
+                    {"@type": "City", "name": "Karachi"},
+                    {"@type": "City", "name": "Faisalabad"},
+                    {"@type": "City", "name": "Multan"},
+                    {"@type": "City", "name": "Peshawar"},
+                ],
                 "hasMerchantReturnPolicy": RETURN_POLICY,
                 "hasShippingService": site.shipping_service(),
             },
