@@ -86,6 +86,19 @@
     window.fbq("track", "PageView");
   }
 
+  function initGoogleTag() {
+    const id = (cfg.googleAdsId || "").trim();
+    if (!id) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id);
+  }
+
   function metaTrack(event, params) {
     const id = (cfg.metaPixelId || "").trim();
     if (!id || typeof window.fbq !== "function") return;
@@ -195,5 +208,6 @@
 
   captureMarketingParams();
   initMetaPixel();
+  initGoogleTag();
   document.addEventListener("DOMContentLoaded", wireWhatsAppLinks);
 })();

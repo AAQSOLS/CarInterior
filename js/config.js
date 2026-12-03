@@ -41,6 +41,7 @@ window.CarInteriorConfig = {
 
   metaPixelId: "2181646119125332",
   ga4Id: "",
+  googleAdsId: "AW-655696477",
 
   affiliateParams: ["ref", "aff", "affiliate"],
   trackUtm: true,
