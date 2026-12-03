@@ -7,7 +7,7 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-HL-002": {
-    "name": "Professional Gold LED Headlight with 6x CANBUS Resistors",
+    "name": "MOTHER 6-Copper Professional LED Headlight with 6x CANBUS Resistors",
     "price": 15500,
     "seller_id": "S001"
   },
@@ -131,26 +131,6 @@ var CATALOG = {
     "price": 7500,
     "seller_id": "S001"
   },
-  "CI-PR-003": {
-    "name": "Bi-LED Mini Projector Lens Headlight Kit 2.5 Inch",
-    "price": 6800,
-    "seller_id": "S001"
-  },
-  "CI-LB-003": {
-    "name": "Slim Single-Row Ultra Bright LED Light Bar 32 Inch",
-    "price": 7500,
-    "seller_id": "S001"
-  },
-  "CI-BK-002": {
-    "name": "Dual Color Yellow/White Motorcycle Mini Driving Fog Lights Pair",
-    "price": 2800,
-    "seller_id": "S001"
-  },
-  "CI-BK-003": {
-    "name": "Motorcycle High-Power Auxiliary Spot LED Headlight Kit",
-    "price": 2400,
-    "seller_id": "S001"
-  },
   "CI-SC-001": {
     "name": "Plain Premium Poshish – Custom Fit Seat Covers (PP)",
     "price": 9000,
@@ -196,11 +176,6 @@ var CATALOG = {
     "price": 5499,
     "seller_id": "S001"
   },
-  "CI-TC-002": {
-    "name": "Heat-Proof Silver Metallic UV Reflective Car Body Cover",
-    "price": 4600,
-    "seller_id": "S001"
-  },
   "CI-TC-003": {
     "name": "Double-Layer Waterproof & Dustproof Parachute Car Top Cover",
     "price": 3800,
@@ -214,11 +189,6 @@ var CATALOG = {
   "CI-CUR-002": {
     "name": "Aura Luxury Retractable Roller Window Sunshades (2-Piece Set)",
     "price": 5950,
-    "seller_id": "S001"
-  },
-  "CI-CUR-003": {
-    "name": "Snap-On Full Privacy Car Window Curtains (6-Piece Complete Set)",
-    "price": 2800,
     "seller_id": "S001"
   },
   "CI-AP-001": {

@@ -29,8 +29,8 @@
     "id": 1002,
     "sku": "CI-HL-002",
     "status": "active",
-    "name": "Professional Gold LED Headlight with 6x CANBUS Resistors",
-    "brand": "",
+    "name": "MOTHER 6-Copper Professional LED Headlight with 6x CANBUS Resistors",
+    "brand": "MOTHER",
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4",
@@ -264,9 +264,8 @@
     "price": 4500,
     "tier": "Ultra",
     "images": [
-      "images/012/012 (1).jpg",
-      "images/012/012 (2).jpg",
-      "images/012/012 (3).jpg"
+      "images/013/013 (1).jpg",
+      "images/013/013 (2).jpg"
     ],
     "specs": [
       "5 Projector convex lenses",
@@ -288,8 +287,9 @@
     "price": 4000,
     "tier": "Ultra",
     "images": [
-      "images/013/013 (1).jpg",
-      "images/013/013 (2).jpg"
+      "images/012/012 (1).jpg",
+      "images/012/012 (2).jpg",
+      "images/012/012 (3).jpg"
     ],
     "specs": [
       "Deep projector optical lenses",
@@ -636,7 +636,7 @@
   {
     "id": 1027,
     "sku": "CI-PR-003",
-    "status": "active",
+    "status": "inactive",
     "name": "Bi-LED Mini Projector Lens Headlight Kit 2.5 Inch",
     "brand": "LENSO",
     "seller_id": "S001",
@@ -646,9 +646,7 @@
     "tier": "Premium",
     "images": [
       "images/028/028 (1).jpg",
-      "images/028/028 (2).jpg",
-      "images/028/028 (3).jpg",
-      "images/028/028 (4).jpg"
+      "images/028/028 (2).jpg"
     ],
     "specs": [
       "Clear HD optical glass lens for laser-sharp beam cutoff",
@@ -661,7 +659,7 @@
   {
     "id": 1028,
     "sku": "CI-LB-003",
-    "status": "active",
+    "status": "inactive",
     "name": "Slim Single-Row Ultra Bright LED Light Bar 32 Inch",
     "brand": "REGO Racing",
     "seller_id": "S001",
@@ -671,9 +669,7 @@
     "tier": "Heavy Duty",
     "images": [
       "images/029/029 (1).jpg",
-      "images/029/029 (2).jpg",
-      "images/029/029 (3).jpg",
-      "images/029/029 (4).jpg"
+      "images/029/029 (2).jpg"
     ],
     "specs": [
       "Single-row slim aero profile reduces wind whistling at high speeds",
@@ -686,7 +682,7 @@
   {
     "id": 1029,
     "sku": "CI-BK-002",
-    "status": "active",
+    "status": "inactive",
     "name": "Dual Color Yellow/White Motorcycle Mini Driving Fog Lights Pair",
     "brand": "MOTHER",
     "seller_id": "S001",
@@ -696,9 +692,7 @@
     "tier": "Standard",
     "images": [
       "images/030/030 (1).jpg",
-      "images/030/030 (2).jpg",
-      "images/030/030 (3).jpg",
-      "images/030/030 (4).jpg"
+      "images/030/030 (2).jpg"
     ],
     "specs": [
       "Switchable dual color: 3000K yellow for fog/rain and 6000K white for night",
@@ -711,7 +705,7 @@
   {
     "id": 1030,
     "sku": "CI-BK-003",
-    "status": "active",
+    "status": "inactive",
     "name": "Motorcycle High-Power Auxiliary Spot LED Headlight Kit",
     "brand": "LENSO",
     "seller_id": "S001",
@@ -720,10 +714,7 @@
     "price": 2400,
     "tier": "Standard",
     "images": [
-      "images/031/031 (1).jpg",
-      "images/031/031 (2).jpg",
-      "images/031/031 (3).jpg",
-      "images/031/031 (4).jpg"
+      "images/031/031 (1).jpg"
     ],
     "specs": [
       "High-output CREE LED chip with deep reflector cup",
@@ -870,10 +861,8 @@
     "price": 3850,
     "tier": "Premium",
     "images": [
-      "images/035/035 (1).jpg",
-      "images/035/035 (2).jpg",
-      "images/035/035 (3).jpg",
-      "images/035/035 (4).jpg"
+      "images/035/035 (5).jpg",
+      "images/035/035 (1).jpg"
     ],
     "specs": [
       "5D molded deep-dish waterproof floor mats with heel pad",
@@ -895,10 +884,7 @@
     "price": 8450,
     "tier": "Extreme",
     "images": [
-      "images/036/036 (1).jpg",
-      "images/036/036 (2).jpg",
-      "images/036/036 (3).jpg",
-      "images/036/036 (4).jpg"
+      "images/036/036 (1).jpg"
     ],
     "specs": [
       "Heavy-duty TP injection molded 3D all-weather full protection floor mats",
@@ -921,9 +907,7 @@
     "tier": "Heat Shield",
     "images": [
       "images/037/037 (1).jpg",
-      "images/037/037 (2).jpg",
-      "images/037/037 (3).jpg",
-      "images/037/037 (4).jpg"
+      "images/037/037 (5).jpg"
     ],
     "specs": [
       "Premium heat-shield black velvet dashboard cover with laser-cut vents",
@@ -961,7 +945,7 @@
   {
     "id": 1038,
     "sku": "CI-TC-002",
-    "status": "active",
+    "status": "inactive",
     "name": "Heat-Proof Silver Metallic UV Reflective Car Body Cover",
     "brand": "",
     "seller_id": "S001",
@@ -971,7 +955,6 @@
     "tier": "Premium",
     "images": [
       "images/039/039 (1).jpg",
-      "images/039/039 (2).jpg",
       "images/039/039 (3).jpg",
       "images/039/039 (4).jpg"
     ],
@@ -997,7 +980,6 @@
     "images": [
       "images/040/040 (1).jpg",
       "images/040/040 (2).jpg",
-      "images/040/040 (3).jpg",
       "images/040/040 (4).jpg"
     ],
     "specs": [
@@ -1020,10 +1002,8 @@
     "price": 1250,
     "tier": "Standard",
     "images": [
-      "images/041/041 (1).jpg",
-      "images/041/041 (2).jpg",
-      "images/041/041 (3).jpg",
-      "images/041/041 (4).jpg"
+      "images/041/041 (5).jpg",
+      "images/041/041 (1).jpg"
     ],
     "specs": [
       "Breathable privacy mesh side window sunshades (burqa fabric)",
@@ -1046,9 +1026,7 @@
     "tier": "Luxury",
     "images": [
       "images/042/042 (1).jpg",
-      "images/042/042 (2).jpg",
-      "images/042/042 (3).jpg",
-      "images/042/042 (4).jpg"
+      "images/042/042 (2).jpg"
     ],
     "specs": [
       "Smooth retractable roller mechanism sunshades for side windows",
@@ -1061,7 +1039,7 @@
   {
     "id": 1042,
     "sku": "CI-CUR-003",
-    "status": "active",
+    "status": "inactive",
     "name": "Snap-On Full Privacy Car Window Curtains (6-Piece Complete Set)",
     "brand": "",
     "seller_id": "S001",
@@ -1071,9 +1049,7 @@
     "tier": "Privacy",
     "images": [
       "images/043/043 (1).jpg",
-      "images/043/043 (2).jpg",
-      "images/043/043 (3).jpg",
-      "images/043/043 (4).jpg"
+      "images/043/043 (2).jpg"
     ],
     "specs": [
       "Complete set includes 4 door windows and 2 rear quarter glass curtains",

@@ -1,8 +1,15 @@
 {
   "redirects": [
-    { "source": "/p/custom-fit-laser-cut-velvet-dashboard-mat-1036/", "destination": "/p/custom-fit-laser-cut-velvet-dashboard-mat-anti-glare-velvet-1036/", "permanent": true },
-    { "source": "/p/luxury-breathable-leatherite-car-seat-cover-full-set-1031/", "destination": "/p/plain-premium-poshish-custom-fit-seat-covers-pp-1031/", "permanent": true },
-    { "source": "/p/honeycomb-cushion-breathable-comfort-seat-covers-set-1032/", "destination": "/p/leatherite-9-panel-poshish-custom-fit-seat-covers-lr9-1032/", "permanent": true },
-    { "source": "/p/diamond-stitch-vip-poshish-leather-car-seat-cover-set-1033/", "destination": "/p/diamond-stitch-8-panel-poshish-custom-fit-seat-covers-st8-1033/", "permanent": true }
+    {"source": "/p/custom-fit-laser-cut-velvet-dashboard-mat-1036/", "destination": "/p/custom-fit-laser-cut-velvet-dashboard-mat-anti-glare-velvet-1036/", "permanent": true},
+    {"source": "/p/luxury-breathable-leatherite-car-seat-cover-full-set-1031/", "destination": "/p/plain-premium-poshish-custom-fit-seat-covers-pp-1031/", "permanent": true},
+    {"source": "/p/honeycomb-cushion-breathable-comfort-seat-covers-set-1032/", "destination": "/p/leatherite-9-panel-poshish-custom-fit-seat-covers-lr9-1032/", "permanent": true},
+    {"source": "/p/diamond-stitch-vip-poshish-leather-car-seat-cover-set-1033/", "destination": "/p/diamond-stitch-8-panel-poshish-custom-fit-seat-covers-st8-1033/", "permanent": true},
+    {"source": "/p/bi-led-mini-projector-lens-headlight-kit-2-5-inch-1027/", "destination": "/categories/projector-headlights/", "permanent": false},
+    {"source": "/p/slim-single-row-ultra-bright-led-light-bar-32-inch-1028/", "destination": "/categories/light-bars/", "permanent": false},
+    {"source": "/p/dual-color-yellow-white-motorcycle-mini-driving-fog-lights-pair-1029/", "destination": "/categories/bike-lights/", "permanent": false},
+    {"source": "/p/motorcycle-high-power-auxiliary-spot-led-headlight-kit-1030/", "destination": "/categories/bike-lights/", "permanent": false},
+    {"source": "/p/heat-proof-silver-metallic-uv-reflective-car-body-cover-1038/", "destination": "/categories/top-covers/", "permanent": false},
+    {"source": "/p/snap-on-full-privacy-car-window-curtains-6-piece-complete-set-1042/", "destination": "/categories/car-curtains/", "permanent": false},
+    {"source": "/p/professional-gold-led-headlight-with-6x-canbus-resistors-1002/", "destination": "/p/mother-6-copper-professional-led-headlight-with-6x-canbus-resistors-1002/", "permanent": true}
   ]
 }
