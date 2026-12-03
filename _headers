@@ -1,3 +1,4 @@
+# NOTE: the live site is served by Vercel, which ignores this file. The headers that apply are in vercel.json.
 # Cloudflare Pages security headers (Pages ignores .htaccess). Keep in sync with .htaccess.
 # CI-008: CSP starts as Report-Only. After a week with no violations in the browser console on the live site,
 # rename the header to Content-Security-Policy. HSTS is not sent from here: switch it on in the Cloudflare

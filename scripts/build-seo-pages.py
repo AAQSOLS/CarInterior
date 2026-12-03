@@ -716,12 +716,47 @@ def policy_line(site: Site) -> str:
     return f'<p class="policy-line">{" · ".join(parts)}</p>'
 
 
+TITLE_MAX = 65  # Google shows about 60 characters of a title; longer ones are cut off with "..."
+DESC_MAX = 160  # and about 155-160 characters of a meta description
+
+
+def product_title(name: str) -> str:
+    """The shortest-loss product title that fits TITLE_MAX: drop the site name, then the "(...)" part of the name."""
+    short = re.sub(r"\s*\([^)]*\)", "", name).strip(" –-")
+    for t in (f"{name} Price in Pakistan | CarInterior.pk", f"{name} Price in Pakistan",
+              f"{short} Price in Pakistan | CarInterior.pk", f"{short} Price in Pakistan",
+              f"{name} | CarInterior.pk", f"{short} | CarInterior.pk", name, short):
+        if len(t) <= TITLE_MAX:
+            return t
+    return short[:TITLE_MAX].rsplit(" ", 1)[0]
+
+
+def fit_title(title: str) -> str:
+    """Drop the " | CarInterior.pk" ending from a title that is too long with it."""
+    end = " | CarInterior.pk"
+    if len(title) > TITLE_MAX and title.endswith(end):
+        return title[: -len(end)]
+    return title
+
+
+def fit_desc(desc: str) -> str:
+    """Cut a meta description to DESC_MAX: at the last full sentence if that keeps 100+ characters, else at a word."""
+    if len(desc) <= DESC_MAX:
+        return desc
+    cut = desc[:DESC_MAX]
+    end = max(cut.rfind(". "), cut.rfind(".") if cut.endswith(".") else -1)
+    if end >= 100:
+        return cut[: end + 1]
+    return cut[: DESC_MAX - 1].rsplit(" ", 1)[0].rstrip(",;:–- ") + "…"
+
+
 def page_shell(site: Site, *, path: str, kind: str, title: str, desc: str, body: str, index: bool,
                og_type: str = "website", og_image: str = "", schema: list[dict] | None = None,
                head_meta: str = "", track: str = "") -> dict:
     """The whole page. head_meta goes with the other meta tags; track runs after js/tracking.js has loaded."""
     canonical = SITE + path
     robots = ROBOTS_INDEX if index else ROBOTS_NOINDEX
+    title, desc = fit_title(title), fit_desc(desc)
     if og_image:
         og = (f'\n  <meta property="og:image" content="{esc(og_image)}">'
               '\n  <meta name="twitter:card" content="summary_large_image">')
@@ -811,8 +846,6 @@ def product_meta_description(site: Site, p: dict) -> str:
                f"(free from {money(site.free_from)} per shop).")
     else:
         buy = f"{money(p['price'])}, cash on delivery across Pakistan, {money(site.fee)} delivery per shop."
-    if p.get("brand") == "REGO Racing":
-        return f"{p['name']} – Official REGO Racing LED light price: {buy}{fit}"
     return f"{p['name']}: {buy}{fit}"
 
 
@@ -828,10 +861,7 @@ def product_page(site: Site, p: dict) -> dict:
     cat, shop = p["cat"], p["shop"]
     canonical = SITE + p["url"]
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), (cat["name"], cat["url"]), (p["name"], p["url"])])
-    if p.get("brand") == "REGO Racing":
-        title = f"{p['name']} – REGO Racing LED Light Price in Pakistan | CarInterior.pk"
-    else:
-        title = f"{p['name']} Price in Pakistan | CarInterior.pk"
+    title = product_title(p["name"])
     desc = product_meta_description(site, p)
     images = [abs_url(image_src(img)) for img in p["images"]]
 
@@ -1085,7 +1115,7 @@ def shop_page(site: Site, s: dict) -> dict:
     name = s["name"]
     consent = bool(s.get("consent_on_file"))
     locality = s["area"].split(",")[-1].strip()  # "Azhar Shaheed Auto Market, Saddar" -> "Saddar"
-    title = f"{name} – Auto Decoration Shop in {locality}, {s['city']} | CarInterior.pk"
+    title = f"{name} – {locality}, {s['city']} | CarInterior.pk"
     services = [x.strip() for x in s.get("services", []) if x.strip()]
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), ("Shops", "/shops/"), (name, s["url"])])
 
