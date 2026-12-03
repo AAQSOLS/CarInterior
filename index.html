@@ -4438,6 +4438,7 @@
       rememberReceiptId(order.order_id);
       clearPendingOrderId();
       trackEvent('Purchase', { value: total, currency: 'PKR', content_ids: cart.map(i => i.sku), order_id: order.order_id });
+      if (window.gtag) window.gtag('event', 'conversion', { send_to: 'AW-655696477/TtL_CP-FkcQdEN3E1LgC', value: total, currency: 'PKR', transaction_id: order.order_id });
 
       cart = [];
       updateCartUI();
