@@ -80,6 +80,18 @@ h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; margin: 2rem
   transition: background 0.2s ease, color 0.2s ease;
 }
 .btn-secondary:hover { background: var(--ink); color: var(--white); }
+.buy-bar { display: none; }
+@media (max-width: 700px) {
+  .buy-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(10, 10, 10, 0.08);
+  }
+  .buy-bar span { font-weight: 800; font-size: 1.1rem; }
+  .buy-bar .btn-primary { padding: 0.75rem 1.4rem; }
+  body:has(.buy-bar) { padding-bottom: 5rem; }
+}
 .specs { margin-left: 1.25rem; color: #2c3026; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
 .card {

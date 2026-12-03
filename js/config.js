@@ -7,7 +7,7 @@
  *   verified webhook exist. Any Safepay key previously in this file should be confirmed public or rotated.
  */
 window.CarInteriorConfig = {
-  siteUrl: "https://carinterior.pk",
+  siteUrl: "https://www.carinterior.pk",
   email: "info@carinterior.pk",
   city: "Rawalpindi",
   supportEmail: "info@carinterior.pk",

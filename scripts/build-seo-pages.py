@@ -53,7 +53,7 @@ CONFIG_JS = ROOT / "js" / "config.js"
 GAS_CATALOG = ROOT / "google-apps-script" / "Catalog.gs"
 SITEMAP = ROOT / "sitemap.xml"
 OPT = ROOT / "images-opt"  # built by scripts/optimize-images.py (run it first)
-SITE = "https://carinterior.pk"
+SITE = "https://www.carinterior.pk"
 EMAIL = "info@carinterior.pk"
 # Decision 7: both profiles are ours and active.
 SOCIAL_PROFILES = ["https://www.instagram.com/carinterior.pk/", "https://www.facebook.com/carinterior.pk.official"]
@@ -326,6 +326,13 @@ def delivery_rules() -> tuple[int, int]:
         return int(m.group(1)) if m else default
 
     return number("codDeliveryFee", 250), number("freeDeliveryFromPerSeller", 3000)
+
+
+def whatsapp_number() -> str:
+    """CarInterior.pk's public WhatsApp (whatsappE164 in js/config.js), digits only; empty when not set."""
+    text = CONFIG_JS.read_text(encoding="utf-8") if CONFIG_JS.exists() else ""
+    m = re.search(r'\bwhatsappE164\s*:\s*"(\d*)"', text)
+    return m.group(1) if m else ""
 
 
 def parse_hours(text: str) -> tuple[list[str], str, str]:
@@ -895,6 +902,18 @@ def product_page(site: Site, p: dict) -> dict:
       <div class="grid">{"".join(grid_card(q) for q in related)}
       </div>"""
 
+    add_url = f"/?add={quote(p['sku'])}"
+    wa = whatsapp_number()
+    if wa:
+        ask = f"Assalam o Alaikum, I have a question about {p['name']} (item no. {p['id']})."
+        # No number in the page (owner rule above): js/tracking.js builds the wa.me link from js/config.js on click.
+        ask_link = (f'<a class="btn-secondary" href="/?sku={quote(p["sku"])}#catalogSection" '
+                    f'data-wa-order data-wa-text="{esc(ask)}" data-product="{esc(p["name"])}" '
+                    f'data-sku="{esc(p["sku"])}" data-price="{p["price"]}">Ask on WhatsApp</a>')
+    else:
+        subject = quote(f"Question about item {p['id']} ({p['sku']})")
+        ask_link = f'<a class="btn-secondary" href="mailto:{EMAIL}?subject={subject}">Email support</a>'
+
     body = f"""
     {crumb_html}
     <article>
@@ -903,8 +922,8 @@ def product_page(site: Site, p: dict) -> dict:
       <p class="sold-by">Sold &amp; delivered by <a href="{shop['url']}">{esc(shop['name'])}</a>, {esc(shop['city'])}</p>
       <figure class="hero-img">{picture(p['images'][0], "full", photo_alt(p, 0), 800, 800, "eager", priority=True)}</figure>
       <div class="cta-row">
-        <a class="btn-primary" href="/?sku={quote(p['sku'])}#catalogSection">Add to cart &amp; checkout</a>
-        <a class="btn-secondary" href="mailto:{EMAIL}?subject={quote(f"Question about item {p['id']} ({p['sku']})")}">Email support</a>
+        <a class="btn-primary" href="{add_url}">Add to cart</a>
+        {ask_link}
       </div>
       {policy_line(site)}
       <h2>Specifications</h2>
@@ -914,6 +933,10 @@ def product_page(site: Site, p: dict) -> dict:
       {fitment}{more_photos}{related_html}
       <p>Questions about this item? Email <a href="mailto:{EMAIL}">{EMAIL}</a> and quote item no. {p['id']}.</p>
     </article>
+    <div class="buy-bar">
+      <span>{money(p['price'])}</span>
+      <a class="btn-primary" href="{add_url}">Add to cart</a>
+    </div>
 """
     # Meta Pixel ViewContent (tracking.js starts the Pixel only when js/config.js has metaPixelId).
     view = json.dumps({"content_name": p["name"], "content_ids": [p["sku"]], "content_type": "product",
@@ -1482,7 +1505,7 @@ def merchant_feed_xml(site: "Site") -> str:
         '<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">',
         '  <channel>',
         '    <title>CarInterior.pk Products</title>',
-        '    <link>https://carinterior.pk</link>',
+        '    <link>https://www.carinterior.pk</link>',
         '    <description>Car interior accessories, custom seat covers, floor mats, sunshades and LED headlights in Pakistan</description>',
     ]
     for p in site.products:

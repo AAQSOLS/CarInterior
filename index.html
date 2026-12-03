@@ -11,7 +11,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="CarInterior.pk">
   <meta name="geo.region" content="PK">
-  <link rel="canonical" href="https://carinterior.pk/">
+  <link rel="canonical" href="https://www.carinterior.pk/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
@@ -21,10 +21,10 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://carinterior.pk/">
+  <meta property="og:url" content="https://www.carinterior.pk/">
   <meta property="og:title" content="Custom Car Poshish, Seat Covers &amp; Auto Accessories Pakistan | CarInterior.pk">
   <meta property="og:description" content="Pakistan's #1 car interior accessories store. Custom car poshish &amp; seat covers with 5-year warranty, 5D &amp; TP floor mats, waterproof top covers &amp; LED headlights. COD delivery all Pakistan.">
-  <meta property="og:image" content="https://carinterior.pk/images-opt/og/008/008%20(1).jpg">
+  <meta property="og:image" content="https://www.carinterior.pk/images-opt/og/008/008%20(1).jpg">
   <meta property="og:locale" content="en_PK">
   <meta property="og:site_name" content="CarInterior.pk">
   <meta name="twitter:card" content="summary_large_image">
@@ -37,15 +37,15 @@
     "@graph": [
       {
         "@type": "OnlineStore",
-        "@id": "https://carinterior.pk/#store",
+        "@id": "https://www.carinterior.pk/#store",
         "name": "CarInterior.pk",
         "alternateName": [
           "Car Interior",
           "CarInterior",
           "Car Interior Pakistan"
         ],
-        "url": "https://carinterior.pk/",
-        "logo": "https://carinterior.pk/assets/logo.jpg",
+        "url": "https://www.carinterior.pk/",
+        "logo": "https://www.carinterior.pk/assets/logo.jpg",
         "description": "Car accessories from Pakistani shops: LED headlights, projector headlights, car interior LED lights, LED light bars, bike LED lights, car seat covers, car floor mats, car top covers, car window curtains & shades, dashboard mats, car airpress & door visors and car air fresheners & diffusers. Cash on delivery across Pakistan.",
         "email": "info@carinterior.pk",
         "sameAs": [
@@ -101,7 +101,7 @@
           "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
           "itemDefectReturnFees": "https://schema.org/FreeReturn",
           "customerRemorseReturnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
-          "merchantReturnLink": "https://carinterior.pk/policies/returns/"
+          "merchantReturnLink": "https://www.carinterior.pk/policies/returns/"
         },
         "hasShippingService": {
           "@type": "ShippingService",
@@ -185,8 +185,8 @@
       },
       {
         "@type": "WebSite",
-        "@id": "https://carinterior.pk/#website",
-        "url": "https://carinterior.pk/",
+        "@id": "https://www.carinterior.pk/#website",
+        "url": "https://www.carinterior.pk/",
         "name": "CarInterior.pk",
         "alternateName": [
           "Car Interior",
@@ -195,13 +195,13 @@
         ],
         "inLanguage": "en-PK",
         "publisher": {
-          "@id": "https://carinterior.pk/#store"
+          "@id": "https://www.carinterior.pk/#store"
         },
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://carinterior.pk/?q={search_term_string}"
+            "urlTemplate": "https://www.carinterior.pk/?q={search_term_string}"
           },
           "query-input": "required name=search_term_string"
         }
@@ -3114,7 +3114,7 @@
       <div class="modal-grid">
         <div>
           <div class="gallery-main">
-            <img id="modalMainImg" src="" alt="">
+            <img id="modalMainImg" alt="">
           </div>
           <div class="gallery-thumbs" id="modalThumbs"></div>
         </div>
@@ -3968,9 +3968,9 @@
             <div class="cart-item-title">${esc(item.name)}</div>
             <div class="cart-item-price">Rs. ${(item.price * item.qty).toLocaleString()}</div>
             <div class="cart-item-qty">
-              <button class="qty-btn" onclick="changeQty('${esc(item.sku)}', -1)">-</button>
+              <button class="qty-btn" aria-label="Decrease quantity" onclick="changeQty('${esc(item.sku)}', -1)">-</button>
               <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty('${esc(item.sku)}', 1)">+</button>
+              <button class="qty-btn" aria-label="Increase quantity" onclick="changeQty('${esc(item.sku)}', 1)">+</button>
               <button onclick="removeFromCart('${esc(item.sku)}')" style="background: none; color: var(--accent-red); font-size: 0.75rem; margin-left: auto;">Remove</button>
             </div>
           </div>
@@ -4530,6 +4530,12 @@
       }
       const sku = params.get('sku');
       if (sku) setTimeout(() => openProductModal(sku), 400);
+      const add = params.get('add');
+      if (add) {
+        params.delete('add');
+        history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
+        setTimeout(() => addToCart(add), 400);
+      }
       const seller = params.get('seller');
       if (seller) {
         const match = sellerById(seller) || sellers.find(s => s.name === seller);
