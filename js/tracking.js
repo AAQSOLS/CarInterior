@@ -99,6 +99,17 @@
     window.gtag("config", id);
   }
 
+  function initVercelAnalytics() {
+    // Vercel Web Analytics (free on Hobby): page views + referrers, no cookies. Only on the live site.
+    if (!/(^|\.)carinterior\.pk$/.test(window.location.hostname)) return;
+    if (document.querySelector('script[src="/_vercel/insights/script.js"]')) return;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    const s = document.createElement("script");
+    s.defer = true;
+    s.src = "/_vercel/insights/script.js";
+    document.head.appendChild(s);
+  }
+
   function metaTrack(event, params) {
     const id = (cfg.metaPixelId || "").trim();
     if (!id || typeof window.fbq !== "function") return;
@@ -209,5 +220,6 @@
   captureMarketingParams();
   initMetaPixel();
   initGoogleTag();
+  initVercelAnalytics();
   document.addEventListener("DOMContentLoaded", wireWhatsAppLinks);
 })();
