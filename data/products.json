@@ -734,6 +734,7 @@
     "category": "seat_covers",
     "socket": "Custom Fit",
     "price": 9000,
+    "price_sedan": 10000,
     "price_note": "Alto Rs 9,000 | Sedan Rs 10,000 — custom designs quoted separately",
     "tier": "Standard",
     "images": [
@@ -759,6 +760,7 @@
     "category": "seat_covers",
     "socket": "Custom Fit",
     "price": 10500,
+    "price_sedan": 14500,
     "price_note": "Alto Rs 10,500 | Sedan Rs 14,500 — custom designs quoted separately",
     "tier": "Premium",
     "images": [
@@ -784,6 +786,7 @@
     "category": "seat_covers",
     "socket": "Custom Fit",
     "price": 13000,
+    "price_sedan": 18500,
     "price_note": "Alto Rs 13,000 | Sedan Rs 18,500 — custom designs quoted separately",
     "tier": "Premium",
     "images": [
@@ -809,6 +812,7 @@
     "category": "seat_covers",
     "socket": "Custom Fit",
     "price": 14500,
+    "price_sedan": 21500,
     "price_note": "Alto Rs 14,500 | Sedan Rs 21,500 — custom designs quoted separately",
     "tier": "Ultra",
     "images": [
@@ -834,6 +838,7 @@
     "category": "seat_covers",
     "socket": "Custom Fit",
     "price": 16500,
+    "price_sedan": 25000,
     "price_note": "Alto Rs 16,500 | Sedan Rs 25,000 — custom designs quoted separately",
     "tier": "Ultra",
     "images": [

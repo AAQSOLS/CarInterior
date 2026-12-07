@@ -78,8 +78,17 @@ HAND_REGIONS = ("HEADER", "FOOTER")
 # Public seller fields that go into index.html. Order contacts live in the database, never in the repo.
 SELLER_PUBLIC_FIELDS = ("seller_id", "name", "slug", "city", "area", "public_whatsapp")
 # Product fields the home page script uses (window.CI_CATALOG). image_alt is optional (photoAlt() in index.html).
-CATALOG_FIELDS = ("id", "sku", "name", "brand", "seller_id", "category", "socket", "price", "tier", "images", "specs",
-                  "cars", "seller", "seller_city", "seller_slug", "url", "image_alt", "car_slugs", "fit")
+CATALOG_FIELDS = ("id", "sku", "name", "brand", "seller_id", "category", "socket", "price", "price_sedan", "tier",
+                  "images", "specs", "cars", "seller", "seller_city", "seller_slug", "url", "image_alt", "car_slugs",
+                  "fit")
+
+
+def price_text(p: dict) -> str:
+    """Price as shown to people. Poshish has two prices per set (owner, 2026-12-08): "price" is the
+    hatchback (Alto) price and "price_sedan" the sedan price; both are shown, as on hasnainauto.com."""
+    if p.get("price_sedan"):
+        return f"{money(p['price'])} hatchback, {money(p['price_sedan'])} sedan"
+    return money(p["price"])
 # The home page's car finder shows a product for a chosen car when the shop's fitment note names that car
 # (car_slugs) or says the item is universal. Bike items are never universal for cars.
 UNIVERSAL_FIT_RE = re.compile(r"\buniversal\b|fits 98%", re.I)
@@ -840,7 +849,7 @@ def product_meta_description(site: Site, p: dict) -> str:
     else:
         fit = ""
     if site.is_free(p["price"]):
-        buy = f"{money(p['price'])} with free delivery and cash on delivery across Pakistan."
+        buy = f"{price_text(p)} with free delivery and cash on delivery across Pakistan."
     elif site.free_from > 0:
         buy = (f"{money(p['price'])}, cash on delivery across Pakistan, {money(site.fee)} delivery "
                f"(free from {money(site.free_from)} per shop).")
@@ -948,7 +957,7 @@ def product_page(site: Site, p: dict) -> dict:
     {crumb_html}
     <article>
       <h1>{esc(p['name'])}</h1>
-      <p class="lead">{money(p['price'])} · Cash on delivery · {esc(site.delivery_long(p['price']))}</p>
+      <p class="lead">{price_text(p)} · Cash on delivery · {esc(site.delivery_long(p['price']))}</p>
       <p class="sold-by">Sold &amp; delivered by <a href="{shop['url']}">{esc(shop['name'])}</a>, {esc(shop['city'])}</p>
       <figure class="hero-img">{picture(p['images'][0], "full", photo_alt(p, 0), 800, 800, "eager", priority=True)}</figure>
       <div class="cta-row">
@@ -1400,7 +1409,8 @@ def home_card(site: Site, p: dict) -> str:
     <div class="card-fitment"><span>{esc(fit)}...</span></div>
     <div class="card-footer">
       <div class="card-price">
-        Rs. {p['price']:,}
+        Rs. {p['price']:,}{' <small class="price-note-tag">hatchback</small>' if p.get('price_sedan') else ''}
+        {f'<small class="price-note-size">Sedan Rs. {p["price_sedan"]:,}</small>' if p.get('price_sedan') else ''}
         <small class="price-note-online">{esc(note)}</small>
       </div>
       <div class="card-actions">
