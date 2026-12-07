@@ -1483,6 +1483,53 @@
       .partner-feature-box { grid-template-columns: 1fr; padding: 1.5rem; }
     }
 
+    /* ==========================================================================
+       Homepage pass (2026-12-07): products earlier on phones, photo category
+       tiles, trust strip, featured row, capped catalogue. Same white / black /
+       lime brand; no new colours.
+       ========================================================================== */
+    .hero-lead-short { display: none; }
+    .quick-car-section { margin-top: 0; }   /* no longer tucked under the hero */
+    .feat-section { margin-top: 1.5rem; }
+    .feat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .feat-head .section-eyebrow { display: block; margin-bottom: 0.35rem; }
+    .feat-head h2 { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1.1; }
+    .feat-head a { font-weight: 800; font-size: 0.85rem; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+    .feat-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 1rem; overflow-x: auto;
+      scroll-snap-type: x mandatory; padding-bottom: 0.5rem; scrollbar-width: thin; }
+    .feat-rail .product-card { scroll-snap-align: start; }
+    .feat-rail:empty { display: none; }
+    a.cat-tile { color: inherit; text-decoration: none; padding: 0 0 0.9rem; overflow: hidden; justify-content: flex-start; }
+    .cat-tiles-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cat-tile-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper);
+      border-bottom: 1.5px solid var(--line); margin-bottom: 0.55rem; }
+    .cat-tile .cat-tile-name, .cat-tile .cat-tile-desc { padding: 0 0.6rem; }
+    .trust-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 2.5rem; padding: 0; list-style: none; }
+    .trust-strip li { display: flex; gap: 0.7rem; align-items: flex-start; padding: 1rem; border-radius: 14px; background: var(--white); border: 1.5px solid var(--line); }
+    .trust-strip svg { flex: none; width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: var(--lime); stroke: var(--ink); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; box-sizing: content-box; }
+    .trust-strip b { display: block; font-size: 0.92rem; font-weight: 900; color: var(--ink); line-height: 1.25; }
+    .trust-strip span { display: block; margin-top: 0.15rem; font-size: 0.8rem; font-weight: 500; color: var(--muted); line-height: 1.4; }
+    .trust-strip a { color: inherit; text-decoration: underline; }
+    .show-all-wrap { display: flex; justify-content: center; margin: 1.25rem 0 0.5rem; }
+    .show-all-wrap[hidden] { display: none; }
+    @media (max-width: 990px) {
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 1.6rem 0 2.4rem; }
+      .hero h1 { font-size: 1.7rem; }
+      .hero p { margin-bottom: 1rem; font-size: 0.95rem; }
+      .hero-lead-full { display: none; }
+      .hero-lead-short { display: block; }
+      .hero-ctas .btn-secondary { display: none; }
+      .feat-head h2 { font-size: 1.2rem; }
+      .feat-rail { grid-auto-columns: 62vw; gap: 0.75rem; }
+      .feat-rail .seller-badge { display: none; }
+      .cat-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+      a.cat-tile { padding: 0 0 0.7rem; }
+      .trust-strip { gap: 0.5rem; }
+      .trust-strip li { flex-direction: column; gap: 0.45rem; padding: 0.8rem; }
+    }
   </style>
 </head>
 <body>
@@ -1580,7 +1627,8 @@
           CarInterior.pk · Car Interior Accessories &amp; Automotive Lighting in Pakistan
         </div>
         <h1>Car accessories delivered across Pakistan <span class="gradient">with cash on delivery</span></h1>
-        <p id="heroLead">Custom-fit car seat covers (poshish), 5D &amp; TP floor mats, waterproof top covers, window sunshade curtains, and plug-and-play LED &amp; projector headlights. <strong>Nationwide cash on delivery</strong> — pay the courier when your parcel arrives. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span> We call your mobile to confirm before dispatch.</p>
+        <p class="hero-lead-short">Seat covers, floor mats, top covers and LED lights. Pay cash when your parcel arrives.</p>
+        <p id="heroLead" class="hero-lead-full">Custom-fit car seat covers (poshish), 5D &amp; TP floor mats, waterproof top covers, window sunshade curtains, and plug-and-play LED &amp; projector headlights. <strong>Nationwide cash on delivery</strong> — pay the courier when your parcel arrives. <span data-delivery-rule>Free delivery when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop.</span> We call your mobile to confirm before dispatch.</p>
         <div class="hero-ctas">
           <a href="#catalogSection" class="btn-primary" id="browseAllBtn">Browse All Products</a>
           <button class="btn-secondary" onclick="quickFilterCar('Alto')">Suzuki Alto</button>
@@ -1590,9 +1638,92 @@
       </div>
     </header>
 
-    
+    <!-- Featured row: one product from each main category, drawn by renderFeatured() from the catalogue,
+         so a phone visitor sees products on the first screen. Empty (and hidden) without JavaScript. -->
+    <section class="container feat-section" aria-labelledby="featTitle">
+      <div class="feat-head">
+        <div>
+          <span class="section-eyebrow">One from each category</span>
+          <h2 id="featTitle">Featured products</h2>
+        </div>
+        <a href="#catalogSection">See all</a>
+      </div>
+      <div class="feat-rail" id="featuredRail"></div>
+    </section>
+
+    <!-- Shop by Category: real photos from the catalogue; each tile is a real link to its category page,
+         and with JavaScript a click filters the catalogue below instead. -->
+    <section class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Explore Our Catalog</span>
+        <h2 class="section-title">Shop by Category</h2>
+      </div>
+      <div class="cat-tiles-grid">
+        <a class="cat-tile" href="/categories/led-headlights/" onclick="quickFilterCategory('headlights');return false;">
+          <img class="cat-tile-photo" src="/images-opt/thumb/product%20001/001.webp" alt="" loading="lazy" decoding="async" width="320" height="240">
+          <span class="cat-tile-name">LED Headlights</span>
+          <span class="cat-tile-desc">H4, copper &amp; projectors</span>
+        </a>
+        <a class="cat-tile" href="/categories/seat-covers/" onclick="quickFilterCategory('seat_covers');return false;">
+          <img class="cat-tile-photo" src="/images/poshish/ai_st8-red-black-swift.jpg" alt="" loading="lazy" decoding="async" width="320" height="240">
+          <span class="cat-tile-name">Seat Covers &amp; Poshish</span>
+          <span class="cat-tile-desc">Custom-fit for any car</span>
+        </a>
+        <a class="cat-tile" href="/categories/car-mats/" onclick="quickFilterCategory('car_mats');return false;">
+          <img class="cat-tile-photo" src="/images-opt/thumb/035/035%20(5).webp" alt="" loading="lazy" decoding="async" width="320" height="240">
+          <span class="cat-tile-name">5D &amp; TP Floor Mats</span>
+          <span class="cat-tile-desc">Custom-molded, all-weather</span>
+        </a>
+        <a class="cat-tile" href="/categories/top-covers/" onclick="quickFilterCategory('top_covers');return false;">
+          <img class="cat-tile-photo" src="/images-opt/thumb/038/038%20(1).webp" alt="" loading="lazy" decoding="async" width="320" height="240">
+          <span class="cat-tile-name">Car Top Covers</span>
+          <span class="cat-tile-desc">Waterproof &amp; dustproof</span>
+        </a>
+        <a class="cat-tile" href="/categories/car-curtains/" onclick="quickFilterCategory('car_curtains');return false;">
+          <img class="cat-tile-photo" src="/images-opt/thumb/041/041%20(5).webp" alt="" loading="lazy" decoding="async" width="320" height="240">
+          <span class="cat-tile-name">Window Curtains</span>
+          <span class="cat-tile-desc">Mesh &amp; roller sunshades</span>
+        </a>
+        <a class="cat-tile" href="/categories/dashboard-mats/" onclick="quickFilterCategory('dashboard_mats');return false;">
+          <img class="cat-tile-photo" src="/images-opt/thumb/037/037%20(1).webp" alt="" loading="lazy" decoding="async" width="320" height="240">
+          <span class="cat-tile-name">Dashboard Mats</span>
+          <span class="cat-tile-desc">Laser-cut velvet</span>
+        </a>
+        <a class="cat-tile" href="/categories/car-airpress/" onclick="quickFilterCategory('airpress');return false;">
+          <img class="cat-tile-photo" src="/images-opt/thumb/044/044%20(1).webp" alt="" loading="lazy" decoding="async" width="320" height="240">
+          <span class="cat-tile-name">Airpress / Door Visors</span>
+          <span class="cat-tile-desc">Clip-on rain guards</span>
+        </a>
+        <a class="cat-tile" href="/categories/interior-lights/" onclick="quickFilterCategory('interior_leds');return false;">
+          <img class="cat-tile-photo" src="/images-opt/thumb/015%20(1)/015%20(1).webp" alt="" loading="lazy" decoding="async" width="320" height="240">
+          <span class="cat-tile-name">Interior LEDs</span>
+          <span class="cat-tile-desc">T10, festoon &amp; dome</span>
+        </a>
+      </div>
+
+      <!-- Trust strip: only facts the site already promises (shipping and returns policies, config.js fees). -->
+      <ul class="trust-strip" aria-label="How buying works">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <div><b>Cash on delivery</b><span>Pay the courier when your parcel arrives, all over Pakistan.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <div><b>Free delivery from Rs. 3,000</b><span>Per shop. Below that, Rs. 250 per shop.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg>
+          <div><b>14-day returns</b><span>Faulty or changed your mind. <a href="/policies/returns/">Returns policy</a></span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          <div><b>We call to confirm</b><span>Every order is confirmed on your mobile before dispatch.</span></div>
+        </li>
+      </ul>
+    </section>
+
     <!-- SECTION 2: Search by Car -->
-    <section class="container" style="margin-top:-2rem; position:relative; z-index:10;">
+    <section class="container">
       <div class="quick-car-section">
         <div class="quick-car-head">
           <div>
@@ -1606,47 +1737,6 @@
             <button class="car-pill-btn" onclick="quickFilterCar('Civic')">🚗 Honda Civic</button>
             <button class="car-pill-btn" onclick="quickFilterCar('Yaris')">🚗 Toyota Yaris</button>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: Shop by Category -->
-    <section class="container">
-      <div class="section-header">
-        <span class="section-eyebrow">Explore Our Catalog</span>
-        <h2 class="section-title">Shop by Category</h2>
-        <p class="section-desc">From premium interior seat covers to high-output projector LEDs, discover accessories crafted for Pakistani roads.</p>
-      </div>
-      <div class="cat-tiles-grid">
-        <div class="cat-tile" onclick="quickFilterCategory('headlights')">
-          <div class="cat-tile-icon">💡</div>
-          <div class="cat-tile-name">LED Headlights</div>
-          <div class="cat-tile-desc">H4, Copper & Projectors</div>
-        </div>
-        <div class="cat-tile" onclick="quickFilterCategory('seat_covers')">
-          <div class="cat-tile-icon">💺</div>
-          <div class="cat-tile-name">Seat Covers & Poshish</div>
-          <div class="cat-tile-desc">VIP Leather & Breathable</div>
-        </div>
-        <div class="cat-tile" onclick="quickFilterCategory('car_mats')">
-          <div class="cat-tile-icon">🛡️</div>
-          <div class="cat-tile-name">5D & TP Floor Mats</div>
-          <div class="cat-tile-desc">Custom-Molded All-Weather</div>
-        </div>
-        <div class="cat-tile" onclick="quickFilterCategory('top_covers')">
-          <div class="cat-tile-icon">🌧️</div>
-          <div class="cat-tile-name">Car Top Covers</div>
-          <div class="cat-tile-desc">Waterproof Parachute & UV</div>
-        </div>
-        <div class="cat-tile" onclick="quickFilterCategory('car_curtains')">
-          <div class="cat-tile-icon">🪟</div>
-          <div class="cat-tile-name">Window Curtains</div>
-          <div class="cat-tile-desc">Magnetic Mesh & Snap-On</div>
-        </div>
-        <div class="cat-tile" onclick="quickFilterCategory('dashboard_mats')">
-          <div class="cat-tile-icon">📊</div>
-          <div class="cat-tile-name">Dashboard Mats</div>
-          <div class="cat-tile-desc">Laser-Cut Velvet Anti-Glare</div>
         </div>
       </div>
     </section>
@@ -1768,7 +1858,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/rego-racing-led-headlight-kit-rose-gold-edition-1001/"><img src="/images-opt/thumb/product%20001/001.webp" alt="REGO Racing LED Headlight Kit (Rose Gold Edition)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -1794,7 +1883,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/mother-6-copper-professional-led-headlight-with-6x-canbus-resistors-1002/"><img src="/images-opt/thumb/product%20002/002.webp" alt="MOTHER 6-Copper Professional LED Headlight with 6x CANBUS Resistors" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -1820,7 +1908,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/b-pro-8-copper-30000w-canbus-high-power-kit-1003/"><img src="/images-opt/thumb/product%20003/003.webp" alt="B Pro 8 Copper 30,000W CANBUS High Power Kit" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-ultra">Ultra</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -1846,7 +1933,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/mother-auto-led-headlight-system-green-racing-series-1004/"><img src="/images-opt/thumb/product%20004/004.webp" alt="MOTHER Auto LED Headlight System (Green Racing Series)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -1872,7 +1958,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/ktm-ai-bluetooth-smart-led-headlight-kit-1005/"><img src="/images-opt/thumb/005/005%20%281%29.webp" alt="KTM AI Bluetooth Smart LED Headlight Kit" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-flagship">Flagship</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -1898,7 +1983,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/rego-racing-6500w-h4-led-collectors-tin-box-1006/"><img src="/images-opt/thumb/007/007%20%281%29.webp" alt="REGO Racing 6500W H4 LED (Collector&#x27;s Tin Box)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -1924,7 +2008,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/y6-h4-mini-led-projector-lens-headlight-pair-1025/"><img src="/images-opt/thumb/008/008%20%281%29.webp" alt="Y6 H4 Mini LED Projector Lens Headlight (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -1950,7 +2033,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/h11-mini-projector-lens-smart-kit-2022-1026/"><img src="/images-opt/thumb/009/009%20%281%29.webp" alt="H11 Mini Projector Lens Smart Kit 2022" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">H11</span>
             </div>
             <div class="card-body">
@@ -1976,7 +2058,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/rego-racing-gold-edition-h4-in-embossed-tin-case-1007/"><img src="/images-opt/thumb/010/010%20%281%29.webp" alt="REGO Racing Gold Edition H4 in Embossed Tin Case" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -2002,7 +2083,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/premium-led-headlight-luxury-wood-box-edition-1008/"><img src="/images-opt/thumb/011/011%20%281%29.webp" alt="Premium LED Headlight (Luxury Wood Box Edition)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-ultra">Ultra</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -2028,7 +2108,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/5-lens-dual-color-off-road-led-light-bar-pair-1023/"><img src="/images-opt/thumb/013/013%20%281%29.webp" alt="5-Lens Dual Color Off-Road LED Light Bar (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-ultra">Ultra</span>
               <span class="card-socket">Universal</span>
             </div>
             <div class="card-body">
@@ -2054,7 +2133,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/heavy-duty-off-road-led-bull-bar-light-bar-1024/"><img src="/images-opt/thumb/012/012%20%281%29.webp" alt="Heavy Duty Off-Road LED Bull Bar Light Bar" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-ultra">Ultra</span>
               <span class="card-socket">Universal</span>
             </div>
             <div class="card-body">
@@ -2080,7 +2158,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/rego-motorcycle-dual-projector-fog-lights-pair-1022/"><img src="/images-opt/thumb/014/014%20%281%29.webp" alt="REGO Motorcycle Dual Projector Fog Lights (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">Bike</span>
             </div>
             <div class="card-body">
@@ -2106,7 +2183,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/t10-super-bright-high-power-led-bulb-pair-1012/"><img src="/images-opt/thumb/015%20%281%29/015%20%281%29.webp" alt="T10 Super Bright High-Power LED Bulb (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">T10</span>
             </div>
             <div class="card-body">
@@ -2132,7 +2208,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/interior-led-dome-panel-light-system-1013/"><img src="/images-opt/thumb/016/016%20%281%29.webp" alt="Interior LED Dome Panel Light System" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">Universal</span>
             </div>
             <div class="card-body">
@@ -2158,7 +2233,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/v-150-high-power-6500w-auto-led-headlight-kit-1009/"><img src="/images-opt/thumb/025/025%20%281%29.webp" alt="V-150 High Power 6500W Auto LED Headlight Kit" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -2184,7 +2258,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/t10-w5w-ultra-bright-12v-clear-lens-led-pair-1014/"><img src="/images-opt/thumb/018/018%20%281%29.webp" alt="T10 W5W Ultra Bright 12V Clear Lens LED (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">T10</span>
             </div>
             <div class="card-body">
@@ -2210,7 +2283,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/t10-ultra-bright-gold-base-cob-led-pair-1015/"><img src="/images-opt/thumb/019/019%20%281%29.webp" alt="T10 Ultra Bright Gold Base COB LED (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">T10</span>
             </div>
             <div class="card-body">
@@ -2236,7 +2308,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/dual-smd-roof-dome-light-panel-1016/"><img src="/images-opt/thumb/017/017%20%281%29.webp" alt="Dual SMD Roof Dome Light Panel installed in a car&#x27;s roof light, cover open" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">Festoon</span>
             </div>
             <div class="card-body">
@@ -2262,7 +2333,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/festoon-cob-cabin-led-bulb-pair-1017/"><img src="/images-opt/thumb/021/021%20%281%29.webp" alt="Festoon COB Cabin LED Bulb (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">Festoon</span>
             </div>
             <div class="card-body">
@@ -2288,7 +2358,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/t10-canbus-8k-error-free-high-performance-led-pair-1018/"><img src="/images-opt/thumb/022/022%20%281%29.webp" alt="T10 CANBUS 8K Error-Free High Performance LED (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">T10</span>
             </div>
             <div class="card-body">
@@ -2314,7 +2383,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/t10-ceramic-heat-proof-led-bulbs-pair-1019/"><img src="/images-opt/thumb/023/023%20%281%29.webp" alt="T10 Ceramic Heat-Proof LED Bulbs (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">T10</span>
             </div>
             <div class="card-body">
@@ -2340,7 +2408,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/t10-canbus-15-smd-high-output-led-pair-1020/"><img src="/images-opt/thumb/024/024%20%281%29.webp" alt="T10 CANBUS 15-SMD High-Output LED (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">T10</span>
             </div>
             <div class="card-body">
@@ -2366,7 +2433,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/31mm-festoon-21-led-gold-tip-luxury-interior-bulbs-pair-1021/"><img src="/images-opt/thumb/020/020%20%281%29.webp" alt="31mm Festoon 21-LED Gold Tip Luxury Interior Bulbs (Pair)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">Festoon</span>
             </div>
             <div class="card-body">
@@ -2392,7 +2458,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/lenso-m120-pro-3600w-high-power-five-copper-pipes-1010/"><img src="/images-opt/thumb/026/026%20%281%29.webp" alt="LENSO M120-PRO 3600W High Power (Five Copper Pipes)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -2418,7 +2483,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/sh-pro-m82-high-power-600w-2-years-warranty-edition-1011/"><img src="/images-opt/thumb/027/027%20%281%29.webp" alt="SH PRo M82 High Power 600W (2 Years Warranty Edition)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">H4</span>
             </div>
             <div class="card-body">
@@ -2444,7 +2508,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/plain-premium-poshish-custom-fit-seat-covers-pp-1031/"><img src="/images/poshish/ai_pp-plain-beige-sedan.jpg" alt="Plain Premium Poshish – Custom Fit Seat Covers (PP)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">Custom Fit</span>
             </div>
             <div class="card-body">
@@ -2470,7 +2533,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/leatherite-9-panel-poshish-custom-fit-seat-covers-lr9-1032/"><img src="/images/poshish/ai_corolla-tan-diamond.jpg" alt="Leatherite 9-Panel Poshish – Custom Fit Seat Covers (LR9)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">Custom Fit</span>
             </div>
             <div class="card-body">
@@ -2496,7 +2558,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/diamond-stitch-8-panel-poshish-custom-fit-seat-covers-st8-1033/"><img src="/images/poshish/ai_st8-red-black-swift.jpg" alt="Diamond Stitch 8-Panel Poshish – Custom Fit Seat Covers (St8)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">Custom Fit</span>
             </div>
             <div class="card-body">
@@ -2522,7 +2583,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/diamond-stitch-27-panel-poshish-custom-fit-seat-covers-st27-1050/"><img src="/images/poshish/ai_st27-black-diamond-full.jpg" alt="Diamond Stitch 27-Panel Poshish – Custom Fit Seat Covers (St27)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-ultra">Ultra</span>
               <span class="card-socket">Custom Fit</span>
             </div>
             <div class="card-body">
@@ -2548,7 +2608,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/nappa-style-3-premium-poshish-custom-fit-seat-covers-ns3-1051/"><img src="/images/poshish/ai_ns3-nappa-cream-rear.jpg" alt="Nappa Style 3 Premium Poshish – Custom Fit Seat Covers (NS3)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-ultra">Ultra</span>
               <span class="card-socket">Custom Fit</span>
             </div>
             <div class="card-body">
@@ -2574,7 +2633,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/5d-custom-molded-all-weather-floor-mats-1034/"><img src="/images-opt/thumb/035/035%20%285%29.webp" alt="5D Custom Molded All-Weather Floor Mats" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">5D Custom Molded</span>
             </div>
             <div class="card-body">
@@ -2600,7 +2658,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/tp-extreme-protection-all-weather-floor-mats-1035/"><img src="/images-opt/thumb/036/036%20%281%29.webp" alt="TP Extreme Protection All-Weather Floor Mats" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-extreme">Extreme</span>
               <span class="card-socket">TP Heavy Duty</span>
             </div>
             <div class="card-body">
@@ -2626,7 +2683,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/custom-fit-laser-cut-velvet-dashboard-mat-anti-glare-velvet-1036/"><img src="/images-opt/thumb/037/037%20%281%29.webp" alt="Custom-Fit Laser-Cut Velvet Dashboard Mat – Anti-Glare Velvet" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-heat shield">Heat Shield</span>
               <span class="card-socket">Laser Cut Velvet</span>
             </div>
             <div class="card-body">
@@ -2652,7 +2708,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/all-weather-custom-fit-car-top-cover-1037/"><img src="/images-opt/thumb/038/038%20%281%29.webp" alt="All-Weather Custom-Fit Car Top Cover" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-heavy duty">Heavy Duty</span>
               <span class="card-socket">All-Weather Custom Fit</span>
             </div>
             <div class="card-body">
@@ -2678,7 +2733,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/double-layer-waterproof-dustproof-parachute-car-top-cover-1039/"><img src="/images-opt/thumb/040/040%20%281%29.webp" alt="Double-Layer Waterproof &amp; Dustproof Parachute Car Top Cover" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">Parachute Waterproof</span>
             </div>
             <div class="card-body">
@@ -2704,7 +2758,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/flexible-dark-mesh-window-sunshade-curtains-4-piece-set-1040/"><img src="/images-opt/thumb/041/041%20%285%29.webp" alt="Flexible Dark-Mesh Window Sunshade Curtains (4-Piece Set)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-standard">Standard</span>
               <span class="card-socket">Magnetic Dark Mesh</span>
             </div>
             <div class="card-body">
@@ -2730,7 +2783,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/aura-luxury-retractable-roller-window-sunshades-2-piece-set-1041/"><img src="/images-opt/thumb/042/042%20%281%29.webp" alt="Aura Luxury Retractable Roller Window Sunshades (2-Piece Set)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-luxury">Luxury</span>
               <span class="card-socket">Retractable Roller</span>
             </div>
             <div class="card-body">
@@ -2756,7 +2808,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/oem-clip-on-window-airpress-rain-guards-4-piece-set-1043/"><img src="/images-opt/thumb/044/044%20%281%29.webp" alt="OEM Clip-On Window Airpress / Rain Guards (4-Piece Set)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-oem style">OEM Style</span>
               <span class="card-socket">Universal</span>
             </div>
             <div class="card-body">
@@ -2782,7 +2833,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/txr-premium-aerodynamic-airpress-door-visors-4-piece-set-1044/"><img src="/images-opt/thumb/045/045%20%281%29.webp" alt="TXR Premium Aerodynamic Airpress Door Visors (4-Piece Set)" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">Universal</span>
             </div>
             <div class="card-body">
@@ -2808,7 +2858,6 @@
           <div class="product-card">
             <div class="card-img-wrap">
               <a href="/p/volcano-lava-car-aroma-diffuser-ultrasonic-humidifier-1045/"><img src="/images-opt/thumb/046/046%20%281%29.webp" alt="Volcano Lava Car Aroma Diffuser &amp; Ultrasonic Humidifier" loading="lazy" decoding="async"></a>
-              <span class="card-tag tag-premium">Premium</span>
               <span class="card-socket">Universal</span>
             </div>
             <div class="card-body">
@@ -2832,6 +2881,9 @@
             </div>
           </div>
           <!-- CARDS:END -->
+        </div>
+        <div class="show-all-wrap" id="showAllWrap" hidden>
+          <button type="button" class="btn-primary" id="showAllBtn">Show all products</button>
         </div>
       </main>
 
@@ -3203,6 +3255,9 @@
     // Catalog comes only from the page. Old builds kept products/orders/settings (incl. customer PII)
     // in localStorage; clear them so stale or edited values can't leak or override prices.
     let products = initialProducts;
+    // Home page catalogue: first view shows CATALOG_CAP cards until "Show all" (see renderProducts).
+    const CATALOG_CAP = 12;
+    let catalogExpanded = false;
 
     // Web-sized images built by scripts/optimize-images.py:
     //   images/x/y.jpg -> images-opt/thumb/x/y.webp (720px) | images-opt/full/x/y.webp (1400px)
@@ -3582,9 +3637,25 @@
         return;
       }
 
-      // Same layout and classes as home_card() in scripts/build-seo-pages.py (the pre-rendered cards): change both
-      // together. The image and the title are real links to the product page; see the productGrid click handler.
-      grid.innerHTML = filtered.map(p => {
+      // Unfiltered first view: show the first CATALOG_CAP cards and a "Show all" button, so the home page is not
+      // one 41-card wall. Any filter, search, car or sort shows every match.
+      const unfiltered = currentCategory === 'all' && !finderCar && selectedCar === '' && selectedSeller === '' &&
+        searchQuery === '' && selectedSockets.length === 0 && selectedPrice === 'all' && currentSort === 'featured';
+      const capped = unfiltered && !catalogExpanded && filtered.length > CATALOG_CAP;
+      const showAll = document.getElementById('showAllWrap');
+      if (showAll) {
+        showAll.hidden = !capped;
+        const btn = document.getElementById('showAllBtn');
+        if (btn) btn.textContent = `Show all ${filtered.length} products`;
+      }
+      const shown = capped ? filtered.slice(0, CATALOG_CAP) : filtered;
+      grid.innerHTML = shown.map(cardHtml).join('');
+    }
+
+    // Same layout and classes as home_card() in scripts/build-seo-pages.py (the pre-rendered cards): change both
+    // together. The image and the title are real links to the product page; see the productGrid click handler.
+    // No tier label (Premium / Ultra / ...): those words were not product facts (homepage pass, 2026-12-07).
+    function cardHtml(p) {
         const url = esc(p.url || '#');
         const sku = esc(p.sku);
         const fee = deliveryFeeFor(p.price);
@@ -3592,7 +3663,6 @@
         <div class="product-card">
           <div class="card-img-wrap">
             <a href="${url}" data-quick-view="${sku}"><img src="${esc(imgVariant(p.images[0], 'thumb'))}" alt="${esc(photoAlt(p, 0))}" loading="lazy" decoding="async" onerror="${esc(imgFallback(p.images[0]))}"></a>
-            <span class="card-tag tag-${esc(p.tier.toLowerCase())}">${esc(p.tier)}</span>
             <span class="card-socket">${esc(p.socket)}</span>
           </div>
           <div class="card-body">
@@ -3616,16 +3686,34 @@
           </div>
         </div>
       `;
-      }).join('');
+    }
+
+    // Featured row under the hero: the first live product of each of these categories, in catalogue order.
+    const FEATURED_CATEGORIES = ['headlights', 'seat_covers', 'car_mats', 'top_covers', 'airpress', 'car_curtains',
+      'interior_leds', 'dashboard_mats'];
+    function renderFeatured() {
+      const rail = document.getElementById('featuredRail');
+      if (!rail) return;
+      const picks = FEATURED_CATEGORIES.map(c => products.find(p => p.category === c)).filter(Boolean);
+      rail.innerHTML = picks.map(cardHtml).join('');
     }
 
     // Card links open the product page for crawlers and for ctrl, shift, cmd or middle click (new tab or window).
     // A plain left click (or Enter) opens the quick view instead, as before.
-    document.getElementById('productGrid').addEventListener('click', (e) => {
-      const link = e.target && e.target.closest ? e.target.closest('a[data-quick-view]') : null;
-      if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      openProductModal(link.getAttribute('data-quick-view'));
+    ['productGrid', 'featuredRail'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', (e) => {
+        const link = e.target && e.target.closest ? e.target.closest('a[data-quick-view]') : null;
+        if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openProductModal(link.getAttribute('data-quick-view'));
+      });
+    });
+    renderFeatured();
+    document.getElementById('showAllBtn').addEventListener('click', () => {
+      catalogExpanded = true;
+      renderProducts();
     });
 
     // Filter Handlers

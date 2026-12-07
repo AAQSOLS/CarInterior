@@ -1384,11 +1384,10 @@ def home_card(site: Site, p: dict) -> str:
     # Word for word what renderProducts() writes (formatRs() there groups digits like money() here).
     note = "Free delivery" if site.is_free(p["price"]) else f"+ {money(site.fee)} COD delivery"
     sold = f"Sold &amp; delivered by {esc(p['seller'])}, {esc(p['seller_city'])}"
-    tier = p.get("tier", "")
+    # No tier label (Premium / Ultra / ...) on cards: those words were not product facts (homepage pass, 2026-12-07).
     return f"""<div class="product-card">
   <div class="card-img-wrap">
     <a href="{p['url']}"><img src="{img}" alt="{esc(photo_alt(p, 0))}" loading="lazy" decoding="async"></a>
-    <span class="card-tag tag-{esc(tier.lower())}">{esc(tier)}</span>
     <span class="card-socket">{esc(p.get('socket', ''))}</span>
   </div>
   <div class="card-body">
