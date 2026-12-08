@@ -5,8 +5,10 @@
     "name": "LED headlights",
     "one": "LED headlight",
     "many": "LED headlights",
-    "title": "LED Headlights Price in Pakistan – H4 Bulbs, REGO & LENSO",
-    "h1": "LED headlights in Pakistan",
+    "fitment_mode": "part-size",
+    "title": "LED Headlights Price in Pakistan – H4 Bulbs & CANBUS",
+    "h1": "LED headlights (H4 bulbs) in Pakistan",
+    "meta": "LED headlight price in Pakistan: {count:headlights} H4 LED headlight kits from {range:headlights}, fan or copper-pipe cooled, with CANBUS options. Cash on delivery.",
     "intro": [
       "Every LED headlight in this category fits the H4 socket, the dual-beam bulb that gives both high and low beam. Check that your car uses H4 before you order; each product page shows the cars the shop lists it for.",
       "The kits differ mostly in cooling and CANBUS support. Some cool with a fan (the REGO Racing Rose Gold Edition and MOTHER kits), others with copper heat pipes (B Pro and LENSO). Two support CANBUS: the B Pro kit has it built in, and the Professional Gold kit comes with six external resistor blocks. Where the colour is listed, it runs from 6000K to 8500K white. The KTM kit adds Bluetooth app control.",
@@ -16,25 +18,35 @@
     "faq": [
       {
         "q": "What is the price of LED headlights in Pakistan?",
-        "a": "LED headlights at CarInterior.pk range from Rs. 7,500 to Rs. 15,500. Available kits include V-150, REGO Racing, MOTHER, LENSO M120-PRO, SH PRo M82, B Pro CANBUS, and KTM AI Bluetooth with nationwide cash on delivery."
+        "a": "LED headlight kits on CarInterior.pk cost {range:headlights}. All {count:headlights} use the H4 socket and come with cash on delivery across Pakistan."
       },
       {
-        "q": "What is the REGO Racing LED light price in Pakistan?",
-        "a": "Original REGO Racing LED headlights at CarInterior.pk range from Rs. 7,500 for the REGO Racing Rose Gold Edition (H4) up to Rs. 11,500 for the REGO Racing Gold Edition H4 (Luxury Tin Box), with REGO Dual Projector Fog Lights at Rs. 6,800 per pair. All include cash on delivery and a 14-day exchange guarantee."
+        "q": "Which LED headlight brands are listed?",
+        "a": "Kits with the brand printed on the box: REGO Racing ({price:1001} for the Rose Gold Edition, {price:1006} for the Collector's Tin Box and {price:1007} for the Gold Edition), MOTHER ({price:1004} for the Green Racing Series, {price:1002} for the 6-Copper Professional), B Pro ({price:1003}), LENSO M120-PRO ({price:1010}), SH PRo M82 ({price:1011}) and KTM AI Bluetooth ({price:1005}). The V-150 kit is {price:1009}."
       },
       {
         "q": "Do these LED headlights use the H4 socket?",
-        "a": "Yes, all 11 kits listed in this LED headlights category use the H4 dual-beam socket (high and low beam in one bulb). On our confirmation call before dispatch, tell us your car model so we can verify fitment — if it does not fit your car, we exchange it and pay the courier both ways."
+        "a": "Yes, all {count:headlights} kits in this category use the H4 dual-beam socket (high and low beam in one bulb). Tell us your car model on the confirmation call so we can check the fit; if it does not fit your car, we exchange it and pay the courier both ways."
+      },
+      {
+        "q": "Which kits stop the bulb-failure warning (CANBUS)?",
+        "a": "Two: the B Pro 8 Copper kit ({price:1003}) has a CANBUS error canceller built in, and the MOTHER 6-Copper Professional kit ({price:1002}) comes with six external CANBUS resistor blocks."
       },
       {
         "q": "Is fitting available for LED headlights?",
-        "a": "Plug-and-play H4 connectors are included for nationwide cash on delivery orders. Walk-in fitting is also available at Hasnain Auto Decoration in Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi."
+        "a": "The kits plug into the H4 socket. The seller, Hasnain Auto Decoration, also lists fitting at its shop; its address is on its seller profile on CarInterior.pk."
       }
     ],
-    "guide": {
-      "url": "/guides/led-vs-halogen-headlights/",
-      "label": "LED vs halogen headlights: which is better for your car?"
-    }
+    "guides": [
+      {
+        "url": "/guides/led-headlights-price-pakistan/",
+        "label": "Headlight bulb size guide: which LED bulb fits my car?"
+      },
+      {
+        "url": "/guides/led-vs-halogen-headlights/",
+        "label": "LED vs halogen headlights: which is better for your car?"
+      }
+    ]
   },
   {
     "key": "projectors",
@@ -42,8 +54,10 @@
     "name": "Projector headlights",
     "one": "projector headlight",
     "many": "projector headlights",
-    "title": "Mini LED Projector Headlights Price in Pakistan – Y6 & H11",
-    "h1": "Mini LED lens & projector headlights in Pakistan",
+    "fitment_mode": "part-size",
+    "title": "Projector Lens (Headlight) Price in Pakistan – Y6 & H11",
+    "h1": "Projector lens headlights (mini LED lens) in Pakistan",
+    "meta": "Projector lens (headlight) price in Pakistan: Y6 H4 and H11 mini LED projector lenses with a sharp cut-off line, {range:projectors}. Cash on delivery.",
     "intro": [
       "Mini LED lens kits provide razor-sharp cut-off lines that focus illumination directly onto the road surface without glaring oncoming traffic. Ideal for city, highway and unlit rural driving across Pakistan.",
       "Available in plug-and-play Y6 H4 mini LED lens, H11 mini projector lens smart kits, and Bi-LED 2.5-inch lens assemblies with built-in cooling fans and high-output LED chips.",
@@ -52,22 +66,28 @@
     "intro_checked": true,
     "faq": [
       {
-        "q": "What is the price of mini LED lens in Pakistan?",
-        "a": "Mini LED lens prices at CarInterior.pk range from Rs. 6,800 (Y6 H4 Mini LED Projector Lens) to Rs. 8,000 (Bi-LED Mini Projector 2.5-Inch Kit). The H11 Mini Projector Lens Smart Kit is Rs. 7,500 per pair with cash on delivery across Pakistan."
+        "q": "What is the price of a projector lens (headlight) in Pakistan?",
+        "a": "On CarInterior.pk the Y6 H4 Mini LED Projector Lens is {price:1025} and the H11 Mini Projector Lens Smart Kit is {price:1026}, with cash on delivery across Pakistan."
       },
       {
-        "q": "What is the difference between Y6 H4 and H11 mini projector lenses?",
-        "a": "Y6 H4 and Bi-LED H4 mini projectors replace standard H4 dual-beam bulbs inside reflector housings to add a sharp cut-off line. H11 mini projector kits fit H11 low-beam and fog-light sockets on cars such as Honda Civic, Yaris, Swift, and BR-V."
+        "q": "What is the difference between the Y6 H4 and H11 mini projector lenses?",
+        "a": "The Y6 replaces a standard H4 dual-beam bulb inside a reflector housing and adds a sharp cut-off line. The H11 kit fits H11 low-beam and fog-light sockets; the shop lists it for cars such as the Honda Civic, Yaris, Swift and BR-V."
       },
       {
-        "q": "Can mini projector LEDs fit reflector headlights without opening the housing?",
-        "a": "Yes, the Y6 H4 Mini LED Projector and H11 Mini Projector Lens kits carry their own built-in lens and fit directly through the rear bulb opening, though rear clearance for the fan and dust cap should always be checked."
+        "q": "Can a mini projector lens fit a reflector headlight without opening it?",
+        "a": "Yes. The Y6 H4 and H11 mini projector kits carry their own built-in lens and fit through the rear bulb opening, though the rear clearance for the fan and dust cap should always be checked."
       }
     ],
-    "guide": {
-      "url": "/guides/led-vs-halogen-headlights/",
-      "label": "LED vs halogen & mini projector lenses guide"
-    }
+    "guides": [
+      {
+        "url": "/guides/led-headlights-price-pakistan/",
+        "label": "Headlight bulb size guide (H4, H11)"
+      },
+      {
+        "url": "/guides/led-vs-halogen-headlights/",
+        "label": "LED vs halogen headlights guide"
+      }
+    ]
   },
   {
     "key": "interior_leds",
@@ -75,8 +95,10 @@
     "name": "Car interior LED lights",
     "one": "car interior LED light",
     "many": "car interior LED lights",
-    "title": "Car Interior LED Cabin Lights Price in Pakistan",
-    "h1": "Car interior decoration light & LED cabin lights in Pakistan",
+    "fitment_mode": "part-size",
+    "title": "Car Interior LED Lights Price in Pakistan – T10 & Festoon",
+    "h1": "Car interior LED lights in Pakistan: T10 and festoon bulbs",
+    "meta": "Car interior LED lights price in Pakistan: {count:interior_leds} T10, festoon and dome-panel LEDs from {range:interior_leds}, CANBUS T10 too. Cash on delivery.",
     "intro": [
       "Find the best car interior decoration lights and car interior light LED upgrades in Pakistan. From crisp 6000K white cabin roof dome lights to warm ambient footwell LEDs, upgrade your vehicle interior with energy-efficient, glare-free illumination.",
       "Car interior LED lights here come in two bulb types. T10, also sold as W5W, is the small wedge bulb for cabin, footwell, parking, and number-plate decoration lights. Festoon bulbs (31mm) fit factory ceiling dome fixtures. For maximum cabin illumination, dual SMD LED panels include universal spring and wedge adapters with 3M adhesive backing.",
@@ -85,20 +107,22 @@
     "intro_checked": true,
     "faq": [
       {
-        "q": "What is the price of car interior decoration lights and LEDs in Pakistan?",
-        "a": "Car interior decoration lights and LED bulbs at CarInterior.pk range from Rs. 650 (Festoon COB Cabin LED Pair) to Rs. 1,250 (31mm Festoon 21-LED Gold Tip Pair), with dual SMD roof dome panels at Rs. 850 and T10 W5W wedge LED pairs starting at Rs. 650."
-      },
-      {
-        "q": "What is the best car interior decoration light for Pakistani cars?",
-        "a": "For cabin ambience and maximum roof illumination, universal dual SMD roof dome panels (Rs. 850) and 31mm festoon cabin LED lights provide bright white decoration light. T10 LED bulbs also illuminate footwells, door pockets, and dashboard meters with crisp 6000K daylight white."
+        "q": "What is the price of car interior LED lights in Pakistan?",
+        "a": "Interior LED bulbs and panels on CarInterior.pk cost {range:interior_leds}: the Dual SMD Roof Dome Light Panel is {price:1016}, the T10 Ceramic Heat-Proof pair {price:1019}, the Festoon COB Cabin pair {price:1017} and the T10 CANBUS 8K pair {price:1018}."
       },
       {
         "q": "Which interior LED bulb fits my cabin roof or parking light?",
         "a": "Parking lights and number-plate lights on most Pakistani cars use the T10 (W5W) wedge socket, while roof dome lights commonly use 31mm festoon bulbs or a universal SMD dome panel with spring/adapter plugs."
       },
       {
-        "q": "Do you offer CANBUS error-free T10 interior LEDs?",
-        "a": "Yes, we stock T10 CANBUS 8K Error-Free LEDs (Rs. 1,100) and T10 CANBUS 15-SMD LEDs (Rs. 1,000) specifically for modern and imported Japanese/European vehicles sensitive to bulb-out warnings."
+        "q": "Do you have CANBUS error-free T10 LEDs?",
+        "a": "Yes: the T10 CANBUS 8K Error-Free LED pair ({price:1018}) and the T10 CANBUS 15-SMD pair ({price:1020}), for modern and imported cars that warn of a failed bulb."
+      }
+    ],
+    "guides": [
+      {
+        "url": "/guides/led-headlights-price-pakistan/",
+        "label": "Bulb size guide: H4, H11, T10 and festoon"
       }
     ]
   },
@@ -108,8 +132,10 @@
     "name": "LED light bars",
     "one": "LED light bar",
     "many": "LED light bars",
+    "fitment_mode": "universal",
     "title": "LED Light Bars Price in Pakistan – Off-Road & Bull Bar",
     "h1": "LED light bars in Pakistan",
+    "meta": "LED light bar price in Pakistan: off-road and bull bar LED light bars with projector lenses for SUVs and 4x4 pickups, {range:offroad_lights}. Cash on delivery.",
     "intro": [
       "Rugged die-cast aluminum LED light bars and bull bar pods built for off-road touring, 4x4 trails, and foggy motorway driving.",
       "Equipped with IP67 waterproof seals, dual spot-flood combination beams, and heavy-duty steel mounting brackets.",
@@ -119,15 +145,15 @@
     "faq": [
       {
         "q": "What is the price of off-road LED light bars in Pakistan?",
-        "a": "Off-road LED light bars at CarInterior.pk range from Rs. 4,000 (Slim Single-Row 32-Inch Light Bar) to Rs. 7,500 (Heavy Duty Off-Road Bull Bar Light Bar), with cash on delivery across Pakistan."
+        "a": "Off-road LED light bars on CarInterior.pk cost {range:offroad_lights}: the Heavy Duty Bull Bar Light Bar is {price:1024} and the 5-Lens Dual Color pair is {price:1023}, with cash on delivery across Pakistan."
       },
       {
         "q": "Which vehicles are these LED light bars suited for?",
-        "a": "They are built for SUVs, 4x4 pickups, and off-road rigs including Toyota Hilux Revo, Fortuner, Vigo, and Suzuki Jimny, as well as universal bull bar or bumper mounting brackets."
+        "a": "The shop lists them for SUVs, 4x4 pickups and off-road vehicles, including the Toyota Hilux Revo, Fortuner, Vigo and Suzuki Jimny."
       },
       {
         "q": "How is delivery charged on LED light bars?",
-        "a": "Every off-road LED light bar in this category exceeds Rs. 3,000, so it qualifies for free nationwide cash on delivery from Hasnain Auto Decoration."
+        "a": "{delivery_rule} Each shop sends its own parcel."
       }
     ]
   },
@@ -137,8 +163,10 @@
     "name": "Bike LED lights",
     "one": "bike LED light",
     "many": "bike LED lights",
+    "fitment_mode": "universal",
     "title": "Bike LED Lights Price in Pakistan – Projector Fog Lights",
     "h1": "Bike LED lights in Pakistan",
+    "meta": "Bike LED light price in Pakistan: REGO motorcycle dual projector fog lights, {price:1022}, white high beam and amber low beam, 12V to 80V. Cash on delivery.",
     "intro": [
       "High-intensity motorcycle LED headlights and dual-color auxiliary driving lights for bikes and heavy motorbikes.",
       "Delivers wide peripheral visibility with switchable white low beam and amber yellow fog penetrating beam.",
@@ -148,15 +176,15 @@
     "faq": [
       {
         "q": "What is the price of motorcycle LED fog and projector lights in Pakistan?",
-        "a": "Motorcycle LED auxiliary and projector fog lights at CarInterior.pk range from Rs. 2,400 (Auxiliary Spot LED Kit) to Rs. 2,800 (REGO Motorcycle Dual Projector Fog Lights Pair)."
+        "a": "The REGO Motorcycle Dual Projector Fog Lights pair is {price:1022} on CarInterior.pk, with cash on delivery across Pakistan."
       },
       {
         "q": "Which bikes do these LED lights fit?",
-        "a": "They work on 12V electrical systems across popular Pakistani motorcycles including Yamaha YBR 125, Suzuki GS150, Honda CB150F, Honda CG125, and CD70."
+        "a": "The shop lists them for the Yamaha YBR 125, Suzuki GS150, Honda CB150F and CD70. They work on 12V to 80V systems."
       },
       {
-        "q": "How much is cash on delivery for motorcycle LED lights?",
-        "a": "Orders under Rs. 3,000 from a shop have a flat Rs. 250 courier fee; orders of Rs. 3,000 or more (such as the REGO Dual Projector Fog Lights Pair at Rs. 3,500) ship free across Pakistan."
+        "q": "How much is delivery for motorcycle LED lights?",
+        "a": "{delivery_rule} Each shop sends its own parcel, and you pay cash on delivery."
       }
     ]
   },
@@ -166,36 +194,44 @@
     "name": "Car seat covers",
     "one": "car seat cover",
     "many": "car seat covers",
-    "title": "Custom Poshish Seat Covers Price in Pakistan",
-    "h1": "Custom poshish seat covers in Pakistan",
+    "fitment_mode": "model",
+    "title": "Car Seat Covers & Poshish Price in Pakistan",
+    "h1": "Car seat covers & poshish in Pakistan",
+    "meta": "Car seat covers & poshish price in Pakistan: {count:seat_covers} custom-fit leatherite and nappa-style designs, {range:seat_covers}, hatchback and sedan prices.",
     "intro": [
       "Custom-made car seat covers (poshish) with original fitting for any car model. Hand-stitched from premium leatherite and nappa-style leather with a 5-year warranty on stitching and fitting.",
-      "Five design tiers from Plain Premium (Rs 9,000) to Nappa Style 3 (Rs 25,000 sedan). Custom colors and patterns quoted on demand. Walk-in fitting in Rawalpindi or nationwide delivery.",
+      "Five design tiers from Plain Premium to Nappa Style 3, {range:seat_covers}. Custom colors and patterns quoted on demand. Walk-in fitting in Rawalpindi or nationwide delivery.",
       "Available for every car: Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Cultus, WagonR, Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, and more."
     ],
     "intro_checked": true,
     "faq": [
       {
-        "q": "What is the price of custom poshish seat covers in Pakistan?",
-        "a": "Custom poshish prices start from Rs 9,000 (Alto) and Rs 10,000 (sedan) for Plain Premium. Leatherite 9-Panel starts at Rs 10,500/14,500, Diamond Stitch 8-Panel at Rs 13,000/18,500, Diamond Stitch 27-Panel at Rs 14,500/21,500, and Nappa Style 3 at Rs 16,500/25,000. Custom designs are quoted separately."
+        "q": "What is the price of car seat covers (poshish) in Pakistan?",
+        "a": "On CarInterior.pk each design has a hatchback and a sedan price: Plain Premium ({price:1031}), Leatherite 9-Panel ({price:1032}), Diamond Stitch 8-Panel ({price:1033}), Diamond Stitch 27-Panel ({price:1050}) and Nappa Style 3 ({price:1051}). Custom designs are quoted separately."
+      },
+      {
+        "q": "Is poshish the same as car seat covers?",
+        "a": "Yes. Poshish, or gari ki poshish, is the Urdu word people use for custom-made car seat covers."
       },
       {
         "q": "Which cars can get custom seat covers?",
-        "a": "We make custom-fit seat covers for any car model — Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, WagonR, Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V, and more. Tell us your car model for exact pricing."
+        "a": "The shop makes custom-fit seat covers for any car model — Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, WagonR, Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V, and more. Tell us your car model for exact pricing."
       },
       {
         "q": "Do you offer a warranty on poshish seat covers?",
-        "a": "Yes. All our custom seat covers come with a 5-year warranty on stitching and fitting. We use hand-stitched construction with premium materials for lasting quality."
-      },
-      {
-        "q": "Can I get poshish fitting done in Rawalpindi?",
-        "a": "Yes. Walk-in poshish and seat cover fitting is available at our shop on the 1st Floor of Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi."
+        "a": "Yes. The poshish sets come with a 5-year warranty on stitching and fitting, and they are hand-stitched."
       }
     ],
-    "guide": {
-      "url": "/guides/how-to-choose-car-seat-covers-pakistan/",
-      "label": "How to choose car seat covers (poshish vs honeycomb) in Pakistan"
-    }
+    "guides": [
+      {
+        "url": "/guides/car-seat-covers-price-pakistan/",
+        "label": "Car seat cover materials: leatherite, rexine or nappa-style?"
+      },
+      {
+        "url": "/guides/how-to-choose-car-seat-covers-pakistan/",
+        "label": "How to choose car seat covers and poshish"
+      }
+    ]
   },
   {
     "key": "car_mats",
@@ -203,8 +239,10 @@
     "name": "Car floor mats",
     "one": "car floor mat",
     "many": "car floor mats",
-    "title": "Car Floor Mats Price in Pakistan – 5D & TP Mats",
-    "h1": "Car floor mats & matting in Pakistan",
+    "fitment_mode": "model",
+    "title": "Car Floor Mats Price in Pakistan – 5D & TPE Mats",
+    "h1": "Car floor mats in Pakistan: 5D and TPE (TP) mats",
+    "meta": "Car floor mats price in Pakistan: 5D deep-dish waterproof mats and TPE (TP) 3D injection-molded mats, {range:car_mats}. Cash on delivery across Pakistan.",
     "intro": [
       "Custom-molded 5D waterproof floor mats, heavy-duty TP Extreme injection-molded 3D mats, and laser-cut black velvet dashboard mats.",
       "Built to trap mud, spills, and dust while locking securely away from pedals across Corolla, Civic, City, Yaris, Alto, Cultus, WagonR, Swift, Sportage, and Tucson.",
@@ -213,22 +251,24 @@
     "intro_checked": true,
     "faq": [
       {
-        "q": "What is the price of car floor mats & dash mats in Pakistan?",
-        "a": "Products in this category range from Rs. 3,850 for 5D Custom Molded All-Weather Floor Mats to Rs. 8,450 for TP Extreme Protection Floor Mats. Cash on delivery across Pakistan."
+        "q": "What is the price of car floor mats in Pakistan?",
+        "a": "Car floor mats on CarInterior.pk cost {range:car_mats}: the 5D Custom Molded All-Weather Floor Mats are {price:1034} and the TP Extreme Protection (TPE) mats are {price:1035}, with cash on delivery across Pakistan."
       },
       {
-        "q": "What is the difference between 5D floor mats and TP Extreme mats?",
-        "a": "5D Custom Molded mats (Rs. 3,850) offer deep-dish waterproof floor coverage with a reinforced heel pad. TP Extreme Protection mats (Rs. 8,450) use heavy-duty injection-molded TP polymer for maximum wear resistance, underside anti-slip grip, and full 3D containment."
+        "q": "What is the difference between 5D floor mats and TPE (TP) mats?",
+        "a": "5D mats ({price:1034}) are deep-dish waterproof mats with a reinforced heel pad. TP Extreme Protection mats ({price:1035}) are injection-molded 3D mats in a heavy-duty TPE (TP) polymer, with deep channels and anti-slip teeth underneath."
       },
       {
-        "q": "Do these mats fit Corolla, Civic, Alto, WagonR, and Sportage?",
-        "a": "Yes, all three matting options are listed for Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Cultus, WagonR, Mehran, Swift, Kia Sportage, Hyundai Tucson, and MG HS. We confirm your exact car on the phone before shipping."
+        "q": "Do these mats fit Corolla, Civic, Alto, WagonR and Sportage?",
+        "a": "Yes, both mats are listed for the Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Cultus, WagonR, Mehran, Swift, Kia Sportage, Hyundai Tucson and MG HS. We confirm your exact car on the phone before shipping."
       }
     ],
-    "guide": {
-      "url": "/guides/5d-vs-7d-car-floor-mats-pakistan/",
-      "label": "5D & TP all-weather floor mats buying guide for Pakistan"
-    }
+    "guides": [
+      {
+        "url": "/guides/5d-vs-7d-car-floor-mats-pakistan/",
+        "label": "5D vs 7D vs TPE car floor mats: which should you buy?"
+      }
+    ]
   },
   {
     "key": "top_covers",
@@ -236,8 +276,10 @@
     "name": "Car top covers",
     "one": "car top cover",
     "many": "car top covers",
-    "title": "Car Top Covers Price in Pakistan – Waterproof & UV",
-    "h1": "Car top covers in Pakistan",
+    "fitment_mode": "model",
+    "title": "Car Cover (Top Cover) Price in Pakistan – Parachute",
+    "h1": "Car covers (top covers) in Pakistan: waterproof & parachute",
+    "meta": "Car cover price in Pakistan: waterproof parachute car top covers with fleece lining and mirror pockets, {range:top_covers}. Cash on delivery across Pakistan.",
     "intro": [
       "Heavy-duty waterproof and dustproof car body top covers tailored for sedans, hatchbacks, and crossovers.",
       "Crafted from premium water-repellent parachute and cotton-fleece lining to protect paint from harsh sun, bird droppings, dust, and rain.",
@@ -246,16 +288,26 @@
     "intro_checked": true,
     "faq": [
       {
-        "q": "What is the price of a waterproof car top cover in Pakistan?",
-        "a": "Car top covers at CarInterior.pk range from Rs. 3,800 (Double-Layer Waterproof Parachute Cover) and Rs. 4,600 (Heat-Proof Silver Metallic UV Cover) up to Rs. 5,499 (All-Weather Custom-Fit Cover with mirror pockets and driver zip). All qualify for free cash on delivery."
+        "q": "What is the price of a car top cover in Pakistan?",
+        "a": "Car top covers on CarInterior.pk cost {range:top_covers}: the Double-Layer Waterproof & Dustproof Parachute cover is {price:1039} and the All-Weather Custom-Fit cover with mirror pockets and a driver zip is {price:1037}, with cash on delivery across Pakistan."
+      },
+      {
+        "q": "What is a parachute car cover?",
+        "a": "A parachute cover has a tightly woven, water-repellent outer fabric that keeps rain, dust and bird droppings off the paint. Both covers here also have a soft cotton-fleece lining."
       },
       {
         "q": "Which car top cover protects against paint scratches and rain?",
-        "a": "The All-Weather Custom-Fit Car Top Cover (Rs. 5,499) combines a heavy-duty waterproof exterior with a soft cotton-fleece inner lining to help guard clearcoat paint, plus mirror pockets, buckle straps, and a driver-door zip."
+        "a": "The All-Weather Custom-Fit Car Top Cover ({price:1037}) combines a heavy-duty waterproof exterior with a soft cotton-fleece inner lining to help guard clearcoat paint, plus mirror pockets, buckle straps, and a driver-door zip."
       },
       {
         "q": "Do top covers fit sedans, hatchbacks, and crossovers in Pakistan?",
         "a": "Yes — Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Cultus, WagonR, Mehran, Swift, Kia Sportage, Hyundai Tucson, and MG HS are listed. Confirm your exact car model during our order confirmation call."
+      }
+    ],
+    "guides": [
+      {
+        "url": "/guides/car-top-cover-price-pakistan/",
+        "label": "Car cover types: parachute, waterproof or fleece?"
       }
     ]
   },
@@ -265,8 +317,10 @@
     "name": "Car window curtains & shades",
     "one": "car window curtain",
     "many": "car window curtains",
-    "title": "Car Window Curtains & Magnetic Sunshades Price in Pakistan",
+    "fitment_mode": "model",
+    "title": "Car Curtains & Sunshades Price in Pakistan – Magnetic",
     "h1": "Car window curtains & sunshades in Pakistan",
+    "meta": "Car curtains price in Pakistan: magnetic mesh window curtains and retractable roller sunshades, {range:car_curtains}. Cash on delivery across Pakistan.",
     "intro": [
       "Custom magnetic snap-on window curtains and UV-blocking mesh sunshades tailored to vehicle door frames.",
       "Reduces cabin heat, blocks glare, provides privacy, and protects interior dashboard and seats from UV fading while keeping ventilation intact.",
@@ -276,15 +330,15 @@
     "faq": [
       {
         "q": "What is the price of car window curtains and sunshades in Pakistan?",
-        "a": "Window sunshades and curtains at CarInterior.pk range from Rs. 1,250 for the Flexible Dark-Mesh 4-Piece Set to Rs. 2,800 for the 6-Piece Full Privacy Set and Rs. 5,950 for the Aura Luxury Retractable Roller Sunshades (2-Piece Set)."
+        "a": "Window curtains and sunshades on CarInterior.pk cost {range:car_curtains}: the Flexible Dark-Mesh 4-piece set is {price:1040} and the Aura Luxury Retractable Roller 2-piece set is {price:1041}."
       },
       {
-        "q": "What is the difference between mesh curtains, snap-on 6-piece curtains, and Aura roller shades?",
-        "a": "Dark-Mesh sunshades (Rs. 1,250) snap magnetically onto door frames with breathable privacy fabric so you can still roll windows down. The 6-piece set (Rs. 2,800) adds quarter-glass privacy shades. Aura Roller Sunshades (Rs. 5,950) install cleanly along the door trim with a one-touch retracting blind."
+        "q": "What is the difference between mesh curtains and Aura roller shades?",
+        "a": "Dark-Mesh curtains ({price:1040}) snap magnetically onto the door frames with breathable privacy fabric, so you can still roll the windows down. Aura roller sunshades ({price:1041}) fit along the door trim with a one-touch retracting blind."
       },
       {
         "q": "Are window sunshades available for Corolla, Civic, Alto, and Sportage?",
-        "a": "Yes, all window sunshade and curtain sets are listed for Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Cultus, WagonR, Mehran, Swift, Kia Sportage, Hyundai Tucson, and MG HS."
+        "a": "Yes, both window sunshade and curtain sets are listed for Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Cultus, WagonR, Mehran, Swift, Kia Sportage, Hyundai Tucson, and MG HS."
       }
     ]
   },
@@ -294,8 +348,10 @@
     "name": "Dashboard mats",
     "one": "dashboard mat",
     "many": "dashboard mats",
-    "title": "Dashboard Mat Price in Pakistan – Velvet & Anti-Glare",
-    "h1": "Dashboard mats in Pakistan",
+    "fitment_mode": "model",
+    "title": "Dashboard Cover (Mat) Price in Pakistan – Velvet",
+    "h1": "Dashboard covers (dashboard mats) in Pakistan",
+    "meta": "Dashboard cover price in Pakistan: laser-cut black velvet dashboard mat with AC vent and airbag cut-outs, {price:1036}, cuts windscreen glare. Cash on delivery.",
     "intro": [
       "A car dashboard mat protects your dashboard from UV fading, reduces windscreen glare, and prevents dust accumulation on instrument panels. Our laser-cut velvet mats are precision-cut to fit Pakistan's most popular car models including Toyota Corolla, Honda Civic, Suzuki Alto, and Suzuki Cultus.",
       "Each mat features anti-slip backing, premium velvet top surface, and a custom-laser-cut precision fit for the exact year and model. No adhesive residue — the mat removes cleanly.",
@@ -305,7 +361,7 @@
     "faq": [
       {
         "q": "What is the price of a dashboard mat in Pakistan?",
-        "a": "Dashboard mat prices at CarInterior.pk start at Rs. 1,850 for custom laser-cut velvet dashboard mats. Prices vary by car model and mat size. Cash on delivery available Pakistan-wide."
+        "a": "The custom laser-cut velvet dashboard mat on CarInterior.pk is {price:1036}, with cash on delivery across Pakistan."
       },
       {
         "q": "Do dashboard mats reduce windscreen glare?",
@@ -315,6 +371,12 @@
         "q": "Are CarInterior.pk dashboard mats custom-fit?",
         "a": "Yes, the laser-cut velvet dashboard mat is precision-cut to fit specific car models including Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, and other popular Pakistani cars."
       }
+    ],
+    "guides": [
+      {
+        "url": "/guides/5d-vs-7d-car-floor-mats-pakistan/",
+        "label": "Floor mats and dashboard mats guide"
+      }
     ]
   },
   {
@@ -323,8 +385,10 @@
     "name": "Car airpress & door visors",
     "one": "car airpress",
     "many": "car airpress & door visors",
-    "title": "Car Airpress & Door Visors Price in Pakistan",
-    "h1": "Car airpress & door visors in Pakistan",
+    "fitment_mode": "model",
+    "title": "Airpress for Car Price in Pakistan – Door Visors",
+    "h1": "Car airpress (air press) & door visors in Pakistan",
+    "meta": "Airpress for car price in Pakistan: clip-on and TXR tape-on air press door visors in smoke-tinted acrylic, {range:airpress}. Cash on delivery across Pakistan.",
     "intro": [
       "Car airpress (also called door visors or wind deflectors) allow you to keep your windows partially open in rain without water entering the cabin. They reduce interior wind noise at highway speeds and improve ventilation during Rawalpindi's humid summer months.",
       "Choose an OEM-style clip-on set or a slimmer TXR set fixed with high-bond tape. Neither needs drilling, and both are made per car model.",
@@ -334,11 +398,11 @@
     "faq": [
       {
         "q": "What is the price of car airpress in Pakistan?",
-        "a": "Car airpress / door visor prices in Pakistan vary by car model and material. The sets on CarInterior.pk cost Rs. 3,450 (OEM-style clip-on) and Rs. 7,450 (TXR). Available with Cash on Delivery nationwide at CarInterior.pk."
+        "a": "Car airpress / door visor prices vary by car model and material. The sets on CarInterior.pk cost {price:1043} (OEM-style clip-on) and {price:1044} (TXR), with cash on delivery across Pakistan."
       },
       {
         "q": "What is a car airpress / door visor?",
-        "a": "A car airpress (also called door visor or wind deflector) is a tinted acrylic shield that clips over the window frame. It deflects rain away from an open window, reduces cabin wind noise, and allows fresh air ventilation even during light rain."
+        "a": "A car airpress (also called air press, door visor or wind deflector) is a tinted acrylic shield that clips over the window frame. It deflects rain away from an open window, reduces cabin wind noise, and allows fresh air ventilation even during light rain."
       },
       {
         "q": "Are clip-on airpress safe for car paint?",
@@ -352,8 +416,10 @@
     "name": "Car air fresheners & diffusers",
     "one": "car air freshener",
     "many": "car air fresheners & diffusers",
-    "title": "Car Air Fresheners & Aroma Diffusers Price in Pakistan",
-    "h1": "Car air fresheners & aroma diffusers in Pakistan",
+    "fitment_mode": "universal",
+    "title": "Car Perfume & Diffuser Price in Pakistan",
+    "h1": "Car perfume diffusers & air fresheners in Pakistan",
+    "meta": "Car perfume price in Pakistan: a USB ultrasonic car aroma diffuser that turns water and fragrance oil into mist, {price:1045}. Cash on delivery across Pakistan.",
     "intro": [
       "Car aroma diffusers turn water and a few drops of fragrance oil into a fine mist, so the cabin smells fresh without a hanging card or a vent clip.",
       "The diffusers here run from a USB port and sit on the dashboard or centre console.",
@@ -364,6 +430,10 @@
       {
         "q": "How does a car aroma diffuser work?",
         "a": "An ultrasonic plate turns water mixed with a little fragrance oil into a cool mist. It needs power from a USB port and a refill of water when the tank runs low."
+      },
+      {
+        "q": "What is the price of a car perfume diffuser in Pakistan?",
+        "a": "The USB ultrasonic car aroma diffuser on CarInterior.pk is {price:1045}, with cash on delivery across Pakistan."
       },
       {
         "q": "Can I order a car air freshener with Cash on Delivery?",

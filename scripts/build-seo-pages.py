@@ -4,7 +4,8 @@
 Sources (edit these, never the generated files):
   data/products.json     products: frozen "id" (1001+), "status" ("active" publishes), real brands only
   data/sellers.json      shops (public fields only; phone and order contacts never live in the repo)
-  data/categories.json   category slugs, names, titles, H1s and intros
+  data/categories.json   category slugs, names, titles, H1s, meta descriptions, intros, FAQs, fitment_mode and guides;
+                         prices in that text are tokens ({price:1001}, {range:headlights}, ...), never typed (CI-01)
   data/car-models.json   car models that get a /cars/ page and the words that match them in a product's car list
   js/config.js           delivery fee per shop and the free-delivery threshold (read only)
 
@@ -15,6 +16,8 @@ Writes, and only after every data check and build check has passed:
                                   CATALOG and SELLERS; the rest of the file is never touched
   404.html, policies/*/index.html only between the HEADER and FOOTER markers (the same menu and footer as every
                                   generated page); the rest of these hand-written pages is never touched
+  guides/*/index.html             the same, plus the generated prices, links, tables and FAQ markup described at
+                                  GUIDE_SPAN_RE below
   google-apps-script/Catalog.gs   server-side price + seller table used by create_order
   data/product-slugs.json         SKU -> product URL slug, for reference
 
@@ -64,16 +67,35 @@ POLICY_PAGES = (("shipping", "Shipping & cash on delivery"), ("returns", "Return
 # Hand-written pages that get the generated menu and footer between their HEADER and FOOTER markers.
 ABOUT_PAGE = "about/index.html"  # who runs the site and how ordering works
 # Hand-written buying guides: (folder under guides/, label for the footer). Add a guide here after writing its page.
+# The three old "... price in Pakistan" guides keep their URLs but answer how-to questions now (audit CI-07,
+# keywords.md finding D): "price in Pakistan" belongs to the category pages.
 GUIDE_PAGES = (
     ("led-vs-halogen-headlights", "LED vs halogen headlights"),
+    ("led-headlights-price-pakistan", "Headlight bulb size guide (H4, H11)"),
     ("how-to-choose-car-seat-covers-pakistan", "How to choose car seat covers"),
-    ("5d-vs-7d-car-floor-mats-pakistan", "5D & TP floor mats guide"),
-    ("car-seat-covers-price-pakistan", "Car seat covers price in Pakistan"),
-    ("car-top-cover-price-pakistan", "Car top cover price in Pakistan"),
-    ("led-headlights-price-pakistan", "LED headlight prices in Pakistan"),
+    ("car-seat-covers-price-pakistan", "Seat cover materials (poshish)"),
+    ("5d-vs-7d-car-floor-mats-pakistan", "5D & TPE floor mats guide"),
+    ("car-top-cover-price-pakistan", "Car cover types (parachute, waterproof)"),
 )
 HAND_PAGES = ("404.html", ABOUT_PAGE) + tuple(f"guides/{slug}/index.html" for slug, _label in GUIDE_PAGES) + tuple(f"policies/{slug}/index.html" for slug, _label in POLICY_PAGES)
 HAND_REGIONS = ("HEADER", "FOOTER")
+# Guides may also carry generated parts, all filled from data/products.json on every build (audit CI-01), so a price
+# in a guide is never typed by hand:
+#   <span data-price="1001">...</span>   the product's price as on its page (both prices for poshish)
+#   <span data-range="headlights">...</span>, <span data-count="headlights">...</span>   a category's live prices / count
+#   <a data-product="1001" href="...">   the product's current URL
+#   <!-- TABLE-<category key>:START --> ... <!-- TABLE-<category key>:END -->   the category's price list
+#   <!-- SOCKETS:START --> ... <!-- SOCKETS:END -->   bulb socket by car, from the shop's fitment notes (on hold, see
+#                                                     SOCKET_FINDER_CONFIRMED)
+#   <!-- FAQLD:START --> ... <!-- FAQLD:END -->   FAQPage markup built from the visible FAQ on the same page
+# The build fails when one of these names a product that is not live, or when a guide has a rupee amount outside them.
+GUIDE_SPAN_RE = re.compile(r'(<span data-(price|range|count)="([^"]+)">)([^<]*)(</span>)')
+GUIDE_LINK_RE = re.compile(r'(<a data-product=")(\d+)(" href=")([^"]*)(")')
+GUIDE_REGION_RE = re.compile(r"<!-- (TABLE-[a-z_]+|SOCKETS|FAQLD):START")
+# The socket-by-car table (SOCKETS region) is built from the product fitment notes, which were copied across products
+# and are not checked per model. keywords.md: socket facts for each model must be checked with the shop before a
+# finder is published. Set this to True only after the shop has confirmed the socket for each car in the table.
+SOCKET_FINDER_CONFIRMED = False
 
 # Public seller fields that go into index.html. Order contacts live in the database, never in the repo.
 SELLER_PUBLIC_FIELDS = ("seller_id", "name", "slug", "city", "area", "public_whatsapp")
@@ -83,12 +105,25 @@ CATALOG_FIELDS = ("id", "sku", "name", "brand", "seller_id", "category", "socket
                   "fit")
 
 
-def price_text(p: dict) -> str:
+def price_text(p: dict, sep: str = ", ") -> str:
     """Price as shown to people. Poshish has two prices per set (owner, 2026-12-08): "price" is the
-    hatchback (Alto) price and "price_sedan" the sedan price; both are shown, as on hasnainauto.com."""
+    hatchback (Alto) price and "price_sedan" the sedan price; both are shown wherever a price is shown (car pages
+    too, so a sedan owner never sees only the hatchback price, audit CI-06)."""
     if p.get("price_sedan"):
-        return f"{money(p['price'])} hatchback, {money(p['price_sedan'])} sedan"
+        return f"{money(p['price'])} hatchback{sep}{money(p['price_sedan'])} sedan"
     return money(p["price"])
+
+
+def top_price(p: dict) -> int:
+    """The highest price of an item: the sedan price when there is one."""
+    return max(p["price"], p.get("price_sedan") or 0)
+
+
+def display_name(p: dict) -> str:
+    """The name in the H1 and title. "headline" (optional, data/products.json) gives CarInterior.pk its own wording for
+    items whose catalogue name is the same as on the shop's own site (overlap finding 2). The catalogue "name" stays,
+    because the product URL is built from it."""
+    return (p.get("headline") or "").strip() or p["name"]
 # The home page's car finder shows a product for a chosen car when the shop's fitment note names that car
 # (car_slugs) or says the item is universal. Bike items are never universal for cars.
 UNIVERSAL_FIT_RE = re.compile(r"\buniversal\b|fits 98%", re.I)
@@ -102,12 +137,20 @@ FIRST_PRODUCT_ID = 1001
 PRODUCT_STATUSES = ("active", "inactive")
 SELLER_STATUSES = ("active", "paused", "inactive")
 NOT_A_SOCKET = ("", "universal", "bike")  # "socket" values that are not a bulb socket
+# Plan 3.2: how a category fits a car. Only "part-size" items (bulbs) have a socket; for "model" items (seat covers,
+# mats, covers) the "socket" field holds a type such as "5D Custom Molded" (audit CI-09).
+FITMENT_MODES = ("part-size", "model", "universal")
 
-# Plan 3.3: when a page may be in Google. Below its rule a page stays up for visitors with noindex and is left out
-# of the sitemap; with 0 products there is no page.
-CATEGORY_INDEX_MIN_PRODUCTS = 1  # and an intro written or checked by a person ("intro_checked": true)
-CAR_INDEX_MIN_PRODUCTS = 6
+# Plan 3.3 (decision 1): when a page may be in Google. Below its rule a page stays up for visitors with noindex and is
+# left out of the sitemap; with 0 products there is no page.
+CATEGORY_INDEX_MIN_PRODUCTS = 1  # (kept at 1 on 8 Dec: 2-product categories bring Google visitors today) and an intro written or checked by a person ("intro_checked": true)
+CAR_INDEX_MIN_PRODUCTS = 6       # counted without the items for most cars (plan 3.7), in 2+ categories
 CAR_INDEX_MIN_CATEGORIES = 2
+# An item the shop lists for more than this share of the car models, or whose fitment note says "any car" or
+# "universal", is shown on a car page in a separate "for most cars" block and does not count toward the car page's
+# rule (audit CI-02: the same 10 items on all 17 car pages made them near-duplicates).
+CAR_SPECIFIC_MAX_SHARE = 0.5
+ANY_CAR_RE = re.compile(r"\bany car\b|\buniversal\b|fits 98%|fits 95%", re.I)
 ROBOTS_INDEX = "index, follow, max-image-preview:large"
 ROBOTS_NOINDEX = "noindex, follow"
 
@@ -153,8 +196,14 @@ SEO_PATTERNS = (
     ("old /partners/ URL", re.compile(r"/partners/")),
     ("old -pakistan category slug", re.compile(r"/categories/[a-z0-9-]*-pakistan/")),
     ("meta keywords tag", re.compile(r"<meta\s+name=\"keywords\"", re.I)),
-    # FAQPage and SearchAction schema are now intentionally used for rich results
+    # Crawlable links to home-page parameter URLs (audit CI-14): Add to cart is a form button, "Ask" a button.
+    ("link to /?add= or /?sku=", re.compile(r"href=\"[^\"]*\?(?:[^\"]*&)?(?:add|sku)=", re.I)),
+    # SearchAction is not used: Google retired the sitelinks search box (21 Nov 2024) and its urlTemplate showed up in
+    # Search Console as the URL /?q={search_term_string} (data.md). FAQPage markup is used only for visible FAQs.
+    ("SearchAction markup", re.compile(r"\"SearchAction\"")),
 )
+# The cut-off bug (keywords.md finding F): a description must never end on "Rs." or "Rs".
+RS_END_RE = re.compile(r"\bRs\.?…?$")
 PRIVACY_PATTERNS = (
     ("phone number", re.compile(r"(?<![\d.])(?:\+92|92|0)3\d{2}[\s-]?\d{7}(?!\d)")),
     ("Google Maps link", re.compile(r"google\.[a-z.]+/maps|maps\.google\.|goo\.gl/maps|maps\.app\.goo\.gl", re.I)),
@@ -179,14 +228,21 @@ def money(n: int) -> str:
 
 
 def price_range(items: list[dict]) -> str:
-    lo, hi = min(p["price"] for p in items), max(p["price"] for p in items)
+    lo, hi = min(p["price"] for p in items), max(top_price(p) for p in items)
     return money(lo) if lo == hi else f"{money(lo)} – {money(hi)}"
 
 
 def from_to(items: list[dict]) -> str:
-    """'from Rs. 650 to Rs. 9,000', or 'for Rs. 3,500' when every price is the same."""
-    lo, hi = min(p["price"] for p in items), max(p["price"] for p in items)
+    """'from Rs. 650 to Rs. 9,000', or 'for Rs. 3,500' when every price is the same. The top is the highest price
+    shown, so a sedan poshish price counts."""
+    lo, hi = min(p["price"] for p in items), max(top_price(p) for p in items)
     return f"for {money(lo)}" if lo == hi else f"from {money(lo)} to {money(hi)}"
+
+
+def range_text(items: list[dict]) -> str:
+    """'Rs. 650 to Rs. 9,000', or 'Rs. 3,500' when every price is the same (for use inside a sentence)."""
+    lo, hi = min(p["price"] for p in items), max(top_price(p) for p in items)
+    return money(lo) if lo == hi else f"{money(lo)} to {money(hi)}"
 
 
 def plural(n: int, one: str, many: str) -> str:
@@ -231,7 +287,17 @@ def slugify(name: str) -> str:
 
 
 def socket_of(p: dict) -> str:
-    """The bulb socket, or "" when the field holds a label such as "Universal" or "Bike"."""
+    """The bulb socket, or "" when the field holds a label such as "Universal" or "Bike", or when the item is not a
+    bulb at all (seat covers, mats and covers keep a type such as "Custom Fit" in that field, audit CI-09)."""
+    if (p.get("cat") or {}).get("fitment_mode", "part-size") != "part-size":
+        return ""
+    return "" if p.get("socket", "").strip().lower() in NOT_A_SOCKET else p["socket"].strip()
+
+
+def type_of(p: dict) -> str:
+    """For items that are not bulbs: the type label kept in the "socket" field ("5D Custom Molded"), or ""."""
+    if socket_of(p) or (p.get("cat") or {}).get("fitment_mode", "part-size") == "part-size":
+        return ""
     return "" if p.get("socket", "").strip().lower() in NOT_A_SOCKET else p["socket"].strip()
 
 
@@ -443,6 +509,14 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
             errors.append(f"categories.json {ck}: intro must be a list of paragraphs")
         if not isinstance(c.get("intro_checked", False), bool):
             errors.append(f"categories.json {ck}: intro_checked must be true or false")
+        if c.get("fitment_mode", "part-size") not in FITMENT_MODES:
+            errors.append(f"categories.json {ck}: fitment_mode must be one of {', '.join(FITMENT_MODES)}")
+        for g in category_guides(c):
+            if not (isinstance(g, dict) and str(g.get("url", "")).startswith("/guides/") and g.get("label")):
+                errors.append(f"categories.json {ck}: each guide needs a /guides/ url and a label")
+        for item in c.get("faq", []):
+            if not (isinstance(item, dict) and str(item.get("q", "")).strip() and str(item.get("a", "")).strip()):
+                errors.append(f"categories.json {ck}: each faq item needs q and a")
 
     car_slugs = [m.get("slug") for m in cars]
     if len(set(car_slugs)) != len(car_slugs):
@@ -493,7 +567,20 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
         alts = p.get("image_alt", [])
         if not isinstance(alts, list) or len(alts) > len(p.get("images", [])):
             errors.append(f"{ref}: image_alt must be a list no longer than images")
+        if "headline" in p and not (isinstance(p["headline"], str) and p["headline"].strip()):
+            errors.append(f"{ref}: headline must be a non-empty string (or leave it out)")
+        if p.get("price_sedan") is not None and (not isinstance(p["price_sedan"], int) or isinstance(p["price_sedan"], bool)
+                                                 or p["price_sedan"] <= p.get("price", 0)):
+            errors.append(f"{ref}: price_sedan must be a whole number above price")
     return errors
+
+
+def category_guides(c: dict) -> list[dict]:
+    """The guides a category links to: "guides" (a list), or the older single "guide"."""
+    guides = c.get("guides")
+    if guides is None:
+        guides = [c["guide"]] if c.get("guide") else []
+    return guides if isinstance(guides, list) else [guides]
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -532,16 +619,25 @@ class Site:
             return cat_order[p["category"]], p["price"], p["id"]
 
         self.categories = []
+        self.cat_by_key = cat_by_key
         for c in categories:
             c["items"] = sorted((p for p in self.products if p["category"] == c["key"]),
                                 key=lambda p: (p["price"], p["id"]))
             c["url"] = f"/categories/{c['slug']}/"
-            c["intro"] = [x.strip() for x in c.get("intro", []) if x.strip()]
+            c["fitment_mode"] = c.get("fitment_mode", "part-size")
+            if c["items"]:
+                self.categories.append(c)
+        self.live_by_id = {p["id"]: p for p in self.products}
+        self.retired_names = [p["name"] for p in products if p["id"] not in self.live_by_id]
+        for c in categories:
+            # Prices in intros and FAQs (visible and in the FAQPage markup) come from the catalogue (audit CI-01).
+            where = f"data/categories.json {c['key']}"
+            c["intro"] = [self.fill(x.strip(), where) for x in c.get("intro", []) if x.strip()]
+            c["faq"] = [{"q": self.fill(f["q"].strip(), where), "a": self.fill(f["a"].strip(), where)}
+                        for f in c.get("faq", [])]
             # Plan 3.3 (decision 1): an AI draft counts only after the owner has read it and set intro_checked.
             c["index"] = (len(c["items"]) >= CATEGORY_INDEX_MIN_PRODUCTS and bool(c["intro"])
                           and c.get("intro_checked") is True)
-            if c["items"]:
-                self.categories.append(c)
 
         # Car pages match the car list and the name with whole words, so "City" never matches "capacity" (G-02).
         self.cars = []
@@ -556,11 +652,24 @@ class Site:
                     m["items"].append(p)
                     p["car_slugs"].append(m["slug"])
             m["items"].sort(key=by_category_then_price)
-            m["cats"] = [c for c in self.categories if any(p["category"] == c["key"] for p in m["items"])]
-            m["index"] = len(m["items"]) >= CAR_INDEX_MIN_PRODUCTS and len(m["cats"]) >= CAR_INDEX_MIN_CATEGORIES
             if m["items"]:
                 self.cars.append(m)
         self.car_by_slug = {m["slug"]: m for m in self.cars}
+        # Plan 3.3 and 3.7: a car page counts only the items listed for a few car models. Items for most cars (any car,
+        # universal, or listed for more than half of the car pages) go in a separate block and do not count.
+        for p in self.products:
+            listed = len([s for s in p["car_slugs"] if s in self.car_by_slug])
+            p["for_most_cars"] = bool(ANY_CAR_RE.search(p.get("cars", ""))
+                                      or (self.cars and listed > CAR_SPECIFIC_MAX_SHARE * len(self.cars)))
+        for m in self.cars:
+            m["specific"] = [p for p in m["items"] if not p["for_most_cars"]]
+            m["broad"] = [p for p in m["items"] if p["for_most_cars"]]
+            m["cats"] = [c for c in self.categories if any(p["category"] == c["key"] for p in m["items"])]
+            m["specific_cats"] = [c for c in self.categories if any(p["category"] == c["key"] for p in m["specific"])]
+            # 8 Dec: index as before (all listed items count, incl. the "for most cars" block) so car pages that already
+            # bring Google visitors stay in Google; switch to m["specific"] once car x category pages exist (plan 3.7).
+            m["index"] = (len(m["items"]) >= CAR_INDEX_MIN_PRODUCTS
+                          and len(m["cats"]) >= CAR_INDEX_MIN_CATEGORIES)
         for p in self.products:
             p["car_slugs"] = [s for s in p["car_slugs"] if s in self.car_by_slug]
             universal = bool(UNIVERSAL_FIT_RE.search(p.get("cars", ""))) and p["category"] != "motorcycle_leds"
@@ -580,6 +689,48 @@ class Site:
             s["index"] = s["status"] == "active" and bool(s["items"])
             self.shops.append(s)
         self.active_sellers = [s for s in sellers if s["status"] == "active"]
+
+    # Prices written into hand-written text (categories.json intros and FAQs) come from the catalogue.
+    TOKEN_RE = re.compile(r"\{(price|name|url|range|count|delivery_rule)(?::([A-Za-z0-9_]+))?\}")
+    TYPED_PRICE_RE = re.compile(r"\bRs\.?\s*\d", re.I)
+
+    def live_product(self, ref: str, where: str) -> dict:
+        p = self.live_by_id.get(int(ref)) if ref.isdigit() else None
+        if p is None:
+            raise BuildError(f"{where}: product {ref} is not a live product (inactive, paused shop or unknown id); "
+                             "remove it from the text")
+        return p
+
+    def live_category(self, key: str, where: str) -> dict:
+        c = self.cat_by_key.get(key)
+        if c is None or not c.get("items"):
+            raise BuildError(f"{where}: category {key!r} has no live products")
+        return c
+
+    def fill(self, text: str, where: str) -> str:
+        """Replace {price:1001}, {name:1001}, {url:1001}, {range:headlights}, {count:headlights} and {delivery_rule}
+        with today's values. Typed rupee amounts are refused, so a price can never go stale again."""
+        if self.TYPED_PRICE_RE.search(text):
+            raise BuildError(f"{where}: typed price in {text[:70]!r}...; write {{price:<id>}} or {{range:<category>}} "
+                             "so the build fills it from data/products.json")
+        for name in self.retired_names:
+            if name.lower() in text.lower():
+                raise BuildError(f"{where}: names the product {name!r}, which is not live")
+
+        def value(m: re.Match) -> str:
+            kind, ref = m.group(1), m.group(2) or ""
+            if kind == "delivery_rule":
+                return self.delivery_fee_rule()
+            if kind in ("price", "name", "url"):
+                p = self.live_product(ref, where)
+                return {"price": price_text(p), "name": p["name"], "url": p["url"]}[kind]
+            c = self.live_category(ref, where)
+            return range_text(c["items"]) if kind == "range" else str(len(c["items"]))
+
+        out = self.TOKEN_RE.sub(value, text)
+        if "{" in out or "}" in out:
+            raise BuildError(f"{where}: unknown {{...}} token in {text[:70]!r}...")
+        return out
 
     # Delivery wording and markup, all from the one rule in js/config.js.
     def is_free(self, amount: int) -> bool:
@@ -725,19 +876,35 @@ def policy_line(site: Site) -> str:
     return f'<p class="policy-line">{" · ".join(parts)}</p>'
 
 
-TITLE_MAX = 65  # Google shows about 60 characters of a title; longer ones are cut off with "..."
-DESC_MAX = 160  # and about 155-160 characters of a meta description
+TITLE_MAX = 60  # Google shows about 60 characters of a title; longer ones are cut off with "..."
+DESC_MAX = 155  # and about 155 characters of a meta description
+DESC_MIN = 120  # shorter descriptions waste the snippet; the build fails below this
+# A full stop that ends a sentence: not the one in "Rs." or "No." (keywords.md finding F: descriptions were cut at
+# "...free from Rs.").
+SENTENCE_END_RE = re.compile(r"(?<!\bRs)(?<!\bNo)\.(?=\s|$)")
+# Marketing words a product title may lose so that "Price in Pakistan" still fits (the H1 keeps the full name).
+TITLE_FILLER_RE = re.compile(r"\s+(?:High[- ]Power|High[- ]Performance|Super Bright|Ultra Bright|Luxury)\b", re.I)
 
 
 def product_title(name: str) -> str:
-    """The shortest-loss product title that fits TITLE_MAX: drop the site name, then the "(...)" part of the name."""
-    short = re.sub(r"\s*\([^)]*\)", "", name).strip(" –-")
+    """The shortest-loss product title that fits TITLE_MAX: drop the site name, then the "(...)" part of the name,
+    then marketing words such as "High Power", then what follows "with", "in", "for", "–" or "&" (so
+    "... Price in Pakistan" stays when it can)."""
+    short = re.sub(r"\s*\([^)]*\)", "", name).strip(" –-,")
+    lean, lean_short = TITLE_FILLER_RE.sub("", name).strip(), TITLE_FILLER_RE.sub("", short).strip(" –-,")
+    head = short
+    for m in reversed(list(re.finditer(r" (?:with|in|for|–|&) ", short))):
+        if len(short[:m.start()].split()) >= 3 and len(f"{short[:m.start()]} Price in Pakistan") <= TITLE_MAX:
+            head = short[:m.start()]
+            break
     for t in (f"{name} Price in Pakistan | CarInterior.pk", f"{name} Price in Pakistan",
               f"{short} Price in Pakistan | CarInterior.pk", f"{short} Price in Pakistan",
+              f"{lean} Price in Pakistan", f"{lean_short} Price in Pakistan",
+              f"{head} Price in Pakistan",
               f"{name} | CarInterior.pk", f"{short} | CarInterior.pk", name, short):
         if len(t) <= TITLE_MAX:
             return t
-    return short[:TITLE_MAX].rsplit(" ", 1)[0]
+    return short[:TITLE_MAX].rsplit(" ", 1)[0].rstrip(",;:–- ")
 
 
 def fit_title(title: str) -> str:
@@ -749,14 +916,24 @@ def fit_title(title: str) -> str:
 
 
 def fit_desc(desc: str) -> str:
-    """Cut a meta description to DESC_MAX: at the last full sentence if that keeps 100+ characters, else at a word."""
+    """Cut a meta description to DESC_MAX: at the last full sentence if that keeps DESC_MIN+ characters, else at a
+    word. "Rs." is not a sentence end, the cut never leaves "Rs." or "Rs" as the last word, and it never ends inside
+    a bracket ("... (free from Rs. 3,000 per…"): then it drops the clause that opens the bracket."""
     if len(desc) <= DESC_MAX:
         return desc
     cut = desc[:DESC_MAX]
-    end = max(cut.rfind(". "), cut.rfind(".") if cut.endswith(".") else -1)
-    if end >= 100:
-        return cut[: end + 1]
-    return cut[: DESC_MAX - 1].rsplit(" ", 1)[0].rstrip(",;:–- ") + "…"
+    ends = [m.end() for m in SENTENCE_END_RE.finditer(cut)]
+    if ends and ends[-1] >= DESC_MIN:
+        return cut[: ends[-1]]
+    cut = cut[: DESC_MAX - 1]
+    if cut.count("(") > cut.count(")"):
+        start = cut.rfind("(")
+        clause = max(cut.rfind(", ", 0, start), cut.rfind(": ", 0, start))
+        cut = cut[: clause if clause >= DESC_MIN else start] + " "
+    words = cut.rsplit(" ", 1)[0].split(" ")
+    while words and re.fullmatch(r"(?:from|to|for|and|Rs\.?|[\d,]+)", words[-1].rstrip(",;:–-")):
+        words.pop()  # never end on "from Rs." or a bare number
+    return " ".join(words).rstrip(",;:–- ") + "…"
 
 
 def page_shell(site: Site, *, path: str, kind: str, title: str, desc: str, body: str, index: bool,
@@ -815,8 +992,46 @@ def grid_card(p: dict, eager: bool = False) -> str:
       <article class="card">
         <a href="{p['url']}">{picture(p['images'][0], "thumb", photo_alt(p, 0), 320, 320, "eager" if eager else "lazy")}</a>
         <h3><a href="{p['url']}">{esc(p['name'])}</a></h3>
-        <p>{money(p['price'])}</p>
+        <p>{price_text(p)}</p>
       </article>"""
+
+
+def price_table(items: list[dict], caption_col: str = "Type") -> str:
+    """A price list built from the catalogue: product (linked), socket or type, and the price (both prices for
+    poshish). Used on category pages and in the guides' TABLE regions. No "which cars" column: the fitment notes are
+    not checked per model yet (keywords.md), so a table never pairs a socket with a car."""
+    def kind(p: dict) -> str:
+        return socket_of(p) or type_of(p) or "–"
+
+    head = (f'<tr><th scope="col">Product</th><th scope="col">{esc(caption_col)}</th>'
+            '<th scope="col" class="num">Price</th></tr>')
+    rows = "".join(
+        f'\n        <tr><td><a href="{p["url"]}">{esc(p["name"])}</a></td><td>{esc(kind(p))}</td>'
+        f'<td class="num">{price_text(p, "<br>")}</td></tr>'
+        for p in items)
+    return f"""<table class="price-list">
+      <thead>{head}</thead>
+      <tbody>{rows}
+      </tbody>
+    </table>"""
+
+
+def guides_for(categories: list[dict]) -> list[tuple[str, str]]:
+    """(url, label) of the guides these categories link to, without repeats, only guides that exist."""
+    seen, out = set(), []
+    for c in categories:
+        for g in category_guides(c):
+            if g["url"] not in seen and (ROOT / g["url"].lstrip("/") / "index.html").is_file():
+                seen.add(g["url"])
+                out.append((g["url"], g["label"]))
+    return out
+
+
+def guides_line(guides: list[tuple[str, str]], label: str = "Buying guide") -> str:
+    if not guides:
+        return ""
+    links = " · ".join(f'<a href="{esc(url)}">{esc(text)}</a>' for url, text in guides)
+    return f'\n    <p class="policy-line"><strong>{esc(label if len(guides) == 1 else label + "s")}:</strong> {links}</p>'
 
 
 def link_list(links: list[tuple[str, str, str]]) -> str:
@@ -840,14 +1055,21 @@ def related_products(site: Site, p: dict, limit: int = 4) -> list[dict]:
     return (same_cat + same_car + rest)[:limit]
 
 
+def pad_desc(desc: str, extras: list[str]) -> str:
+    """Add short sentences from 'extras' until the description reaches DESC_MIN characters, skipping any that would
+    push it past DESC_MAX."""
+    for extra in extras:
+        if len(desc) >= DESC_MIN:
+            break
+        extra = extra.strip().rstrip(".")
+        if extra and len(desc) + len(extra) + 2 <= DESC_MAX:
+            desc = f"{desc} {capitalise(extra)}."
+    return desc
+
+
 def product_meta_description(site: Site, p: dict) -> str:
-    models = [site.car_by_slug[s]["model"] for s in p["car_slugs"]]
-    if models:
-        fit = f" Listed for {first_words(models, 4)}."
-    elif socket_of(p):
-        fit = f" {socket_of(p)} socket."
-    else:
-        fit = ""
+    """Name, price and delivery, then the fit: the car models the shop names (as many as fit in DESC_MAX), "most car
+    models" for items listed for most cars, or the socket."""
     if site.is_free(p["price"]):
         buy = f"{price_text(p)} with free delivery and cash on delivery across Pakistan."
     elif site.free_from > 0:
@@ -855,59 +1077,113 @@ def product_meta_description(site: Site, p: dict) -> str:
                f"(free from {money(site.free_from)} per shop).")
     else:
         buy = f"{money(p['price'])}, cash on delivery across Pakistan, {money(site.fee)} delivery per shop."
-    return f"{p['name']}: {buy}{fit}"
+    lead = f"{display_name(p)}: {buy}"
+    if len(lead) > DESC_MAX:  # keep the whole price and delivery sentence: shorten the name, not the delivery terms
+        short = re.sub(r"\s*\([^)]*\)", "", display_name(p)).split(" – ")[0].strip(" –-,")
+        lead = f"{short}: {buy}"
+    models = [site.car_by_slug[s]["model"] for s in p["car_slugs"]]
+    if models and not p.get("for_most_cars"):
+        fit = ""
+        for k in (4, 3, 2, 1):
+            fit = f" Listed for {first_words(models, k)}."
+            if len(lead + fit) <= DESC_MAX:
+                break
+    elif models:
+        fit = " Listed for most car models."
+    elif socket_of(p):
+        fit = f" {socket_of(p)} socket."
+    else:
+        fit = ""
+    return pad_desc(lead + fit, p.get("specs", []))
 
 
 def product_summary(p: dict) -> str:
-    """Product description for markup, built only from what the page shows (name, category, socket, specs)."""
-    socket = socket_of(p)
-    kind = capitalise(p["cat"]["one"]) + (f" for the {socket} socket." if socket else ".")
+    """Product description for markup, built only from what the page shows (name, category, socket or type, specs).
+    Only bulbs have a socket (audit CI-09)."""
+    socket, kind_label = socket_of(p), type_of(p)
+    kind = capitalise(p["cat"]["one"]) + (f" for the {socket} socket." if socket else
+                                          (f", {kind_label}." if kind_label else "."))
     specs = "; ".join(s.strip() for s in p.get("specs", []) if s.strip())
-    return " ".join(x for x in (f"{p['name']}.", kind, f"{specs}." if specs else "") if x)
+    return " ".join(x for x in (f"{display_name(p)}.", kind, f"{specs}." if specs else "") if x)
+
+
+def product_offer(site: Site, p: dict, canonical: str) -> dict:
+    """One Offer, or for poshish (a hatchback and a sedan price) an AggregateOffer from the hatchback to the sedan
+    price (audit CI-15). AggregateOffer is a kind of Offer, so seller, shipping and returns stay on it."""
+    shop = p["shop"]
+    offer = {
+        "@type": "Offer",
+        "url": canonical,
+        "sku": p["sku"],
+        "priceCurrency": "PKR",
+        "price": p["price"],
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {"@type": "Organization", "@id": SITE + shop["url"] + "#store", "name": shop["name"],
+                   "url": SITE + shop["url"]},
+        "shippingDetails": site.shipping_details(p["price"]),
+        "hasMerchantReturnPolicy": OFFER_RETURN_POLICY,
+    }
+    if p.get("price_sedan"):
+        offer["@type"] = "AggregateOffer"
+        del offer["price"]
+        offer = {**{k: offer[k] for k in ("@type", "url", "sku", "priceCurrency")},
+                 "lowPrice": p["price"], "highPrice": p["price_sedan"], "offerCount": 2,
+                 **{k: v for k, v in offer.items() if k not in ("@type", "url", "sku", "priceCurrency")}}
+    return offer
+
+
+# Product pages carry form buttons, not links (audit CI-14); the home stylesheet is not loaded there, so the buttons
+# get the font and border the .btn-* link styles assume.
+BUTTON_CSS = ('\n  <style>button.btn-primary,button.btn-secondary{font:inherit;cursor:pointer}'
+              'button.btn-primary{border:0}form.add-form{display:inline-flex;margin:0}</style>')
+
+
+def add_to_cart_form(p: dict) -> str:
+    """Add to cart without a crawlable /?add= link (audit CI-14): a GET form to the home page, which adds the item from
+    its ?add= parameter as before. It works without JavaScript, and robots.txt keeps /?add= out of Google."""
+    return (f'<form class="add-form" action="/" method="get"><input type="hidden" name="add" value="{esc(p["sku"])}">'
+            f'<button class="btn-primary" type="submit">Add to cart</button></form>')
 
 
 def product_page(site: Site, p: dict) -> dict:
     cat, shop = p["cat"], p["shop"]
     canonical = SITE + p["url"]
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), (cat["name"], cat["url"]), (p["name"], p["url"])])
-    title = product_title(p["name"])
+    heading = display_name(p)
+    title = product_title(heading)
     desc = product_meta_description(site, p)
     images = [abs_url(image_src(img)) for img in p["images"]]
 
-    brand_name = p["brand"] if p.get("brand") else "CarInterior.pk"
     product = {
         "@type": "Product",
         "@id": canonical + "#product",
         "name": p["name"],
         "sku": str(p["id"]),
-        "mpn": p["sku"],
-        "brand": {"@type": "Brand", "name": brand_name},
+    }
+    # Decision 12 (audit CI-08): a brand only when it is printed on the box. No mpn: the shop's code is not a
+    # manufacturer part number (it is already Offer.sku).
+    if p.get("brand"):
+        product["brand"] = {"@type": "Brand", "name": p["brand"]}
+    product.update({
         "image": images,
         "description": product_summary(p),
         "category": cat["name"],
-        "offers": {
-            "@type": "Offer",
-            "url": canonical,
-            "sku": p["sku"],
-            "priceCurrency": "PKR",
-            "price": p["price"],
-            "availability": "https://schema.org/InStock",
-            "itemCondition": "https://schema.org/NewCondition",
-            "seller": {"@type": "Organization", "@id": SITE + shop["url"] + "#store", "name": shop["name"],
-                       "url": SITE + shop["url"]},
-            "shippingDetails": site.shipping_details(p["price"]),
-            "hasMerchantReturnPolicy": OFFER_RETURN_POLICY,
-        },
-    }
+        "offers": product_offer(site, p, canonical),
+    })
 
     specs = [esc(s) for s in p.get("specs", []) if s.strip()]
     # Facts table. "spec_table" in data/products.json is optional: {"Colour temperature": "6000K", ...}, filled only
-    # with figures the shop has confirmed (they are printed as given).
-    rows = [("Type", cat["name"])]
+    # with figures the shop has confirmed (they are printed as given). A socket row only for bulbs (audit CI-09).
+    rows = [("Category", cat["name"])]
     if socket_of(p):
         rows.append(("Socket", socket_of(p)))
+    elif type_of(p):
+        rows.append(("Type", type_of(p)))
     if p.get("brand"):
         rows.append(("Brand", p["brand"]))
+    if p.get("price_sedan"):
+        rows += [("Hatchback price", money(p["price"])), ("Sedan price", money(p["price_sedan"]))]
     rows += [(str(k), str(v)) for k, v in (p.get("spec_table") or {}).items() if str(v).strip()]
     rows += [("Sold and delivered by", f"{shop['name']}, {shop['city']}"),
              ("Item no.", f"{p['id']} (shop code {p['sku']})")]
@@ -941,27 +1217,36 @@ def product_page(site: Site, p: dict) -> dict:
       <div class="grid">{"".join(grid_card(q) for q in related)}
       </div>"""
 
-    add_url = f"/?add={quote(p['sku'])}"
+    # Guides for this category (audit CI-07: product pages linked to no guide).
+    guide_links = guides_for([cat])
+    guide_html = ""
+    if guide_links:
+        guide_html = f"""
+      <h2>Buying {'guide' if len(guide_links) == 1 else 'guides'}</h2>
+      {link_list([(url, label, "") for url, label in guide_links])}"""
+
     wa = whatsapp_number()
     if wa:
         ask = f"Assalam o Alaikum, I have a question about {p['name']} (item no. {p['id']})."
         # No number in the page (owner rule above): js/tracking.js builds the wa.me link from js/config.js on click.
-        ask_link = (f'<a class="btn-secondary" href="/?sku={quote(p["sku"])}#catalogSection" '
+        # A button, not a link: the old href to /?sku= was a crawlable home-page parameter URL (audit CI-14).
+        ask_link = (f'<button class="btn-secondary" type="button" '
                     f'data-wa-order data-wa-text="{esc(ask)}" data-product="{esc(p["name"])}" '
-                    f'data-sku="{esc(p["sku"])}" data-price="{p["price"]}">Ask on WhatsApp</a>')
+                    f'data-sku="{esc(p["sku"])}" data-price="{p["price"]}">Ask on WhatsApp</button>')
     else:
         subject = quote(f"Question about item {p['id']} ({p['sku']})")
         ask_link = f'<a class="btn-secondary" href="mailto:{EMAIL}?subject={subject}">Email support</a>'
 
+    bar_price = f"From {money(p['price'])}" if p.get("price_sedan") else money(p["price"])
     body = f"""
     {crumb_html}
     <article>
-      <h1>{esc(p['name'])}</h1>
+      <h1>{esc(heading)}</h1>
       <p class="lead">{price_text(p)} · Cash on delivery · {esc(site.delivery_long(p['price']))}</p>
       <p class="sold-by">Sold &amp; delivered by <a href="{shop['url']}">{esc(shop['name'])}</a>, {esc(shop['city'])}</p>
       <figure class="hero-img">{picture(p['images'][0], "full", photo_alt(p, 0), 800, 800, "eager", priority=True)}</figure>
       <div class="cta-row">
-        <a class="btn-primary" href="{add_url}">Add to cart</a>
+        {add_to_cart_form(p)}
         {ask_link}
       </div>
       {policy_line(site)}
@@ -969,12 +1254,12 @@ def product_page(site: Site, p: dict) -> dict:
       <ul class="specs">{"".join(f"<li>{s}</li>" for s in specs)}</ul>
       {spec_table}
       <h2>Fitment</h2>
-      {fitment}{more_photos}{related_html}
+      {fitment}{guide_html}{more_photos}{related_html}
       <p>Questions about this item? Email <a href="mailto:{EMAIL}">{EMAIL}</a> and quote item no. {p['id']}.</p>
     </article>
     <div class="buy-bar">
-      <span>{money(p['price'])}</span>
-      <a class="btn-primary" href="{add_url}">Add to cart</a>
+      <span>{bar_price}</span>
+      {add_to_cart_form(p)}
     </div>
 """
     # Meta Pixel ViewContent (tracking.js starts the Pixel only when js/config.js has metaPixelId).
@@ -986,7 +1271,7 @@ def product_page(site: Site, p: dict) -> dict:
                    if hero_webp else "")
     head_meta = (preload_tag
                  + f'\n  <meta property="product:price:amount" content="{p["price"]}">'
-                 '\n  <meta property="product:price:currency" content="PKR">')
+                 '\n  <meta property="product:price:currency" content="PKR">' + BUTTON_CSS)
     track = ('\n  <script>window.CarInteriorTracking && CarInteriorTracking.metaTrack("ViewContent", '
              + view + ");</script>")
     return page_shell(site, path=p["url"], kind="product", title=title, desc=desc, body=body, index=True,
@@ -1039,7 +1324,13 @@ def category_page(site: Site, c: dict) -> dict:
     count = plural(len(items), c["one"], c["many"])
     shop_count = plural(len(shops), "Pakistani shop", "Pakistani shops")
     title = f"{c['title']} | CarInterior.pk"
-    desc = f"{count} {from_to(items)} from {shop_count}. Cash on delivery across Pakistan; {site.delivery_short()}."
+    where = f"data/categories.json {c['key']}"
+    if c.get("meta"):
+        # Hand-written with the words people search (audit CI-05); prices through {range:...} tokens.
+        desc = pad_desc(site.fill(c["meta"].strip(), where), [site.delivery_short()])
+    else:
+        desc = pad_desc(f"{count} {from_to(items)} from {shop_count}. Cash on delivery across Pakistan; "
+                        f"{site.delivery_short()}.", [])
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), ("Categories", "/categories/"), (c["name"], c["url"])])
     cards = "".join(grid_card(p, eager=i < 4) for i, p in enumerate(items))
 
@@ -1050,6 +1341,12 @@ def category_page(site: Site, c: dict) -> dict:
     <h2>How to choose {esc(c['many'])}</h2>
     {paras}"""
 
+    # The price list as a table, from the catalogue (audit CI-05: a price band on every category page).
+    kind_col = "Socket" if c["fitment_mode"] == "part-size" else "Type"
+    prices = f"""
+    <h2>{esc(capitalise(in_sentence(c['name'])))} price list</h2>
+    {price_table(items, kind_col)}"""
+
     car_counts = [(m, sum(1 for p in m["items"] if p["category"] == c["key"])) for m in site.cars]
     car_links = [(m["url"], m["name"], f" ({n})") for m, n in car_counts if n]
     shop_by_car = ""
@@ -1059,12 +1356,9 @@ def category_page(site: Site, c: dict) -> dict:
     {link_list(car_links)}"""
     siblings = [(o["url"], o["name"], f" ({len(o['items'])})") for o in site.categories if o is not c]
 
-    # Optional buying guide link and FAQ section from categories.json
-    guide = c.get("guide")
-    guide_html = (f'\n    <p class="policy-line"><strong>Buying guide:</strong> '
-                  f'<a href="{esc(guide["url"])}">{esc(guide["label"])}</a></p>'
-                  if guide and (ROOT / guide["url"].lstrip("/") / "index.html").is_file() else "")
-    faqs = c.get("faq", [])
+    # Buying guides (one or more, categories.json "guides") and the FAQ section.
+    guide_html = guides_line(guides_for([c]))
+    faqs = c["faq"]
     faq_section = f"\n    {faq_html(faqs)}" if faqs else ""
 
     body = f"""
@@ -1072,7 +1366,7 @@ def category_page(site: Site, c: dict) -> dict:
     <h1>{esc(c['h1'])}</h1>
     <p class="lead">{esc(capitalise(count))} {from_to(items)}, from {shop_count}. {esc(site.delivery_rule())}</p>
     <div class="grid">{cards}
-    </div>{intro}{guide_html}{shop_by_car}
+    </div>{prices}{intro}{guide_html}{shop_by_car}
     <h2>Other categories</h2>
     {link_list(siblings)}
     {policy_line(site)}{faq_section}
@@ -1086,29 +1380,55 @@ def category_page(site: Site, c: dict) -> dict:
 
 
 def car_page(site: Site, m: dict) -> dict:
-    items = m["items"]
+    """A car's price list. Title, H1 and description name only the categories the page lists (audit CI-06); items the
+    shop lists for most cars sit in their own block and do not count toward the page's index rule (plan 3.7)."""
+    items, specific, broad = m["items"], m["specific"], m["broad"]
+    main_cats = m["specific_cats"] or m["cats"]
     cat_names = [in_sentence(c["name"]) for c in m["cats"]]
+    top_names = [in_sentence(c["name"]) for c in main_cats]
     count = plural(len(items), "product", "products")
-    title = f"{m['name']} Accessories & LED Lights in Pakistan | CarInterior.pk"
-    desc = (f"Shop {m['name']} accessories in Pakistan: seat covers, 5D & TP floor mats, LED headlights, "
-            f"top covers and window curtains {from_to(items)}. Cash on delivery across Pakistan.")
+    title = f"{m['name']} Accessories Price List in Pakistan | CarInterior.pk"
+    # The price range is the one of the categories named, so a hatchback page never quotes a range set by an item
+    # that only the general block shows.
+    named = [p for p in items if p["category"] in {c["key"] for c in main_cats[:3]}]
+    desc = pad_desc(f"{m['name']} accessories price list: {first_words(top_names, 3)} {from_to(named or items)}, "
+                    f"{plural(len(items), 'item', 'items')} in all.",
+                    ["Cash on delivery across Pakistan", site.delivery_short(), "Right fit or free exchange"])
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), ("Cars", "/cars/"), (m["name"], m["url"])])
-    rows = "".join(
-        f'\n        <tr><td><a href="{p["url"]}">{esc(p["name"])}</a></td>'
-        f'<td><a href="{p["cat"]["url"]}">{esc(p["cat"]["name"])}</a></td><td class="num">{money(p["price"])}</td></tr>'
-        for p in items)
+
+    def rows(group: list[dict]) -> str:
+        return "".join(
+            f'\n        <tr><td><a href="{p["url"]}">{esc(p["name"])}</a></td>'
+            f'<td><a href="{p["cat"]["url"]}">{esc(p["cat"]["name"])}</a></td>'
+            f'<td class="num">{price_text(p, "<br>")}</td></tr>'
+            for p in group)
+
+    def table(group: list[dict]) -> str:
+        return f"""<table class="price-list">
+      <thead><tr><th>Product</th><th>Category</th><th class="num">Price</th></tr></thead>
+      <tbody>{rows(group)}
+      </tbody>
+    </table>"""
+
+    blocks = ""
+    if specific:
+        blocks += f"""
+    <h2>{esc(m['name'])} accessories price list</h2>
+    <p>The shop names the {esc(m['model'])} in the fitment note of each of these.</p>
+    {table(specific)}"""
+    if broad:
+        two_prices = (" Poshish has a hatchback and a sedan price; tell us your car and year on the confirmation call."
+                      if any(p.get("price_sedan") for p in broad) else "")
+        blocks += f"""
+    <h2>{'Also for' if specific else 'Items for'} the {esc(m['model'])} and most other cars</h2>
+    <p>The shop lists these for most car models, or for any car, including the {esc(m['model'])}.{two_prices}</p>
+    {table(broad)}"""
     others = [(o["url"], o["name"], f" ({len(o['items'])})") for o in site.cars if o is not m]
     body = f"""
     {crumb_html}
-    <h1>{esc(m['name'])} Accessories, Seat Covers &amp; LED Lights in Pakistan</h1>
+    <h1>{esc(m['name'])} accessories price list in Pakistan</h1>
     <p class="lead">{count} listed for the {esc(m['name'])} {from_to(items)}, in {plural(len(m['cats']), 'category', 'categories')}: {esc(join_words(cat_names))}. Cash on delivery across Pakistan.</p>
-    <p>Every product here names the {esc(m['model'])} in the shop's fitment note. {RIGHT_FIT_LINE}</p>
-    <h2>{esc(m['name'])} accessories price list</h2>
-    <table class="price-list">
-      <thead><tr><th>Product</th><th>Category</th><th class="num">Price</th></tr></thead>
-      <tbody>{rows}
-      </tbody>
-    </table>
+    <p>{RIGHT_FIT_LINE}</p>{blocks}{guides_line(guides_for(m['cats']))}
     <h2>Other car models</h2>
     {link_list(others)}
     {policy_line(site)}
@@ -1120,35 +1440,41 @@ def car_page(site: Site, m: dict) -> dict:
 
 
 def shop_page(site: Site, s: dict) -> dict:
+    """A seller profile in CarInterior.pk's voice (overlap finding 2, keywords.md finding B): what the shop sells here,
+    its listed facts (address, hours, services) and who to contact. It does not speak as the shop ("visit our shop")
+    and does not target the shop's local or brand searches, which belong to the shop's own website."""
     items = s["items"]
     name = s["name"]
     consent = bool(s.get("consent_on_file"))
-    locality = s["area"].split(",")[-1].strip()  # "Azhar Shaheed Auto Market, Saddar" -> "Saddar"
-    title = f"{name} – {locality}, {s['city']} | CarInterior.pk"
+    title = f"{name} – Seller Profile | CarInterior.pk"
     services = [x.strip() for x in s.get("services", []) if x.strip()]
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), ("Shops", "/shops/"), (name, s["url"])])
 
     if items:
-        desc = (f"{name}: Premier auto decoration shop in {locality}, {s['city']}. Offering {plural(len(items), 'car accessory', 'car accessories')} on "
-                f"CarInterior.pk {from_to(items)} with walk-in fitting and nationwide COD."
-                + (f" Services: {join_words([in_sentence(x) for x in services])}." if services else ""))
-        lead = (f"Looking for auto decoration shops in Saddar Rawalpindi? {plural(len(items), 'product', 'products')} on CarInterior.pk {'is' if len(items) == 1 else 'are'} "
-                f"sold and delivered by {esc(name)}, {esc(s['city'])}. Visit our shop in Azhar Shaheed Auto Market, Saddar Rawalpindi for walk-in installation, or order online for cash on delivery across Pakistan.")
+        cat_names = [in_sentence(c["name"]) for c in s["cats"]]
+        desc = pad_desc(f"{name} sells {plural(len(items), 'car accessory', 'car accessories')} on CarInterior.pk "
+                        f"{from_to(items)}: {first_words(cat_names, 2)}. Cash on delivery across Pakistan.",
+                        [site.delivery_short()])
+        lead = (f"{esc(name)} is a seller on CarInterior.pk. {plural(len(items), 'product', 'products')} here "
+                f"{'is' if len(items) == 1 else 'are'} sold and delivered by this shop, {from_to(items)}. You order on "
+                "CarInterior.pk and pay cash on delivery across Pakistan; CarInterior.pk handles orders, returns and "
+                "complaints.")
     else:
-        desc = f"{name} in {locality}, {s['city']} is not taking orders on CarInterior.pk at the moment."
+        desc = pad_desc(f"{name} is not taking orders on CarInterior.pk at the moment.",
+                        [f"Shops on CarInterior.pk deliver across Pakistan with cash on delivery"])
         lead = f"{esc(name)} is not taking orders on CarInterior.pk at the moment."
 
-    visit = [f"<li><strong>Area:</strong> {esc(s['area'])}, {esc(s['city'])}</li>"]
+    facts = [f"<li><strong>Area:</strong> {esc(s['area'])}, {esc(s['city'])}</li>"]
     schema: list[dict] = [crumb_ld]
     if consent:
         # Decision 10: the shop agreed in writing to show its address and hours. Phone and Maps link wait for the
         # owner's confirmation, so neither is shown nor marked up; no sameAs and no parentOrganization either.
         street, postal = split_address(s["address"], s["city"])
         days, opens, closes = parse_hours(s["hours"])
-        visit = [f"<li><strong>Address:</strong> {esc(s['address'])}</li>",
+        facts = [f"<li><strong>Address:</strong> {esc(s['address'])}</li>",
                  f"<li><strong>Opening hours:</strong> {esc(hours_text(days, opens, closes))}</li>"]
         if s.get("facebook_url"):
-            visit.append(f'<li><strong>Facebook:</strong> <a href="{esc(s["facebook_url"])}" rel="noopener" '
+            facts.append(f'<li><strong>Facebook:</strong> <a href="{esc(s["facebook_url"])}" rel="noopener" '
                          f'target="_blank">{esc(name)}</a></li>')
         address = {"@type": "PostalAddress", "streetAddress": street, "addressLocality": s["city"],
                    "addressRegion": s.get("region", ""), "postalCode": postal, "addressCountry": "PK"}
@@ -1160,29 +1486,21 @@ def shop_page(site: Site, s: dict) -> dict:
             "address": {k: v for k, v in address.items() if v},
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": days,
                                            "opens": opens, "closes": closes}],
-            "areaServed": [
-                {"@type": "Country", "name": "Pakistan"},
-                {"@type": "City", "name": s["city"]},
-                {"@type": "City", "name": "Islamabad"},
-                {"@type": "City", "name": "Lahore"},
-                {"@type": "City", "name": "Karachi"},
-                {"@type": "City", "name": "Faisalabad"},
-                {"@type": "City", "name": "Multan"},
-                {"@type": "City", "name": "Peshawar"},
-            ],
+            # Orders on CarInterior.pk go across Pakistan; no list of cities (plan 3.4, overlap finding 2).
+            "areaServed": [{"@type": "Country", "name": "Pakistan"}],
         }
         schema.append(store)
 
     services_html = ""
     if services:
         services_html = f"""
-    <h2>Services at the shop</h2>
+    <h2>Services the shop lists</h2>
     <ul class="specs">{"".join(f"<li>{esc(x)}</li>" for x in services)}</ul>"""
     cats_html = ""
     if s["cats"]:
         links = [(c["url"], c["name"], f" ({sum(1 for p in items if p['category'] == c['key'])})") for c in s["cats"]]
         cats_html = f"""
-    <h2>Categories</h2>
+    <h2>What {esc(name)} sells on CarInterior.pk</h2>
     {link_list(links)}"""
     products_html = ""
     if items:
@@ -1193,10 +1511,10 @@ def shop_page(site: Site, s: dict) -> dict:
 
     body = f"""
     {crumb_html}
-    <h1>{esc(name)} – Auto Decoration Shop in {esc(locality)}, {esc(s['city'])}</h1>
-    <p class="lead">{lead}</p>
-    <h2>Visit the shop</h2>
-    <ul class="specs">{"".join(visit)}</ul>{services_html}{cats_html}{products_html}
+    <h1>{esc(name)} on CarInterior.pk</h1>
+    <p class="lead">{lead}</p>{cats_html}
+    <h2>Shop details</h2>
+    <ul class="specs">{"".join(facts)}</ul>{services_html}{products_html}
     <h2>Customer support</h2>
     <p>CarInterior.pk is your point of contact for orders, returns and complaints: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
     {policy_line(site)}
@@ -1211,8 +1529,8 @@ def categories_directory(site: Site) -> dict:
     n = len(site.products)
     title = "Car Accessories Categories – Prices in Pakistan | CarInterior.pk"
     names = [in_sentence(c["name"]) for c in site.categories]
-    desc = (f"{capitalise(join_words(names))}: {plural(n, 'product', 'products')} {from_to(site.products)} "
-            "with cash on delivery across Pakistan.")
+    desc = pad_desc(f"{plural(n, 'car accessory', 'car accessories')} in {plural(len(names), 'category', 'categories')} "
+                    f"{from_to(site.products)}: {first_words(names, 4)}. Cash on delivery across Pakistan.", [])
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), ("Categories", path)])
     rows = "".join(
         f'\n        <tr><td><a href="{c["url"]}">{esc(c["name"])}</a></td><td>{len(c["items"])}</td>'
@@ -1265,8 +1583,9 @@ def shops_directory(site: Site) -> dict:
     path = "/shops/"
     title = "Partner Shops – Car Accessories Sellers in Pakistan | CarInterior.pk"
     listed = [s for s in site.shops if s["items"]]
-    desc = (f"{plural(len(listed), 'car accessories shop sells', 'car accessories shops sell')} on CarInterior.pk: "
-            f"{join_words([s['name'] + ', ' + s['city'] for s in listed])}. Cash on delivery across Pakistan.")
+    desc = pad_desc(f"{plural(len(listed), 'car accessories shop sells', 'car accessories shops sell')} on CarInterior.pk: "
+                    f"{join_words([s['name'] + ', ' + s['city'] for s in listed])}. Cash on delivery across Pakistan.",
+                    ["Returns go through CarInterior.pk", "Orders are confirmed on a call"])
     crumb_html, crumb_ld = breadcrumbs([("Home", "/"), ("Shops", path)])
     blocks = ""
     for s in site.shops:
@@ -1373,11 +1692,8 @@ def home_jsonld(site: Site) -> str:
                 "alternateName": ["Car Interior", "CarInterior", "Car Interior Pakistan"],
                 "inLanguage": "en-PK",
                 "publisher": {"@id": f"{SITE}/#store"},
-                "potentialAction": {
-                    "@type": "SearchAction",
-                    "target": {"@type": "EntryPoint", "urlTemplate": f"{SITE}/?q={{search_term_string}}"},
-                    "query-input": "required name=search_term_string",
-                },
+                # No SearchAction: the sitelinks search box it fed was retired on 21 Nov 2024, and its urlTemplate
+                # was picked up as the URL /?q={search_term_string} (Search Console, 4 Dec; audit CI-14).
             },
         ],
     }
@@ -1427,6 +1743,9 @@ def home_links(site: Site) -> list[tuple[str, str]]:
     links = [(c["url"], c["name"]) for c in site.categories if c["index"]]
     links += [(m["url"], f"{m['name']} accessories") for m in site.cars if m["index"]]
     links += [(s["url"], f"{s['name']}, {s['city']}") for s in site.shops if s["index"]]
+    # The buying guides (audit CI-07: the home page linked to 1 of 6).
+    links += [(f"/guides/{slug}/", label) for slug, label in GUIDE_PAGES
+              if (ROOT / "guides" / slug / "index.html").is_file()]
     links += [("/categories/", "All categories"), ("/cars/", "All car models")]
     return links
 
@@ -1452,9 +1771,81 @@ def build_index_html(site: Site) -> str:
     return text
 
 
+def sockets_table(site: Site) -> str:
+    """Bulb socket by car, from the shops' fitment notes: for each car page, the bulbs (part-size items) listed for that
+    car by name, grouped by socket. Items for most cars are left out: they name no car."""
+    rows = ""
+    for m in site.cars:
+        by_socket: dict[str, list[dict]] = {}
+        for p in m["specific"]:
+            if socket_of(p):
+                by_socket.setdefault(socket_of(p), []).append(p)
+        if not by_socket:
+            continue
+        sockets = sorted(by_socket, key=lambda s: (-len(by_socket[s]), s))
+        items = "; ".join(f"{esc(s)}: " + ", ".join(f'<a href="{p["url"]}">{esc(p["name"])}</a>' for p in by_socket[s])
+                          for s in sockets)
+        rows += (f'\n        <tr><td><a href="{m["url"]}">{esc(m["name"])}</a></td><td>{esc(", ".join(sockets))}</td>'
+                 f"<td>{items}</td></tr>")
+    return f"""<table class="price-list">
+  <thead><tr><th scope="col">Car</th><th scope="col">Socket in the shop's notes</th><th scope="col">Items listed for it</th></tr></thead>
+  <tbody>{rows}
+  </tbody>
+</table>"""
+
+
+FAQ_VISIBLE_RE = re.compile(r'<summary class="faq-q">(.*?)</summary>\s*<p class="faq-a">(.*?)</p>', re.S)
+
+
+def plain_text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def guide_faq_ld(text: str, where: str) -> str:
+    """FAQPage markup built from the FAQ the page shows, so the markup always says what the page says."""
+    main = re.search(r"<main\b.*?</main>", text, re.S)
+    faqs = [{"q": plain_text(q), "a": plain_text(a)} for q, a in FAQ_VISIBLE_RE.findall(main.group(0) if main else "")]
+    if not faqs:
+        raise BuildError(f"{where}: has a FAQLD region but no visible FAQ (<summary class=\"faq-q\"> ... "
+                         "<p class=\"faq-a\">)")
+    return ld_script({"@context": "https://schema.org", **faq_ld(faqs)})
+
+
+def fill_guide(site: Site, rel: str, text: str) -> str:
+    """The generated parts of a guide (see GUIDE_SPAN_RE above): prices, counts, product URLs, price tables, the
+    socket table and the FAQ markup, all from today's catalogue."""
+    def span(m: re.Match) -> str:
+        kind, ref = m.group(2), m.group(3)
+        if kind == "price":
+            value = price_text(site.live_product(ref, rel))
+        else:
+            c = site.live_category(ref, rel)
+            value = range_text(c["items"]) if kind == "range" else str(len(c["items"]))
+        return f"{m.group(1)}{esc(value)}{m.group(5)}"
+
+    text = GUIDE_SPAN_RE.sub(span, text)
+    text = GUIDE_LINK_RE.sub(lambda m: m.group(1) + m.group(2) + m.group(3)
+                             + site.live_product(m.group(2), rel)["url"] + m.group(5), text)
+    names = list(dict.fromkeys(GUIDE_REGION_RE.findall(text)))
+    for name in [n for n in names if n != "FAQLD"] + [n for n in names if n == "FAQLD"]:
+        if name == "SOCKETS":
+            if not SOCKET_FINDER_CONFIRMED:
+                raise BuildError(f"{rel}: has a SOCKETS region, but the socket for each car is not confirmed by the "
+                                 "shop yet (SOCKET_FINDER_CONFIRMED); remove the region until it is")
+            inner = sockets_table(site)
+        elif name == "FAQLD":
+            inner = guide_faq_ld(text, rel)
+        else:
+            c = site.live_category(name[len("TABLE-"):], rel)
+            inner = price_table(c["items"], "Socket" if c["fitment_mode"] == "part-size" else "Type")
+        text = replace_region(text, name, inner, rel)
+    return text
+
+
 def build_hand_pages(site: Site) -> dict[str, str]:
     """404.html and the policy pages with the generated menu and footer, so every page outside the home page shares
-    one header and footer: {path below the repo root: full new text}. Pages that do not exist are skipped."""
+    one header and footer: {path below the repo root: full new text}. Pages that do not exist are skipped. Guides also
+    get their generated prices, tables and FAQ markup (fill_guide)."""
     pages = {}
     for rel in HAND_PAGES:
         path = ROOT / rel
@@ -1463,6 +1854,8 @@ def build_hand_pages(site: Site) -> dict[str, str]:
         text = path.read_text(encoding="utf-8")
         text = replace_region(text, "HEADER", textwrap.dedent(header_html()), rel)
         text = replace_region(text, "FOOTER", textwrap.dedent(footer_html(site)), rel)
+        if rel.startswith("guides/"):
+            text = fill_guide(site, rel, text)
         pages[rel] = text
     return pages
 
@@ -1550,7 +1943,6 @@ def merchant_feed_xml(site: "Site") -> str:
     for p in site.products:
         if p.get("status") != "active":
             continue
-        brand_name = p.get("brand") or "CarInterior.pk"
         specs = "; ".join(p.get("specs", [])[:3])
         desc = p["cat"]["name"] + (f". {specs}." if specs else ".")
         img_url = abs_url(image_src(p["images"][0]))
@@ -1564,8 +1956,10 @@ def merchant_feed_xml(site: "Site") -> str:
         lines.append('      <g:condition>new</g:condition>')
         lines.append('      <g:availability>in_stock</g:availability>')
         lines.append(f'      <g:price>{p["price"]} PKR</g:price>')
-        lines.append(f'      <g:brand>{esc(brand_name)}</g:brand>')
-        lines.append(f'      <g:mpn>{esc(p["sku"])}</g:mpn>')
+        # Decision 12 (audit CI-08): a brand only when printed on the box, no made-up mpn, and no GTIN exists.
+        if p.get("brand"):
+            lines.append(f'      <g:brand>{esc(p["brand"])}</g:brand>')
+        lines.append('      <g:identifier_exists>no</g:identifier_exists>')
         lines.append('      <g:google_product_category>Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories</g:google_product_category>')
         lines.append('      <g:shipping>')
         lines.append('        <g:country>PK</g:country>')
@@ -1671,12 +2065,63 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
             errors.append(f"{path}: no BreadcrumbList markup")
         if pg["kind"] == "product":
             p = site.by_url[path]
-            offers = [n.get("offers") or {} for n in nodes if n.get("@type") == "Product"]
-            if len(offers) != 1 or offers[0].get("@type") != "Offer" or offers[0].get("price") != p["price"]:
+            products = [n for n in nodes if n.get("@type") == "Product"]
+            offers = [n.get("offers") or {} for n in products]
+            if p.get("price_sedan"):
+                ok = (len(offers) == 1 and offers[0].get("@type") == "AggregateOffer"
+                      and offers[0].get("lowPrice") == p["price"] and offers[0].get("highPrice") == p["price_sedan"])
+                if not ok:
+                    errors.append(f"{path}: Product markup needs one AggregateOffer from the hatchback to the sedan price")
+            elif len(offers) != 1 or offers[0].get("@type") != "Offer" or offers[0].get("price") != p["price"]:
                 errors.append(f"{path}: Product markup needs one Offer with the page's price")
+            for n in products:
+                brand = (n.get("brand") or {}).get("name")
+                if brand is not None and brand not in REAL_BRANDS:
+                    errors.append(f"{path}: brand {brand!r} is not a real box brand (decision 12)")
+                if "mpn" in n:
+                    errors.append(f"{path}: mpn in markup, but no product has a real manufacturer part number")
+        # Titles and descriptions Google shows in full (hard rule of the 8 Dec SEO pass).
+        if len(pg["title"]) > TITLE_MAX:
+            errors.append(f"{path}: title is {len(pg['title'])} characters (max {TITLE_MAX}): {pg['title']}")
+        if (not DESC_MIN <= len(pg["desc"]) <= DESC_MAX or RS_END_RE.search(pg["desc"])
+                or pg["desc"].count("(") != pg["desc"].count(")")):
+            errors.append(f"{path}: description is {len(pg['desc'])} characters (needs {DESC_MIN}-{DESC_MAX}, "
+                          f"not ending on 'Rs.' or inside a bracket): {pg['desc']}")
     home_types = [n.get("@type") for n in ld_nodes(regions["index.html JSONLD"][1], "index.html JSONLD", errors)]
     if home_types != ["OnlineStore", "WebSite"]:
         errors.append(f"index.html JSONLD: expected OnlineStore + WebSite, found {home_types}")
+
+    # 3b. Guides: every link works, the markup parses, title and description fit, and no price is typed by hand or
+    #     names a product that is not live (audit CI-01).
+    allowed = {money(site.fee), money(site.free_from)}
+    for rel, text in hand_pages.items():
+        if not rel.startswith("guides/"):
+            continue
+        url = hand_page_url(rel)
+        for attr, value in LINK_RE.findall(text):
+            path = site_path(value, url, keep_query=False)
+            if path is not None and not path.startswith("/_vercel/") and not target_exists(path, generated):
+                errors.append(f"{rel}: broken {attr} {value}")
+        ld_nodes(text, rel, errors)
+        m = re.search(r"<title>(.*?)</title>", text, re.S)
+        title = html_lib.unescape(m.group(1)) if m else ""
+        if not title or len(title) > TITLE_MAX:
+            errors.append(f"{rel}: title is {len(title)} characters (max {TITLE_MAX})")
+        m = re.search(r'<meta name="description" content="([^"]*)"', text)
+        desc = html_lib.unescape(m.group(1)) if m else ""
+        if not DESC_MIN <= len(desc) <= DESC_MAX or desc.count("(") != desc.count(")"):
+            errors.append(f"{rel}: description is {len(desc)} characters (needs {DESC_MIN}-{DESC_MAX}, no open "
+                          "bracket)")
+        bare = GUIDE_SPAN_RE.sub("", text)
+        for name in [n for n in dict.fromkeys(GUIDE_REGION_RE.findall(text))]:
+            bare = bare.replace(region_text(bare, name), "")
+        for amount in sorted(set(re.findall(r"\bRs\.?\s*[\d,]+\d", bare))):
+            if re.sub(r"Rs\.?\s*", "Rs. ", amount) not in allowed:
+                errors.append(f"{rel}: typed price {amount!r}; use <span data-price=\"<id>\"> or "
+                              "<span data-range=\"<category>\"> so the build fills it")
+        for name in site.retired_names:
+            if html_lib.escape(name).lower() in text.lower() or name.lower() in text.lower():
+                errors.append(f"{rel}: names {name!r}, which is not a live product")
 
     # 4. Titles and descriptions are unique.
     for field in ("title", "desc"):

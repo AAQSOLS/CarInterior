@@ -1,4 +1,12 @@
 User-agent: *
+# Home-page parameter URLs only re-render the home page (canonical /): add to cart, open a product,
+# site search and filters (plan 3.6, audit CI-14). Every real page has its own path and stays open.
+Disallow: /*?*add=
+Disallow: /*?*sku=
+Disallow: /*?*q=
+Disallow: /*?*search=
+Disallow: /*?*car=
+Disallow: /*?*seller=
 Allow: /
 
 Sitemap: https://www.carinterior.pk/sitemap.xml
