@@ -1,4 +1,8 @@
 {
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node scripts/test-storefront.js && node scripts/deploy/build-storefront.mjs --api-base-url https://api.carinterior.pk/api/v1",
+  "outputDirectory": "out/storefront",
   "redirects": [
     {"source": "/p/custom-fit-laser-cut-velvet-dashboard-mat-1036/", "destination": "/p/custom-fit-laser-cut-velvet-dashboard-mat-anti-glare-velvet-1036/", "permanent": true},
     {"source": "/p/luxury-breathable-leatherite-car-seat-cover-full-set-1031/", "destination": "/p/plain-premium-poshish-custom-fit-seat-covers-pp-1031/", "permanent": true},
