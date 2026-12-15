@@ -23,6 +23,11 @@
       "High-speed silent cooling fan",
       "Plug-and-play H4 socket"
     ],
+    "description": [
+      "This is the rose gold REGO Racing kit: two H4 bulbs with an anodised heat sink and a small fan in the base that pulls heat away from the LED chips. H4 is a dual-beam bulb, so one pair handles both low and high beam.",
+      "It comes in a black REGO presentation box with the bulbs and their driver units packed in foam. The connector is plug and play: it goes into the factory H4 plug with no cutting.",
+      "The fan needs free space behind the bulb. If your headlight has a tight rubber dust cover, mention it on the confirmation call so the shop can check the clearance for your car."
+    ],
     "cars": "Toyota Corolla, Suzuki Alto, WagonR, Cultus, Mehran"
   },
   {
@@ -49,6 +54,11 @@
       "6 External CANBUS Resistor Blocks",
       "Error-free performance"
     ],
+    "description": [
+      "The MOTHER Professional kit is the one to look at if your car complains about LED bulbs. It includes six separate CANBUS resistor blocks, which help stop bulb warnings and flicker in cars that check the headlight circuit.",
+      "The bulbs use a gold alloy body, and the maker rates the light at 8500K. That is a cold white with a blue tint, so choose a 6000K kit instead if you want plain daylight white or often drive in fog.",
+      "Resistor blocks get warm in use and need a place to sit on bare metal, away from wiring and plastic. Plan a little more fitting time than for a simple plug-in bulb."
+    ],
     "cars": "Honda Civic, City, Toyota Yaris, Swift"
   },
   {
@@ -56,6 +66,7 @@
     "sku": "CI-HL-003",
     "status": "active",
     "name": "B Pro 8 Copper 30,000W CANBUS High Power Kit",
+    "headline": "B Pro 8-Copper CANBUS LED Headlight Kit (H4)",
     "brand": "B Pro",
     "seller_id": "S001",
     "category": "headlights",
@@ -72,9 +83,14 @@
     ],
     "specs": [
       "Actual Power: 55W-65W safe electrical draw per bulb",
-      "Factory Rating: 30000W / 90000LM Class Output",
+      "Maker's box rating: 30,000W / 90,000LM (not the power it uses)",
       "8 Copper Pipe Vacuum Heat Transfer",
       "Built-in CANBUS Error Canceller"
+    ],
+    "description": [
+      "B Pro builds this H4 kit around eight copper heat pipes that carry heat from the LED chips down to the base. A CANBUS error canceller is built in, so there are no loose resistor blocks to mount.",
+      "About the number on the box: 30,000W is the maker's rating, not the power it uses. The listed draw is 55 to 65W per bulb, close to a normal halogen headlight bulb. Compare kits by cooling, beam shape and fit, not by the biggest figure.",
+      "The shop lists it for larger cars such as the Civic, Corolla Grande, Sportage and Tucson. Check that your own headlight takes an H4 bulb before ordering, because trims of the same car can differ."
     ],
     "cars": "Civic X/XI, Corolla Grande, Sportage, Tucson, Vezel"
   },
@@ -104,6 +120,11 @@
       "CNC aluminum green housing",
       "Zero warm-up time"
     ],
+    "description": [
+      "The green MOTHER kit has a CNC-machined aluminium body with a turbine-style fan. The COB chips are set at more than one angle, to fill the reflector more like the filament of a halogen bulb does.",
+      "LEDs reach full brightness the moment you switch them on, so there is no warm-up wait when you flash the high beam. The green housing sits inside the headlight and does not change the colour of the light on the road.",
+      "It takes the H4 socket. After fitting, park facing a wall and check the height of the beam: a bulb that sits slightly rotated will dazzle oncoming drivers."
+    ],
     "cars": "Toyota Corolla, Suzuki Swift, Cultus, City"
   },
   {
@@ -130,7 +151,12 @@
       "Universal multi-collar adapter",
       "Robotic AI design packaging"
     ],
-    "cars": "Fits 98% of Pakistani passenger cars"
+    "description": [
+      "This KTM kit is the only headlight here that you can control from a phone. It connects over Bluetooth, and the app changes the colour and the brightness of the light.",
+      "It is supplied with a multi-collar adapter so that the bulb can sit correctly in different headlight housings. The shop lists the kit under the H4 socket.",
+      "Keep the light white for normal road use. Coloured headlights can confuse other drivers, so save the colours for shows and parked photos. Tell us your car on the confirmation call and the shop will check the fit."
+    ],
+    "cars": "Universal multi-collar adapter: tell us your car and the shop confirms the fit"
   },
   {
     "id": 1006,
@@ -153,6 +179,11 @@
       "Collector's metal tin protective case",
       "Double copper heat dissipation",
       "Direct H4 plug"
+    ],
+    "description": [
+      "This REGO Racing pair comes in a black metal tin, which also makes it an easy gift for someone who looks after their car. Inside are two H4 bulbs with their driver units on braided cables.",
+      "Cooling is by double copper, with no CANBUS parts listed. If your car shows bulb warnings with LEDs, look at one of the CANBUS kits instead.",
+      "The 6500W and 60000LM figures are the maker's ratings, not measured power or light. The plug goes straight into an H4 holder, and the shop lists the kit for the Corolla, Alto, Cultus, WagonR and City."
     ],
     "cars": "Corolla, Alto, Cultus, WagonR, City"
   },
@@ -178,6 +209,11 @@
       "Zero glare to opposite traffic",
       "Double beam high/low"
     ],
+    "description": [
+      "The Y6 puts a small projector lens on the bulb itself. A normal LED bulb relies on your reflector to shape the beam, while this one throws a cut-off line of its own, so less light goes into the eyes of oncoming drivers.",
+      "You do not have to open the headlight glass, as you would for a full projector conversion. The pair fits the H4 socket and gives both low and high beam.",
+      "The lens makes the bulb bulkier at the front than a plain H4 bulb. Check that there is room inside the headlight, and that a metal bulb shield in front of it will not block the lens."
+    ],
     "cars": "Alto, Cultus, WagonR, Corolla, Mehran"
   },
   {
@@ -201,6 +237,11 @@
       "60% Upgraded Projector Brightness",
       "Mini projector lens format",
       "Ideal for low beam & fog"
+    ],
+    "description": [
+      "This is the H11 version of the mini projector idea: a lens on the bulb shapes the beam, with six CSP LED chips behind it. It suits cars that use H11 for low beam or fog lamps.",
+      "The box describes it as a single-beam kit, which is normal for H11. If your car has a separate high-beam bulb, that one stays as it is.",
+      "The shop lists it for the Civic, Yaris, Swift and BR-V in low beam and fog positions. H8, H9 and H11 bulbs look much alike, so read the code printed on the base of your old bulb instead of judging by eye."
     ],
     "cars": "Civic, Yaris, Swift, BR-V fog and low beams"
   },
@@ -226,6 +267,11 @@
       "Heavy braided cabling",
       "6000K daylight white"
     ],
+    "description": [
+      "The Gold Edition is REGO's H4 kit with a gold anodised collar and an embossed metal case. The light is 6000K, the plain daylight white that many drivers choose when they replace yellow halogen bulbs.",
+      "The cables are heavily braided. That is useful in an engine bay, where a loose wire can rub against metal for years.",
+      "The shop lists it for the Corolla, Hilux Revo and BR-V. H4 covers high and low beam in one bulb, so a single pair does both headlights. Check the marking on your old bulb before you order."
+    ],
     "cars": "Toyota Corolla, Hilux Revo, Honda BR-V"
   },
   {
@@ -250,6 +296,11 @@
       "Top-tier CSP LED arrays",
       "Guaranteed quality badge"
     ],
+    "description": [
+      "The bulbs in this kit have a bronze-copper heat sink and CSP LED chips, and they arrive in a red wooden box with a fitted tray. It is the most gift-like of the headlight kits in the catalogue.",
+      "CSP chips are very small, so the light source can sit close to where a halogen filament would be. That position helps a headlight reflector focus the beam properly.",
+      "It takes the H4 socket. The shop suggests it for larger cars such as the Civic, Prado and Land Cruiser. Some years of these cars use other bulb sizes, so read the code on your old bulb first."
+    ],
     "cars": "Luxury sedans, Prado, Land Cruiser, Civic"
   },
   {
@@ -272,6 +323,11 @@
       "Dual color: Amber Fog + Pure White",
       "Heavy alloy bracket mount",
       "Tested on ICT Islamabad 4x4s"
+    ],
+    "description": [
+      "Each bar in this pair has five round projector lenses and two colours in one housing. Amber is easier on the eyes in fog, dust and rain because less of it reflects back at you, and white suits a clear night.",
+      "The bars are made for 4x4s and come with a heavy alloy bracket. The shop lists them for the Hilux Revo, Fortuner, Vigo and Jimny.",
+      "Use them off-road, or as extra light on empty roads, and switch them off for oncoming traffic. They should have a relay and a fuse of their own, not be joined to the headlight wire, so leave the wiring to an auto electrician."
     ],
     "cars": "Toyota Hilux Revo, Fortuner, Vigo, Suzuki Jimny"
   },
@@ -297,6 +353,11 @@
       "Waterproof IP68 rating",
       "Mounting hardware included"
     ],
+    "description": [
+      "This light is built to live on a bull bar. It has deep optical lenses, a reinforced alloy body, and a listed IP68 rating for water and dust.",
+      "Mounting hardware is included. Measure the flat space on your bar before ordering and leave a gap around the light, since it needs airflow to cool.",
+      "It is meant for SUVs, pickups and off-road builds. Mounting it low on the bar helps to keep glare off your own bonnet. Recheck the bolts after the first rough trip, because vibration loosens new fittings."
+    ],
     "cars": "SUVs, 4x4 Pickups, Off-road rigs"
   },
   {
@@ -321,6 +382,11 @@
       "Handlebar switch & clamp included",
       "12V-80V wide voltage"
     ],
+    "description": [
+      "A pair of small REGO fog lights for motorcycles, with dual projector lenses. High beam is white and low beam is amber, so you can pick the colour that suits a clear night or a foggy morning.",
+      "The kit includes the handlebar switch and the clamps. It accepts 12V to 80V, which covers ordinary 12V bikes and many higher-voltage electric ones.",
+      "The shop lists it for the YBR 125, GS150, CB150F and CD70. Small bikes have small charging systems, so on a CD70 use the lights while riding and not with the engine off."
+    ],
     "cars": "Yamaha YBR 125, Suzuki GS150, Honda CB150F, CD70"
   },
   {
@@ -344,6 +410,11 @@
       "Universal wedge base",
       "Cabin, parking, license plate"
     ],
+    "description": [
+      "A pair of T10 bulbs with a multi-chip array, for the small lamps around the car: parking lights, number plate lights and cabin lamps. The T10 wedge has no metal cap. It simply pushes into the holder.",
+      "At 12V these use far less power than glass bulbs, which helps if a door or boot lamp is ever left on overnight.",
+      "If one side does not light after fitting, turn the bulb around in the holder. Many small LEDs only work one way round."
+    ],
     "cars": "Universal fit for all Pakistani cars"
   },
   {
@@ -366,6 +437,11 @@
       "Pure daylight white 6000K",
       "Spring festoon & T10 connectors included",
       "Adhesive backing for easy install"
+    ],
+    "description": [
+      "This is an LED panel, not a bulb. It sticks inside your roof or boot lamp and connects to the place where the old bulb was, spreading 6000K white light across the whole cover.",
+      "Both common connectors are in the pack, a spring festoon type and a T10 type, so it suits most cabin lamps. The back is adhesive.",
+      "Remove the lamp cover and measure the flat space inside before you order. Clean that surface before sticking the panel down, because dust is a common reason for a panel coming loose in summer heat."
     ],
     "cars": "Universal interior roof dome and trunk light"
   },
@@ -392,6 +468,11 @@
       "Gold accent ring",
       "Budget-friendly high power"
     ],
+    "description": [
+      "The V-150 is the kit to consider when you want LED headlights in an everyday car and do not need the fanciest one. It is an H4 pair with gold accent rings and separate driver units.",
+      "The box calls the driver an Auto Intelligent System. The 6500W figure is the maker's rating, not the power drawn from your battery.",
+      "The shop lists it for the Mehran, Bolan, Alto, Cultus and Hiace. Older cars can have tired headlight plugs, so look for brown or melted plastic on yours and replace it before fitting any new bulb."
+    ],
     "cars": "Mehran, Bolan, Alto, Cultus, Hiace"
   },
   {
@@ -415,6 +496,11 @@
       "Parking light & interior roof",
       "Pack of 2 bulbs"
     ],
+    "description": [
+      "The box for this pair is marked W5W, the name many car handbooks use for the T10 wedge bulb. If the manual says W5W, this is the size you need.",
+      "The chips sit inside a clear casing and face several directions, which works well in parking lights and roof lamps where light has to spread sideways.",
+      "The pack has two bulbs, enough for both parking lights. Change them together: a new white LED next to an old yellow bulb looks like a fault."
+    ],
     "cars": "Universal fit"
   },
   {
@@ -437,6 +523,11 @@
       "Ultra bright COB elements",
       "Vibration proof",
       "No filament to burn out"
+    ],
+    "description": [
+      "These T10 bulbs have a gold-coloured contact base and ultra bright COB elements. They are meant for the small wedge lamps in a car: parking lights, number plate lights and cabin lamps.",
+      "There is no filament to break, so door slams and rough roads do not kill them the way they do glass bulbs. That makes them a sensible choice for door and boot lamps.",
+      "They push into a 12V T10 (W5W) holder by hand, with no tools or wiring. If a bulb stays dark, take it out, turn it around and push it in again."
     ],
     "cars": "Universal fit"
   },
@@ -462,6 +553,11 @@
       "Replaces dim factory bulb",
       "Instant daylight interior clarity",
       "Spring loaded plug"
+    ],
+    "description": [
+      "Two LED panels on one lead, made to replace the single bulb in a roof lamp. Splitting the light over two boards fills both halves of the cover, which helps in lamps with a switch in the middle.",
+      "The plug is the spring-loaded festoon type and fits where the old tube-shaped bulb clips in.",
+      "The shop lists it for the Alto, Cultus, WagonR and Corolla. Our photo shows it inside an open roof lamp, so compare the space in your own lamp before ordering."
     ],
     "cars": "Suzuki Alto, Cultus, WagonR, Toyota Corolla",
     "image_alt": [
@@ -489,6 +585,11 @@
       "31mm direct replacement",
       "Pack of 2"
     ],
+    "description": [
+      "A pair of 31mm festoon bulbs with a square COB face that gives an even patch of light. Festoon is the tube-shaped bulb with a metal cap at each end, used in many roof, door and number plate lamps.",
+      "The back is aluminium, which draws heat away from the chips. Face the light toward the lamp cover when you clip the bulb in.",
+      "Festoon bulbs come in several lengths. Measure your old bulb from tip to tip: this pair replaces the 31mm size."
+    ],
     "cars": "Honda Civic, City, Corolla cabin lights"
   },
   {
@@ -511,6 +612,11 @@
       "Zero dashboard error warnings",
       "8K performance design",
       "Double-sided 12-SMD"
+    ],
+    "description": [
+      "If your dashboard shows a bulb-failure message after you fit LEDs, the car is checking how much power each bulb draws. These T10 bulbs have a CANBUS chip built in to avoid that warning.",
+      "The board is double-sided and carries 12 SMD chips. The box is marked 8K, a cool white with a blue tint.",
+      "The shop lists them for European and newer Japanese imported cars. If your car does not check its bulbs, a standard T10 pair will do the same job."
     ],
     "cars": "European & modern Japanese imported cars"
   },
@@ -535,6 +641,11 @@
       "Dual COB emitters",
       "Long operating lifespan"
     ],
+    "description": [
+      "These T10 bulbs have an insulated ceramic base. Ceramic does not soften with heat, which is useful in parking lights that stay on for hours in a Pakistani summer.",
+      "Each bulb has two COB emitters. They suit drivers who want to change every small lamp in the car at once, from the parking lights to the cabin.",
+      "The ceramic body is thicker than a slim silicone bulb and does not flex. Compare it with your old bulb if the lamp opening is tight."
+    ],
     "cars": "Universal parking & interior"
   },
   {
@@ -557,6 +668,11 @@
       "360-degree illumination",
       "CANBUS compatible",
       "Boxed retail pack"
+    ],
+    "description": [
+      "Fifteen SMD chips on each bulb make this the T10 with the highest chip count listed here. They face all around the bulb for 360-degree light.",
+      "The pair is CANBUS compatible and comes in a retail box. Use it in parking lights and number plate lamps where a standard T10 LED looks weak.",
+      "In a small map lamp this can be more light than you want at night. For the cabin, one of the simpler T10 pairs may be more comfortable."
     ],
     "cars": "Universal parking, license plate, cabin"
   },
@@ -581,6 +697,11 @@
       "Ultra luxury cabin light",
       "Gift boxed pair"
     ],
+    "description": [
+      "A 31mm festoon pair with 21 small LEDs on each bulb and gold-plated pointed contacts. The points sit in the spring clips of the lamp, where a loose bulb would flicker.",
+      "They go in roof, map, door and boot lamps that use a 31mm tube-shaped bulb. The pair comes in a gift box.",
+      "Compared with the COB festoon pair, the light here comes from many separate points. Behind a frosted cover you will hardly see a difference; behind a clear cover you may see the dots."
+    ],
     "cars": "Premium sedans, Civic, Corolla, Vezel"
   },
   {
@@ -604,7 +725,12 @@
       "3600W / 65000LM Output",
       "6005K Pure White",
       "Five Copper Heat Pipes",
-      "Fits 95% of car models"
+      "H4 socket: high and low beam in one bulb"
+    ],
+    "description": [
+      "LENSO's M120-PRO uses five copper heat pipes inside a red body to move heat away from the chips. The colour is listed at 6005K, which is a neutral daylight white.",
+      "The listing also gives 3600W and 65000LM. Treat these as the maker's ratings. They are useful for telling models apart, but they are not a measured light output.",
+      "The kit is listed for the H4 socket. Headlight housings differ, so give your car model and year on the confirmation call and let the shop confirm the fit before dispatch."
     ],
     "cars": "Universal high power replacement"
   },
@@ -630,6 +756,11 @@
       "2 Years Manufacturer Warranty",
       "Gold-striped cooling base",
       "Tested high stability"
+    ],
+    "description": [
+      "SH PRo gives a two-year manufacturer warranty on the M82, the longest stated on any headlight kit here. Keep the box and the order message in case you need to make a claim.",
+      "The bulb has a gold-striped cooling base and takes the H4 socket, so one pair covers high and low beam. The 600W and 60000LM figures are the maker's ratings.",
+      "The shop lists it for the Civic, City, Corolla, Sportage and Swift. Some years of these cars use separate bulbs for high and low beam. If yours has two bulbs on each side, it does not take H4."
     ],
     "cars": "Civic, City, Corolla, Sportage, Swift"
   },
@@ -749,6 +880,11 @@
       "5-year warranty on stitching and fitting",
       "Complete set: front seats, rear bench, headrests, armrest cover"
     ],
+    "description": [
+      "Plain Premium is our simplest poshish: smooth leatherite, clean panels and no quilting. It is the one to choose if you want the cabin to look factory-made, and it is easy to wipe clean because there are few seams to trap dust.",
+      "The set is cut for your exact car and covers the front seats, rear bench, headrests and armrest. Stitching and fitting carry a 5-year warranty.",
+      "Tell us the car, the year and the colour you want. Mention split rear seats, seat airbags or a centre armrest, as each one changes the pattern. Leatherite gets hot in direct sun, so a windscreen shade is worth using in summer."
+    ],
     "cars": "Any car — custom made to order. Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, Suzuki WagonR, Suzuki Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V"
   },
   {
@@ -775,6 +911,11 @@
       "Custom-fitted to your exact car model — original fitting",
       "5-year warranty on stitching and fitting",
       "Complete set: front seats, rear bench, headrests, armrest cover"
+    ],
+    "description": [
+      "The LR9 uses nine panels with contrast piping and a two-tone finish. The lines follow the shape of the seat, which gives a plain cabin some character without a full quilted look.",
+      "Two-tone also has a practical side: a darker colour on the edges, where you slide in and out, hides wear better than one light colour all over.",
+      "It is made in leatherite for your car model and includes front seats, rear bench, headrests and armrest cover, with a 5-year warranty on stitching and fitting. Tell us both colours when you confirm the order."
     ],
     "cars": "Any car — custom made to order. Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, Suzuki WagonR, Suzuki Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V"
   },
@@ -803,6 +944,11 @@
       "5-year warranty on stitching and fitting",
       "Complete set: front seats, rear bench, headrests, armrest cover"
     ],
+    "description": [
+      "The St8 combines diamond quilting with smooth panels, eight panels in all. It gives a sporty look without quilting every part of the seat.",
+      "The quilted areas have more stitch lines than a plain cover, so use a soft brush or a vacuum on them and not only a wet cloth.",
+      "The complete set is made to your car model, covers front seats, rear bench, headrests and armrest, and has a 5-year warranty on stitching and fitting. Custom designs are quoted separately."
+    ],
     "cars": "Any car — custom made to order. Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, Suzuki WagonR, Suzuki Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V"
   },
   {
@@ -829,6 +975,11 @@
       "Custom-fitted to your exact car model — original fitting",
       "5-year warranty on stitching and fitting",
       "Complete set: front seats, rear bench, headrests, armrest cover"
+    ],
+    "description": [
+      "With 27 panels, the St27 carries the diamond stitch over the whole set: seats, headrests and armrests. This is the full quilted cabin that many people have in mind when they ask for a luxury poshish.",
+      "More panels mean more cutting and sewing, which is why it costs more than the 8-panel St8. If you like the pattern but not the price, the St8 gives a similar look with less quilting.",
+      "It is made for your exact car, with front seats, rear bench, headrests and armrest cover included, and a 5-year warranty on stitching and fitting."
     ],
     "cars": "Any car — custom made to order. Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, Suzuki WagonR, Suzuki Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V"
   },
@@ -857,6 +1008,11 @@
       "5-year warranty on stitching and fitting",
       "Complete set: front seats, rear bench, headrests, armrest cover"
     ],
+    "description": [
+      "NS3 is the top tier in the range. It uses a nappa-style leather with curved panels in place of straight quilting, for a soft, modern look close to the seats of a premium car.",
+      "Nappa-style describes the smooth, soft finish. Keep sharp belt buckles and denim rivets away from it, and clean it with a damp cloth and a mild leather cleaner.",
+      "The set is custom-made for your car and covers the front seats, rear bench, headrests and armrest. Stitching and fitting carry a 5-year warranty. Light colours look best in this design but show denim dye sooner, so think about a darker one if you wear jeans every day."
+    ],
     "cars": "Any car — custom made to order. Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Suzuki Cultus, Suzuki WagonR, Suzuki Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, Toyota Fortuner, Honda BR-V"
   },
   {
@@ -881,6 +1037,11 @@
       "Heavy-duty anti-slip backing with floor locking clips",
       "Waterproof, mud-proof, and easily washed with water hose"
     ],
+    "description": [
+      "5D mats are moulded like a shallow tray. The raised walls hold water, mud and spilled tea inside the mat, so it does not soak into the carpet, and the floor is covered from edge to edge.",
+      "There is a heel pad, an anti-slip backing, and clips that lock the mat in place. To clean them, take them out and wash them with a hose.",
+      "Give us your car model and year so the right mould is sent. Remove your old mats first. Two mats stacked on the driver's side can slide under the pedals."
+    ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   },
   {
@@ -904,6 +1065,11 @@
       "Deep channeled water and dirt traps keep car carpeting immaculate",
       "Engineered with anti-slip underside teeth for zero pedal interference"
     ],
+    "description": [
+      "These are heavy-duty injection-moulded 3D mats for cars that work hard: site visits, farms, hill trips and monsoon streets. Deep channels hold water and dirt below your shoes, and teeth underneath keep the mat from moving toward the pedals.",
+      "Compared with the 5D set, this is the tougher choice with a plainer look. Choose 5D for a dressier cabin, and TP when the car gets rough use.",
+      "The material stands up to heat and wear, and it rinses clean. Tell us your car and year so the shop can match the mould."
+    ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   },
   {
@@ -926,6 +1092,11 @@
       "Reduces sun reflection and hazardous windshield glare during daytime driving",
       "Protects car dashboard from UV fading, cracking, and sticky plastic deterioration",
       "Tailored cutout channels for AC vents and airbag deployment zones"
+    ],
+    "description": [
+      "A velvet dashboard mat does two jobs. It stops the dashboard reflecting in the windscreen on a bright day, and it shades the plastic from the sun that makes it fade, crack or go sticky.",
+      "The mat is laser-cut for your car, with openings for the AC vents and for the airbag area. Black velvet reflects very little light, which is why it works so well against glare.",
+      "Dashboards differ between trims of the same car. Tell us if yours has a head-up display, a speaker in the centre or a sensor near the glass, so the right cut is sent. Never use a mat that covers a passenger airbag without the matching opening."
     ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   },
@@ -952,6 +1123,11 @@
       "Cotton-lined soft fleece interior prevents micro-scratches on paint clearcoat",
       "Windproof buckle straps and elastic bottom hem lock cover during dust storms",
       "Reflective nighttime warning strips on side mirrors and corners"
+    ],
+    "description": [
+      "This is the heavier of our two car covers. The outside is waterproof, and the inside has a soft cotton-fleece lining that is gentle on the paint when the wind moves the cover.",
+      "It has mirror pockets, a zip on the driver's side so you can get in without removing the cover, buckle straps for windy days and reflective strips that show a parked car at night.",
+      "Wash off dust before covering the car, as grit under any cover acts like sandpaper. After rain, let the cover dry before you fold it away. Tell us your model so we send the right size."
     ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   },
@@ -1001,6 +1177,11 @@
       "Heavy-duty elastic hems with windproof under-body center buckle",
       "Tailored side-mirror pockets for secure, snug fit"
     ],
+    "description": [
+      "A double-layer parachute cover for daily use. Parachute cloth is light and folds small, so it is easy to put on every evening.",
+      "The outer layer sheds rain and dust, and the inner layer is a soft cotton fleece. Elastic hems, mirror pockets and a buckle under the body hold it in place.",
+      "Pick this one for a car you cover and uncover often. If yours stands in open sun and rain for weeks, look at the fleece-lined all-weather cover, which adds a driver zip and reflective strips."
+    ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   },
   {
@@ -1025,6 +1206,11 @@
       "Blocks blinding sun glare and lowers interior cabin heat significantly",
       "Allows rolling down windows for fresh ventilation while keeping bugs out"
     ],
+    "description": [
+      "Four mesh curtains for the side windows, held by built-in magnets. They snap onto a steel door frame in seconds and come off just as quickly, with nothing glued to the glass.",
+      "You can still lower the window with the curtain on, so air comes in while the mesh keeps insects and glare out. They are handy when a child is sleeping in the back.",
+      "Magnets only hold on steel. If your door frame is covered in plastic trim, tell us before ordering. Take the front pair off before you drive, so that your view of the mirrors stays clear."
+    ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   },
   {
@@ -1048,6 +1234,11 @@
       "Premium Aura casing mounts neatly along door trim with OEM finish",
       "One-touch retraction pulls blind down effortlessly when not in use",
       "Protects rear passengers and leather upholstery from harsh UV rays"
+    ],
+    "description": [
+      "The Aura blinds work like a small roller curtain: pull the shade across the window when the sun is on that side, then let it roll back into its tube. When they are not in use, you only see a slim case along the door.",
+      "The set has two pieces for the side windows. It shades rear passengers and the seat material from direct sun.",
+      "Choose these over mesh curtains if you put the shade up and down several times a day. Measure the width of your rear window glass and send it with your car model, so the shop can check the size."
     ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   },
@@ -1097,6 +1288,11 @@
       "Keeps rain out with the window slightly open and cuts wind noise",
       "Made per car model: tell us your car and year when you order"
     ],
+    "description": [
+      "Airpress, also called door visors or rain guards, lets you drive with the window open a little in the rain. This set has four smoke-tinted acrylic pieces, one for each door.",
+      "They are held by stainless steel clips along with automotive tape, so the set does not depend on tape alone, and no drilling is needed.",
+      "Each set is shaped for one car model, so give us the model and year. Clean the window channel well before fitting, and keep the car dry for a day so the tape can set."
+    ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   },
   {
@@ -1122,6 +1318,11 @@
       "Slim aerodynamic shape that sits close to the door frame",
       "Fixed with pre-applied high-bond tape, no drilling",
       "Made per car model: tell us your car and year when you order"
+    ],
+    "description": [
+      "The TXR set is the slimmer choice. The injection-moulded pieces sit close to the door frame and look more like a factory part than a wide visor.",
+      "They are fixed with the high-bond tape already on them, so there is nothing to drill. A clean, dry door frame is what makes this tape hold.",
+      "The set covers four doors and is made per model. If you prefer a visor that is also clipped in, look at the clip-on OEM-style set instead."
     ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   },
@@ -1150,6 +1351,11 @@
       "Two-colour LED glow under the mist",
       "USB powered",
       "Works in any car with a USB port"
+    ],
+    "description": [
+      "This diffuser is shaped like a small volcano. Ultrasonic vibration turns water into a fine cool mist that rises from the top, and a two-colour LED makes it glow. There is no flame and no smoke.",
+      "Add a few drops of fragrance oil to the water and the cabin takes on the scent. It runs from a USB port, so it also works on a desk or a bedside table.",
+      "Use clean water, and empty it if you will not drive for a few days. Set it on a flat part of the console, away from the airbag and gear lever, and take it out before rough roads so it does not spill."
     ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
   }

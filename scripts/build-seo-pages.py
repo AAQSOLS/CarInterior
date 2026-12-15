@@ -151,6 +151,7 @@ CAR_INDEX_MIN_CATEGORIES = 2
 # rule (audit CI-02: the same 10 items on all 17 car pages made them near-duplicates).
 CAR_SPECIFIC_MAX_SHARE = 0.5
 ANY_CAR_RE = re.compile(r"\bany car\b|\buniversal\b|fits 98%|fits 95%", re.I)
+CAR_BODIES = ("hatchback", "sedan", "suv", "pickup")  # data/car-models.json "body": decides the poshish price note
 ROBOTS_INDEX = "index, follow, max-image-preview:large"
 ROBOTS_NOINDEX = "noindex, follow"
 
@@ -462,6 +463,19 @@ def load_json(path: Path) -> list[dict]:
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
+def text_errors(paragraphs, label: str) -> list[str]:
+    """Written paragraphs (product "description", car "notes") are plain text and never carry a typed price: prices
+    change in data/products.json and would go stale here (audit CI-01)."""
+    if not isinstance(paragraphs, list) or not all(isinstance(x, str) and x.strip() for x in paragraphs):
+        return [f"{label} must be a list of non-empty paragraphs"]
+    return [f"{label} has a typed price; leave prices out of written text"
+            for x in paragraphs if re.search(r"\bRs\.?\s*\d", x, re.I)]
+
+
+def paragraphs_html(paragraphs: list[str]) -> str:
+    return "".join(f'\n      <p class="written">{esc(x)}</p>' for x in paragraphs)
+
+
 def check_data(products: list[dict], sellers: list[dict], categories: list[dict], cars: list[dict]) -> list[str]:
     errors: list[str] = []
 
@@ -525,6 +539,9 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
         if not (m.get("slug") and SLUG_RE.fullmatch(m["slug"]) and m.get("make") and m.get("model")
                 and m.get("match") and all(isinstance(t, str) and t.strip() for t in m["match"])):
             errors.append(f"car-models.json {m.get('slug', '?')}: needs slug, make, model and a non-empty 'match' list")
+        if m.get("body") not in CAR_BODIES:
+            errors.append(f"car-models.json {m.get('slug', '?')}: body must be one of {', '.join(CAR_BODIES)}")
+        errors += text_errors(m.get("notes", []), f"car-models.json {m.get('slug', '?')}: notes")
 
     by_seller = {s.get("seller_id") for s in sellers}
     by_category = set(keys)
@@ -567,6 +584,9 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
         alts = p.get("image_alt", [])
         if not isinstance(alts, list) or len(alts) > len(p.get("images", [])):
             errors.append(f"{ref}: image_alt must be a list no longer than images")
+        errors += text_errors(p.get("description", []), f"{ref}: description")
+        if p.get("status") == "active" and not p.get("description"):
+            errors.append(f"{ref}: needs a written 'description' (a list of paragraphs, SEO audit 16 Dec 2026)")
         if "headline" in p and not (isinstance(p["headline"], str) and p["headline"].strip()):
             errors.append(f"{ref}: headline must be a non-empty string (or leave it out)")
         if p.get("price_sedan") is not None and (not isinstance(p["price_sedan"], int) or isinstance(p["price_sedan"], bool)
@@ -1099,7 +1119,9 @@ def product_meta_description(site: Site, p: dict) -> str:
 
 def product_summary(p: dict) -> str:
     """Product description for markup, built only from what the page shows (name, category, socket or type, specs).
-    Only bulbs have a socket (audit CI-09)."""
+    Only bulbs have a socket (audit CI-09). A written description, shown on the page, is used as it is."""
+    if p.get("description"):
+        return " ".join(p["description"])
     socket, kind_label = socket_of(p), type_of(p)
     kind = capitalise(p["cat"]["one"]) + (f" for the {socket} socket." if socket else
                                           (f", {kind_label}." if kind_label else "."))
@@ -1197,6 +1219,8 @@ def product_page(site: Site, p: dict) -> dict:
         fitment += f"\n      <p>Car pages: {car_links}</p>"
     fitment += f"\n      <p>{RIGHT_FIT_LINE}</p>"
 
+    about_html = f"\n      <h2>About this item</h2>{paragraphs_html(p['description'])}" if p.get("description") else ""
+
     more_photos = ""
     if len(p["images"]) > 1:
         cards = "".join(f"""
@@ -1249,7 +1273,7 @@ def product_page(site: Site, p: dict) -> dict:
         {add_to_cart_form(p)}
         {ask_link}
       </div>
-      {policy_line(site)}
+      {policy_line(site)}{about_html}
       <h2>Specifications</h2>
       <ul class="specs">{"".join(f"<li>{s}</li>" for s in specs)}</ul>
       {spec_table}
@@ -1417,18 +1441,25 @@ def car_page(site: Site, m: dict) -> dict:
     <p>The shop names the {esc(m['model'])} in the fitment note of each of these.</p>
     {table(specific)}"""
     if broad:
-        two_prices = (" Poshish has a hatchback and a sedan price; tell us your car and year on the confirmation call."
-                      if any(p.get("price_sedan") for p in broad) else "")
+        two_prices = ""
+        if any(p.get("price_sedan") for p in broad):
+            two_prices = (" Poshish has a hatchback and a sedan price; tell us your car and year on the confirmation call."
+                          if m["body"] in ("hatchback", "sedan") else
+                          f" The two poshish prices are for hatchbacks and sedans; the shop confirms the {esc(m['model'])} "
+                          "price on the call.")
         blocks += f"""
     <h2>{'Also for' if specific else 'Items for'} the {esc(m['model'])} and most other cars</h2>
     <p>The shop lists these for most car models, or for any car, including the {esc(m['model'])}.{two_prices}</p>
     {table(broad)}"""
+    notes = ""
+    if m.get("notes"):
+        notes = f"\n    <h2>Before you order for a {esc(m['name'])}</h2>{paragraphs_html(m['notes'])}"
     others = [(o["url"], o["name"], f" ({len(o['items'])})") for o in site.cars if o is not m]
     body = f"""
     {crumb_html}
     <h1>{esc(m['name'])} accessories price list in Pakistan</h1>
     <p class="lead">{count} listed for the {esc(m['name'])} {from_to(items)}, in {plural(len(m['cats']), 'category', 'categories')}: {esc(join_words(cat_names))}. Cash on delivery across Pakistan.</p>
-    <p>{RIGHT_FIT_LINE}</p>{blocks}{guides_line(guides_for(m['cats']))}
+    <p>{RIGHT_FIT_LINE}</p>{notes}{blocks}{guides_line(guides_for(m['cats']))}
     <h2>Other car models</h2>
     {link_list(others)}
     {policy_line(site)}

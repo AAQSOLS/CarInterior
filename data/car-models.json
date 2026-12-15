@@ -5,6 +5,11 @@
     "model": "Corolla",
     "match": [
       "Corolla"
+    ],
+    "body": "sedan",
+    "notes": [
+      "Two shapes of Corolla are common on Pakistani roads: the older car sold up to 2014 and the newer shape sold since then. Floor mats, top covers, airpress and dashboard mats are cut differently for each, so always give the year and not only the name.",
+      "Altis, Grande, GLi and XLi cars can also have different headlights. Read the code on your old bulb before you choose an LED kit. For poshish, the Corolla takes the sedan price."
     ]
   },
   {
@@ -13,6 +18,11 @@
     "model": "Civic",
     "match": [
       "Civic"
+    ],
+    "body": "sedan",
+    "notes": [
+      "Civic owners should name the shape when they order. The 2016 to 2021 car and the one sold since 2022 have different cabins and doors, and the earlier Rebirth and Reborn models are different again.",
+      "The sloping rear roof of the newer Civics matters for a top cover, so do not accept a cover cut for another sedan. Poshish takes the sedan price, and it helps to say if your rear seat has a fold-down armrest."
     ]
   },
   {
@@ -21,6 +31,11 @@
     "model": "Mehran",
     "match": [
       "Mehran"
+    ],
+    "body": "hatchback",
+    "notes": [
+      "The Mehran kept the same basic shape until production ended in 2019, so the year matters less here than for other cars.",
+      "Many Mehrans are daily workers with old wiring. Before you fit LED headlights, look at the headlight plug for melted plastic and check that the battery charges well. Good mats and a top cover are a simple way to protect a car that stands outside."
     ]
   },
   {
@@ -29,6 +44,11 @@
     "model": "City",
     "match": [
       "City"
+    ],
+    "body": "sedan",
+    "notes": [
+      "The City was sold in one basic shape from 2009 to 2021, then replaced by a new one. Say which you have, as mats, airpress and dashboard mats are not shared between them.",
+      "If the dashboard reflects in your windscreen on sunny days, a velvet dashboard mat is the quickest fix. Poshish takes the sedan price."
     ]
   },
   {
@@ -37,6 +57,11 @@
     "model": "Cultus",
     "match": [
       "Cultus"
+    ],
+    "body": "hatchback",
+    "notes": [
+      "Two very different cars carry the Cultus name in Pakistan: the old boxy model and the rounder one sold since 2017. Nothing cut to shape is shared between them, so give the year with every order.",
+      "VXR, VXL and AGS trims of the newer car differ mostly in equipment, not in body shape. For poshish the Cultus takes the hatchback price."
     ]
   },
   {
@@ -45,6 +70,11 @@
     "model": "Alto",
     "match": [
       "Alto"
+    ],
+    "body": "hatchback",
+    "notes": [
+      "Tell us whether you drive the 660cc Alto sold since 2019 or the older 1000cc car. Japanese imported Altos can be a different shape again, so mention it if yours is an import.",
+      "Cabin space is tight, so thin items make the most sense: mats with a raised edge, mesh curtains and a fitted dashboard mat. Our hatchback poshish price is the Alto price."
     ]
   },
   {
@@ -53,6 +83,11 @@
     "model": "Swift",
     "match": [
       "Swift"
+    ],
+    "body": "hatchback",
+    "notes": [
+      "The Swift changed completely in 2022. The earlier car was sold here for more than ten years, so many Swifts on the road are still the old shape. Mention the year when you order mats, airpress or a top cover.",
+      "Mesh curtains are quick to fit and remove if you park in the sun. For poshish the Swift takes the hatchback price."
     ]
   },
   {
@@ -61,6 +96,11 @@
     "model": "Yaris",
     "match": [
       "Yaris"
+    ],
+    "body": "sedan",
+    "notes": [
+      "The Yaris sedan has been sold in Pakistan since 2020 in one basic shape, so matching parts is simple. Imported Yaris and Vitz hatchbacks are different cars, so tell us if yours is one of those.",
+      "ATIV and GLI cars can differ in equipment. Check the code on the old bulb before choosing an LED kit. Poshish takes the sedan price."
     ]
   },
   {
@@ -69,6 +109,11 @@
     "model": "Sportage",
     "match": [
       "Sportage"
+    ],
+    "body": "suv",
+    "notes": [
+      "The locally assembled Sportage arrived in 2019, and newer versions with a different body followed. Give the year and the version, such as Alpha, FWD or AWD, so the right mats and airpress are sent.",
+      "It stands high and has large side glass, so check the length of any top cover and use the buckle straps on windy days."
     ]
   },
   {
@@ -77,6 +122,11 @@
     "model": "Tucson",
     "match": [
       "Tucson"
+    ],
+    "body": "suv",
+    "notes": [
+      "The Tucson has been assembled in Pakistan since 2020. Newer and imported Tucsons have a different body, so order by the model and year on your registration book and not by a photo from a foreign site.",
+      "With a high floor and a large load bay, it suits mats with deep edges. A panoramic roof does not affect side curtains or airpress."
     ]
   },
   {
@@ -86,6 +136,11 @@
     "match": [
       "MG HS",
       "MG-HS"
+    ],
+    "body": "suv",
+    "notes": [
+      "Petrol, Essence and plug-in versions of the MG HS look alike from outside, but the cabin trim and seats can differ, so name the exact version when you ask for seat covers.",
+      "The dashboard is wide, with a large centre screen. A dashboard mat has to leave that screen and the sensors near the glass clear."
     ]
   },
   {
@@ -95,6 +150,11 @@
     "match": [
       "WagonR",
       "Wagon R"
+    ],
+    "body": "hatchback",
+    "notes": [
+      "The local WagonR has been sold since 2014 in one shape. Imported 660cc WagonR and Stingray cars are narrower and need their own patterns, so tell us which one you have.",
+      "It is tall for its length, so a top cover made for another small hatchback can end up too short at the sides. Poshish takes the hatchback price."
     ]
   },
   {
@@ -103,6 +163,11 @@
     "model": "Fortuner",
     "match": [
       "Fortuner"
+    ],
+    "body": "suv",
+    "notes": [
+      "Older imported Fortuners have a different body from the current shape, so give the year for airpress, mats and covers.",
+      "Say that you need mats for the third row if you use it, so the shop can check what the set includes. Off-road light bars should be mounted on a proper bracket and wired through a relay."
     ]
   },
   {
@@ -112,6 +177,11 @@
     "match": [
       "Hilux Revo",
       "Revo"
+    ],
+    "body": "pickup",
+    "notes": [
+      "The Hilux Revo followed the Vigo, and the two do not share cabin or window parts. Tell us if your truck is a double cab and which variant it is, such as the G, V or Rocco.",
+      "A pickup works harder than a car, so heavy TP mats are a better match than light ones. If you add a light bar to the bumper or bull bar, measure the flat mounting space first."
     ]
   },
   {
@@ -121,6 +191,11 @@
     "match": [
       "BR-V",
       "BRV"
+    ],
+    "body": "suv",
+    "notes": [
+      "The BR-V has been sold here since 2017 with three rows of seats. Ask about third-row mats if you need them, so the shop can check what the set includes.",
+      "For a family car, side window curtains and washable mats are a good place to start. Check the code on your old fog lamp bulb before ordering LEDs for that position."
     ]
   },
   {
@@ -129,6 +204,11 @@
     "model": "Jimny",
     "match": [
       "Jimny"
+    ],
+    "body": "suv",
+    "notes": [
+      "The Jimny has two shapes: the older rounded car and the square one launched in 2018. Covers, mats and airpress are different for each.",
+      "The common Jimny has two side doors, while the airpress and curtain sets here are four-piece sets. Ask us before ordering either one. Extra lights are a popular upgrade for hill tracks, and should have their own relay and fuse."
     ]
   },
   {
@@ -137,6 +217,11 @@
     "model": "Alsvin",
     "match": [
       "Alsvin"
+    ],
+    "body": "sedan",
+    "notes": [
+      "The Alsvin has been on sale in Pakistan since 2021 as a sedan. The Lumiere trim has extra equipment that the lower trims do not, so name the trim when you order seat covers or a dashboard mat.",
+      "As a newer car it may have fewer ready-made patterns than a Corolla or City. Expect the shop to confirm the fit by phone before dispatch. Poshish takes the sedan price."
     ]
   }
 ]
