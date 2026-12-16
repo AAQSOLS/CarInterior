@@ -711,7 +711,7 @@ class Site:
         self.active_sellers = [s for s in sellers if s["status"] == "active"]
 
     # Prices written into hand-written text (categories.json intros and FAQs) come from the catalogue.
-    TOKEN_RE = re.compile(r"\{(price|name|url|range|count|delivery_rule)(?::([A-Za-z0-9_]+))?\}")
+    TOKEN_RE = re.compile(r"\{(price|name|url|range|from|count|delivery_rule)(?::([A-Za-z0-9_]+))?\}")
     TYPED_PRICE_RE = re.compile(r"\bRs\.?\s*\d", re.I)
 
     def live_product(self, ref: str, where: str) -> dict:
@@ -745,6 +745,8 @@ class Site:
                 p = self.live_product(ref, where)
                 return {"price": price_text(p), "name": p["name"], "url": p["url"]}[kind]
             c = self.live_category(ref, where)
+            if kind == "from":  # the lowest price in the category
+                return money(min(p["price"] for p in c["items"]))
             return range_text(c["items"]) if kind == "range" else str(len(c["items"]))
 
         out = self.TOKEN_RE.sub(value, text)
@@ -1347,8 +1349,8 @@ def category_page(site: Site, c: dict) -> dict:
     shops = {p["seller_id"] for p in items}
     count = plural(len(items), c["one"], c["many"])
     shop_count = plural(len(shops), "Pakistani shop", "Pakistani shops")
-    title = f"{c['title']} | CarInterior.pk"
     where = f"data/categories.json {c['key']}"
+    title = f"{site.fill(c['title'], where)} | CarInterior.pk"
     if c.get("meta"):
         # Hand-written with the words people search (audit CI-05); prices through {range:...} tokens.
         desc = pad_desc(site.fill(c["meta"].strip(), where), [site.delivery_short()])
@@ -1368,8 +1370,20 @@ def category_page(site: Site, c: dict) -> dict:
     # The price list as a table, from the catalogue (audit CI-05: a price band on every category page).
     kind_col = "Socket" if c["fitment_mode"] == "part-size" else "Type"
     prices = f"""
-    <h2>{esc(capitalise(in_sentence(c['name'])))} price list</h2>
+    <h2>{esc(c.get('price_heading') or capitalise(in_sentence(c['name'])) + ' price list')}</h2>
     {price_table(items, kind_col)}"""
+
+    # Optional hand-written parts (16 Dec 2026): "answer", one short paragraph above the products, and "sections"
+    # after the price list, each with an "h2" and any of "text" (paragraphs), "list" (bullets), "links" ([url, label]).
+    answer = f"\n    <p class=\"answer\">{esc(site.fill(c['answer'], where))}</p>" if c.get("answer") else ""
+    sections = ""
+    for s in c.get("sections", []):
+        sections += f"\n    <h2>{esc(site.fill(s['h2'], where))}</h2>"
+        sections += "".join(f'\n    <p class="written">{esc(site.fill(x, where))}</p>' for x in s.get("text", []))
+        if s.get("list"):
+            sections += '\n    <ul class="specs">' + "".join(f"<li>{esc(site.fill(x, where))}</li>" for x in s["list"]) + "</ul>"
+        if s.get("links"):
+            sections += "\n    " + link_list([(site.fill(u, where), label, "") for u, label in s["links"]])
 
     car_counts = [(m, sum(1 for p in m["items"] if p["category"] == c["key"])) for m in site.cars]
     car_links = [(m["url"], m["name"], f" ({n})") for m, n in car_counts if n]
@@ -1388,9 +1402,9 @@ def category_page(site: Site, c: dict) -> dict:
     body = f"""
     {crumb_html}
     <h1>{esc(c['h1'])}</h1>
-    <p class="lead">{esc(capitalise(count))} {from_to(items)}, from {shop_count}. {esc(site.delivery_rule())}</p>
+    <p class="lead">{esc(capitalise(count))} {from_to(items)}, from {shop_count}. {esc(site.delivery_rule())}</p>{answer}
     <div class="grid">{cards}
-    </div>{prices}{intro}{guide_html}{shop_by_car}
+    </div>{prices}{sections}{intro}{guide_html}{shop_by_car}
     <h2>Other categories</h2>
     {link_list(siblings)}
     {policy_line(site)}{faq_section}
