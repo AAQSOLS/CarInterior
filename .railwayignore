@@ -1,0 +1,8 @@
+# `railway up` uploads only what infra/Dockerfile.api needs.
+# The storefront's pages and photos (about 380 MB) are not used by the API and are served by Vercel.
+/*
+!/CarInterior.slnx
+!/src/
+!/panel/
+!/data/
+!/infra/
