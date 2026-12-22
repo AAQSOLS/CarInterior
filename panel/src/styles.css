@@ -141,3 +141,18 @@ th.num, td.num { text-align: right; }
 .dialog { width: 100%; max-width: 480px; background: var(--card); border-radius: var(--radius) var(--radius) 0 0; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom)); }
 @media (min-width: 600px) { .dialog-backdrop { align-items: center; } .dialog { border-radius: var(--radius); } }
 .dialog h3 { margin-top: 0; }
+.dialog.tall { max-height: 92vh; overflow-y: auto; }
+
+/* Stock counting (owner only) */
+.neg { color: var(--danger); font-weight: 700; }
+.stock-link { font-weight: 600; text-align: left; }
+label.check { display: flex; align-items: center; gap: 0.5rem; }
+label.check input { width: auto; margin: 0; }
+.stock-line { border: 1px solid var(--line); border-radius: 8px; margin: 0.8rem 0; padding: 0.2rem 0.8rem 0.6rem; }
+.stock-line legend { font-size: 0.85rem; color: var(--muted); padding: 0 0.3rem; }
+.stock-line-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.stock-history { list-style: none; margin: 0 0 0.8rem; padding: 0; }
+.stock-history li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.undone { color: var(--muted); text-decoration: line-through; }
+.stock-purchase { border-top: 1px solid var(--line); padding: 0.5rem 0; }
+.stock-purchase summary { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; cursor: pointer; }

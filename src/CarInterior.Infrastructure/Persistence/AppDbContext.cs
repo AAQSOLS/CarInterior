@@ -21,6 +21,10 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Settlement> Settlements => Set<Settlement>();
     public DbSet<AuditLogEntry> AuditLog => Set<AuditLogEntry>();
     public DbSet<NotificationLog> NotificationLog => Set<NotificationLog>();
+    // Stock counting: owner-only tables. Nothing public reads them (see StockService).
+    public DbSet<StockItem> StockItems => Set<StockItem>();
+    public DbSet<StockPurchase> StockPurchases => Set<StockPurchase>();
+    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -153,5 +157,57 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.Property(x => x.At).HasColumnName("at");
         });
 
+        modelBuilder.Entity<StockItem>(e =>
+        {
+            e.ToTable("stock_items");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.Code).HasColumnName("code").HasMaxLength(40);
+            e.Property(x => x.Name).HasColumnName("name").HasMaxLength(120);
+            e.Property(x => x.Unit).HasColumnName("unit").HasMaxLength(16);
+            e.Property(x => x.ProductSku).HasColumnName("product_sku").HasMaxLength(64);
+            e.Property(x => x.Note).HasColumnName("note").HasMaxLength(200);
+            e.Property(x => x.Active).HasColumnName("active");
+            e.Property(x => x.CreatedAt).HasColumnName("created_at");
+            e.HasIndex(x => x.Code).IsUnique();
+            e.HasOne(x => x.Product).WithMany().HasForeignKey(x => x.ProductSku).OnDelete(DeleteBehavior.SetNull);
+        });
+
+        modelBuilder.Entity<StockPurchase>(e =>
+        {
+            e.ToTable("stock_purchases");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.Supplier).HasColumnName("supplier").HasMaxLength(120);
+            e.Property(x => x.InvoiceDate).HasColumnName("invoice_date");
+            e.Property(x => x.Paid).HasColumnName("paid");
+            e.Property(x => x.Note).HasColumnName("note").HasMaxLength(200);
+            e.Property(x => x.CreatedBy).HasColumnName("created_by").HasMaxLength(64);
+            e.Property(x => x.CreatedAt).HasColumnName("created_at");
+        });
+
+        modelBuilder.Entity<StockMovement>(e =>
+        {
+            e.ToTable("stock_movements");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.StockItemId).HasColumnName("stock_item_id");
+            e.Property(x => x.Kind).HasColumnName("kind").HasMaxLength(16);
+            e.Property(x => x.Qty).HasColumnName("qty");
+            e.Property(x => x.UnitCost).HasColumnName("unit_cost");
+            e.Property(x => x.UnitPrice).HasColumnName("unit_price");
+            e.Property(x => x.Channel).HasColumnName("channel").HasMaxLength(16);
+            e.Property(x => x.PurchaseId).HasColumnName("purchase_id");
+            e.Property(x => x.ReversesId).HasColumnName("reverses_id");
+            e.Property(x => x.Note).HasColumnName("note").HasMaxLength(200);
+            e.Property(x => x.Who).HasColumnName("who").HasMaxLength(64);
+            e.Property(x => x.At).HasColumnName("at");
+            e.HasIndex(x => new { x.StockItemId, x.At });
+            // A movement can be undone only once (NULLs do not collide in a PostgreSQL unique index).
+            e.HasIndex(x => x.ReversesId).IsUnique();
+            e.HasOne(x => x.Item).WithMany(i => i.Movements).HasForeignKey(x => x.StockItemId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.Purchase).WithMany(p => p.Lines).HasForeignKey(x => x.PurchaseId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne<StockMovement>().WithMany().HasForeignKey(x => x.ReversesId).OnDelete(DeleteBehavior.Restrict);
+        });
     }
 }

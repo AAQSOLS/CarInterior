@@ -159,3 +159,69 @@ export interface NotificationRow {
   created_at: string;
   payload: string;
 }
+
+// ---- stock counting (owner only)
+
+export interface StockItem {
+  id: number;
+  code: string;
+  name: string;
+  unit: string;
+  product_sku: string | null;
+  note: string;
+  active: boolean;
+  on_hand: number;
+  last_rate: number | null;
+  avg_rate: number;
+  value: number;
+}
+
+export interface StockList {
+  units: string[];
+  channels: string[];
+  total_value: number;
+  items: StockItem[];
+}
+
+export interface StockMovement {
+  id: number;
+  kind: "purchase" | "sale" | "correction";
+  qty: number;
+  unit_cost: number | null;
+  unit_price: number | null;
+  channel: string;
+  note: string;
+  at: string;
+  purchase_id: number | null;
+  supplier: string | null;
+  invoice_date: string | null;
+  reverses_id: number | null;
+  reversed: boolean;
+}
+
+export interface StockItemDetail {
+  item: StockItem;
+  movements: StockMovement[];
+}
+
+export interface StockPurchaseLine {
+  movement_id: number;
+  item_id: number;
+  code: string;
+  name: string;
+  unit: string;
+  qty: number;
+  rate: number | null;
+  reversed: boolean;
+}
+
+export interface StockPurchase {
+  id: number;
+  supplier: string;
+  invoice_date: string;
+  paid: boolean;
+  note: string;
+  created_at: string;
+  total: number;
+  lines: StockPurchaseLine[];
+}

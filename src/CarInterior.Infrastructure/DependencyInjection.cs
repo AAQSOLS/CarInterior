@@ -4,6 +4,7 @@ using CarInterior.Infrastructure.Events;
 using CarInterior.Infrastructure.Notifications;
 using CarInterior.Infrastructure.Orders;
 using CarInterior.Infrastructure.Persistence;
+using CarInterior.Infrastructure.Stock;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -36,6 +37,7 @@ public static class DependencyInjection
         services.AddSingleton<EventCounter>();
         services.Configure<ApplicationOptions>(configuration.GetSection(ApplicationOptions.Section));
         services.AddScoped<SellerApplicationService>();
+        services.AddScoped<StockService>();
 
         return services;
     }

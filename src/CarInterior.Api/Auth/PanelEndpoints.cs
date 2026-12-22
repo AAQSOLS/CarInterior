@@ -388,6 +388,9 @@ public static class PanelEndpoints
             await db.SaveChangesAsync(ct);
             return Results.Json(new { ok = true });
         }).AddEndpointFilter(AuthSetup.RequireCsrf);
+
+        // ---- stock counting (owner only: purchase rates and suppliers never leave this group)
+        StockEndpoints.Map(g);
     }
 
     static IQueryable<Order> OwnerOrderQuery(AppDbContext db, string? status, string? sellerId, string? q, string? from, string? to)

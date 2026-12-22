@@ -74,5 +74,34 @@ for (const card of cards) {
 check(`pre-rendered cards: ${cards.length} cards for ${catalog.products.length} products, delivery notes match the rule`,
   cards.length === catalog.products.length && wrong.length === 0, wrong.join("; "));
 
+// Stock counting (owner panel): purchase rates and supplier names live only in the backend database. They must never be in
+// data/ (it is in git and in the API image) or in anything the site publishes. See StockService and StockLeakGuardTests.
+const costKey = /^(cost|cost_price|unit_cost|purchase_rate|purchase_price|supplier|supplier_name|stock_value|margin)$/i;
+const badKeys = new Set();
+for (const f of fs.readdirSync(path.join(ROOT, "data")).filter(n => n.endsWith(".json"))) {
+  (function walk(v) {
+    if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === "object") {
+      for (const [k, x] of Object.entries(v)) {
+        if (costKey.test(k)) badKeys.add(`${f}: "${k}"`);
+        walk(x);
+      }
+    }
+  })(JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8").replace(/^\uFEFF/, "")));
+}
+check("data/*.json: no cost, purchase rate or supplier fields (stock data stays in the database)",
+  badKeys.size === 0, [...badKeys].slice(0, 5).join("; "));
+
+const costText = /unit_cost|purchase_rate|purchase_price|cost_price|cost_of_goods|stock_value|supplier_name/i;
+const leaky = [];
+const scan = p => {
+  if (!fs.existsSync(p)) return;
+  if (fs.statSync(p).isDirectory()) { for (const n of fs.readdirSync(p)) scan(path.join(p, n)); return; }
+  if (/\.(html|js|xml|json|txt)$/i.test(p) && costText.test(fs.readFileSync(p, "utf8"))) leaky.push(path.relative(ROOT, p));
+};
+for (const n of ["index.html", "404.html", "google-merchant-feed.xml", "sitemap.xml", "js", "p", "categories", "cars", "shops", "guides", "about", "policies"])
+  scan(path.join(ROOT, n));
+check("published pages and the product feed: no cost or supplier fields", leaky.length === 0, leaky.slice(0, 5).join("; "));
+
 console.log(`\n${passes} passed, ${failures} failed`);
 process.exit(failures ? 1 : 0);

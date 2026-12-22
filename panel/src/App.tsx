@@ -11,6 +11,7 @@ import { OwnerOrderDetailPage } from "./pages/owner/OwnerOrderDetail";
 import { OwnerSellers } from "./pages/owner/OwnerSellers";
 import { OwnerApplications } from "./pages/owner/OwnerApplications";
 import { OwnerProducts } from "./pages/owner/OwnerProducts";
+import { OwnerStock } from "./pages/owner/OwnerStock";
 import { OwnerNotifications } from "./pages/owner/OwnerNotifications";
 import { InterestPage } from "./pages/InterestPage";
 import { SellerOrders } from "./pages/seller/SellerOrders";
@@ -58,6 +59,7 @@ export function App() {
       <Route path="/owner/sellers" element={<Guard role="owner"><OwnerSellers /></Guard>} />
       <Route path="/owner/applications" element={<Guard role="owner"><OwnerApplications /></Guard>} />
       <Route path="/owner/products" element={<Guard role="owner"><OwnerProducts /></Guard>} />
+      <Route path="/owner/stock" element={<Guard role="owner"><OwnerStock /></Guard>} />
       <Route path="/owner/interest" element={<Guard role="owner"><InterestPage scope="owner" /></Guard>} />
       <Route path="/owner/notifications" element={<Guard role="owner"><OwnerNotifications /></Guard>} />
 

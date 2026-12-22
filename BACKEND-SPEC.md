@@ -53,6 +53,17 @@ All public traffic ──► Cloudflare (DNS, TLS, WAF, rate limiting) ──►
 | `settlements` | week_start, seller_id, online_orders, gross_paid, refunds, payout_due, paid_on, reference (Phase 1b) |
 | `users` | ASP.NET Core Identity: owner/admin and seller users (seller_id claim), password hash, 2FA (TOTP), lockout |
 | `audit_log` | who, action, entity, entity_id, before/after (no PII beyond IDs), at |
+| `stock_items` | id, code (unique, upper-case), name, unit (`pair`/`piece`), product_sku (optional FK, not used for counting yet), note, active, created_at |
+| `stock_purchases` | id, supplier, invoice_date, paid, note, created_by, created_at |
+| `stock_movements` | id, stock_item_id (FK), kind (`purchase`/`sale`/`correction`), qty (signed), unit_cost (purchase rate), unit_price (optional sale price), channel (`shop`/`online`), purchase_id (FK), reverses_id (the row this one undoes, unique), note, who, at |
+
+**Stock counting (owner only, added December 2026).** One shared count per item for the walk-in shop and the online orders, entered by
+the owner. `stock_movements` is a ledger: rows are only added, a mistake is undone by a new row, and the count is `SUM(qty)`. A sale is never
+refused for a low count (the shop restocks from the importer), so a count below zero means a purchase is not entered yet. The website does
+not read stock: nothing goes out of stock by itself. **Purchase rates and supplier names live only in these tables and are served only by
+`/api/v1/owner/stock/*` (owner role + 2FA).** They must never be added to `products`, to `data/*.json`, to the storefront build, to the feed,
+to a seller response or to `audit_log`. `StockLeakGuardTests` and `scripts/test-storefront.js` fail the build if that changes. The catalogue
+sync does not touch these tables.
 
 **Prices and `seller_id` come only from `products`.** `products.json` / `sellers.json` remain the build source for the storefront.
 Add a `scripts/import-catalog` command (or an admin "Sync catalog" button) that upserts them into PostgreSQL. **Fail the build if the API catalog and
@@ -99,7 +110,8 @@ idempotent retry). `Content-Type: application/json` is fine now (real CORS).
   - Every API query is scoped server-side by role/claim (MP-004 §4 isolation). QA will test crafted requests across sellers.
 - **Owner screens:** Dashboard (today's orders, pending/needs-manual alerts, worker last run, uptime); Orders (grouped by parent, filters,
   CSV export for couriers); Sellers (add/pause, invite users); Applications (approve → creates the seller, **atomically, with the button disabled while saving**,
-  MP-011); Products (read-only view of the synced catalog + "Sync catalog"); Interest (daily stats); Settlements (Phase 1b).
+  MP-011); Products (read-only view of the synced catalog + "Sync catalog"); Interest (daily stats); Settlements (Phase 1b);
+  Stock (count per item, purchase invoices with rates and supplier, shop and online sales entered by hand, count corrections, undo).
 - **Seller screens:** My orders (new first), order detail (items, customer name/phone/address only for **their** sub-orders), status
   updates (new → confirmed → dispatched → delivered; cancel/return with a reason), My interest (daily stats).
 - Status changes are written to `audit_log`.

@@ -6,6 +6,7 @@ import { useMe, useSessionChanged } from "./auth";
 const ownerNav = [
   ["/owner", "Dashboard"],
   ["/owner/orders", "Orders"],
+  ["/owner/stock", "Stock"],
   ["/owner/sellers", "Sellers"],
   ["/owner/applications", "Applications"],
   ["/owner/notifications", "Alerts"],
