@@ -10,7 +10,7 @@
     "h1": "H4 LED headlight price in Pakistan",
     "meta": "H4 LED headlight price in Pakistan: {range:headlights} for {count:headlights} car kits. Compare REGO, MOTHER, LENSO and CANBUS options. Cash on delivery.",
     "price_heading": "H4 LED headlight price list",
-    "answer": "H4 is one bulb for both high and low beam, so one kit does both headlights. Every kit below fits the H4 socket.",
+    "answer": "H4 is one bulb for both high and low beam, so one H4 kit does both headlights. Every kit below is available for the H4 socket, and some also come in H11, 9005 or 9006.",
     "sections": [
       {
         "h2": "What you get at each price",
@@ -46,14 +46,14 @@
     "intro": [
       "Start with cooling, because heat is what shortens the life of an LED bulb. Some kits use a fan (the REGO Racing Rose Gold Edition and the MOTHER Green Racing Series), others copper heat pipes (B Pro and LENSO). A fan needs free space behind the bulb, so check your dust cover.",
       "Next, think about bulb warnings. If your dashboard reports a failed bulb with LEDs, choose a CANBUS kit: B Pro has it built in, and the MOTHER 6-Copper Professional comes with six external resistor blocks.",
-      "Then look at colour. Where it is listed, it runs from 6000K, a plain daylight white, to 8500K, which has a blue tint. The big watt numbers on LED boxes are the maker's ratings and not the power used, so do not choose by them.",
+      "Then look at colour. Where it is listed, it is a daylight white of 6000K to 6500K, and the SH PRo M82 can also switch to a 3000K golden yellow. The big watt numbers on LED boxes are the maker's ratings and not the power used, so do not choose by them.",
       "On the confirmation call, tell us your car. If the kit does not fit it, we exchange it and pay both courier legs."
     ],
     "intro_checked": true,
     "faq": [
       {
         "q": "What is the price of an H4 LED headlight in Pakistan?",
-        "a": "On CarInterior.pk, H4 LED headlight kits cost {range:headlights}. All {count:headlights} kits use the H4 socket, and you pay cash on delivery anywhere in Pakistan."
+        "a": "On CarInterior.pk, H4 LED headlight kits cost {range:headlights}. All {count:headlights} kits are available for the H4 socket, and you pay cash on delivery anywhere in Pakistan."
       },
       {
         "q": "Which LED headlight brands are listed?",
@@ -61,15 +61,15 @@
       },
       {
         "q": "Do these LED headlights use the H4 socket?",
-        "a": "Yes, all {count:headlights} kits in this category use the H4 dual-beam socket (high and low beam in one bulb). Tell us your car model on the confirmation call so we can check the fit; if it does not fit your car, we exchange it and pay the courier both ways."
+        "a": "Yes, all {count:headlights} kits in this category are available for the H4 dual-beam socket (high and low beam in one bulb). Some also come in H11, 9005 or 9006, which are single-beam sockets, so a pair does one beam, low or high. The price list on this page shows the sockets of each kit. Tell us your car model on the confirmation call so we can check the fit and the socket; if it does not fit your car, we exchange it and pay the courier both ways."
       },
       {
         "q": "Which kits stop the bulb-failure warning (CANBUS)?",
-        "a": "Two: the B Pro 8 Copper kit ({price:1003}) has a CANBUS error canceller built in, and the MOTHER 6-Copper Professional kit ({price:1002}) comes with six external CANBUS resistor blocks."
+        "a": "The B Pro 8 Copper kit ({price:1003}) has a CANBUS error canceller built in, and the MOTHER 6-Copper Professional kit ({price:1002}) comes with six external CANBUS resistor blocks."
       },
       {
         "q": "Is fitting available for LED headlights?",
-        "a": "The kits plug into the H4 socket. The seller, Hasnain Auto Decoration, also lists fitting at its shop; its address is on its seller profile on CarInterior.pk."
+        "a": "The kits plug into your car's own headlight socket. The seller, Hasnain Auto Decoration, also lists fitting at its shop; its address is on its seller profile on CarInterior.pk."
       }
     ],
     "guides": [
@@ -180,7 +180,7 @@
     "faq": [
       {
         "q": "What is the price of off-road LED light bars in Pakistan?",
-        "a": "Off-road LED light bars on CarInterior.pk cost {range:offroad_lights}: the Heavy Duty Bull Bar Light Bar is {price:1024} and the 5-Lens Dual Color pair is {price:1023}, with cash on delivery across Pakistan."
+        "a": "Off-road LED light bars on CarInterior.pk cost {range:offroad_lights}: the Heavy Duty Bull Bar Light Bar pair is {price:1024} and the 5-Lens Dual Color pair is {price:1023}, with cash on delivery across Pakistan."
       },
       {
         "q": "Which vehicles are these LED light bars suited for?",

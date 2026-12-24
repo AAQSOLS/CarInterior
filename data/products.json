@@ -7,7 +7,7 @@
     "brand": "REGO Racing",
     "seller_id": "S001",
     "category": "headlights",
-    "socket": "H4",
+    "socket": "H4 / H11 / 9005",
     "price": 14500,
     "tier": "Premium",
     "images": [
@@ -21,12 +21,15 @@
       "Quick Rev Focus Beam",
       "Rose Gold Anodized Heat Sink",
       "High-speed silent cooling fan",
-      "Plug-and-play H4 socket"
+      "Plug-and-play socket: H4 / H11 / 9005",
+      "6500K white light",
+      "External CANBUS driver",
+      "Tell the shop your socket on the confirmation call"
     ],
     "description": [
-      "This is the rose gold REGO Racing kit: two H4 bulbs with an anodised heat sink and a small fan in the base that pulls heat away from the LED chips. H4 is a dual-beam bulb, so one pair handles both low and high beam.",
-      "It comes in a black REGO presentation box with the bulbs and their driver units packed in foam. The connector is plug and play: it goes into the factory H4 plug with no cutting.",
-      "The fan needs free space behind the bulb. If your headlight has a tight rubber dust cover, mention it on the confirmation call so the shop can check the clearance for your car."
+      "This is the rose gold REGO Racing kit: two bulbs with an anodised heat sink and a small fan in the base that pulls heat away from the LED chips. The light is 6500K white. The kit comes in H4, H11 and 9005. H4 is a dual-beam bulb, so one H4 pair handles both low and high beam, while an H11 or 9005 pair does one beam, low or high.",
+      "It comes in a black REGO presentation box with the bulbs and their external CANBUS driver units packed in foam. The connector is plug and play: it goes into the factory plug with no cutting.",
+      "The fan needs free space behind the bulb. If your headlight has a tight rubber dust cover, mention it on the confirmation call so the shop can check the clearance for your car. The socket a car takes depends on its model and year. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
     ],
     "cars": "Toyota Corolla, Suzuki Alto, WagonR, Cultus, Mehran"
   },
@@ -38,7 +41,7 @@
     "brand": "MOTHER",
     "seller_id": "S001",
     "category": "headlights",
-    "socket": "H4",
+    "socket": "H4 / H11 / 9005 / 9006",
     "price": 15500,
     "tier": "Premium",
     "images": [
@@ -49,15 +52,17 @@
       "images/product 002/002 (5).jpg"
     ],
     "specs": [
-      "8500K Color Temp / 8500LM Output",
+      "6000K Color Temp",
       "Gold Alloy Construction",
       "6 External CANBUS Resistor Blocks",
-      "Error-free performance"
+      "Error-free performance",
+      "8500LM Output",
+      "Tell the shop your socket on the confirmation call"
     ],
     "description": [
       "The MOTHER Professional kit is the one to look at if your car complains about LED bulbs. It includes six separate CANBUS resistor blocks, which help stop bulb warnings and flicker in cars that check the headlight circuit.",
-      "The bulbs use a gold alloy body, and the maker rates the light at 8500K. That is a cold white with a blue tint, so choose a 6000K kit instead if you want plain daylight white or often drive in fog.",
-      "Resistor blocks get warm in use and need a place to sit on bare metal, away from wiring and plastic. Plan a little more fitting time than for a simple plug-in bulb."
+      "The bulbs use a gold alloy body. The box is printed 8500K, but the shop says the light is 6000K, a plain daylight white and not the yellow of a halogen bulb. The kit comes in H4, H11, 9005 and 9006. One H4 pair gives both the low and the high beam, while an H11, 9005 or 9006 pair does one beam, low or high.",
+      "Resistor blocks get warm in use and need a place to sit on bare metal, away from wiring and plastic. Plan a little more fitting time than for a simple plug-in bulb. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
     ],
     "cars": "Honda Civic, City, Toyota Yaris, Swift"
   },
@@ -66,11 +71,11 @@
     "sku": "CI-HL-003",
     "status": "active",
     "name": "B Pro 8 Copper 30,000W CANBUS High Power Kit",
-    "headline": "B Pro 8-Copper CANBUS LED Headlight Kit (H4)",
+    "headline": "B Pro 8-Copper CANBUS LED Headlight Kit",
     "brand": "B Pro",
     "seller_id": "S001",
     "category": "headlights",
-    "socket": "H4",
+    "socket": "H4 / H11 / 9005 / 9006",
     "price": 11500,
     "tier": "Ultra",
     "images": [
@@ -85,12 +90,13 @@
       "Actual Power: 55W-65W safe electrical draw per bulb",
       "Maker's box rating: 30,000W / 90,000LM (not the power it uses)",
       "8 Copper Pipe Vacuum Heat Transfer",
-      "Built-in CANBUS Error Canceller"
+      "Built-in CANBUS Error Canceller",
+      "Tell the shop your socket on the confirmation call"
     ],
     "description": [
-      "B Pro builds this H4 kit around eight copper heat pipes that carry heat from the LED chips down to the base. A CANBUS error canceller is built in, so there are no loose resistor blocks to mount.",
+      "B Pro builds this kit around eight copper heat pipes that carry heat from the LED chips down to the base. A CANBUS error canceller is built in, so there are no loose resistor blocks to mount.",
       "About the number on the box: 30,000W is the maker's rating, not the power it uses. The listed draw is 55 to 65W per bulb, close to a normal halogen headlight bulb. Compare kits by cooling, beam shape and fit, not by the biggest figure.",
-      "The shop lists it for larger cars such as the Civic, Corolla Grande, Sportage and Tucson. Check that your own headlight takes an H4 bulb before ordering, because trims of the same car can differ."
+      "The shop lists it for larger cars such as the Civic, Corolla Grande, Sportage and Tucson. The kit comes in H4, H11, 9005 and 9006, so check which bulb your own headlight takes before ordering, because trims of the same car can differ. One H4 pair gives both the low and the high beam, while an H11, 9005 or 9006 pair does one beam, low or high. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
     ],
     "cars": "Civic X/XI, Corolla Grande, Sportage, Tucson, Vezel"
   },
@@ -102,7 +108,7 @@
     "brand": "MOTHER",
     "seller_id": "S001",
     "category": "headlights",
-    "socket": "H4",
+    "socket": "H4 / H11 / 9005 / 9006",
     "price": 14500,
     "tier": "Premium",
     "images": [
@@ -118,12 +124,14 @@
       "Multi-angle COB chips",
       "Turbine fan ventilation",
       "CNC aluminum green housing",
-      "Zero warm-up time"
+      "Zero warm-up time",
+      "External CANBUS driver",
+      "Tell the shop your socket on the confirmation call"
     ],
     "description": [
-      "The green MOTHER kit has a CNC-machined aluminium body with a turbine-style fan. The COB chips are set at more than one angle, to fill the reflector more like the filament of a halogen bulb does.",
+      "The green MOTHER kit has a CNC-machined aluminium body with a turbine-style fan and an external CANBUS driver. The COB chips are set at more than one angle, to fill the reflector more like the filament of a halogen bulb does.",
       "LEDs reach full brightness the moment you switch them on, so there is no warm-up wait when you flash the high beam. The green housing sits inside the headlight and does not change the colour of the light on the road.",
-      "It takes the H4 socket. After fitting, park facing a wall and check the height of the beam: a bulb that sits slightly rotated will dazzle oncoming drivers."
+      "It comes in H4, H11, 9005 and 9006. One H4 pair gives both the low and the high beam, while an H11, 9005 or 9006 pair does one beam, low or high. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch. After fitting, park facing a wall and check the height of the beam: a bulb that sits slightly rotated will dazzle oncoming drivers."
     ],
     "cars": "Toyota Corolla, Suzuki Swift, Cultus, City"
   },
@@ -207,11 +215,12 @@
       "Laser sharp cutoff line",
       "Built-in projector lens (no glass opening)",
       "Zero glare to opposite traffic",
-      "Double beam high/low"
+      "Double beam high/low",
+      "6000K white light"
     ],
     "description": [
       "The Y6 puts a small projector lens on the bulb itself. A normal LED bulb relies on your reflector to shape the beam, while this one throws a cut-off line of its own, so less light goes into the eyes of oncoming drivers.",
-      "You do not have to open the headlight glass, as you would for a full projector conversion. The pair fits the H4 socket and gives both low and high beam.",
+      "You do not have to open the headlight glass, as you would for a full projector conversion. The pair fits the H4 socket and gives both low and high beam in 6000K white light.",
       "The lens makes the bulb bulkier at the front than a plain H4 bulb. Check that there is room inside the headlight, and that a metal bulb shield in front of it will not block the lens."
     ],
     "cars": "Alto, Cultus, WagonR, Corolla, Mehran"
@@ -265,11 +274,13 @@
       "Gold anodized heat collar",
       "Luxury gold tin case",
       "Heavy braided cabling",
-      "6000K daylight white"
+      "6000K daylight white",
+      "Four copper heat pipes",
+      "External CANBUS driver"
     ],
     "description": [
-      "The Gold Edition is REGO's H4 kit with a gold anodised collar and an embossed metal case. The light is 6000K, the plain daylight white that many drivers choose when they replace yellow halogen bulbs.",
-      "The cables are heavily braided. That is useful in an engine bay, where a loose wire can rub against metal for years.",
+      "The Gold Edition is REGO's H4 kit with a gold anodised collar, four copper heat pipes and an embossed metal case. The light is 6000K, the plain daylight white that many drivers choose when they replace yellow halogen bulbs.",
+      "The cables are heavily braided. That is useful in an engine bay, where a loose wire can rub against metal for years. The kit has an external CANBUS driver.",
       "The shop lists it for the Corolla, Hilux Revo and BR-V. H4 covers high and low beam in one bulb, so a single pair does both headlights. Check the marking on your old bulb before you order."
     ],
     "cars": "Toyota Corolla, Hilux Revo, Honda BR-V"
@@ -294,10 +305,11 @@
       "Bronze-copper heatsink construction",
       "Handcrafted luxury wooden gift box",
       "Top-tier CSP LED arrays",
-      "Guaranteed quality badge"
+      "Guaranteed quality badge",
+      "External CANBUS driver"
     ],
     "description": [
-      "The bulbs in this kit have a bronze-copper heat sink and CSP LED chips, and they arrive in a red wooden box with a fitted tray. It is the most gift-like of the headlight kits in the catalogue.",
+      "The bulbs in this kit have a bronze-copper heat sink and CSP LED chips, and they arrive with an external CANBUS driver in a red wooden box with a fitted tray. It is the most gift-like of the headlight kits in the catalogue.",
       "CSP chips are very small, so the light source can sit close to where a halogen filament would be. That position helps a headlight reflector focus the beam properly.",
       "It takes the H4 socket. The shop suggests it for larger cars such as the Civic, Prado and Land Cruiser. Some years of these cars use other bulb sizes, so read the code on your old bulb first."
     ],
@@ -320,12 +332,12 @@
     ],
     "specs": [
       "5 Projector convex lenses",
-      "Dual color: Amber Fog + Pure White",
+      "Dual color: Amber Fog 3000K + Pure White 6000K",
       "Heavy alloy bracket mount",
       "Tested on ICT Islamabad 4x4s"
     ],
     "description": [
-      "Each bar in this pair has five round projector lenses and two colours in one housing. Amber is easier on the eyes in fog, dust and rain because less of it reflects back at you, and white suits a clear night.",
+      "Each bar in this pair has five round projector lenses and two colours in one housing: 3000K amber yellow and 6000K white. Amber is easier on the eyes in fog, dust and rain because less of it reflects back at you, and white suits a clear night.",
       "The bars are made for 4x4s and come with a heavy alloy bracket. The shop lists them for the Hilux Revo, Fortuner, Vigo and Jimny.",
       "Use them off-road, or as extra light on empty roads, and switch them off for oncoming traffic. They should have a relay and a fuse of their own, not be joined to the headlight wire, so leave the wiring to an auto electrician."
     ],
@@ -348,15 +360,18 @@
       "images/012/012 (3).jpg"
     ],
     "specs": [
+      "Sold as a pair: two bars with 4 lenses each",
       "Deep projector optical lenses",
       "Reinforced crash bar alloy body",
       "Waterproof IP68 rating",
-      "Mounting hardware included"
+      "Brackets and mounting hardware included",
+      "Four light modes: white 6000K, golden yellow 3000K, yellow and white mix, strobe",
+      "Runs on 12V"
     ],
     "description": [
-      "This light is built to live on a bull bar. It has deep optical lenses, a reinforced alloy body, and a listed IP68 rating for water and dust.",
-      "Mounting hardware is included. Measure the flat space on your bar before ordering and leave a gap around the light, since it needs airflow to cool.",
-      "It is meant for SUVs, pickups and off-road builds. Mounting it low on the bar helps to keep glare off your own bonnet. Recheck the bolts after the first rough trip, because vibration loosens new fittings."
+      "This is a pair of light bars built to live on a bull bar, and the price is for the pair. Each bar has four deep optical lenses, a reinforced alloy body, and a listed IP68 rating for water and dust. There are four light modes: white (6000K), golden yellow (3000K), a yellow and white mix, and strobe.",
+      "Brackets and mounting hardware are included, and the bars run on 12V. Measure the flat space on your bar before ordering and leave a gap around each light, since it needs airflow to cool.",
+      "The pair is meant for SUVs, pickups and off-road builds. Mounting the bars low on the bull bar helps to keep glare off your own bonnet. Recheck the bolts after the first rough trip, because vibration loosens new fittings."
     ],
     "cars": "SUVs, 4x4 Pickups, Off-road rigs"
   },
@@ -378,12 +393,12 @@
     ],
     "specs": [
       "3000LM Dual projector lenses",
-      "High beam white + Low beam amber",
+      "High beam white 6000K + Low beam amber 3000K",
       "Handlebar switch & clamp included",
       "12V-80V wide voltage"
     ],
     "description": [
-      "A pair of small REGO fog lights for motorcycles, with dual projector lenses. High beam is white and low beam is amber, so you can pick the colour that suits a clear night or a foggy morning.",
+      "A pair of small REGO fog lights for motorcycles, with dual projector lenses. High beam is 6000K white and low beam is 3000K amber, a golden yellow, so you can pick the colour that suits a clear night or a foggy morning.",
       "The kit includes the handlebar switch and the clamps. It accepts 12V to 80V, which covers ordinary 12V bikes and many higher-voltage electric ones.",
       "The shop lists it for the YBR 125, GS150, CB150F and CD70. Small bikes have small charging systems, so on a CD70 use the lights while riding and not with the engine off."
     ],
@@ -408,10 +423,11 @@
       "Super bright multi-chip array",
       "Energy saving 12V",
       "Universal wedge base",
-      "Cabin, parking, license plate"
+      "Cabin, parking, license plate",
+      "6000K white light"
     ],
     "description": [
-      "A pair of T10 bulbs with a multi-chip array, for the small lamps around the car: parking lights, number plate lights and cabin lamps. The T10 wedge has no metal cap. It simply pushes into the holder.",
+      "A pair of T10 bulbs with a multi-chip array and 6000K white light, for the small lamps around the car: parking lights, number plate lights and cabin lamps. The T10 wedge has no metal cap. It simply pushes into the holder.",
       "At 12V these use far less power than glass bulbs, which helps if a door or boot lamp is ever left on overnight.",
       "If one side does not light after fitting, turn the bulb around in the holder. Many small LEDs only work one way round."
     ],
@@ -453,7 +469,7 @@
     "brand": "",
     "seller_id": "S001",
     "category": "headlights",
-    "socket": "H4",
+    "socket": "H4 / H11 / 9005 / 9006",
     "price": 9500,
     "tier": "Standard",
     "images": [
@@ -466,12 +482,13 @@
       "6500W rating",
       "Auto Intelligent System driver",
       "Gold accent ring",
-      "Budget-friendly high power"
+      "Budget-friendly high power",
+      "Tell the shop your socket on the confirmation call"
     ],
     "description": [
-      "The V-150 is the kit to consider when you want LED headlights in an everyday car and do not need the fanciest one. It is an H4 pair with gold accent rings and separate driver units.",
+      "The V-150 is the kit to consider when you want LED headlights in an everyday car and do not need the fanciest one. It is a pair of bulbs with gold accent rings and separate driver units, and it comes in H4, H11, 9005 and 9006. One H4 pair gives both the low and the high beam, while an H11, 9005 or 9006 pair does one beam, low or high.",
       "The box calls the driver an Auto Intelligent System. The 6500W figure is the maker's rating, not the power drawn from your battery.",
-      "The shop lists it for the Mehran, Bolan, Alto, Cultus and Hiace. Older cars can have tired headlight plugs, so look for brown or melted plastic on yours and replace it before fitting any new bulb."
+      "The shop lists it for the Mehran, Bolan, Alto, Cultus and Hiace. Older cars can have tired headlight plugs, so look for brown or melted plastic on yours and replace it before fitting any new bulb. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
     ],
     "cars": "Mehran, Bolan, Alto, Cultus, Hiace"
   },
@@ -494,12 +511,13 @@
       "Ultra bright clear casing",
       "Low thermal resistance",
       "Parking light & interior roof",
-      "Pack of 2 bulbs"
+      "Pack of 2 bulbs",
+      "6000K white light"
     ],
     "description": [
       "The box for this pair is marked W5W, the name many car handbooks use for the T10 wedge bulb. If the manual says W5W, this is the size you need.",
       "The chips sit inside a clear casing and face several directions, which works well in parking lights and roof lamps where light has to spread sideways.",
-      "The pack has two bulbs, enough for both parking lights. Change them together: a new white LED next to an old yellow bulb looks like a fault."
+      "The pack has two bulbs, enough for both parking lights. Change them together: a new 6000K white LED next to an old yellow bulb looks like a fault."
     ],
     "cars": "Universal fit"
   },
@@ -522,10 +540,11 @@
       "Heavy gold contact base",
       "Ultra bright COB elements",
       "Vibration proof",
-      "No filament to burn out"
+      "No filament to burn out",
+      "6000K white light"
     ],
     "description": [
-      "These T10 bulbs have a gold-coloured contact base and ultra bright COB elements. They are meant for the small wedge lamps in a car: parking lights, number plate lights and cabin lamps.",
+      "These T10 bulbs have a gold-coloured contact base and ultra bright COB elements that give 6000K white light. They are meant for the small wedge lamps in a car: parking lights, number plate lights and cabin lamps.",
       "There is no filament to break, so door slams and rough roads do not kill them the way they do glass bulbs. That makes them a sensible choice for door and boot lamps.",
       "They push into a 12V T10 (W5W) holder by hand, with no tools or wiring. If a bulb stays dark, take it out, turn it around and push it in again."
     ],
@@ -552,10 +571,11 @@
       "Dual high-density SMD panel",
       "Replaces dim factory bulb",
       "Instant daylight interior clarity",
-      "Spring loaded plug"
+      "Spring loaded plug",
+      "6000K white light"
     ],
     "description": [
-      "Two LED panels on one lead, made to replace the single bulb in a roof lamp. Splitting the light over two boards fills both halves of the cover, which helps in lamps with a switch in the middle.",
+      "Two LED panels on one lead, made to replace the single bulb in a roof lamp. They give 6000K white light. Splitting the light over two boards fills both halves of the cover, which helps in lamps with a switch in the middle.",
       "The plug is the spring-loaded festoon type and fits where the old tube-shaped bulb clips in.",
       "The shop lists it for the Alto, Cultus, WagonR and Corolla. Our photo shows it inside an open roof lamp, so compare the space in your own lamp before ordering."
     ],
@@ -639,11 +659,12 @@
       "Insulated ceramic base",
       "Heat resistant in hot climates",
       "Dual COB emitters",
-      "Long operating lifespan"
+      "Long operating lifespan",
+      "6000K white light"
     ],
     "description": [
       "These T10 bulbs have an insulated ceramic base. Ceramic does not soften with heat, which is useful in parking lights that stay on for hours in a Pakistani summer.",
-      "Each bulb has two COB emitters. They suit drivers who want to change every small lamp in the car at once, from the parking lights to the cabin.",
+      "Each bulb has two COB emitters that give 6000K white light. They suit drivers who want to change every small lamp in the car at once, from the parking lights to the cabin.",
       "The ceramic body is thicker than a slim silicone bulb and does not flex. Compare it with your old bulb if the lamp opening is tight."
     ],
     "cars": "Universal parking & interior"
@@ -667,10 +688,11 @@
       "15 High-output SMD chips",
       "360-degree illumination",
       "CANBUS compatible",
-      "Boxed retail pack"
+      "Boxed retail pack",
+      "6000K white light"
     ],
     "description": [
-      "Fifteen SMD chips on each bulb make this the T10 with the highest chip count listed here. They face all around the bulb for 360-degree light.",
+      "Fifteen SMD chips on each bulb make this the T10 with the highest chip count listed here. They face all around the bulb for 360-degree light in 6000K white.",
       "The pair is CANBUS compatible and comes in a retail box. Use it in parking lights and number plate lamps where a standard T10 LED looks weak.",
       "In a small map lamp this can be more light than you want at night. For the cabin, one of the simpler T10 pairs may be more comfortable."
     ],
@@ -742,7 +764,7 @@
     "brand": "SH PRo",
     "seller_id": "S001",
     "category": "headlights",
-    "socket": "H4",
+    "socket": "H4 / H11 / 9005",
     "price": 7500,
     "tier": "Premium",
     "images": [
@@ -755,12 +777,14 @@
       "600W / 60000LM",
       "2 Years Manufacturer Warranty",
       "Gold-striped cooling base",
-      "Tested high stability"
+      "Tested high stability",
+      "Two colours in one bulb: 6000K white and 3000K golden yellow",
+      "Tell the shop your socket on the confirmation call"
     ],
     "description": [
       "SH PRo gives a two-year manufacturer warranty on the M82, the longest stated on any headlight kit here. Keep the box and the order message in case you need to make a claim.",
-      "The bulb has a gold-striped cooling base and takes the H4 socket, so one pair covers high and low beam. The 600W and 60000LM figures are the maker's ratings.",
-      "The shop lists it for the Civic, City, Corolla, Sportage and Swift. Some years of these cars use separate bulbs for high and low beam. If yours has two bulbs on each side, it does not take H4."
+      "The bulb has a gold-striped cooling base and gives two colours: 6000K white and 3000K golden yellow. You change between them with the car's own headlight switch. The 600W and 60000LM figures are the maker's ratings.",
+      "The shop lists it for the Civic, City, Corolla, Sportage and Swift. The kit comes in H4, H11 and 9005. One H4 pair covers high and low beam, while an H11 or 9005 pair does one beam, low or high. Some years of these cars use separate bulbs for high and low beam. If yours has two bulbs on each side, it does not take H4. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
     ],
     "cars": "Civic, City, Corolla, Sportage, Swift"
   },
