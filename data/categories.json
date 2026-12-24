@@ -8,7 +8,7 @@
     "fitment_mode": "part-size",
     "title": "H4 LED Headlight Price in Pakistan – From {from:headlights}",
     "h1": "H4 LED headlight price in Pakistan",
-    "meta": "H4 LED headlight price in Pakistan: {range:headlights} for {count:headlights} car kits. Compare REGO, MOTHER, LENSO and CANBUS options. Cash on delivery.",
+    "meta": "H4 LED headlight price in Pakistan: {range:headlights} for {count:headlights} car kits. Compare REGO, MOTHER, KTM and CANBUS options. Cash on delivery.",
     "price_heading": "H4 LED headlight price list",
     "answer": "H4 is one bulb for both high and low beam, so one H4 kit does both headlights. Every kit below is available for the H4 socket, and some also come in H11, 9005 or 9006.",
     "sections": [
@@ -18,7 +18,7 @@
           "Budget kits: KTM AI Bluetooth ({price:1005}) with colour control from your phone, and SH PRo M82 ({price:1011}) with a 2-year manufacturer warranty.",
           "Everyday kits: REGO Racing Collector's Tin Box ({price:1006}) and V-150 ({price:1009}).",
           "Middle range: REGO Racing Gold Edition ({price:1007}) in 6000K white, and B Pro 8 Copper ({price:1003}) with CANBUS built in.",
-          "Top range: LENSO M120-PRO ({price:1010}) with five copper heat pipes, REGO Racing Rose Gold Edition ({price:1001}), MOTHER Green Racing Series ({price:1004}), MOTHER 6-Copper Professional ({price:1002}) with CANBUS resistors, and the wooden box kit ({price:1008})."
+          "Top range: REGO Racing Rose Gold Edition ({price:1001}), MOTHER Green Racing Series ({price:1004}), MOTHER 6-Copper Professional ({price:1002}) with CANBUS resistors, and the wooden box kit ({price:1008})."
         ]
       },
       {
@@ -44,7 +44,7 @@
       }
     ],
     "intro": [
-      "Start with cooling, because heat is what shortens the life of an LED bulb. Some kits use a fan (the REGO Racing Rose Gold Edition and the MOTHER Green Racing Series), others copper heat pipes (B Pro and LENSO). A fan needs free space behind the bulb, so check your dust cover.",
+      "Start with cooling, because heat is what shortens the life of an LED bulb. Some kits use a fan (the REGO Racing Rose Gold Edition and the MOTHER Green Racing Series), others copper heat pipes (B Pro and the REGO Racing Gold Edition). A fan needs free space behind the bulb, so check your dust cover.",
       "Next, think about bulb warnings. If your dashboard reports a failed bulb with LEDs, choose a CANBUS kit: B Pro has it built in, and the MOTHER 6-Copper Professional comes with six external resistor blocks.",
       "Then look at colour. Where it is listed, it is a daylight white of 6000K to 6500K, and the SH PRo M82 can also switch to a 3000K golden yellow. The big watt numbers on LED boxes are the maker's ratings and not the power used, so do not choose by them.",
       "On the confirmation call, tell us your car. If the kit does not fit it, we exchange it and pay both courier legs."
@@ -57,7 +57,7 @@
       },
       {
         "q": "Which LED headlight brands are listed?",
-        "a": "Kits with the brand printed on the box: REGO Racing ({price:1001} for the Rose Gold Edition, {price:1006} for the Collector's Tin Box and {price:1007} for the Gold Edition), MOTHER ({price:1004} for the Green Racing Series, {price:1002} for the 6-Copper Professional), B Pro ({price:1003}), LENSO M120-PRO ({price:1010}), SH PRo M82 ({price:1011}) and KTM AI Bluetooth ({price:1005}). The V-150 kit is {price:1009}."
+        "a": "Kits with the brand printed on the box: REGO Racing ({price:1001} for the Rose Gold Edition, {price:1006} for the Collector's Tin Box and {price:1007} for the Gold Edition), MOTHER ({price:1004} for the Green Racing Series, {price:1002} for the 6-Copper Professional), B Pro ({price:1003}), SH PRo M82 ({price:1011}) and KTM AI Bluetooth ({price:1005}). The V-150 kit is {price:1009}."
       },
       {
         "q": "Do these LED headlights use the H4 socket?",

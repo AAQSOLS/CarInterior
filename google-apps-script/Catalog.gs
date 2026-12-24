@@ -121,11 +121,6 @@ var CATALOG = {
     "price": 850,
     "seller_id": "S001"
   },
-  "CI-HL-026": {
-    "name": "LENSO M120-PRO 3600W High Power (Five Copper Pipes)",
-    "price": 13500,
-    "seller_id": "S001"
-  },
   "CI-HL-027": {
     "name": "SH PRo M82 High Power 600W (2 Years Warranty Edition)",
     "price": 7500,
