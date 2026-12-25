@@ -6,6 +6,9 @@ Sources (edit these, never the generated files):
                          Optional "url_name": the name the page address is made from, when it must differ from
                          "name" (a product renamed after Google knew its page keeps the old name here, so the
                          address stays). It is used only for the address and is never printed or embedded.
+                         Optional "fits_by_socket": true, for a bulb kit that is sold as a separate kit for each
+                         of two or more sockets: the home page then shows it for every car a visitor picks, and its
+                         card names its sockets. The owner decides this per product (KTM kit, 25 Dec 2026).
   data/sellers.json      shops (public fields only; phone and order contacts never live in the repo)
   data/categories.json   category slugs, names, titles, H1s, meta descriptions, intros, FAQs, fitment_mode and guides;
                          prices in that text are tokens ({price:1001}, {range:headlights}, ...), never typed (CI-01)
@@ -138,9 +141,20 @@ def url_source(p: dict) -> str:
     renamed after its page is in Google keeps its old name in "url_name", so the address does not move (owner,
     25 Dec 2026: box wattage out of three names, addresses kept)."""
     return (p.get("url_name") or "").strip() or p["name"]
-# The home page's car finder shows a product for a chosen car when the shop's fitment note names that car
-# (car_slugs) or says the item is universal. Bike items are never universal for cars.
+# "fit" in window.CI_CATALOG says how a product relates to the car models: "listed" (the shop's fitment note names
+# at least one of the cars, car_slugs), "universal" (the note says so; bike items are never universal for cars),
+# "socket" (below) or "other".
 UNIVERSAL_FIT_RE = re.compile(r"\buniversal\b|fits 98%", re.I)
+# "fits_by_socket": true in data/products.json marks a bulb kit that is sold as a separate kit for each of its
+# sockets. It gets fit "socket": the home page shows it for EVERY car a visitor picks and its card names the sockets
+# (owner, 25 Dec 2026: the KTM kit is listed for every car). It is a field, not a word in the note, so that a
+# reworded note can never change where the kit is shown. Such a kit is never called universal: the car still needs
+# one of the kit's sockets, which is why check_data asks for two or more sockets.
+# WHO READS "fit" (checked 25 Dec 2026): visitors pick a car with the car buttons, the "Shop By Car" list or a ?car=
+# link, which match the picked word against the note and, since this date, also show a "socket" kit
+# (shownForPickedCar in index.html). The make / model finder, which reads car_slugs and the classes "universal" and
+# "socket", has had no form in the page since 30 Nov 2026, so universal items are NOT shown for a picked car today.
+FIT_CLASSES = ("listed", "universal", "socket", "other")
 # A shop's SKU ends up inside onclick="addToCart('...')" on the home page, where HTML escaping does not help (the
 # browser decodes &#x27; back to ' before the script runs), so only plain letters, digits, '.', '_' and '-' are allowed.
 SKU_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
@@ -351,6 +365,23 @@ def socket_of(p: dict) -> str:
     if (p.get("cat") or {}).get("fitment_mode", "part-size") != "part-size":
         return ""
     return "" if p.get("socket", "").strip().lower() in NOT_A_SOCKET else p["socket"].strip()
+
+
+def socket_parts(p: dict) -> list[str]:
+    """The sockets a kit is sold in, from its "socket" field: "H4 / H11 / 9005 / 9006" -> four items."""
+    return [s.strip() for s in str(p.get("socket", "")).split("/") if s.strip()]
+
+
+def card_fit_note(p: dict) -> str:
+    """The fit line of a home page card, word for word what cardFitNote() in index.html writes when no car is
+    picked, and what noteFor in scripts/test-storefront.js expects: change all three together. A kit sold per socket
+    names every socket it is sold in, so nobody reads the start of its note ("H4, H11...") as the whole list; every
+    other card shows the start of the shop's fitment note."""
+    if p.get("fits_by_socket") is True:
+        parts = socket_parts(p)
+        sockets = ", ".join(parts[:-1]) + " or " + parts[-1] if len(parts) > 1 else "".join(parts)
+        return f"Sold in {sockets} only: check your bulb socket"
+    return ", ".join(x.strip() for x in p.get("cars", "").split(",")[:2]) + "..."
 
 
 def type_of(p: dict) -> str:
@@ -603,6 +634,7 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
 
     by_seller = {s.get("seller_id") for s in sellers}
     by_category = set(keys)
+    fitment_modes = {c.get("key"): c.get("fitment_mode", "part-size") for c in categories}
     skus = [p.get("sku") for p in products]
     ids = [p.get("id") for p in products]
     if len(set(skus)) != len(skus):
@@ -649,6 +681,15 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
             errors.append(f"{ref}: headline must be a non-empty string (or leave it out)")
         if "url_name" in p and not (isinstance(p["url_name"], str) and p["url_name"].strip()):
             errors.append(f"{ref}: url_name must be a non-empty string (or leave it out)")
+        if "fits_by_socket" in p:
+            if p["fits_by_socket"] is not True:
+                errors.append(f"{ref}: fits_by_socket must be true (or leave it out)")
+            elif (fitment_modes.get(p.get("category")) != "part-size"
+                  or len({s.lower() for s in socket_parts(p)}) < 2
+                  or any(s.lower() in NOT_A_SOCKET for s in socket_parts(p))):
+                errors.append(f"{ref}: fits_by_socket is only for a bulb kit sold in two or more different sockets, written "
+                              "in its 'socket' field as 'H4 / H11' (a category whose fitment_mode is part-size). A "
+                              "kit that exists in one socket must not be shown for every car")
         if p.get("category") in LED_WARRANTY_CATEGORIES and isinstance(p.get("specs", []), list):
             for line in p.get("specs", []):
                 if isinstance(line, str) and re.search(r"warrant", line, re.I):
@@ -766,6 +807,8 @@ class Site:
             p["fit"] = "listed" if p["car_slugs"] else ("universal" if universal else "other")
             if p["car_slugs"] and universal:
                 p["fit"] = "universal"
+            if p.get("fits_by_socket") is True:  # sold per socket: the home page shows it for every car a visitor picks
+                p["fit"] = "socket"
 
         # Shop pages: active shops are indexed when they have a live listing; paused shops keep a noindex page.
         self.shops = []
@@ -1833,7 +1876,7 @@ def home_card(site: Site, p: dict) -> str:
     """One pre-rendered card. Same classes and layout as the card template in renderProducts() in index.html, with
     real links so crawlers find every product without running JavaScript (audit T-03)."""
     img = esc(quote(opt_url(p["images"][0], "thumb", ".webp") or image_src(p["images"][0])))
-    fit = ", ".join(x.strip() for x in p.get("cars", "").split(",")[:2])
+    fit = card_fit_note(p)
     # Word for word what renderProducts() writes (formatRs() there groups digits like money() here).
     note = "Free delivery" if site.is_free(p["price"]) else f"+ {money(site.fee)} COD delivery"
     sold = f"Sold &amp; delivered by {esc(p['seller'])}, {esc(p['seller_city'])}"
@@ -1850,7 +1893,7 @@ def home_card(site: Site, p: dict) -> str:
     </div>
     <div class="card-brand">{esc(p.get('brand', ''))}</div>
     <h3 class="card-title"><a href="{p['url']}">{esc(p['name'])}</a></h3>
-    <div class="card-fitment"><span>{esc(fit)}...</span></div>
+    <div class="card-fitment"><span>{esc(fit)}</span></div>
     <div class="card-footer">
       <div class="card-price">
         Rs. {p['price']:,}{' <small class="price-note-tag">hatchback</small>' if p.get('price_sedan') else ''}
@@ -2464,6 +2507,25 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
         for rel, said in ((RETURNS_PAGE, MADE_TO_ORDER_RETURNS), ("policies/shipping/index.html", MADE_TO_ORDER_LINE)):
             if rel in hand_pages and said not in plain_text(hand_pages[rel]):
                 errors.append(f"{rel}: must say {said!r} (seat covers are sold and llms.txt says it)")
+
+    # 10. KITS SOLD PER SOCKET (owner, 25 Dec 2026). Every "fit" in the embedded catalogue is one of FIT_CLASSES, and
+    #     a product marked fits_by_socket (and no other) has "socket". The page's script is hand-written: this only
+    #     checks that the rule is still wired in (the function exists, reads the class, and renderProducts calls it).
+    #     That a visitor who picks a car really sees the kit is proven by scripts/test-storefront.js, which runs the
+    #     page's renderProducts for every car pick in the markup. Vercel runs that file before every build; run it
+    #     here too before a push.
+    for q in embedded["products"]:
+        if q.get("fit") not in FIT_CLASSES:
+            errors.append(f"{q.get('url')}: unknown fit {q.get('fit')!r} in the home page catalogue")
+    for p in site.products:
+        if (embedded_by_url.get(p["url"], {}).get("fit") == "socket") != (p.get("fits_by_socket") is True):
+            errors.append(f"{p['url']}: fit 'socket' and fits_by_socket must go together")
+    if any(q.get("fit") == "socket" for q in embedded["products"]):
+        rule = re.search(r"function shownForPickedCar\(p, pick\) \{(.*?)\n    \}", index_html, re.S)
+        if not rule or not re.search(r"p\.fit === [\'\"]socket[\'\"]", rule.group(1)):
+            errors.append("index.html: shownForPickedCar must show a product whose fit is 'socket' for a picked car")
+        if not re.search(r"const matchCar = [^;\n]*shownForPickedCar\(p, selectedCar\)", index_html):
+            errors.append("index.html: renderProducts must use shownForPickedCar(p, selectedCar) for a picked car")
     return errors
 
 
@@ -2603,6 +2665,8 @@ def main() -> int:
           f"{len(sitemap_urls) - 1 - len(policy_urls)} generated pages)")
     noindex = [pg["path"] for pg in pages if not pg["index"]]
     print("noindex (visible, not in the sitemap): " + (", ".join(noindex) if noindex else "none"))
+    per_socket = [f"{p['id']} ({p['socket']})" for p in site.products if p["fit"] == "socket"]
+    print("Sold per socket, shown for every car a visitor picks: " + (", ".join(per_socket) if per_socket else "none"))
     for w in warnings:
         print(f"WARNING: {w}")
     return 0

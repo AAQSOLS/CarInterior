@@ -145,6 +145,7 @@
     "seller_id": "S001",
     "category": "headlights",
     "socket": "H4 / H11 / 9005 / 9006",
+    "fits_by_socket": true,
     "price": 7500,
     "tier": "Flagship",
     "images": [
