@@ -1399,12 +1399,12 @@
     "price": 22500,
     "tier": "Ultra",
     "images": [
-      "images/047/047 (1).jpg",
-      "images/047/047 (2).jpg",
-      "images/047/047 (3).jpg",
-      "images/047/047 (4).jpg",
-      "images/047/047 (5).jpg",
-      "images/047/047 (6).jpg"
+      "images/047/liu-hjg-4-lens-fog-light-pair.jpg",
+      "images/047/liu-hjg-fog-light-white-and-yellow.jpg",
+      "images/047/liu-hjg-4-lens-fog-light-front.jpg",
+      "images/047/liu-hjg-fog-light-cooling-fans.jpg",
+      "images/047/liu-hjg-fog-light-in-box.jpg",
+      "images/047/liu-hjg-240w-fog-light-box.jpg"
     ],
     "image_alt": [
       "Pair of LIU HJG 4-lens LED fog lights for cars",
@@ -1424,10 +1424,31 @@
       "Two types of mounting brackets and plug-in wiring units in the box"
     ],
     "description": [
-      "This is a pair of LIU HJG LED fog lights with four projector lenses in each light, one light for each side of the car. They give white light, yellow light, or both together, and they have a high beam and a dipper. Many drivers prefer yellow in fog and white on a clear night.",
+      "This is a pair of LIU HJG LED fog lights with four projector lenses in each light, one light for each side of the car. Many people call them grill lights, because they sit behind the front grille. They give white light, yellow light, or both together, and they have a high beam and a dipper.",
       "Strong LEDs get hot, so each light has four small cooling fans built into its body. The box also holds two types of mounting brackets with bolts, plug-in wiring units and a LIU HJG warranty card. The light plugs into its wiring unit, so you do not join those wires by hand.",
       "The shop says they go in behind the front grille with no cutting. Measure the space behind your grille before you order, and leave a gap around each light so the fans get air. Let an auto electrician connect the power with a relay and a fuse of its own, not through the headlight wire. These lights are very bright: use the dipper, or switch them off, when another vehicle comes towards you."
     ],
-    "cars": "Universal: any car with enough room behind the front grille"
+    "cars": "Universal: any car with enough room behind the front grille",
+    "spec_table": {
+      "Also called": "Grill light, projector fog light"
+    },
+    "faq": [
+      {
+        "q": "Is this the small HJG light for motorcycles?",
+        "a": "No. HJG is also a well-known name for small motorcycle lights. This is the large 4-lens light for cars, and the price is for two lights."
+      },
+      {
+        "q": "Should I use white or yellow light in fog?",
+        "a": "Many drivers find yellow easier on the eyes in fog and rain, and use white on a clear night. In fog use the dipper, because a high beam lights up the fog in front of you."
+      },
+      {
+        "q": "Are LIU HJG fog lights waterproof?",
+        "a": "The maker's box says IP68 waterproof. Keep the wiring unit and the plugs where water does not collect."
+      },
+      {
+        "q": "Does the wiring come in the box?",
+        "a": "Yes. The box holds two plug-in wiring units and two types of mounting brackets with bolts. Ask your auto electrician to add a relay and a fuse."
+      }
+    ]
   }
 ]

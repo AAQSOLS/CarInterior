@@ -678,6 +678,11 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
         if not isinstance(alts, list) or len(alts) > len(p.get("images", [])):
             errors.append(f"{ref}: image_alt must be a list no longer than images")
         errors += text_errors(p.get("description", []), f"{ref}: description")
+        for item in p.get("faq") or []:
+            if not (isinstance(item, dict) and str(item.get("q", "")).strip() and str(item.get("a", "")).strip()):
+                errors.append(f"{ref}: each faq item needs q and a")
+            else:
+                errors += text_errors([item["a"]], f"{ref}: faq")
         if p.get("status") == "active" and not p.get("description"):
             errors.append(f"{ref}: needs a written 'description' (a list of paragraphs, SEO audit 16 Dec 2026)")
         if "headline" in p and not (isinstance(p["headline"], str) and p["headline"].strip()):
@@ -1190,19 +1195,30 @@ def link_list(links: list[tuple[str, str, str]]) -> str:
     return f'<ul class="link-list">{items}</ul>'
 
 
+# Categories a buyer looks at together. They come after the product's own category in "Related products" (26 Dec 2026:
+# the only fog light showed seat covers and headlight kits, picked by price).
+SISTER_CATEGORIES = {
+    "fog_lights": ("offroad_lights", "projectors"),
+    "offroad_lights": ("fog_lights",),
+    "projectors": ("fog_lights",),
+    "motorcycle_leds": ("offroad_lights",),
+}
+
+
 def related_products(site: Site, p: dict, limit: int = 4) -> list[dict]:
-    """Same category first (closest price), then products for the same cars, then the rest. Always the same result
-    for the same data."""
+    """Same category first (closest price), then its sister categories, then products for the same cars, then the
+    rest. Always the same result for the same data."""
     others = [q for q in site.products if q is not p]
 
     def closeness(q: dict) -> tuple:
         return abs(q["price"] - p["price"]), q["id"]
 
     same_cat = sorted((q for q in others if q["category"] == p["category"]), key=closeness)
-    same_car = sorted((q for q in others if q["category"] != p["category"] and set(q["car_slugs"]) & set(p["car_slugs"])),
-                      key=closeness)
-    rest = sorted((q for q in others if q not in same_cat and q not in same_car), key=closeness)
-    return (same_cat + same_car + rest)[:limit]
+    sisters = sorted((q for q in others if q["category"] in SISTER_CATEGORIES.get(p["category"], ())), key=closeness)
+    same_car = sorted((q for q in others if q["category"] != p["category"] and q not in sisters
+                       and set(q["car_slugs"]) & set(p["car_slugs"])), key=closeness)
+    rest = sorted((q for q in others if q not in same_cat and q not in sisters and q not in same_car), key=closeness)
+    return (same_cat + sisters + same_car + rest)[:limit]
 
 
 def pad_desc(desc: str, extras: list[str]) -> str:
@@ -1372,6 +1388,10 @@ def product_page(site: Site, p: dict) -> dict:
       <div class="grid">{"".join(grid_card(q) for q in related)}
       </div>"""
 
+    # "faq" in data/products.json is optional: [{"q": ..., "a": ...}], shown on the page and in its FAQPage markup.
+    faqs = p.get("faq") or []
+    faq_section = f"\n      {faq_html(faqs)}" if faqs else ""
+
     # Guides for this category (audit CI-07: product pages linked to no guide).
     guide_links = guides_for([cat])
     guide_html = ""
@@ -1409,7 +1429,7 @@ def product_page(site: Site, p: dict) -> dict:
       <ul class="specs">{"".join(f"<li>{s}</li>" for s in specs)}</ul>
       {spec_table}
       <h2>Fitment</h2>
-      {fitment}{guide_html}{more_photos}{related_html}
+      {fitment}{faq_section}{guide_html}{more_photos}{related_html}
       <p>Questions about this item? Email <a href="mailto:{EMAIL}">{EMAIL}</a> and quote item no. {p['id']}.</p>
     </article>
     <div class="buy-bar">
@@ -1430,7 +1450,8 @@ def product_page(site: Site, p: dict) -> dict:
     track = ('\n  <script>window.CarInteriorTracking && CarInteriorTracking.metaTrack("ViewContent", '
              + view + ");</script>")
     return page_shell(site, path=p["url"], kind="product", title=title, desc=desc, body=body, index=True,
-                      og_type="product", og_image=images[0], schema=[crumb_ld, product], head_meta=head_meta,
+                      og_type="product", og_image=images[0], head_meta=head_meta,
+                      schema=[crumb_ld, product] + ([faq_ld(faqs)] if faqs else []),
                       track=track)
 
 
