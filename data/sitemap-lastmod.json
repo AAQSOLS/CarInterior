@@ -1,87 +1,87 @@
 {
   "https://www.carinterior.pk/": {
     "lastmod": "2026-12-25",
-    "sha256": "c927381b9c215f3d0d0b8aab2017e0061bda1d9ed8a016a0c7f139ab288db4f6"
+    "sha256": "a5b1277c028541eca422ca318b598a3d5f2b51f34228d4a6f0287c8317399a01"
   },
   "https://www.carinterior.pk/about/": {
     "lastmod": "2026-12-25",
     "sha256": "fbf674454f95309c5d992eb5c92aff7f54ca0954de6a2b485830f2702dbf634c"
   },
   "https://www.carinterior.pk/cars/": {
-    "lastmod": "2026-12-08",
-    "sha256": "97d30dccafb25cc5149eb4afa269d2a11da615a5695186bd746371a756bc754f"
+    "lastmod": "2026-12-25",
+    "sha256": "844a3fbe86bd55eb1c8bdca97274584c7d2c6869c1c0af821382dca8d2a799c0"
   },
   "https://www.carinterior.pk/cars/changan-alsvin/": {
-    "lastmod": "2026-12-16",
-    "sha256": "1a4769178b14db5a63c50bb5fa649442ac43ed1c6846c720d14537665e503e36"
+    "lastmod": "2026-12-25",
+    "sha256": "e86591892cc0a8f778a6953ef3a3243611c2025582b79cebf785fe0a11359df0"
   },
   "https://www.carinterior.pk/cars/honda-brv/": {
-    "lastmod": "2026-12-16",
-    "sha256": "390640c39af41e3da91defb7a9532d11451545d86df6804d66258b6bd80304ae"
+    "lastmod": "2026-12-25",
+    "sha256": "f72a0e0fa8e92390a86588c15ced226e4ed0f1ce256648725415c7f4ff2540f5"
   },
   "https://www.carinterior.pk/cars/honda-city/": {
-    "lastmod": "2026-12-16",
-    "sha256": "5932dbf8c713412ab0fb11b8d50611d59c224b142ed87907126567b7b7ac2e29"
+    "lastmod": "2026-12-25",
+    "sha256": "32c782f8764c25c9f377c2e3d6e7c27c6108a157e05551297dc4a0a94db14f44"
   },
   "https://www.carinterior.pk/cars/honda-civic/": {
-    "lastmod": "2026-12-16",
-    "sha256": "4290834b070e78b0f1d677671a7e988ccf7d9f91bcf0e437dffd49202f1c3928"
+    "lastmod": "2026-12-25",
+    "sha256": "aeaafea472026aa4dd9aa50d8054fc7074b49ec7eaccababcf1dc7fd56845560"
   },
   "https://www.carinterior.pk/cars/hyundai-tucson/": {
-    "lastmod": "2026-12-16",
-    "sha256": "5fe07a6070c54a7df545f4619cf2214bf0ab1ca00c3f3df4d1960c1460224a0f"
+    "lastmod": "2026-12-25",
+    "sha256": "d1e36414b7f0c6557d8e297fd96e86e93acf1b286a330ba0a8dc9af9ffd2aa56"
   },
   "https://www.carinterior.pk/cars/kia-sportage/": {
-    "lastmod": "2026-12-16",
-    "sha256": "89073da59850693162469693a0e937d381cf8c9309c0ea78a631f59cf0f1c9e8"
+    "lastmod": "2026-12-25",
+    "sha256": "3bb10595ad56c1b72a958290034b0c071b552eb3cb46a5635e4d6b348fb841d0"
   },
   "https://www.carinterior.pk/cars/mg-hs/": {
-    "lastmod": "2026-12-16",
-    "sha256": "661b8756eaea90fc01a77e5365b105467621107e2a792885b1d0c83f180ae72d"
+    "lastmod": "2026-12-25",
+    "sha256": "0f7e44f61165961098af7fb43d80e7172426be65609a5a9aafb6bfd147b7991d"
   },
   "https://www.carinterior.pk/cars/suzuki-alto/": {
-    "lastmod": "2026-12-16",
-    "sha256": "eb11a60e0cbee7cc8eefb292fa6e5f03205e17e8f9aea73b52b99c53fbcbab31"
+    "lastmod": "2026-12-25",
+    "sha256": "a525a1a57cd3d11139a4383a443648323a5b1ea27ba844f24c254747515d7f3e"
   },
   "https://www.carinterior.pk/cars/suzuki-cultus/": {
-    "lastmod": "2026-12-16",
-    "sha256": "4bc4fcc9c7b354250a7c70d27482e473753d2f00a043014efbc0166726e2b89f"
+    "lastmod": "2026-12-25",
+    "sha256": "bd3e3b2575dd76c9c8167923cfb133f3b3cabd31647eecff12df1b5fc87acda5"
   },
   "https://www.carinterior.pk/cars/suzuki-jimny/": {
     "lastmod": "2026-12-16",
     "sha256": "1bc97c27eb380e8eb16e672ba5651e0b1d0ddb9f725df44f7d4c764ec57aa33c"
   },
   "https://www.carinterior.pk/cars/suzuki-mehran/": {
-    "lastmod": "2026-12-16",
-    "sha256": "d1ee276e83305dbf84e48164cad4f57543bbecfc34370d3a2602a72809a235e0"
+    "lastmod": "2026-12-25",
+    "sha256": "d655230d4e48551f4d6b2e03cf3ac547f6171783e7e2505d8b8f9e66387cecf1"
   },
   "https://www.carinterior.pk/cars/suzuki-swift/": {
-    "lastmod": "2026-12-16",
-    "sha256": "8046c7fd89240e7e29ffe5bd1a8c01c8e043f618483eb06eae96825d9a431cbb"
+    "lastmod": "2026-12-25",
+    "sha256": "bb78fa6a51b3ab6fc445bd5968fdf194d370b4be7452d26c19d23470cb3d9399"
   },
   "https://www.carinterior.pk/cars/suzuki-wagonr/": {
-    "lastmod": "2026-12-16",
-    "sha256": "543e3b3b925131c1570b119cf6eb6591e36222cc3d5e97d35c1edf19da52420a"
+    "lastmod": "2026-12-25",
+    "sha256": "0f1f87887aa2f0c351f83f1cd8f61f0c41a19ffae1ab011b4d6b55db77dba9ee"
   },
   "https://www.carinterior.pk/cars/toyota-corolla/": {
-    "lastmod": "2026-12-16",
-    "sha256": "cf585542b30d02d8dd8d5de520a186b5845d4e0f63ecdbfcf4d90c4949b66e89"
+    "lastmod": "2026-12-25",
+    "sha256": "ce9647e15e04bab5667a4b6fd16ddf6d170c2e8375f3e816a26149d1154db767"
   },
   "https://www.carinterior.pk/cars/toyota-fortuner/": {
-    "lastmod": "2026-12-16",
-    "sha256": "77b1933e1c3ec902a49593af3654ad3d0d60503e081abbca09bc2b4740076f02"
+    "lastmod": "2026-12-25",
+    "sha256": "5d68bdecc3144b0618741c6c740b72e177368ef6b861054d3a21920f12ef55db"
   },
   "https://www.carinterior.pk/cars/toyota-revo/": {
     "lastmod": "2026-12-16",
     "sha256": "963611521d4327564c3c4504da69091f9af508d0185c42e7df02b27f85cb3ff5"
   },
   "https://www.carinterior.pk/cars/toyota-yaris/": {
-    "lastmod": "2026-12-16",
-    "sha256": "e3204f64f566c9d8d0bdc819e727a040fcce7f18d19d501ec83c0d56dbaae5d0"
+    "lastmod": "2026-12-25",
+    "sha256": "4366337ce7b5be4c9fc719edc429bc406465c26df6ff8d866028a18c4187e6d6"
   },
   "https://www.carinterior.pk/categories/": {
     "lastmod": "2026-12-25",
-    "sha256": "69e0903b6d1036a4cf78ba995b17a436156aef9687833008534969c812883e78"
+    "sha256": "2daf7753b780730a7ff071c1d97ec369a2121dea59ef9d6ea2661d1f37a16222"
   },
   "https://www.carinterior.pk/categories/bike-lights/": {
     "lastmod": "2026-12-25",
@@ -113,7 +113,7 @@
   },
   "https://www.carinterior.pk/categories/led-headlights/": {
     "lastmod": "2026-12-25",
-    "sha256": "f38cf67e758bdb5c3089b582f8f044c11ca672a3a4bfd9a753e48d50f3985785"
+    "sha256": "52523ec27f9298b42deb2adfb274dcfc1424d1146ebcab997da75a03e26e70a8"
   },
   "https://www.carinterior.pk/categories/light-bars/": {
     "lastmod": "2026-12-25",
@@ -125,7 +125,7 @@
   },
   "https://www.carinterior.pk/categories/seat-covers/": {
     "lastmod": "2026-12-25",
-    "sha256": "feac51c28f0a229d57feb8e938d5bd51fa08db5030147433e51d253be87298fb"
+    "sha256": "84f2e6f585aa2eaaab9a1d9d1b181d01ff45b8b30b75e5f5a4c568fa6cdc5637"
   },
   "https://www.carinterior.pk/categories/top-covers/": {
     "lastmod": "2026-12-25",
@@ -136,32 +136,32 @@
     "sha256": "c908c2307a2d9de0f8fdfae62d4fc7bdc8e112f81dbddee8df77ce4dcba1b7ad"
   },
   "https://www.carinterior.pk/guides/car-seat-covers-price-pakistan/": {
-    "lastmod": "2026-12-08",
-    "sha256": "b23ab9d2d63b7a0c1d044a4352cd3417ea341894e8f1c02a1337f1a65619a1cf"
+    "lastmod": "2026-12-25",
+    "sha256": "f5df24eb26d734c21f250532841603920928d8e3e11637f7bf0fee4f9879de8d"
   },
   "https://www.carinterior.pk/guides/car-top-cover-price-pakistan/": {
     "lastmod": "2026-12-08",
     "sha256": "ced228844c831e0940e95e1db327a3bb327a2c7e7f48d8e46a1e0ba53e74aa30"
   },
   "https://www.carinterior.pk/guides/how-to-choose-car-seat-covers-pakistan/": {
-    "lastmod": "2026-12-08",
-    "sha256": "97005152537f54d169f68d06a9251ac9b3ffee162c2b38ec51e52090364be72f"
+    "lastmod": "2026-12-25",
+    "sha256": "4e6410faf32be79109d09b7e59e180815c8aaa3369ae9f53879436d701230b62"
   },
   "https://www.carinterior.pk/guides/led-headlights-price-pakistan/": {
     "lastmod": "2026-12-25",
-    "sha256": "9d122e924a217ed61a4e21f169f98c079c36d40463e8fb1c3ed8b7daf6010487"
+    "sha256": "204fdfffa06d843e9374d207b9fc1120809525ea45057526919684227c11a126"
   },
   "https://www.carinterior.pk/guides/led-vs-halogen-headlights/": {
     "lastmod": "2026-12-03",
     "sha256": "d7982b7a43c2c934f2fd18e45da2c58395a7bea142f8b6ed1516c799523dfc34"
   },
   "https://www.carinterior.pk/p/31mm-festoon-21-led-gold-tip-luxury-interior-bulbs-pair-1021/": {
-    "lastmod": "2026-12-16",
-    "sha256": "5c04122ecdce2dff6dbb5727a446e174fa38fdb6cdcac3188cd47f142fb0a766"
+    "lastmod": "2026-12-25",
+    "sha256": "db3e543d660c08a6653a851df498fc577a846b6387c7d7d8de28ce1a0c1e1501"
   },
   "https://www.carinterior.pk/p/5-lens-dual-color-off-road-led-light-bar-pair-1023/": {
-    "lastmod": "2026-12-22",
-    "sha256": "89be9e219c0102e76a1edb38e434817bdcfc45e158acd061ce3126d72e61647e"
+    "lastmod": "2026-12-25",
+    "sha256": "89ee0c90cd0a8e255eda030500d8fee0b0ff73ac07609ef03019e3e6e93551ca"
   },
   "https://www.carinterior.pk/p/5d-custom-molded-all-weather-floor-mats-1034/": {
     "lastmod": "2026-12-16",
@@ -177,7 +177,7 @@
   },
   "https://www.carinterior.pk/p/b-pro-8-copper-30000w-canbus-high-power-kit-1003/": {
     "lastmod": "2026-12-25",
-    "sha256": "81daba954f147871a68df5e65b05884ef1095d2c87453ae4dea6e83b71ae3702"
+    "sha256": "88b194ffa7a07e1367696de0326ed3661a30dbd122dee607463d5e55dc50b5ed"
   },
   "https://www.carinterior.pk/p/custom-fit-laser-cut-velvet-dashboard-mat-anti-glare-velvet-1036/": {
     "lastmod": "2026-12-16",
@@ -185,59 +185,59 @@
   },
   "https://www.carinterior.pk/p/diamond-stitch-27-panel-poshish-custom-fit-seat-covers-st27-1050/": {
     "lastmod": "2026-12-25",
-    "sha256": "1b254126ec3eebb82f4cfa82eed747db8076230926423d49464c43d38524dd13"
+    "sha256": "c7c1288cdc5a4c885c6da330feee50776f1b9d0fc1115f1f40dd24b3bdedff26"
   },
   "https://www.carinterior.pk/p/diamond-stitch-8-panel-poshish-custom-fit-seat-covers-st8-1033/": {
     "lastmod": "2026-12-25",
-    "sha256": "b34a045203fc716173fcda8fed141c099a4edfbed8a8b8ea891ca34503502e95"
+    "sha256": "a7a85d5b7ce3e2438aca7dad6821cef4a4c22623fdb0b24eeec05e9e5a521290"
   },
   "https://www.carinterior.pk/p/double-layer-waterproof-dustproof-parachute-car-top-cover-1039/": {
     "lastmod": "2026-12-16",
     "sha256": "9a3adb34a29f35f8fd7501e18be09f6379f4b0b5688d45b350cbfb97a3fdf9e4"
   },
   "https://www.carinterior.pk/p/dual-smd-roof-dome-light-panel-1016/": {
-    "lastmod": "2026-12-22",
-    "sha256": "ba3ce7b19af5f1fcb2af92adfec6ea23be14827a031ec028ec0bab589c203abe"
+    "lastmod": "2026-12-25",
+    "sha256": "cf7a0996d43e1b2895348c0ee25c50816ffe5dc54431e9e5fc9c2efa2d7c3885"
   },
   "https://www.carinterior.pk/p/festoon-cob-cabin-led-bulb-pair-1017/": {
-    "lastmod": "2026-12-16",
-    "sha256": "39644ae0b0a1cd376b86a74b17a47cb29dfac53a3191bfad2c96b1368bc6ba2b"
+    "lastmod": "2026-12-25",
+    "sha256": "096e9f0165cfff87d6f057d16ec0171baca6cab346f5679eb6e34a65b4216074"
   },
   "https://www.carinterior.pk/p/flexible-dark-mesh-window-sunshade-curtains-4-piece-set-1040/": {
     "lastmod": "2026-12-16",
     "sha256": "8e832e354cb26a0ffb431e60e7c2011d0f669ffc0f441e7066411d5f8ed634d1"
   },
   "https://www.carinterior.pk/p/h11-mini-projector-lens-smart-kit-2022-1026/": {
-    "lastmod": "2026-12-16",
-    "sha256": "a0d3ef56de9527480052740ea5856078abd3822376fbe2a05ea85e2fe334225f"
+    "lastmod": "2026-12-25",
+    "sha256": "ac74cf19cdcc0a17e3db04a79c30fa40527a10757c7c1daf852ff94b59ad4cdd"
   },
   "https://www.carinterior.pk/p/heavy-duty-off-road-led-bull-bar-light-bar-1024/": {
-    "lastmod": "2026-12-22",
-    "sha256": "5475da40afeae4b6f4fac3a138b46f2df4b947f7388e33bfe83d7dc30ca8c3c4"
+    "lastmod": "2026-12-25",
+    "sha256": "977beafea31fc4ebbcb7fbbaee11c1becab084738c1f216eb097c22ddf97c649"
   },
   "https://www.carinterior.pk/p/interior-led-dome-panel-light-system-1013/": {
-    "lastmod": "2026-12-16",
-    "sha256": "9800c6cc8c081795df1baaed3113878e8b73eb8212036d701f8f9ec329a5c92a"
+    "lastmod": "2026-12-25",
+    "sha256": "127c190a1bdc23131a26203e089c6015d704b1cfb8a2e3e8396e4f0a3f16149e"
   },
   "https://www.carinterior.pk/p/ktm-ai-bluetooth-smart-led-headlight-kit-1005/": {
-    "lastmod": "2026-12-16",
-    "sha256": "aca1895aa08e54c4a472d6bbffea55c89b085be3861a44cc4c25aa0b70e5466b"
+    "lastmod": "2026-12-25",
+    "sha256": "3924e0773f56c55450703704fd3728dff777cbe075b5661bfa8c065b10af5adc"
   },
   "https://www.carinterior.pk/p/leatherite-9-panel-poshish-custom-fit-seat-covers-lr9-1032/": {
     "lastmod": "2026-12-25",
-    "sha256": "a13ae3da17f41f156e3534fdc9834ab3e4481dabb5ee4e65d51f624d86c12225"
+    "sha256": "fc6dce6b98f27e01073d32826649d013bbed75d88c14b488342ca94e1c3e8fe7"
   },
   "https://www.carinterior.pk/p/mother-6-copper-professional-led-headlight-with-6x-canbus-resistors-1002/": {
     "lastmod": "2026-12-25",
-    "sha256": "83c6f1cbc3a88e0336612325743ebf53d4e9c24fc451295c71ffa37c01e137e6"
+    "sha256": "b1e67b45efab0632ace7f0fada8660fd7cd50f9385a0696b2508cb8392da243e"
   },
   "https://www.carinterior.pk/p/mother-auto-led-headlight-system-green-racing-series-1004/": {
     "lastmod": "2026-12-25",
-    "sha256": "28c36a2f3a3de9a1f6d8f1f6c5e549dafeb0efd6a09dbb9fe8e6fcad1595a462"
+    "sha256": "f37eba4bd4a2c72a53aea5d5d74580f35fabe5ef0137a4cd5b87e9314f9437f3"
   },
   "https://www.carinterior.pk/p/nappa-style-3-premium-poshish-custom-fit-seat-covers-ns3-1051/": {
     "lastmod": "2026-12-25",
-    "sha256": "6dd40d9bde0a4cfec8c15bf3cc0a17e42c8cead490fd36b584641dabb31a7f61"
+    "sha256": "a7f2e4792dc3944a893bba9131c4f843ed362ee808133eba2ee195b6ea5f1d39"
   },
   "https://www.carinterior.pk/p/oem-clip-on-window-airpress-rain-guards-4-piece-set-1043/": {
     "lastmod": "2026-12-16",
@@ -245,94 +245,94 @@
   },
   "https://www.carinterior.pk/p/plain-premium-poshish-custom-fit-seat-covers-pp-1031/": {
     "lastmod": "2026-12-25",
-    "sha256": "413192c00144639123756de29604259799d42431feb40ebb8145d98ba0a4d29b"
+    "sha256": "6156157299bc17896bff54209eef90ff9254dcde4a7ee5708bc23c08abbef3f7"
   },
   "https://www.carinterior.pk/p/premium-led-headlight-luxury-wood-box-edition-1008/": {
     "lastmod": "2026-12-25",
-    "sha256": "6e1a3def56fe709999a5e66ebfebe9498eee34f7ee607a9c2c539e0a920f10e6"
+    "sha256": "f76159b5d5bf8624ab5c5f2694098e9f22faa010c1009313640f66ce9903bbfd"
   },
   "https://www.carinterior.pk/p/rego-motorcycle-dual-projector-fog-lights-pair-1022/": {
-    "lastmod": "2026-12-22",
-    "sha256": "d4537f27e4538482951b1f7092c4320023e2f1120f1f96bbe370925632906b43"
+    "lastmod": "2026-12-25",
+    "sha256": "dd75a91447180e4a8898cf1362c3d5fe7ecfd3a4b959c0ee084b208e154f737e"
   },
   "https://www.carinterior.pk/p/rego-racing-6500w-h4-led-collectors-tin-box-1006/": {
-    "lastmod": "2026-12-16",
-    "sha256": "9b76091e8ae60caff943b1489c04aa46d8bba4260e5ca72a2108357be14b9524"
+    "lastmod": "2026-12-25",
+    "sha256": "6e741036fabb4514541752c86a48e81902fadafef9a9447e325c78c0527a0ec3"
   },
   "https://www.carinterior.pk/p/rego-racing-gold-edition-h4-in-embossed-tin-case-1007/": {
     "lastmod": "2026-12-25",
-    "sha256": "0a5c15e33eff21fa6b2462724ebf82b225f14992c7069f60020f5da4ba4aeea9"
+    "sha256": "94a8252b6e8d2db064dc67af7e05b0ad2381081de98dafd4a52d0babaabd02b0"
   },
   "https://www.carinterior.pk/p/rego-racing-led-headlight-kit-rose-gold-edition-1001/": {
     "lastmod": "2026-12-25",
-    "sha256": "cad7e564e0fec470d2c6b2fc1ca0e4c906a6b993368f37611d850e3c43c999ff"
+    "sha256": "a9c54771d839be5fbffdb28dc6e45c2e9badd09f11d9e3899c95eccaf4ceca8e"
   },
-  "https://www.carinterior.pk/p/sh-pro-m82-high-power-600w-2-years-warranty-edition-1011/": {
-    "lastmod": "2026-12-22",
-    "sha256": "f0fab52dc2673a4e21001a6fac909c67a874c996c3d0b07552d3ca11a7ed6f87"
+  "https://www.carinterior.pk/p/sh-pro-m82-two-colour-led-headlight-kit-1011/": {
+    "lastmod": "2026-12-25",
+    "sha256": "34f6208f1ec7d186b44acf625baded0603cb2ad1c0c1c59d3ea800c774a99f85"
   },
   "https://www.carinterior.pk/p/t10-canbus-15-smd-high-output-led-pair-1020/": {
-    "lastmod": "2026-12-22",
-    "sha256": "771f7346045816c497170cbff4c94ad68187369dd0629aab826196828b868b9d"
+    "lastmod": "2026-12-25",
+    "sha256": "fbac933353cce36f3e3849cc2eeb8b773f1263874fe707b93a50f3d49755b5a8"
   },
   "https://www.carinterior.pk/p/t10-canbus-8k-error-free-high-performance-led-pair-1018/": {
-    "lastmod": "2026-12-16",
-    "sha256": "aed35db653e37d3e4412edc4aea255592d02f970d0d4b1beaa3c66eba4b077e4"
+    "lastmod": "2026-12-25",
+    "sha256": "41f3da502139a3e061ce85d947ec5ae61f42abc87460a63de1435434304b5dee"
   },
   "https://www.carinterior.pk/p/t10-ceramic-heat-proof-led-bulbs-pair-1019/": {
-    "lastmod": "2026-12-22",
-    "sha256": "ef62a696d2e24c0424a19b69e427871b17c69ee19a76df2c14cb01b6102bfc7c"
+    "lastmod": "2026-12-25",
+    "sha256": "9bb5540ac2354a677e337fa2820165840aff0963bbb51d3683946a6190e34696"
   },
   "https://www.carinterior.pk/p/t10-super-bright-high-power-led-bulb-pair-1012/": {
-    "lastmod": "2026-12-22",
-    "sha256": "8fc28a33a28560ad36dd66c2001d2110680114d27245849b08d8b4b6dc0885c0"
+    "lastmod": "2026-12-25",
+    "sha256": "d876c9a77668779505ac462634c2a826c5e01bc3782b7faafb79a4bb574577da"
   },
   "https://www.carinterior.pk/p/t10-ultra-bright-gold-base-cob-led-pair-1015/": {
-    "lastmod": "2026-12-22",
-    "sha256": "c91b6c90b2a8d68190bebab6f389008e9255a6d5b740caafeeee7417977af314"
+    "lastmod": "2026-12-25",
+    "sha256": "8c72b6cb49f89bd18ccb66912a9e4a85b39ed6c87b5a245a1381086d785be2a9"
   },
   "https://www.carinterior.pk/p/t10-w5w-ultra-bright-12v-clear-lens-led-pair-1014/": {
-    "lastmod": "2026-12-22",
-    "sha256": "de573097d82ba6bff5b037d684263dcf316ffb99f045256e45b273cde0768518"
+    "lastmod": "2026-12-25",
+    "sha256": "368cf44d2caa59336e53bb0f7afea662675bba7a830636c78f22959f31eb17c2"
   },
   "https://www.carinterior.pk/p/tp-extreme-protection-all-weather-floor-mats-1035/": {
     "lastmod": "2026-12-25",
-    "sha256": "fd72570af8f1d93dec0496d3679a2ad251919b870fc484acc6a50e1238546b8c"
+    "sha256": "39955006c0263f407af4c374ca1e679bfecc232436a758eea3a1aba7a1f72542"
   },
   "https://www.carinterior.pk/p/txr-premium-aerodynamic-airpress-door-visors-4-piece-set-1044/": {
-    "lastmod": "2026-12-16",
-    "sha256": "bb4c470e26d7e58721951be6da395b3759ee79b9967c54f91d7fd5cac3d1922e"
+    "lastmod": "2026-12-25",
+    "sha256": "7950ad5a4dc5682c99a135f382cdc6d5e827b1d280dbda8c0648534bf9445b2c"
   },
   "https://www.carinterior.pk/p/v-150-high-power-6500w-auto-led-headlight-kit-1009/": {
-    "lastmod": "2026-12-22",
-    "sha256": "6c9f522295d3d73c8d699bcebf0340561683662def668f2e2dd5b90e11965e99"
+    "lastmod": "2026-12-25",
+    "sha256": "e0e96db386d1d28838d4a444c3435308045d0678c210f535ecab52a56b46386b"
   },
   "https://www.carinterior.pk/p/volcano-lava-car-aroma-diffuser-ultrasonic-humidifier-1045/": {
-    "lastmod": "2026-12-16",
-    "sha256": "b82855c2a6f7650199349e2fb4dde8242ff2b8ffcb52729ce7ee82ae157c9525"
+    "lastmod": "2026-12-25",
+    "sha256": "a9eeae57c26ea676a8ce1dddf5fc7a8341f7e222d06415850c0a6a1edcca4b5f"
   },
   "https://www.carinterior.pk/p/y6-h4-mini-led-projector-lens-headlight-pair-1025/": {
-    "lastmod": "2026-12-22",
-    "sha256": "9a5593cdf5606deed433830ab81803b92aae1ca2cc6db83ffe923c0ecaaead6d"
+    "lastmod": "2026-12-25",
+    "sha256": "870669ec84ebae4a16e711be8a69ca252994d76a42e875d018c930ed4d535f9b"
   },
   "https://www.carinterior.pk/policies/privacy/": {
     "lastmod": "2026-12-25",
     "sha256": "6e15d0f190b5ce96d6438509cf0e77e9c1ff2fa082a5df34f44e1acd0fb67000"
   },
   "https://www.carinterior.pk/policies/returns/": {
-    "lastmod": "2026-12-03",
-    "sha256": "5f99a8c5e85c5e8dc1150c31cff859493c36726483952387f9995b790c0036ee"
+    "lastmod": "2026-12-25",
+    "sha256": "7d82ffc320d655393025b41d956e39d3c193f49609e46346ff54607d85ec960a"
   },
   "https://www.carinterior.pk/policies/shipping/": {
-    "lastmod": "2026-12-03",
-    "sha256": "f0f0f8656a1b70f635eed25530f6cb80757ee6e3c5a1c9a7442680404b671a36"
+    "lastmod": "2026-12-25",
+    "sha256": "73bc4795fb87fd50f6a55f59e741dd6e1bb9212f85b98c8c66237ac9e9ad1740"
   },
   "https://www.carinterior.pk/shops/": {
     "lastmod": "2026-12-25",
-    "sha256": "ed45410ef9b60f016f3660f1aa1a6abdbd2fd6f0d13f1c8eef9afb86a1e8ec24"
+    "sha256": "0149f0d8907f23c1dfe13427d8c30cf444daaac5b89876d80ef1b5ead4a205b4"
   },
   "https://www.carinterior.pk/shops/hasnain-auto-decoration/": {
     "lastmod": "2026-12-25",
-    "sha256": "ce7aedfc5e01463c622ac921a4b3d59ea0797abc3a2cb4d912fb5a4db2578594"
+    "sha256": "5d6060e4167637bbb71046bfc1f8f7bbc77dca7794e8d3e1a4f70718106495fc"
   }
 }

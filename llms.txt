@@ -26,6 +26,7 @@ In this file "we" means CarInterior.pk. The counts and prices are filled in from
 - Payment: cash on delivery only. You pay the courier in cash when the parcel arrives.
 - Delivery: by courier across Pakistan. Delivery is free when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop. Each shop sends its own parcel.
 - Time: dispatch in 1 to 2 business days after the order is confirmed, then about 2 to 5 days with the courier.
+- Seat covers are the exception. Made to order: ready to send in 3 to 5 days after your order.
 - [Shipping and cash on delivery](https://www.carinterior.pk/policies/shipping/)
 
 ## Returns
@@ -33,12 +34,13 @@ In this file "we" means CarInterior.pk. The counts and prices are filled in from
 - Faulty item: the shop pays the courier both ways.
 - Changed your mind: you pay the courier both ways.
 - Does not fit your car: free exchange, and we pay the courier both ways.
+- Seat covers are made to order for your car, so they cannot be returned for a change of mind. If the fit is wrong or there is a fault, the seller fixes it or remakes it free of charge.
 - [Returns policy](https://www.carinterior.pk/policies/returns/)
 
 ## How to order
 1. Add items to the cart on the website and fill in the order form: name, mobile number, city and delivery address. The car the items are for and an email are optional. No account is needed.
 2. We call the mobile number to confirm the order and the car it is for.
-3. The shop dispatches within 1 to 2 business days, and you pay the courier in cash when the parcel arrives.
+3. The shop dispatches within 1 to 2 business days (seat covers are made to order and are ready to send in 3 to 5 days), and you pay the courier in cash when the parcel arrives.
 - Questions: info@carinterior.pk
 
 ## Guides

@@ -12,7 +12,7 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-HL-003": {
-    "name": "B Pro 8 Copper 30,000W CANBUS High Power Kit",
+    "name": "B Pro 8 Copper CANBUS High Power Kit",
     "price": 11500,
     "seller_id": "S001"
   },
@@ -27,7 +27,7 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-HL-007": {
-    "name": "REGO Racing 6500W H4 LED (Collector's Tin Box)",
+    "name": "REGO Racing H4 LED (Collector's Tin Box)",
     "price": 8500,
     "seller_id": "S001"
   },
@@ -77,7 +77,7 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-HL-017": {
-    "name": "V-150 High Power 6500W Auto LED Headlight Kit",
+    "name": "V-150 High Power Auto LED Headlight Kit",
     "price": 9500,
     "seller_id": "S001"
   },
@@ -122,7 +122,7 @@ var CATALOG = {
     "seller_id": "S001"
   },
   "CI-HL-027": {
-    "name": "SH PRo M82 High Power 600W (2 Years Warranty Edition)",
+    "name": "SH PRo M82 Two-Colour LED Headlight Kit",
     "price": 7500,
     "seller_id": "S001"
   },

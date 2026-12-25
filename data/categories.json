@@ -15,7 +15,7 @@
       {
         "h2": "What you get at each price",
         "list": [
-          "Budget kits: KTM AI Bluetooth ({price:1005}) with colour control from your phone, and SH PRo M82 ({price:1011}) with a 2-year manufacturer warranty.",
+          "Budget kits: KTM AI Bluetooth ({price:1005}) with colour control from your phone, and SH PRo M82 ({price:1011}) with two colours of light, white and golden yellow.",
           "Everyday kits: REGO Racing Collector's Tin Box ({price:1006}) and V-150 ({price:1009}).",
           "Middle range: REGO Racing Gold Edition ({price:1007}) in 6000K white, and B Pro 8 Copper ({price:1003}) with CANBUS built in.",
           "Top range: REGO Racing Rose Gold Edition ({price:1001}), MOTHER Green Racing Series ({price:1004}), MOTHER 6-Copper Professional ({price:1002}) with CANBUS resistors, and the wooden box kit ({price:1008})."
@@ -235,7 +235,7 @@
     "meta": "Car seat covers & poshish price in Pakistan: {count:seat_covers} custom-fit leatherite and nappa-style designs, {range:seat_covers}, hatchback and sedan prices.",
     "intro": [
       "Custom-made car seat covers (poshish) with original fitting for any car model. Hand-stitched from premium leatherite and nappa-style leather with a 5-year warranty on stitching and fitting.",
-      "Five design tiers from Plain Premium to Nappa Style 3, {range:seat_covers}. Custom colors and patterns quoted on demand. Nationwide delivery. The seller also offers fitting at its shop. Each product page names the seller and links to its address.",
+      "Five design tiers from Plain Premium to Nappa Style 3, {range:seat_covers}. Custom colors and patterns quoted on demand. Made to order: ready to send in 3 to 5 days after your order. Nationwide delivery. The seller also offers fitting at its shop. Each product page names the seller and links to its address.",
       "Available for every car: Toyota Corolla, Honda Civic, Honda City, Toyota Yaris, Suzuki Alto, Cultus, WagonR, Swift, Kia Sportage, Hyundai Tucson, MG HS, Changan Alsvin, and more."
     ],
     "intro_checked": true,
@@ -255,6 +255,14 @@
       {
         "q": "Do you offer a warranty on poshish seat covers?",
         "a": "Yes. The poshish sets come with a 5-year warranty on stitching and fitting, and they are hand-stitched."
+      },
+      {
+        "q": "How long does a seat cover (poshish) order take?",
+        "a": "Made to order: ready to send in 3 to 5 days after your order. The courier's delivery time comes after that."
+      },
+      {
+        "q": "Can I return seat covers (poshish)?",
+        "a": "Seat covers are made to order for your car, so they cannot be returned for a change of mind. If the fit is wrong or there is a fault, the seller fixes it or remakes it free of charge."
       }
     ],
     "guides": [

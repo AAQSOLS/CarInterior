@@ -2,12 +2,18 @@
 """Build everything derived from the catalogue.
 
 Sources (edit these, never the generated files):
-  data/products.json     products: frozen "id" (1001+), "status" ("active" publishes), real brands only
+  data/products.json     products: frozen "id" (1001+), "status" ("active" publishes), real brands only.
+                         Optional "url_name": the name the page address is made from, when it must differ from
+                         "name" (a product renamed after Google knew its page keeps the old name here, so the
+                         address stays). It is used only for the address and is never printed or embedded.
   data/sellers.json      shops (public fields only; phone and order contacts never live in the repo)
   data/categories.json   category slugs, names, titles, H1s, meta descriptions, intros, FAQs, fitment_mode and guides;
                          prices in that text are tokens ({price:1001}, {range:headlights}, ...), never typed (CI-01)
   data/car-models.json   car models that get a /cars/ page and the words that match them in a product's car list
   js/config.js           delivery fee per shop and the free-delivery threshold (read only)
+
+Two kinds of lines are added by this script from one rule each, never typed per product (see CATEGORY LINES
+below): the seller's warranty on LED lights, and the made-to-order terms of seat covers.
 
 Writes, and only after every data check and build check has passed:
   p/, categories/, cars/, shops/  deleted and rebuilt on every run (the old fitment/ and partners/ are deleted)
@@ -103,7 +109,7 @@ SELLER_PUBLIC_FIELDS = ("seller_id", "name", "slug", "city", "area", "public_wha
 # Product fields the home page script uses (window.CI_CATALOG). image_alt is optional (photoAlt() in index.html).
 CATALOG_FIELDS = ("id", "sku", "name", "brand", "seller_id", "category", "socket", "price", "price_sedan", "tier",
                   "images", "specs", "cars", "seller", "seller_city", "seller_slug", "url", "image_alt", "car_slugs",
-                  "fit")
+                  "fit", "notes")
 
 
 def price_text(p: dict, sep: str = ", ") -> str:
@@ -123,8 +129,15 @@ def top_price(p: dict) -> int:
 def display_name(p: dict) -> str:
     """The name in the H1 and title. "headline" (optional, data/products.json) gives CarInterior.pk its own wording for
     items whose catalogue name is the same as on the shop's own site (overlap finding 2). The catalogue "name" stays,
-    because the product URL is built from it."""
+    because the product URL is built from it (or from "url_name", see url_source)."""
     return (p.get("headline") or "").strip() or p["name"]
+
+
+def url_source(p: dict) -> str:
+    """The text the page address is made from: "url_name" when the product has one, else "name". A product that is
+    renamed after its page is in Google keeps its old name in "url_name", so the address does not move (owner,
+    25 Dec 2026: box wattage out of three names, addresses kept)."""
+    return (p.get("url_name") or "").strip() or p["name"]
 # The home page's car finder shows a product for a chosen car when the shop's fitment note names that car
 # (car_slugs) or says the item is universal. Bike items are never universal for cars.
 UNIVERSAL_FIT_RE = re.compile(r"\buniversal\b|fits 98%", re.I)
@@ -164,6 +177,46 @@ DISPATCH_CUTOFF = "16:00:00+05:00"  # orders confirmed before 4 PM Pakistan time
 RETURN_DAYS = 14
 RIGHT_FIT_LINE = ("On the confirmation call, tell us your car. If the item does not fit it, "
                   "we exchange it and pay both courier legs.")
+
+# CATEGORY LINES (owner, 25 Dec 2026). Each rule lives here once, so a new product in the category gets it by itself.
+# 1. Every LED light carries the seller's warranty. The line is added to the product's specs, which the product
+#    page and the quick view on the home page print. It is never typed in data/products.json: check_data refuses
+#    a typed warranty spec on an LED product, so two different warranties cannot appear on one page.
+LED_WARRANTY_CATEGORIES = ("headlights", "interior_leds", "projectors", "offroad_lights", "motorcycle_leds")
+LED_WARRANTY_LINE = "1-year replacement warranty from the seller"
+# 2. Seat covers (poshish) are made to order: ready in 3 to 5 days, no change-of-mind returns, and a wrong fit or a
+#    fault is fixed or remade free. These products get their own handling time and return policy in the markup, and
+#    the two sentences below replace the general dispatch / returns / exchange lines on their pages. The same two
+#    sentences are in "notes" in window.CI_CATALOG, which the quick view prints under the specs.
+MADE_TO_ORDER_CATEGORIES = ("seat_covers",)
+MADE_TO_ORDER_DAYS = (3, 5)
+MADE_TO_ORDER_LINE = (f"Made to order: ready to send in {MADE_TO_ORDER_DAYS[0]} to {MADE_TO_ORDER_DAYS[1]} days "
+                      "after your order.")
+MADE_TO_ORDER_RETURNS = ("Seat covers are made to order for your car, so they cannot be returned for a change of "
+                         "mind. If the fit is wrong or there is a fault, the seller fixes it or remakes it free of "
+                         "charge.")
+MADE_TO_ORDER_FIT_LINE = ("On the confirmation call, tell us your car. If the fit is wrong or there is a fault, "
+                          "the seller fixes it or remakes it free of charge.")
+# A page that lists seat covers NEXT TO other products (a car page, the shop page, the three directories) keeps the
+# general promises, which are true for everything else on it, and these two lines state the exception. The first
+# goes under the general policy line, the second after the general right-fit sentence. Only the owner's facts.
+MADE_TO_ORDER_EXCEPTION = (f"Seat covers are made to order: ready to send in {MADE_TO_ORDER_DAYS[0]} to "
+                           f"{MADE_TO_ORDER_DAYS[1]} days, with no change-of-mind returns. A wrong fit or a fault is "
+                           "fixed or remade free of charge.")
+MADE_TO_ORDER_FIT_EXCEPTION = ("Seat covers are made to order: if the fit is wrong or there is a fault, the seller "
+                               "fixes it or remakes it free of charge.")
+
+
+def made_to_order(p: dict) -> bool:
+    return p.get("category") in MADE_TO_ORDER_CATEGORIES
+
+
+def right_fit_line(items: list[dict]) -> str:
+    """The right-fit promise for a page that lists several products. Seat covers follow their own rule, so a page
+    that lists one says so right after the general sentence."""
+    return RIGHT_FIT_LINE + (f" {MADE_TO_ORDER_FIT_EXCEPTION}" if any(made_to_order(p) for p in items) else "")
+
+
 # The store-wide return policy (OnlineStore on the home page), as Google's return-policy docs define the values
 # (read 27 Nov 2026): faulty items come back free (the shop pays the courier); after a change of mind the customer
 # arranges and pays the courier, which is ReturnFeesCustomerResponsibility and needs no amount. (ReturnShippingFees
@@ -186,6 +239,10 @@ RETURN_POLICY = {
 # store-wide policy and on /policies/returns/.
 OFFER_RETURN_POLICY = {k: RETURN_POLICY[k] for k in ("@type", "applicableCountry", "returnPolicyCategory",
                                                      "merchantReturnDays", "returnMethod", "returnFees")}
+# Made-to-order items cannot be returned for a change of mind, so their Offer says "not permitted" and carries no
+# day count, return method or fees (a wrong fit or a fault is fixed or remade, which is not a return).
+NO_RETURN_POLICY = {"@type": "MerchantReturnPolicy", "applicableCountry": "PK",
+                    "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}
 
 DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
@@ -590,6 +647,13 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
             errors.append(f"{ref}: needs a written 'description' (a list of paragraphs, SEO audit 16 Dec 2026)")
         if "headline" in p and not (isinstance(p["headline"], str) and p["headline"].strip()):
             errors.append(f"{ref}: headline must be a non-empty string (or leave it out)")
+        if "url_name" in p and not (isinstance(p["url_name"], str) and p["url_name"].strip()):
+            errors.append(f"{ref}: url_name must be a non-empty string (or leave it out)")
+        if p.get("category") in LED_WARRANTY_CATEGORIES and isinstance(p.get("specs", []), list):
+            for line in p.get("specs", []):
+                if isinstance(line, str) and re.search(r"warrant", line, re.I):
+                    errors.append(f"{ref}: remove the typed warranty spec {line!r}; the build adds "
+                                  f"{LED_WARRANTY_LINE!r} to every LED light")
         if p.get("price_sedan") is not None and (not isinstance(p["price_sedan"], int) or isinstance(p["price_sedan"], bool)
                                                  or p["price_sedan"] <= p.get("price", 0)):
             errors.append(f"{ref}: price_sedan must be a whole number above price")
@@ -631,9 +695,14 @@ class Site:
             p["seller"], p["seller_city"], p["seller_slug"] = shop["name"], shop["city"], shop["slug"]
             p["shop"] = shop
             p["cat"] = cat_by_key[p["category"]]
-            p["slug"] = f"{slugify(p['name'])}-{p['id']}"
+            p["slug"] = f"{slugify(url_source(p))}-{p['id']}"
             p["url"] = f"/p/{p['slug']}/"
             p["car_slugs"] = []
+            # CATEGORY LINES: the LED warranty is the last spec line; made-to-order terms are "notes".
+            if p["category"] in LED_WARRANTY_CATEGORIES:
+                p["specs"] = [s for s in p.get("specs", []) if s.strip()] + [LED_WARRANTY_LINE]
+            if made_to_order(p):
+                p["notes"] = [MADE_TO_ORDER_LINE, MADE_TO_ORDER_RETURNS]
         self.by_url = {p["url"]: p for p in self.products}
 
         def by_category_then_price(p: dict) -> tuple:
@@ -793,16 +862,17 @@ class Site:
             return f"{money(self.fee)} delivery per shop"
         return f"{money(self.fee)} delivery per shop, free from {money(self.free_from)}"
 
-    def shipping_details(self, price: int) -> dict:
-        """Offer.shippingDetails for one item (contract 8): free from the threshold, else the per-shop fee."""
+    def shipping_details(self, price: int, handling: tuple[int, int] = HANDLING_DAYS) -> dict:
+        """Offer.shippingDetails for one item (contract 8): free from the threshold, else the per-shop fee. A
+        made-to-order item passes its own handling time (the days until it is ready to send)."""
         return {
             "@type": "OfferShippingDetails",
             "shippingRate": {"@type": "MonetaryAmount", "value": self.fee_for(price), "currency": "PKR"},
             "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "PK"},
             "deliveryTime": {
                 "@type": "ShippingDeliveryTime",
-                "handlingTime": {"@type": "QuantitativeValue", "minValue": HANDLING_DAYS[0],
-                                 "maxValue": HANDLING_DAYS[1], "unitCode": "DAY"},
+                "handlingTime": {"@type": "QuantitativeValue", "minValue": handling[0],
+                                 "maxValue": handling[1], "unitCode": "DAY"},
                 "transitTime": {"@type": "QuantitativeValue", "minValue": TRANSIT_DAYS[0],
                                 "maxValue": TRANSIT_DAYS[1], "unitCode": "DAY"},
             },
@@ -888,15 +958,26 @@ def footer_html(site: Site) -> str:
   </footer>"""
 
 
-def policy_line(site: Site) -> str:
-    """One line of the buying promises with links to the policies (decisions 2, 3, 4 and 6)."""
+def policy_line(site: Site, items: list[dict] | None = None) -> str:
+    """One line of the buying promises with links to the policies (decisions 2, 3, 4 and 6). A page whose items are
+    all made to order (a seat cover page, the seat covers category) gets the made-to-order terms in its place. A page
+    that lists made-to-order items next to others keeps the general line and gets the exception under it."""
+    if items and all(made_to_order(p) for p in items):
+        ready = (f'<a href="/policies/shipping/">{esc(MADE_TO_ORDER_LINE)}</a>' if site.has_policy("shipping")
+                 else esc(MADE_TO_ORDER_LINE))
+        link = ' <a href="/policies/returns/">Returns policy</a>' if site.has_policy("returns") else ""
+        return (f'<p class="policy-line">Cash on delivery · {ready}</p>'
+                f'<p class="policy-line">{esc(MADE_TO_ORDER_RETURNS)}{link}</p>')
     parts = []
     dispatch = f"Cash on delivery, dispatch in {HANDLING_DAYS[0]}–{HANDLING_DAYS[1]} business days"
     parts.append(f'<a href="/policies/shipping/">{dispatch}</a>' if site.has_policy("shipping") else dispatch)
     returns = f"{RETURN_DAYS}-day returns"
     parts.append(f'<a href="/policies/returns/">{returns}</a>' if site.has_policy("returns") else returns)
     parts.append("Right fit or free exchange")
-    return f'<p class="policy-line">{" · ".join(parts)}</p>'
+    line = f'<p class="policy-line">{" · ".join(parts)}</p>'
+    if items and any(made_to_order(p) for p in items):
+        line += f'\n    <p class="policy-line">{esc(MADE_TO_ORDER_EXCEPTION)}</p>'
+    return line
 
 
 TITLE_MAX = 60  # Google shows about 60 characters of a title; longer ones are cut off with "..."
@@ -1146,8 +1227,9 @@ def product_offer(site: Site, p: dict, canonical: str) -> dict:
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {"@type": "Organization", "@id": SITE + shop["url"] + "#store", "name": shop["name"],
                    "url": SITE + shop["url"]},
-        "shippingDetails": site.shipping_details(p["price"]),
-        "hasMerchantReturnPolicy": OFFER_RETURN_POLICY,
+        "shippingDetails": site.shipping_details(p["price"],
+                                                 MADE_TO_ORDER_DAYS if made_to_order(p) else HANDLING_DAYS),
+        "hasMerchantReturnPolicy": NO_RETURN_POLICY if made_to_order(p) else OFFER_RETURN_POLICY,
     }
     if p.get("price_sedan"):
         offer["@type"] = "AggregateOffer"
@@ -1220,7 +1302,7 @@ def product_page(site: Site, p: dict) -> dict:
     fitment = f"<p><strong>Shop's fitment note:</strong> {esc(p.get('cars', '').strip() or 'not given')}</p>"
     if car_links:
         fitment += f"\n      <p>Car pages: {car_links}</p>"
-    fitment += f"\n      <p>{RIGHT_FIT_LINE}</p>"
+    fitment += f"\n      <p>{MADE_TO_ORDER_FIT_LINE if made_to_order(p) else RIGHT_FIT_LINE}</p>"
 
     about_html = f"\n      <h2>About this item</h2>{paragraphs_html(p['description'])}" if p.get("description") else ""
 
@@ -1276,7 +1358,7 @@ def product_page(site: Site, p: dict) -> dict:
         {add_to_cart_form(p)}
         {ask_link}
       </div>
-      {policy_line(site)}{about_html}
+      {policy_line(site, [p])}{about_html}
       <h2>Specifications</h2>
       <ul class="specs">{"".join(f"<li>{s}</li>" for s in specs)}</ul>
       {spec_table}
@@ -1408,7 +1490,7 @@ def category_page(site: Site, c: dict) -> dict:
     </div>{prices}{sections}{intro}{guide_html}{shop_by_car}
     <h2>Other categories</h2>
     {link_list(siblings)}
-    {policy_line(site)}{faq_section}
+    {policy_line(site, items)}{faq_section}
 """
     og = abs_url(image_src(items[0]["images"][0]))
     schema_nodes = [crumb_ld, collection_ld(c["url"], c["h1"], desc), itemlist_ld(items)]
@@ -1474,10 +1556,10 @@ def car_page(site: Site, m: dict) -> dict:
     {crumb_html}
     <h1>{esc(m['name'])} accessories price list in Pakistan</h1>
     <p class="lead">{count} listed for the {esc(m['name'])} {from_to(items)}, in {plural(len(m['cats']), 'category', 'categories')}: {esc(join_words(cat_names))}. Cash on delivery across Pakistan.</p>
-    <p>{RIGHT_FIT_LINE}</p>{notes}{blocks}{guides_line(guides_for(m['cats']))}
+    <p>{right_fit_line(items)}</p>{notes}{blocks}{guides_line(guides_for(m['cats']))}
     <h2>Other car models</h2>
     {link_list(others)}
-    {policy_line(site)}
+    {policy_line(site, items)}
 """
     og = abs_url(image_src(items[0]["images"][0]))
     return page_shell(site, path=m["url"], kind="car", title=title, desc=desc, body=body, index=m["index"],
@@ -1563,7 +1645,7 @@ def shop_page(site: Site, s: dict) -> dict:
     <ul class="specs">{"".join(facts)}</ul>{services_html}{products_html}
     <h2>Customer support</h2>
     <p>CarInterior.pk is your point of contact for orders, returns and complaints: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-    {policy_line(site)}
+    {policy_line(site, items)}
 """
     og = abs_url(image_src(items[0]["images"][0])) if items else ""
     return page_shell(site, path=s["url"], kind="shop", title=title, desc=desc, body=body, index=s["index"],
@@ -1590,7 +1672,7 @@ def categories_directory(site: Site) -> dict:
       <tbody>{rows}
       </tbody>
     </table>
-    {policy_line(site)}
+    {policy_line(site, site.products)}
 """
     og = abs_url(image_src(site.products[0]["images"][0]))
     return page_shell(site, path=path, kind="directory", title=title, desc=desc, body=body, index=True,
@@ -1617,8 +1699,8 @@ def cars_directory(site: Site) -> dict:
       <tbody>{rows}
       </tbody>
     </table>
-    <p>{RIGHT_FIT_LINE}</p>
-    {policy_line(site)}
+    <p>{right_fit_line(site.products)}</p>
+    {policy_line(site, site.products)}
 """
     og = abs_url(image_src(site.products[0]["images"][0]))
     return page_shell(site, path=path, kind="directory", title=title, desc=desc, body=body, index=True,
@@ -1649,7 +1731,7 @@ def shops_directory(site: Site) -> dict:
     {crumb_html}
     <h1>Shops on CarInterior.pk</h1>
     <p class="lead">Every product on CarInterior.pk is sold and delivered by an independent shop. You order here and pay cash on delivery; returns and complaints go through CarInterior.pk.</p>{blocks}
-    {policy_line(site)}
+    {policy_line(site, site.products)}
 """
     og = abs_url(image_src(site.products[0]["images"][0]))
     return page_shell(site, path=path, kind="directory", title=title, desc=desc, body=body, index=True,
@@ -2069,11 +2151,17 @@ def llms_txt(site: Site, hand_pages: dict[str, str]) -> str:
         f"- Time: dispatch in {HANDLING_DAYS[0]} to {HANDLING_DAYS[1]} business days after the order is confirmed, "
         f"then about {TRANSIT_DAYS[0]} to {TRANSIT_DAYS[1]} days with the courier.",
     ]
+    # Seat covers (poshish) have their own terms (CATEGORY LINES above); said only while one is on sale.
+    has_made_to_order = any(made_to_order(p) for p in site.products)
+    if has_made_to_order:
+        lines.append(f"- Seat covers are the exception. {MADE_TO_ORDER_LINE}")
     if site.has_policy("shipping") and live("policies/shipping/index.html"):
         lines.append(link("Shipping and cash on delivery", "/policies/shipping/"))
     if live(RETURNS_PAGE):
         lines += ["", "## Returns", f"- You can return an item within {RETURN_WINDOW}."]
         lines += [f"- {label}: {promise}." for label, promise in RETURN_PROMISES]
+        if has_made_to_order:
+            lines.append(f"- {MADE_TO_ORDER_RETURNS}")
         lines.append(link("Returns policy", "/policies/returns/"))
     lines += [
         "",
@@ -2081,8 +2169,10 @@ def llms_txt(site: Site, hand_pages: dict[str, str]) -> str:
         "1. Add items to the cart on the website and fill in the order form: name, mobile number, city and delivery "
         "address. The car the items are for and an email are optional. No account is needed.",
         "2. We call the mobile number to confirm the order and the car it is for.",
-        f"3. The shop dispatches within {HANDLING_DAYS[0]} to {HANDLING_DAYS[1]} business days, and you pay the "
-        "courier in cash when the parcel arrives.",
+        f"3. The shop dispatches within {HANDLING_DAYS[0]} to {HANDLING_DAYS[1]} business days"
+        + (f" (seat covers are made to order and are ready to send in {MADE_TO_ORDER_DAYS[0]} to "
+           f"{MADE_TO_ORDER_DAYS[1]} days)" if has_made_to_order else "")
+        + ", and you pay the courier in cash when the parcel arrives.",
         f"- Questions: {EMAIL}",
     ]
     guides = [link(label, f"/guides/{slug}/") for slug, label in GUIDE_PAGES if live(f"guides/{slug}/index.html")]
@@ -2322,6 +2412,58 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
                 errors.append(f"llms.txt: the returns page no longer says {said!r}; bring RETURN_PROMISES in line with it")
     if robots_blocks("/llms.txt"):
         errors.append("llms.txt: robots.txt blocks /llms.txt")
+
+    # 9. CATEGORY LINES (owner, 25 Dec 2026). Every LED light page and its quick-view data carry the seller's
+    #    warranty and no other product does. A made-to-order page carries its two sentences, a "not permitted"
+    #    return policy and its own handling time, and none of the general dispatch / returns / exchange lines. The
+    #    policy pages say the same.
+    general = (f"{RETURN_DAYS}-day returns", f"dispatch in {HANDLING_DAYS[0]}–{HANDLING_DAYS[1]} business days",
+               "Right fit or free exchange", RIGHT_FIT_LINE)
+    catalog_text = region_text(index_html, "CATALOG")
+    embedded = json.loads(catalog_text[catalog_text.index("{"):catalog_text.rindex("}") + 1].replace("<\\/", "</"))
+    embedded_by_url = {q["url"]: q for q in embedded["products"]}
+    for pg in pages:
+        if pg["kind"] != "product":
+            continue
+        p, html, path = site.by_url[pg["path"]], pg["html"], pg["path"]
+        q = embedded_by_url.get(path, {})
+        is_led = p["category"] in LED_WARRANTY_CATEGORIES
+        if (f"<li>{esc(LED_WARRANTY_LINE)}</li>" in html) != is_led or (LED_WARRANTY_LINE in q.get("specs", [])) != is_led:
+            errors.append(f"{path}: the LED warranty line must be on every LED light (page and quick view) and on "
+                          "no other product")
+        offers = [n.get("offers") or {} for n in ld_nodes(html, path, []) if n.get("@type") == "Product"]
+        offer = offers[0] if offers else {}
+        handling = ((offer.get("shippingDetails") or {}).get("deliveryTime") or {}).get("handlingTime") or {}
+        handling_days = (handling.get("minValue"), handling.get("maxValue"))
+        returns = offer.get("hasMerchantReturnPolicy") or {}
+        main = (re.search(r"<article>.*?</article>", html, re.S) or re.search(r"<main\b.*?</main>", html, re.S)).group(0)
+        if made_to_order(p):
+            if esc(MADE_TO_ORDER_LINE) not in main or esc(MADE_TO_ORDER_RETURNS) not in main:
+                errors.append(f"{path}: a made-to-order page must say its two made-to-order sentences")
+            for line in general:
+                if esc(line) in main:
+                    errors.append(f"{path}: a made-to-order page must not say {line!r}")
+            if returns != NO_RETURN_POLICY or handling_days != MADE_TO_ORDER_DAYS:
+                errors.append(f"{path}: made-to-order markup needs MerchantReturnNotPermitted and a handling time "
+                              f"of {MADE_TO_ORDER_DAYS[0]} to {MADE_TO_ORDER_DAYS[1]} days")
+            if q.get("notes") != [MADE_TO_ORDER_LINE, MADE_TO_ORDER_RETURNS]:
+                errors.append(f"{path}: the quick-view data must carry the made-to-order notes")
+        elif returns != OFFER_RETURN_POLICY or handling_days != HANDLING_DAYS or "notes" in q:
+            errors.append(f"{path}: needs the general return policy and handling time, and no made-to-order notes")
+    # A page that lists a made-to-order product beside the general promises (a car page, the shop page) must state
+    # the exception, so "14-day returns" is never the only thing said next to a seat cover.
+    made_urls = [p["url"] for p in site.products if made_to_order(p)]
+    for pg in pages:
+        if pg["kind"] == "product":
+            continue
+        if (any(f'href="{u}"' in pg["html"] for u in made_urls) and esc(f"{RETURN_DAYS}-day returns") in pg["html"]
+                and esc(MADE_TO_ORDER_EXCEPTION) not in pg["html"]):
+            errors.append(f"{pg['path']}: lists a made-to-order product beside the general promises, so it must say "
+                          "the made-to-order exception")
+    if any(made_to_order(p) for p in site.products):
+        for rel, said in ((RETURNS_PAGE, MADE_TO_ORDER_RETURNS), ("policies/shipping/index.html", MADE_TO_ORDER_LINE)):
+            if rel in hand_pages and said not in plain_text(hand_pages[rel]):
+                errors.append(f"{rel}: must say {said!r} (seat covers are sold and llms.txt says it)")
     return errors
 
 

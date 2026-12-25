@@ -70,7 +70,8 @@
     "id": 1003,
     "sku": "CI-HL-003",
     "status": "active",
-    "name": "B Pro 8 Copper 30,000W CANBUS High Power Kit",
+    "name": "B Pro 8 Copper CANBUS High Power Kit",
+    "url_name": "B Pro 8 Copper 30,000W CANBUS High Power Kit",
     "headline": "B Pro 8-Copper CANBUS LED Headlight Kit",
     "brand": "B Pro",
     "seller_id": "S001",
@@ -143,7 +144,7 @@
     "brand": "KTM",
     "seller_id": "S001",
     "category": "headlights",
-    "socket": "H4",
+    "socket": "H4 / H11 / 9005 / 9006",
     "price": 7500,
     "tier": "Flagship",
     "images": [
@@ -156,21 +157,23 @@
     "specs": [
       "AI Bluetooth App Control",
       "Adjustable color & intensity",
-      "Universal multi-collar adapter",
-      "Robotic AI design packaging"
+      "Robotic AI design packaging",
+      "One box holds one pair (2 bulbs)",
+      "Tell the shop your socket on the confirmation call"
     ],
     "description": [
       "This KTM kit is the only headlight here that you can control from a phone. It connects over Bluetooth, and the app changes the colour and the brightness of the light.",
-      "It is supplied with a multi-collar adapter so that the bulb can sit correctly in different headlight housings. The shop lists the kit under the H4 socket.",
-      "Keep the light white for normal road use. Coloured headlights can confuse other drivers, so save the colours for shows and parked photos. Tell us your car on the confirmation call and the shop will check the fit."
+      "It is sold as a separate kit for each socket: H4, H11, 9005 or 9006. One box holds one pair, which is two bulbs. One H4 pair gives both the low and the high beam, while an H11, 9005 or 9006 pair does one beam, low or high.",
+      "Keep the light white for normal road use. Coloured headlights can confuse other drivers, so save the colours for shows and parked photos. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
     ],
-    "cars": "Universal multi-collar adapter: tell us your car and the shop confirms the fit"
+    "cars": "Fit depends on the socket: H4, H11, 9005 or 9006. Tell us your car model and year, and the shop confirms the socket before dispatch"
   },
   {
     "id": 1006,
     "sku": "CI-HL-007",
     "status": "active",
-    "name": "REGO Racing 6500W H4 LED (Collector's Tin Box)",
+    "name": "REGO Racing H4 LED (Collector's Tin Box)",
+    "url_name": "REGO Racing 6500W H4 LED (Collector's Tin Box)",
     "brand": "REGO Racing",
     "seller_id": "S001",
     "category": "headlights",
@@ -183,7 +186,7 @@
       "images/007/007 (3).jpg"
     ],
     "specs": [
-      "60000LM Output",
+      "Maker's box rating: 6500W / 60000LM (not the power it uses)",
       "Collector's metal tin protective case",
       "Double copper heat dissipation",
       "Direct H4 plug"
@@ -465,7 +468,8 @@
     "id": 1009,
     "sku": "CI-HL-017",
     "status": "active",
-    "name": "V-150 High Power 6500W Auto LED Headlight Kit",
+    "name": "V-150 High Power Auto LED Headlight Kit",
+    "url_name": "V-150 High Power 6500W Auto LED Headlight Kit",
     "brand": "",
     "seller_id": "S001",
     "category": "headlights",
@@ -479,7 +483,7 @@
       "images/025/025 (4).jpg"
     ],
     "specs": [
-      "6500W rating",
+      "Maker's box rating: 6500W (not the power it uses)",
       "Auto Intelligent System driver",
       "Gold accent ring",
       "Budget-friendly high power",
@@ -760,7 +764,7 @@
     "id": 1011,
     "sku": "CI-HL-027",
     "status": "active",
-    "name": "SH PRo M82 High Power 600W (2 Years Warranty Edition)",
+    "name": "SH PRo M82 Two-Colour LED Headlight Kit",
     "brand": "SH PRo",
     "seller_id": "S001",
     "category": "headlights",
@@ -774,15 +778,14 @@
       "images/027/027 (4).jpg"
     ],
     "specs": [
-      "600W / 60000LM",
-      "2 Years Manufacturer Warranty",
+      "Maker's box rating: 600W / 60000LM (not the power it uses)",
       "Gold-striped cooling base",
       "Tested high stability",
       "Two colours in one bulb: 6000K white and 3000K golden yellow",
       "Tell the shop your socket on the confirmation call"
     ],
     "description": [
-      "SH PRo gives a two-year manufacturer warranty on the M82, the longest stated on any headlight kit here. Keep the box and the order message in case you need to make a claim.",
+      "The SH PRo M82 is a two-colour LED headlight kit. The box is printed with a 2-year warranty, but the seller gives a 1-year replacement warranty. Keep the box and the order message in case you need to make a claim.",
       "The bulb has a gold-striped cooling base and gives two colours: 6000K white and 3000K golden yellow. You change between them with the car's own headlight switch. The 600W and 60000LM figures are the maker's ratings.",
       "The shop lists it for the Civic, City, Corolla, Sportage and Swift. The kit comes in H4, H11 and 9005. One H4 pair covers high and low beam, while an H11 or 9005 pair does one beam, low or high. Some years of these cars use separate bulbs for high and low beam. If yours has two bulbs on each side, it does not take H4. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
     ],
