@@ -20,6 +20,7 @@ Writes, and only after every data check and build check has passed:
                                   GUIDE_SPAN_RE below
   google-apps-script/Catalog.gs   server-side price + seller table used by create_order
   data/product-slugs.json         SKU -> product URL slug, for reference
+  llms.txt                        a short fact sheet for AI assistants, built from the same data as the pages
 
   python scripts/build-seo-pages.py           build, check, write
   python scripts/build-seo-pages.py --check   build and check in memory, write nothing
@@ -2018,6 +2019,98 @@ def merchant_feed_xml(site: "Site") -> str:
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# llms.txt
+
+LLMS = ROOT / "llms.txt"
+ROBOTS = ROOT / "robots.txt"
+RETURNS_PAGE = "policies/returns/index.html"
+# The returns promise, word for word as /policies/returns/ lists it. The build fails when the policy page no longer
+# says one of these (check_build 8), so the fact sheet can never promise something the policy does not.
+RETURN_WINDOW = f"{RETURN_DAYS} days of the day it was delivered"
+RETURN_PROMISES = (("Faulty item", "the shop pays the courier both ways"),
+                   ("Changed your mind", "you pay the courier both ways"),
+                   ("Does not fit your car", "free exchange, and we pay the courier both ways"))
+
+
+def llms_txt(site: Site, hand_pages: dict[str, str]) -> str:
+    """/llms.txt: a short plain-text fact sheet for AI assistants. Every count and price comes from the catalogue,
+    the delivery rule from js/config.js and the rest from the constants the pages use, so it is rebuilt with the
+    pages and cannot go stale. It carries no phone number (check_build 8)."""
+    def link(label: str, path: str, note: str = "") -> str:
+        return f"- [{label}]({SITE}{path})" + (f": {note}" if note else "")
+
+    def live(rel: str) -> bool:
+        return rel in hand_pages and not is_noindex(hand_pages[rel])
+
+    cats = [c for c in site.categories if c["index"]]
+    lines = [
+        "# CarInterior.pk",
+        "",
+        "> CarInterior.pk is an online marketplace for car accessories in Pakistan. Every product is sold and "
+        "delivered by the shop named on its page, and you pay cash on delivery.",
+        "",
+        'In this file "we" means CarInterior.pk. The counts and prices are filled in from the catalogue each time '
+        "the site is built.",
+        "",
+        "## What the site sells",
+        f"- {plural(len(site.products), 'product', 'products')} in {plural(len(cats), 'category', 'categories')}, "
+        f"{from_to(site.products)}.",
+        "- Each product page shows the price, the shop that sells and delivers the item, and the shop's fitment note.",
+        "",
+        "## Categories",
+    ]
+    lines += [link(c["name"], c["url"], f"{plural(len(c['items']), 'product', 'products')}, {range_text(c['items'])}")
+              for c in cats]
+    lines += [
+        "",
+        "## Delivery and payment",
+        "- Payment: cash on delivery only. You pay the courier in cash when the parcel arrives.",
+        f"- Delivery: by courier across Pakistan. {site.delivery_fee_rule()} Each shop sends its own parcel.",
+        f"- Time: dispatch in {HANDLING_DAYS[0]} to {HANDLING_DAYS[1]} business days after the order is confirmed, "
+        f"then about {TRANSIT_DAYS[0]} to {TRANSIT_DAYS[1]} days with the courier.",
+    ]
+    if site.has_policy("shipping") and live("policies/shipping/index.html"):
+        lines.append(link("Shipping and cash on delivery", "/policies/shipping/"))
+    if live(RETURNS_PAGE):
+        lines += ["", "## Returns", f"- You can return an item within {RETURN_WINDOW}."]
+        lines += [f"- {label}: {promise}." for label, promise in RETURN_PROMISES]
+        lines.append(link("Returns policy", "/policies/returns/"))
+    lines += [
+        "",
+        "## How to order",
+        "1. Add items to the cart on the website and fill in the order form: name, mobile number, city and delivery "
+        "address. The car the items are for and an email are optional. No account is needed.",
+        "2. We call the mobile number to confirm the order and the car it is for.",
+        f"3. The shop dispatches within {HANDLING_DAYS[0]} to {HANDLING_DAYS[1]} business days, and you pay the "
+        "courier in cash when the parcel arrives.",
+        f"- Questions: {EMAIL}",
+    ]
+    guides = [link(label, f"/guides/{slug}/") for slug, label in GUIDE_PAGES if live(f"guides/{slug}/index.html")]
+    if guides:
+        lines += ["", "## Guides"] + guides
+    more = [link("All categories", "/categories/")]
+    if site.cars:
+        more.append(link("Shop by car", "/cars/", "a price list for each car model"))
+    if any(s["index"] for s in site.shops):
+        more.append(link("Shops", "/shops/", "the seller of each product, with its profile"))
+    if live(ABOUT_PAGE):
+        more.append(link("About", "/about/", "who runs the site and how ordering works"))
+    if live("policies/privacy/index.html"):
+        more.append(link("Privacy policy", "/policies/privacy/"))
+    lines += ["", "## More pages"] + more
+    return "\n".join(lines) + "\n"
+
+
+def robots_blocks(path: str) -> bool:
+    """True when a Disallow line in robots.txt matches the path ('*' and '$' as robots.txt uses them)."""
+    text = ROBOTS.read_text(encoding="utf-8") if ROBOTS.is_file() else ""
+    for rule in re.findall(r"(?im)^\s*Disallow:[ \t]*(\S+)", text):
+        if re.match(re.escape(rule).replace(r"\*", ".*").replace(r"\$", "$"), path):
+            return True
+    return False
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # Build checks
 
 LINK_RE = re.compile(r"\b(href|src|srcset)=\"([^\"]*)\"")
@@ -2072,7 +2165,7 @@ def hand_page_url(rel: str) -> str:
 
 
 def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: list[str],
-                hand_pages: dict[str, str]) -> list[str]:
+                hand_pages: dict[str, str], llms: str) -> list[str]:
     errors: list[str] = []
     generated = {pg["path"] for pg in pages}
     twice = sorted(path for path, n in Counter(pg["path"] for pg in pages).items() if n > 1)
@@ -2206,6 +2299,29 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
     for p in site.products:
         if p["url"] not in home_links_found:
             errors.append(f"index.html CARDS: no link to {p['url']}")
+
+    # 8. llms.txt: no phone number or Maps link, every link is a page in the sitemap, every rupee amount is one the
+    #    catalogue or the delivery rule gives, the returns promise is what the returns page says, and robots.txt
+    #    lets crawlers read the file.
+    for what, rx in PRIVACY_PATTERNS:
+        if rx.search(llms):
+            errors.append(f"llms.txt: contains {what}")
+    for url in re.findall(r"\]\((https?://[^)\s]+)\)", llms):
+        if url not in sitemap_urls:
+            errors.append(f"llms.txt: links to {url}, which is not in the sitemap")
+    known = {site.fee, site.free_from}
+    for group in [site.products] + [c["items"] for c in site.categories]:
+        known |= {min(p["price"] for p in group), max(top_price(p) for p in group)}
+    for amount in sorted(set(re.findall(r"\bRs\.?\s*([\d,]*\d)", llms))):
+        if int(amount.replace(",", "")) not in known:
+            errors.append(f"llms.txt: Rs. {amount} is not a catalogue price or a delivery amount")
+    returns_text = plain_text(hand_pages.get(RETURNS_PAGE, ""))
+    if "## Returns" in llms:
+        for said in [RETURN_WINDOW] + [f"{label}: {promise}." for label, promise in RETURN_PROMISES]:
+            if said not in returns_text:
+                errors.append(f"llms.txt: the returns page no longer says {said!r}; bring RETURN_PROMISES in line with it")
+    if robots_blocks("/llms.txt"):
+        errors.append("llms.txt: robots.txt blocks /llms.txt")
     return errors
 
 
@@ -2297,7 +2413,8 @@ def main() -> int:
         state = lastmod_dates(fingerprints, today)
         sitemap_urls = [SITE + "/"] + [SITE + pg["path"] for pg in pages if pg["index"]] + policy_urls
 
-        errors = check_build(site, pages, index_html, sitemap_urls, hand_pages)
+        llms = llms_txt(site, hand_pages)
+        errors = check_build(site, pages, index_html, sitemap_urls, hand_pages, llms)
         if errors:
             raise BuildError("Build checks failed (nothing written):\n  " + "\n  ".join(errors))
     except BuildError as e:
@@ -2330,6 +2447,7 @@ def main() -> int:
         SLUG_MAP.write_text(json.dumps({p["sku"]: p["slug"] for p in site.products}, indent=2) + "\n",
                             encoding="utf-8")
         GAS_CATALOG.write_text(gas_catalog(site), encoding="utf-8")
+        LLMS.write_text(llms, encoding="utf-8")
 
     def summary(kind: str) -> str:
         group = [pg for pg in pages if pg["kind"] == kind]

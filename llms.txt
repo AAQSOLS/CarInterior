@@ -1,0 +1,57 @@
+# CarInterior.pk
+
+> CarInterior.pk is an online marketplace for car accessories in Pakistan. Every product is sold and delivered by the shop named on its page, and you pay cash on delivery.
+
+In this file "we" means CarInterior.pk. The counts and prices are filled in from the catalogue each time the site is built.
+
+## What the site sells
+- 40 products in 12 categories, from Rs. 650 to Rs. 25,000.
+- Each product page shows the price, the shop that sells and delivers the item, and the shop's fitment note.
+
+## Categories
+- [LED headlights](https://www.carinterior.pk/categories/led-headlights/): 10 products, Rs. 7,500 to Rs. 15,500
+- [Projector headlights](https://www.carinterior.pk/categories/projector-headlights/): 2 products, Rs. 7,500 to Rs. 8,000
+- [Car interior LED lights](https://www.carinterior.pk/categories/interior-lights/): 10 products, Rs. 650 to Rs. 1,250
+- [LED light bars](https://www.carinterior.pk/categories/light-bars/): 2 products, Rs. 4,000 to Rs. 4,500
+- [Bike LED lights](https://www.carinterior.pk/categories/bike-lights/): 1 product, Rs. 2,500
+- [Car seat covers](https://www.carinterior.pk/categories/seat-covers/): 5 products, Rs. 9,000 to Rs. 25,000
+- [Car floor mats](https://www.carinterior.pk/categories/car-mats/): 2 products, Rs. 3,850 to Rs. 8,450
+- [Car top covers](https://www.carinterior.pk/categories/top-covers/): 2 products, Rs. 3,800 to Rs. 5,499
+- [Car window curtains & shades](https://www.carinterior.pk/categories/car-curtains/): 2 products, Rs. 1,250 to Rs. 5,950
+- [Dashboard mats](https://www.carinterior.pk/categories/dashboard-mats/): 1 product, Rs. 1,850
+- [Car airpress & door visors](https://www.carinterior.pk/categories/car-airpress/): 2 products, Rs. 3,450 to Rs. 7,450
+- [Car air fresheners & diffusers](https://www.carinterior.pk/categories/car-air-fresheners/): 1 product, Rs. 6,000
+
+## Delivery and payment
+- Payment: cash on delivery only. You pay the courier in cash when the parcel arrives.
+- Delivery: by courier across Pakistan. Delivery is free when your items from one shop total Rs. 3,000 or more, otherwise Rs. 250 per shop. Each shop sends its own parcel.
+- Time: dispatch in 1 to 2 business days after the order is confirmed, then about 2 to 5 days with the courier.
+- [Shipping and cash on delivery](https://www.carinterior.pk/policies/shipping/)
+
+## Returns
+- You can return an item within 14 days of the day it was delivered.
+- Faulty item: the shop pays the courier both ways.
+- Changed your mind: you pay the courier both ways.
+- Does not fit your car: free exchange, and we pay the courier both ways.
+- [Returns policy](https://www.carinterior.pk/policies/returns/)
+
+## How to order
+1. Add items to the cart on the website and fill in the order form: name, mobile number, city and delivery address. The car the items are for and an email are optional. No account is needed.
+2. We call the mobile number to confirm the order and the car it is for.
+3. The shop dispatches within 1 to 2 business days, and you pay the courier in cash when the parcel arrives.
+- Questions: info@carinterior.pk
+
+## Guides
+- [LED vs halogen headlights](https://www.carinterior.pk/guides/led-vs-halogen-headlights/)
+- [Headlight bulb size guide (H4, H11)](https://www.carinterior.pk/guides/led-headlights-price-pakistan/)
+- [How to choose car seat covers](https://www.carinterior.pk/guides/how-to-choose-car-seat-covers-pakistan/)
+- [Seat cover materials (poshish)](https://www.carinterior.pk/guides/car-seat-covers-price-pakistan/)
+- [5D & TPE floor mats guide](https://www.carinterior.pk/guides/5d-vs-7d-car-floor-mats-pakistan/)
+- [Car cover types (parachute, waterproof)](https://www.carinterior.pk/guides/car-top-cover-price-pakistan/)
+
+## More pages
+- [All categories](https://www.carinterior.pk/categories/)
+- [Shop by car](https://www.carinterior.pk/cars/): a price list for each car model
+- [Shops](https://www.carinterior.pk/shops/): the seller of each product, with its profile
+- [About](https://www.carinterior.pk/about/): who runs the site and how ordering works
+- [Privacy policy](https://www.carinterior.pk/policies/privacy/)

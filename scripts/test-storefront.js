@@ -99,7 +99,7 @@ const scan = p => {
   if (fs.statSync(p).isDirectory()) { for (const n of fs.readdirSync(p)) scan(path.join(p, n)); return; }
   if (/\.(html|js|xml|json|txt)$/i.test(p) && costText.test(fs.readFileSync(p, "utf8"))) leaky.push(path.relative(ROOT, p));
 };
-for (const n of ["index.html", "404.html", "google-merchant-feed.xml", "sitemap.xml", "js", "p", "categories", "cars", "shops", "guides", "about", "policies"])
+for (const n of ["index.html", "404.html", "google-merchant-feed.xml", "sitemap.xml", "llms.txt", "js", "p", "categories", "cars", "shops", "guides", "about", "policies"])
   scan(path.join(ROOT, n));
 check("published pages and the product feed: no cost or supplier fields", leaky.length === 0, leaky.slice(0, 5).join("; "));
 
