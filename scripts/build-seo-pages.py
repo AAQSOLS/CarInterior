@@ -68,8 +68,11 @@ SITEMAP = ROOT / "sitemap.xml"
 OPT = ROOT / "images-opt"  # built by scripts/optimize-images.py (run it first)
 SITE = "https://www.carinterior.pk"
 EMAIL = "info@carinterior.pk"
-# Decision 7: both profiles are ours and active.
-SOCIAL_PROFILES = ["https://www.instagram.com/carinterior.pk/", "https://www.facebook.com/carinterior.pk.official"]
+# Decision 7: these profiles are ours and active. TikTok was added on 25 Dec 2026 (owner: link the website to all the
+# social media accounts). The home page footer in index.html lists the same profiles by hand, and check_build makes
+# sure it does: change both together.
+SOCIAL_PROFILES = ["https://www.instagram.com/carinterior.pk/", "https://www.facebook.com/carinterior.pk.official",
+                   "https://www.tiktok.com/@carinterior.pk"]
 
 OUTPUT_DIRS = ("p", "categories", "cars", "shops")  # rebuilt from scratch on every run
 OLD_DIRS = ("fitment", "partners")                   # pre-S1 folders, replaced by cars/ and shops/
@@ -2507,6 +2510,12 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
         for rel, said in ((RETURNS_PAGE, MADE_TO_ORDER_RETURNS), ("policies/shipping/index.html", MADE_TO_ORDER_LINE)):
             if rel in hand_pages and said not in plain_text(hand_pages[rel]):
                 errors.append(f"{rel}: must say {said!r} (seat covers are sold and llms.txt says it)")
+
+    # 11 (written before 10 only because it is one line): every social profile the markup names (sameAs) is also a
+    #     link a visitor can press in the home page footer.
+    for profile in SOCIAL_PROFILES:
+        if f'<a href="{profile}"' not in index_html:
+            errors.append(f"index.html: the footer must link to {profile} (it is in SOCIAL_PROFILES)")
 
     # 10. KITS SOLD PER SOCKET (owner, 25 Dec 2026). Every "fit" in the embedded catalogue is one of FIT_CLASSES, and
     #     a product marked fits_by_socket (and no other) has "socket". The page's script is hand-written: this only
