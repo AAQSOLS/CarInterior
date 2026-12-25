@@ -1449,6 +1449,15 @@
         "q": "Does the wiring come in the box?",
         "a": "Yes. The box holds two plug-in wiring units and two types of mounting brackets with bolts. Ask your auto electrician to add a relay and a fuse."
       }
-    ]
+    ],
+    "video": {
+      "file": "assets/videos/liu-hjg-4-lens-fog-light.mp4",
+      "poster": "assets/videos/liu-hjg-4-lens-fog-light.jpg",
+      "heading": "See it working",
+      "name": "LIU HJG 4-lens fog light: unboxing, wiring and light test",
+      "text": "Unboxing, the plug-in wiring, then the light switched on: white, yellow, both together, dipper and high beam. 2 minutes, in Urdu.",
+      "date": "2026-12-26",
+      "seconds": 120
+    }
   }
 ]

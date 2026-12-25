@@ -9,6 +9,9 @@ Sources (edit these, never the generated files):
                          Optional "fits_by_socket": true, for a bulb kit that is sold as a separate kit for each
                          of two or more sockets: the home page then shows it for every car a visitor picks, and its
                          card names its sockets. The owner decides this per product (KTM kit, 25 Dec 2026).
+                         Optional "faq": [{"q", "a"}], questions shown on the product page.
+                         Optional "video": {file, poster, heading, name, text, date, seconds}, a product video and its
+                         cover picture in assets/videos/ (browsers keep them 7 days: a changed video needs a new name).
   data/sellers.json      shops (public fields only; phone and order contacts never live in the repo)
   data/categories.json   category slugs, names, titles, H1s, meta descriptions, intros, FAQs, fitment_mode and guides;
                          prices in that text are tokens ({price:1001}, {range:headlights}, ...), never typed (CI-01)
@@ -201,6 +204,7 @@ RIGHT_FIT_LINE = ("On the confirmation call, tell us your car. If the item does 
 #    a typed warranty spec on an LED product, so two different warranties cannot appear on one page.
 LED_WARRANTY_CATEGORIES = ("headlights", "interior_leds", "projectors", "fog_lights", "offroad_lights", "motorcycle_leds")
 LED_WARRANTY_LINE = "1-year replacement warranty from the seller"
+VIDEO_MAX_MB = 20  # a product video; the deploy build refuses any file over 25 MB
 # 2. Seat covers (poshish) are made to order: ready in 3 to 5 days, no change-of-mind returns, and a wrong fit or a
 #    fault is fixed or remade free. These products get their own handling time and return policy in the markup, and
 #    the two sentences below replace the general dispatch / returns / exchange lines on their pages. The same two
@@ -683,6 +687,20 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
                 errors.append(f"{ref}: each faq item needs q and a")
             else:
                 errors += text_errors([item["a"]], f"{ref}: faq")
+        v = p.get("video")
+        if v is not None:
+            if not (isinstance(v, dict) and all(isinstance(v.get(k), str) and v[k].strip()
+                                                for k in ("file", "poster", "heading", "name", "text"))
+                    and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v.get("date", "")))
+                    and isinstance(v.get("seconds"), int) and v["seconds"] > 0):
+                errors.append(f"{ref}: video needs file, poster, heading, name, text, date (YYYY-MM-DD) and seconds")
+            else:
+                errors += text_errors([v["text"]], f"{ref}: video text")
+                for k in ("file", "poster"):
+                    if not (v[k].startswith("assets/videos/") and exact_file(v[k])):
+                        errors.append(f"{ref}: video {k} must be a file in assets/videos/: {v[k]}")
+                if exact_file(v["file"]) and (ROOT / v["file"]).stat().st_size > VIDEO_MAX_MB * 1024 * 1024:
+                    errors.append(f"{ref}: the video is over {VIDEO_MAX_MB} MB, too heavy for phones")
         if p.get("status") == "active" and not p.get("description"):
             errors.append(f"{ref}: needs a written 'description' (a list of paragraphs, SEO audit 16 Dec 2026)")
         if "headline" in p and not (isinstance(p["headline"], str) and p["headline"].strip()):
@@ -1195,6 +1213,36 @@ def link_list(links: list[tuple[str, str, str]]) -> str:
     return f'<ul class="link-list">{items}</ul>'
 
 
+# Only used by the product page: the video keeps its 9:16 shape and a phone-size width on every screen.
+VIDEO_CSS = ('\n  <style>.product-video video{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;'
+             'border-radius:18px;background:#0a0a0a;margin:0.75rem 0 1.25rem}</style>')
+
+
+def video_block(p: dict, canonical: str) -> tuple[str, dict | None]:
+    """The product video (HTML and its VideoObject), or ("", None). preload="none": until a visitor presses play the
+    page loads only the cover picture."""
+    v = p.get("video")
+    if not v:
+        return "", None
+    poster, file = "/" + quote(v["poster"]), "/" + quote(v["file"])
+    html_block = f"""
+      <h2>{esc(v['heading'])}</h2>
+      <p class="written">{esc(v['text'])}</p>
+      <div class="product-video"><video controls playsinline preload="none" width="720" height="1280" poster="{esc(poster)}" aria-label="{esc(v['name'])}"><source src="{esc(file)}" type="video/mp4"></video></div>"""
+    minutes, seconds = divmod(v["seconds"], 60)
+    return html_block, {
+        "@type": "VideoObject",
+        "@id": canonical + "#video",
+        "name": v["name"],
+        "description": v["text"],
+        "thumbnailUrl": [SITE + poster],
+        "contentUrl": SITE + file,
+        "uploadDate": f"{v['date']}T00:00:00+05:00",
+        "duration": f"PT{minutes}M{seconds}S",
+        "inLanguage": "ur",
+    }
+
+
 # Categories a buyer looks at together. They come after the product's own category in "Related products" (26 Dec 2026:
 # the only fog light showed seat covers and headlight kits, picked by price).
 SISTER_CATEGORIES = {
@@ -1368,6 +1416,8 @@ def product_page(site: Site, p: dict) -> dict:
 
     about_html = f"\n      <h2>About this item</h2>{paragraphs_html(p['description'])}" if p.get("description") else ""
 
+    video_html, video_ld = video_block(p, canonical)
+
     more_photos = ""
     if len(p["images"]) > 1:
         cards = "".join(f"""
@@ -1424,7 +1474,7 @@ def product_page(site: Site, p: dict) -> dict:
         {add_to_cart_form(p)}
         {ask_link}
       </div>
-      {policy_line(site, [p])}{about_html}
+      {policy_line(site, [p])}{about_html}{video_html}
       <h2>Specifications</h2>
       <ul class="specs">{"".join(f"<li>{s}</li>" for s in specs)}</ul>
       {spec_table}
@@ -1446,12 +1496,13 @@ def product_page(site: Site, p: dict) -> dict:
                    if hero_webp else "")
     head_meta = (preload_tag
                  + f'\n  <meta property="product:price:amount" content="{p["price"]}">'
-                 '\n  <meta property="product:price:currency" content="PKR">' + BUTTON_CSS)
+                 '\n  <meta property="product:price:currency" content="PKR">' + BUTTON_CSS + (VIDEO_CSS if video_ld else ""))
     track = ('\n  <script>window.CarInteriorTracking && CarInteriorTracking.metaTrack("ViewContent", '
              + view + ");</script>")
     return page_shell(site, path=p["url"], kind="product", title=title, desc=desc, body=body, index=True,
                       og_type="product", og_image=images[0], head_meta=head_meta,
-                      schema=[crumb_ld, product] + ([faq_ld(faqs)] if faqs else []),
+                      schema=[crumb_ld, product] + ([video_ld] if video_ld else [])
+                      + ([faq_ld(faqs)] if faqs else []),
                       track=track)
 
 
