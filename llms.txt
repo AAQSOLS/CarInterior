@@ -5,12 +5,13 @@
 In this file "we" means CarInterior.pk. The counts and prices are filled in from the catalogue each time the site is built.
 
 ## What the site sells
-- 40 products in 12 categories, from Rs. 650 to Rs. 25,000.
+- 41 products in 13 categories, from Rs. 650 to Rs. 25,000.
 - Each product page shows the price, the shop that sells and delivers the item, and the shop's fitment note.
 
 ## Categories
 - [LED headlights](https://www.carinterior.pk/categories/led-headlights/): 10 products, Rs. 7,500 to Rs. 15,500
 - [Projector headlights](https://www.carinterior.pk/categories/projector-headlights/): 2 products, Rs. 7,500 to Rs. 8,000
+- [Car fog lights](https://www.carinterior.pk/categories/fog-lights/): 1 product, Rs. 22,500
 - [Car interior LED lights](https://www.carinterior.pk/categories/interior-lights/): 10 products, Rs. 650 to Rs. 1,250
 - [LED light bars](https://www.carinterior.pk/categories/light-bars/): 2 products, Rs. 4,000 to Rs. 4,500
 - [Bike LED lights](https://www.carinterior.pk/categories/bike-lights/): 1 product, Rs. 2,500

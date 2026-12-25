@@ -200,6 +200,11 @@ var CATALOG = {
     "name": "Volcano Lava Car Aroma Diffuser & Ultrasonic Humidifier",
     "price": 6000,
     "seller_id": "S001"
+  },
+  "CI-FL-001": {
+    "name": "LIU HJG 4-Lens LED Fog Light (Pair)",
+    "price": 22500,
+    "seller_id": "S001"
   }
 };
 

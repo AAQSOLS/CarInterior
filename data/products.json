@@ -1386,5 +1386,48 @@
       "Use clean water, and empty it if you will not drive for a few days. Set it on a flat part of the console, away from the airbag and gear lever, and take it out before rough roads so it does not spill."
     ],
     "cars": "Toyota Corolla, Honda Civic, Suzuki Alto, Suzuki Cultus, Suzuki Mehran, Honda City, Suzuki Swift, Toyota Yaris, Kia Sportage, Hyundai Tucson, MG HS, Suzuki WagonR, Toyota Fortuner, Toyota Hilux Revo, Honda BR-V, Suzuki Jimny, Changan Alsvin"
+  },
+  {
+    "id": 1052,
+    "sku": "CI-FL-001",
+    "status": "active",
+    "name": "LIU HJG 4-Lens LED Fog Light (Pair)",
+    "brand": "LIU HJG",
+    "seller_id": "S001",
+    "category": "fog_lights",
+    "socket": "Universal",
+    "price": 22500,
+    "tier": "Ultra",
+    "images": [
+      "images/047/047 (1).jpg",
+      "images/047/047 (2).jpg",
+      "images/047/047 (3).jpg",
+      "images/047/047 (4).jpg",
+      "images/047/047 (5).jpg",
+      "images/047/047 (6).jpg"
+    ],
+    "image_alt": [
+      "Pair of LIU HJG 4-lens LED fog lights for cars",
+      "LIU HJG fog light switched on: white light above, yellow light below",
+      "LIU HJG 4-lens fog light, front view on a dark background",
+      "Underside of the LIU HJG fog light with its four cooling fans",
+      "Real photo of a LIU HJG fog light in its box, with a bracket and the plug",
+      "LIU HJG box: the 4-lens light is marked 240W; the 200W 3-lens light on the box is another model"
+    ],
+    "specs": [
+      "Sold as a pair: two lights with 4 projector lenses each",
+      "White, yellow, or both colours together",
+      "High beam and dipper (low beam)",
+      "4 cooling fans in each light",
+      "Maker's box rating: 240W, IP68 waterproof",
+      "Runs on DC 12V to 80V",
+      "Two types of mounting brackets and plug-in wiring units in the box"
+    ],
+    "description": [
+      "This is a pair of LIU HJG LED fog lights with four projector lenses in each light, one light for each side of the car. They give white light, yellow light, or both together, and they have a high beam and a dipper. Many drivers prefer yellow in fog and white on a clear night.",
+      "Strong LEDs get hot, so each light has four small cooling fans built into its body. The box also holds two types of mounting brackets with bolts, plug-in wiring units and a LIU HJG warranty card. The light plugs into its wiring unit, so you do not join those wires by hand.",
+      "The shop says they go in behind the front grille with no cutting. Measure the space behind your grille before you order, and leave a gap around each light so the fans get air. Let an auto electrician connect the power with a relay and a fuse of its own, not through the headlight wire. These lights are very bright: use the dipper, or switch them off, when another vehicle comes towards you."
+    ],
+    "cars": "Universal: any car with enough room behind the front grille"
   }
 ]

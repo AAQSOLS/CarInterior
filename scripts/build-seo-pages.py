@@ -163,7 +163,7 @@ FIT_CLASSES = ("listed", "universal", "socket", "other")
 SKU_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 
 # Decision 12: only brands printed on the box. Every other label is "" so no brand appears in markup.
-REAL_BRANDS = ("REGO Racing", "LENSO", "MOTHER", "KTM", "B Pro", "SH PRo")
+REAL_BRANDS = ("REGO Racing", "LENSO", "MOTHER", "KTM", "B Pro", "SH PRo", "LIU HJG")
 FIRST_PRODUCT_ID = 1001
 PRODUCT_STATUSES = ("active", "inactive")
 SELLER_STATUSES = ("active", "paused", "inactive")
@@ -199,7 +199,7 @@ RIGHT_FIT_LINE = ("On the confirmation call, tell us your car. If the item does 
 # 1. Every LED light carries the seller's warranty. The line is added to the product's specs, which the product
 #    page and the quick view on the home page print. It is never typed in data/products.json: check_data refuses
 #    a typed warranty spec on an LED product, so two different warranties cannot appear on one page.
-LED_WARRANTY_CATEGORIES = ("headlights", "interior_leds", "projectors", "offroad_lights", "motorcycle_leds")
+LED_WARRANTY_CATEGORIES = ("headlights", "interior_leds", "projectors", "fog_lights", "offroad_lights", "motorcycle_leds")
 LED_WARRANTY_LINE = "1-year replacement warranty from the seller"
 # 2. Seat covers (poshish) are made to order: ready in 3 to 5 days, no change-of-mind returns, and a wrong fit or a
 #    fault is fixed or remade free. These products get their own handling time and return policy in the markup, and

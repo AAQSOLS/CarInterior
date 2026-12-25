@@ -125,6 +125,41 @@
     ]
   },
   {
+    "key": "fog_lights",
+    "slug": "fog-lights",
+    "name": "Car fog lights",
+    "one": "car fog light",
+    "many": "car fog lights",
+    "fitment_mode": "universal",
+    "title": "Car Fog Lights Price in Pakistan – White & Yellow LED",
+    "h1": "Car fog lights in Pakistan",
+    "meta": "Car fog light price in Pakistan: LIU HJG 4-lens LED projector fog lights in white and yellow, {range:fog_lights} for the pair. Cash on delivery.",
+    "intro": [
+      "LED projector fog lights for cars, SUVs and pickups. They add white or yellow light for fog, motorways and dark roads.",
+      "The LIU HJG pair has four lenses and four cooling fans in each light, a high beam and a dipper. The maker's box says IP68 waterproof and 12V to 80V.",
+      "They go behind the front grille, so check the space there first. Nationwide cash on delivery."
+    ],
+    "intro_checked": true,
+    "faq": [
+      {
+        "q": "What is the price of LIU HJG fog lights in Pakistan?",
+        "a": "The LIU HJG 4-lens LED fog light pair is {price:1052} on CarInterior.pk, with cash on delivery across Pakistan."
+      },
+      {
+        "q": "Will these fog lights fit my car?",
+        "a": "They are universal and go behind the front grille, so they suit any car with enough room there. Measure the space first and tell us your car on the confirmation call. If they do not fit, we exchange them and pay both courier legs."
+      },
+      {
+        "q": "Do these fog lights give white or yellow light?",
+        "a": "Both. The same light gives white, yellow, or the two colours together, and it has a high beam and a dipper."
+      },
+      {
+        "q": "How is delivery charged on car fog lights?",
+        "a": "{delivery_rule} Each shop sends its own parcel."
+      }
+    ]
+  },
+  {
     "key": "interior_leds",
     "slug": "interior-lights",
     "name": "Car interior LED lights",
