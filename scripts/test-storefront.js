@@ -277,5 +277,130 @@ page.finderCar = null;
 check(finderOnly.length === 2 ? `make / model finder (not reachable today): for each of the ${cars.length} cars the list and the status line are right`
   : "make / model finder: its code is no longer in the page, nothing to check", finderProblems.length === 0, finderProblems.slice(0, 3).join("; "));
 
+// PAGES OUTSIDE THE HOME PAGE (26 Dec 2026). These read the committed pages as Vercel will publish them, so a page
+// that was not rebuilt after a change to scripts/build-seo-pages.py stops the build.
+const SITE = (/<link rel="canonical" href="(https:\/\/[^"\/]+)\/">/.exec(html) || [])[1];
+const read = rel => fs.readFileSync(path.join(ROOT, rel), "utf8");
+const pagesUnder = dir => fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap(e =>
+  e.isDirectory() ? pagesUnder(`${dir}/${e.name}`) : e.name === "index.html" ? [`${dir}/index.html`] : []) : [];
+const ldNodes = text => [...text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => { const b = JSON.parse(m[1]); return b["@graph"] || [b]; });
+
+// 6. Social links. The profiles are the ones the home page markup names (sameAs, from SOCIAL_PROFILES in
+//    scripts/build-seo-pages.py). Every hand-written page and every generated page links each of them in its footer.
+const profiles = (ldNodes(html).find(n => n["@type"] === "OnlineStore") || {}).sameAs || [];
+const handPages = [...pagesUnder("about"), ...pagesUnder("guides"), ...pagesUnder("policies")];
+const builtPages = ["p", "categories", "cars", "shops"].flatMap(pagesUnder);
+const footerOf = text => (/<footer[\s\S]*<\/footer>/.exec(text) || [""])[0];
+const noFollowRow = rels => rels.filter(rel => !profiles.every(u => footerOf(read(rel)).includes(`<a href="${u}" target="_blank" rel="noopener">`)));
+check(`social links: the home page names ${profiles.length} profiles and links each of them`,
+  profiles.length >= 3 && profiles.every(u => markup.includes(`<a href="${u}"`)), profiles.join(", "));
+check(`social links: the footer of each of the ${handPages.length} hand-written pages (About, guides, policies) links every profile`,
+  handPages.length >= 10 && noFollowRow(handPages).length === 0, noFollowRow(handPages).slice(0, 5).join("; "));
+check(`social links: the footer of each of the ${builtPages.length} generated pages links every profile`,
+  builtPages.length > 0 && noFollowRow(builtPages).length === 0, noFollowRow(builtPages).slice(0, 5).join("; "));
+
+// 7. Product pages: the share row and one name. "Share on WhatsApp" carries the page's own H1, price and address and
+//    no phone number (it opens the visitor's own chats), and is not counted as a contact by js/tracking.js. The H1,
+//    the Product markup, the breadcrumb (as a visitor reads it and in the markup) and the product feed title are the
+//    same words. So are the three other places Google reads a product's name: the ItemList entries of category and
+//    car pages, og:image:alt (the first photo's own note in "image_alt", else that name) and sitemap-images.xml.
+//    "Copy link" says what happened in its own text; the status beside it is hidden and only for screen readers.
+const feedXml = read("google-merchant-feed.xml");
+const feedTitle = new Map([...feedXml.matchAll(/<g:title>([\s\S]*?)<\/g:title>[\s\S]*?<g:link>([\s\S]*?)<\/g:link>/g)].map(m => [decode(m[2]), decode(m[1])]));
+const SHARE = "https://wa.me/?text=";
+const phoneLike = /(?:\+92|92|0)3\d{2}[\s-]?\d{7}/;
+const shareProblems = [], nameProblems = [], elsewhereProblems = [];
+const ogAlt = text => decode((/<meta property="og:image:alt" content="([^"]*)">/.exec(text) || [])[1] || "");
+const noteOf = new Map(sourceProducts.map(p => [p.sku, String((p.image_alt || [])[0] || "").trim()]));
+const h1Of = new Map(), altOf = new Map(); // product page address -> its H1, and the og:image:alt for its first photo
+for (const p of catalog.products) {
+  const text = read(`${p.url.slice(1)}index.html`);
+  const canonical = (/<link rel="canonical" href="([^"]+)">/.exec(text) || [])[1];
+  const h1 = decode((/<h1>([\s\S]*?)<\/h1>/.exec(text) || [])[1] || "");
+  const link = /<a href="([^"]*)"([^>]*)>Share on WhatsApp<\/a>/.exec(text);
+  const said = link && link[1].startsWith(SHARE) ? decodeURIComponent(link[1].slice(SHARE.length)) : "";
+  const want = `${h1}, ${p.price_sedan ? "from " : ""}${ctx.formatRs(p.price)}: ${canonical}`;
+  if (canonical !== SITE + p.url) shareProblems.push(`${p.url}: canonical ${canonical}`);
+  else if (!link || !h1 || said !== want) shareProblems.push(`${p.url}: share text "${said}" (expected "${want}")`);
+  else if (phoneLike.test(link[1]) || phoneLike.test(said) || /phone=/i.test(link[1])) shareProblems.push(`${p.url}: the share link holds a phone number`);
+  else if (!['target="_blank"', 'rel="noopener"', "data-wa-wired"].every(a => link[2].includes(a))) shareProblems.push(`${p.url}: share link attributes${link[2]}`);
+  else if (!text.includes(`data-copy-link="${canonical}">Copy link</button></span><span class="share-status" role="status" aria-live="polite"></span>`) ||
+    !text.includes('"Link copied"') || !text.includes('"Could not copy"') || !text.includes("button.textContent = label;") ||
+    !/\.share-row button\{[^}]*min-width:/.test(text) || !/\.share-status\{[^}]*clip:rect\(0,0,0,0\)/.test(text))
+    shareProblems.push(`${p.url}: "Copy link" must be a button for the page's own address that says the result in its own text, with a least width and a hidden status for screen readers`);
+  const nodes = ldNodes(text);
+  const names = { h1, markup: (nodes.find(n => n["@type"] === "Product") || {}).name, feed: feedTitle.get(SITE + p.url),
+    breadcrumb: ((nodes.find(n => n["@type"] === "BreadcrumbList") || { itemListElement: [{}] }).itemListElement.slice(-1)[0] || {}).name,
+    visibleBreadcrumb: decode((/<span aria-current="page">([\s\S]*?)<\/span>/.exec(text) || [])[1] || "") };
+  if (!h1 || new Set(Object.values(names)).size !== 1) nameProblems.push(`${p.url}: ${JSON.stringify(names)}`);
+  h1Of.set(SITE + p.url, h1);
+  altOf.set(SITE + p.url, noteOf.get(p.sku) || h1);
+  if (ogAlt(text) !== altOf.get(SITE + p.url)) elsewhereProblems.push(`${p.url}: og:image:alt "${ogAlt(text)}"`);
+}
+// Category and car pages (not the two directories, which list no product).
+const listPages = [...pagesUnder("categories"), ...pagesUnder("cars")].filter(rel => rel.split("/").length === 3);
+let listEntries = 0;
+for (const rel of listPages) {
+  const text = read(rel);
+  const entries = ldNodes(text).filter(n => n["@type"] === "ItemList").flatMap(n => n.itemListElement || []);
+  listEntries += entries.length;
+  for (const e of entries) if (!h1Of.has(e.url) || e.name !== h1Of.get(e.url)) elsewhereProblems.push(`${rel}: ItemList entry "${e.name}" for ${e.url}`);
+  if (!entries.length || ogAlt(text) !== altOf.get(entries[0].url)) elsewhereProblems.push(`${rel}: og:image:alt "${ogAlt(text)}"`);
+}
+const pictureBlocks = read("sitemap-images.xml").split("<url>").slice(1);
+for (const block of pictureBlocks) {
+  const loc = decode((/<loc>([\s\S]*?)<\/loc>/.exec(block) || [])[1] || ""), h1 = h1Of.get(loc);
+  const titles = [...block.matchAll(/<image:title>([\s\S]*?)<\/image:title>/g)].map(m => decode(m[1]));
+  const captions = [...block.matchAll(/<image:caption>([\s\S]*?)<\/image:caption>/g)].map(m => decode(m[1]));
+  if (!h1 || !titles.length || titles.length !== captions.length || titles.some(t => t !== h1) || captions.some(t => !t.startsWith(`${h1} \u2013 `)))
+    elsewhereProblems.push(`sitemap-images.xml ${loc}: "${titles[0]}"`);
+}
+check(`share row: each of the ${catalog.products.length} product pages has "Share on WhatsApp" with its own name, price and address and no phone number, and "Copy link"`,
+  catalog.products.length > 0 && shareProblems.length === 0, shareProblems.slice(0, 3).join("; "));
+check("share row: js/tracking.js still skips a WhatsApp link marked data-wa-wired, so sharing is never counted as a contact",
+  /if \(el\.hasAttribute\("data-wa-wired"\)\) return;/.test(read("js/tracking.js")));
+check(`one name per product: the H1, the Product markup, the breadcrumb (visible and markup) and the product feed title are equal on all ${catalog.products.length} product pages (feed: ${feedTitle.size} items)`,
+  feedTitle.size === catalog.products.length && nameProblems.length === 0, nameProblems.slice(0, 3).join("; "));
+check(`one name for Google elsewhere: ${listEntries} ItemList entries on ${listPages.length} category and car pages, og:image:alt on those and on the product pages, and ${pictureBlocks.length} products in sitemap-images.xml carry the H1 name`,
+  listPages.length > 0 && listEntries > 0 && pictureBlocks.length === catalog.products.length && elsewhereProblems.length === 0, elsewhereProblems.slice(0, 3).join("; "));
+
+// 8. Link previews: every og:image is a file of this site that is in the repo, and the page says the file's real
+//    width and height (typed by hand on the home page, About, the guides and the policies) and a text for it.
+// Width and height of a JPG, PNG or WebP file, read from its own header as image_size() in scripts/build-seo-pages.py does.
+function imageSize(file) {
+  const d = fs.readFileSync(file);
+  if (d.toString("latin1", 0, 8) === "\x89PNG\r\n\x1a\n") return [d.readUInt32BE(16), d.readUInt32BE(20)];
+  if (d.toString("latin1", 0, 4) === "RIFF" && d.toString("latin1", 8, 12) === "WEBP") {
+    const kind = d.toString("latin1", 12, 16);
+    if (kind === "VP8X") return [d.readUIntLE(24, 3) + 1, d.readUIntLE(27, 3) + 1];
+    if (kind === "VP8L") { const bits = d.readUInt32LE(21); return [(bits & 0x3FFF) + 1, ((bits >>> 14) & 0x3FFF) + 1]; }
+    if (kind === "VP8 ") return [d.readUInt16LE(26) & 0x3FFF, d.readUInt16LE(28) & 0x3FFF];
+  }
+  if (d[0] === 0xFF && d[1] === 0xD8) {
+    for (let i = 2; i + 9 < d.length && d[i] === 0xFF;) {
+      const marker = d[i + 1];
+      if (marker === 0xFF) { i++; continue; } // a fill byte before the marker
+      // A start-of-frame block holds the size (not C4, C8 and CC, which are tables).
+      if (marker >= 0xC0 && marker <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(marker)) return [d.readUInt16BE(i + 7), d.readUInt16BE(i + 5)];
+      i += 2 + d.readUInt16BE(i + 2);
+    }
+  }
+  return null;
+}
+const previewProblems = [];
+for (const rel of ["index.html", ...handPages, ...builtPages]) {
+  const text = read(rel);
+  const meta = name => decode((new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`).exec(text) || [])[1] || "");
+  const image = meta("og:image");
+  const file = image.startsWith(SITE + "/") ? path.join(ROOT, decodeURIComponent(image.slice(SITE.length + 1))) : "";
+  const size = file && fs.existsSync(file) ? imageSize(file) : null;
+  if (!file || !fs.existsSync(file)) previewProblems.push(`${rel}: og:image ${image || "missing"}`);
+  else if (!size || meta("og:image:width") !== String(size[0]) || meta("og:image:height") !== String(size[1]))
+    previewProblems.push(`${rel}: og:image:width and og:image:height say ${meta("og:image:width") || "nothing"} x ${meta("og:image:height") || "nothing"}, the file is ${size ? size.join(" x ") : "not a JPG, PNG or WebP"}`);
+  else if (!meta("og:image:alt") || meta("twitter:image") !== image) previewProblems.push(`${rel}: og:image text or twitter:image`);
+}
+check(`link previews: each of the ${1 + handPages.length + builtPages.length} pages has an og:image that is a file in the repo, with the file's real width and height and a text`,
+  previewProblems.length === 0, previewProblems.slice(0, 5).join("; "));
+
 console.log(`\n${passes} passed, ${failures} failed`);
 process.exit(failures ? 1 : 0);

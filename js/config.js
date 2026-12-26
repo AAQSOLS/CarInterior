@@ -52,5 +52,5 @@ window.CarInteriorConfig = {
   primarySellerShort: "Hasnain Auto Decoration (Azhar Shaheed Market, Rawalpindi)",
   primarySellerAddress: "1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi 46000",
   primarySellerHours: "Mon–Sun 10:00 AM – 8:00 PM",
-  primarySellerFacebook: "https://www.facebook.com/Hasnain-Auto-Decoration-Accesories-851717771691263/",
+  primarySellerFacebook: "https://www.facebook.com/profile.php?id=61556312902272",
 };

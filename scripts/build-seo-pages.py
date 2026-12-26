@@ -76,6 +76,14 @@ EMAIL = "info@carinterior.pk"
 # sure it does: change both together.
 SOCIAL_PROFILES = ["https://www.instagram.com/carinterior.pk/", "https://www.facebook.com/carinterior.pk.official",
                    "https://www.tiktok.com/@carinterior.pk"]
+# The word a visitor reads for each profile in the "Follow us" row of the footer (every page except the home page,
+# 26 Dec 2026). A profile whose site is not named here stops the build.
+SOCIAL_NAMES = {"instagram.com": "Instagram", "facebook.com": "Facebook", "tiktok.com": "TikTok"}
+# The picture a shared link shows for the pages that are about the whole shop (home page, About, policies, the three
+# directories, a shop's profile): 1200 x 630, made by scripts/make-site-preview.py. The home page, About and the
+# policy pages name it by hand in their <head>; check_build makes sure they do.
+SITE_PREVIEW = "/images-opt/og/site-preview.jpg"
+SITE_PREVIEW_ALT = "CarInterior.pk: car accessories online in Pakistan, cash on delivery across Pakistan"
 
 OUTPUT_DIRS = ("p", "categories", "cars", "shops")  # rebuilt from scratch on every run
 OLD_DIRS = ("fitment", "partners")                   # pre-S1 folders, replaced by cars/ and shops/
@@ -443,6 +451,51 @@ def exact_file(rel: str) -> bool:
     return folder.is_file()
 
 
+@functools.lru_cache(maxsize=None)
+def image_size(rel: str) -> tuple[int, int]:
+    """Width and height in pixels of the repo picture 'rel' (JPG, PNG or WebP), read from the file's own header, for
+    og:image:width and og:image:height. No picture library is needed for this."""
+    data = (ROOT / rel).read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8X":
+            return int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1
+        if kind == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if kind == b"VP8 ":
+            return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data) and data[i] == 0xFF:
+            marker = data[i + 1]
+            if marker == 0xFF:  # a fill byte before the marker
+                i += 1
+                continue
+            # A start-of-frame block holds the size (not C4, C8 and CC, which are tables).
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+            i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    raise BuildError(f"{rel}: cannot read the picture's width and height (JPG, PNG or WebP expected)")
+
+
+def og_image_tags(url: str, alt: str) -> str:
+    """The og:image lines of a page, with the picture's real size and a text for it. 'url' is a picture of this site,
+    as abs_url() gives it."""
+    rel = unquote(url[len(SITE):]).lstrip("/")
+    if not url.startswith(SITE + "/") or not exact_file(rel):
+        raise BuildError(f"og:image {url}: not a picture file of this site")
+    width, height = image_size(rel)
+    return (f'\n  <meta property="og:image" content="{esc(url)}">'
+            f'\n  <meta property="og:image:width" content="{width}">'
+            f'\n  <meta property="og:image:height" content="{height}">'
+            f'\n  <meta property="og:image:alt" content="{esc(alt)}">'
+            '\n  <meta name="twitter:card" content="summary_large_image">'
+            f'\n  <meta name="twitter:image" content="{esc(url)}">')
+
+
 def picture(img: str, variant: str, alt: str, width: int, height: int, loading: str = "lazy",
             priority: bool = False) -> str:
     """WebP via <picture> with the optimised JPG as fallback."""
@@ -464,6 +517,13 @@ def photo_alt(p: dict, i: int) -> str:
     if i < len(notes) and notes[i].strip():
         return notes[i].strip()
     return p["name"] if i == 0 else f"{p['name']}, photo {i + 1}"
+
+
+def preview_alt(p: dict) -> str:
+    """The words for a product's first photo in og:image:alt, which only Google, Facebook, WhatsApp and screen readers
+    read: the photo's own note in "image_alt" when there is one, else the heading name (display_name), never the
+    catalogue name. On the product's own page and on a category or car page that shows this photo."""
+    return (p.get("image_alt") or [""])[0].strip() or display_name(p)
 
 
 def ld_script(obj: dict) -> str:
@@ -1007,6 +1067,17 @@ def header_html() -> str:
   </header>"""
 
 
+def social_links() -> list[tuple[str, str]]:
+    """(name, address) of every profile in SOCIAL_PROFILES, for the "Follow us" row."""
+    links = []
+    for url in SOCIAL_PROFILES:
+        host = url.split("/")[2].removeprefix("www.")
+        if host not in SOCIAL_NAMES:
+            raise BuildError(f"SOCIAL_PROFILES: {url} has no name in SOCIAL_NAMES")
+        links.append((SOCIAL_NAMES[host], url))
+    return links
+
+
 def footer_html(site: Site) -> str:
     cats = " · ".join(f'<a href="{c["url"]}">{esc(c["name"])}</a>' for c in site.categories)
     cars = " · ".join(f'<a href="{m["url"]}">{esc(m["name"])}</a>' for m in site.cars)
@@ -1017,11 +1088,13 @@ def footer_html(site: Site) -> str:
                    if (ROOT / "guides" / slug / "index.html").is_file()]
     guides_line = ("\n      <p><strong>Guides:</strong> " + " · ".join(guide_links) + "</p>") if guide_links else ""
     help_links.append(f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
+    follow = " · ".join(f'<a href="{url}" target="_blank" rel="noopener">{name}</a>' for name, url in social_links())
     return f"""  <footer class="seo-footer">
     <div class="wrap">
       <p><strong>Categories:</strong> {cats}</p>
       <p><strong>Cars:</strong> {cars}</p>
       <p><strong>Help:</strong> {" · ".join(help_links)}</p>{guides_line}
+      <p><strong>Follow us:</strong> {follow}</p>
       <p>© {site.year} CarInterior.pk · Cash on delivery across Pakistan</p>
     </div>
   </footer>"""
@@ -1110,15 +1183,15 @@ def fit_desc(desc: str) -> str:
 
 
 def page_shell(site: Site, *, path: str, kind: str, title: str, desc: str, body: str, index: bool,
-               og_type: str = "website", og_image: str = "", schema: list[dict] | None = None,
+               og_type: str = "website", og_image: str = "", og_alt: str = "", schema: list[dict] | None = None,
                head_meta: str = "", track: str = "") -> dict:
-    """The whole page. head_meta goes with the other meta tags; track runs after js/tracking.js has loaded."""
+    """The whole page. head_meta goes with the other meta tags; track runs after js/tracking.js has loaded. og_image
+    is the picture a shared link shows and og_alt the words for it."""
     canonical = SITE + path
     robots = ROBOTS_INDEX if index else ROBOTS_NOINDEX
     title, desc = fit_title(title), fit_desc(desc)
     if og_image:
-        og = (f'\n  <meta property="og:image" content="{esc(og_image)}">'
-              '\n  <meta name="twitter:card" content="summary_large_image">')
+        og = og_image_tags(og_image, og_alt)
     else:
         og = '\n  <meta name="twitter:card" content="summary">'
     # All of a page's markup in one block, so a single @context covers every node.
@@ -1363,11 +1436,74 @@ def add_to_cart_form(p: dict) -> str:
             f'<button class="btn-primary" type="submit">Add to cart</button></form>')
 
 
+# The share row under the buttons of a product page (26 Dec 2026): one quiet line that wraps on a phone. The button
+# has a fixed least width (room for its longest text, "Could not copy") and .share-status is hidden from the eye, so
+# nothing on the page moves when the button's words change.
+SHARE_CSS = ('\n  <style>.share-row{color:var(--muted);font-size:0.92rem;margin:-0.5rem 0 1.25rem}'
+             '.share-row button{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;'
+             'min-width:7.5em;text-align:left;white-space:nowrap;'
+             'text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;'
+             'text-underline-offset:3px}.share-row button:hover{background:var(--lime)}'
+             '.share-row button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}'
+             '.share-status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;'
+             'clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>')
+# "Copy link" needs a script, so it is hidden until the script has run; the WhatsApp link works without one. The
+# script sends nothing anywhere. Inline scripts are allowed by the site's Content-Security-Policy (vercel.json).
+# After a press the button's own words say what happened for 2 seconds ("Link copied" or "Could not copy"), then
+# "Copy link" again. The same words go to .share-status (aria-live), which only a screen reader reads.
+SHARE_JS = """<script>(function () {
+        var part = document.querySelector("[data-copy-part]"), button = part && part.querySelector("button");
+        var status = document.querySelector(".share-status"), timer;
+        if (!button || !status) return;
+        var label = button.textContent;
+        part.hidden = false;
+        function say(text) {
+          button.textContent = text;
+          status.textContent = text;
+          clearTimeout(timer);
+          timer = setTimeout(function () { button.textContent = label; status.textContent = ""; }, 2000);
+        }
+        function oldCopy(text) {
+          var box = document.createElement("textarea"), ok = false;
+          box.value = text;
+          box.setAttribute("readonly", "");
+          box.style.position = "fixed";
+          box.style.opacity = "0";
+          document.body.appendChild(box);
+          box.select();
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(box);
+          return ok;
+        }
+        button.addEventListener("click", function () {
+          var link = button.getAttribute("data-copy-link");
+          function fallback() { say(oldCopy(link) ? "Link copied" : "Could not copy"); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(function () { say("Link copied"); }, fallback);
+          } else fallback();
+        });
+      })();</script>"""
+
+
+def share_row(p: dict, heading: str, canonical: str) -> str:
+    """"Share on WhatsApp" and "Copy link" for a product page. The WhatsApp link carries no phone number, so it opens
+    the visitor's own chat list with the product's name, price and address as the message. data-wa-wired keeps
+    js/tracking.js from counting a press as a "Contact" (it skips links that carry it): neither control sends a
+    tracking event."""
+    price = ("from " if p.get("price_sedan") else "") + money(p["price"])
+    text = quote(f"{heading}, {price}: {canonical}", safe="")
+    return f"""<p class="share-row"><a href="https://wa.me/?text={text}" target="_blank" rel="noopener" data-wa-wired="1">Share on WhatsApp</a><span data-copy-part hidden> · <button type="button" data-copy-link="{esc(canonical)}">Copy link</button></span><span class="share-status" role="status" aria-live="polite"></span></p>
+      {SHARE_JS}"""
+
+
 def product_page(site: Site, p: dict) -> dict:
     cat, shop = p["cat"], p["shop"]
     canonical = SITE + p["url"]
-    crumb_html, crumb_ld = breadcrumbs([("Home", "/"), (cat["name"], cat["url"]), (p["name"], p["url"])])
+    # One name for Google (26 Dec 2026): the H1, the title, the breadcrumb, the Product markup, the product feed,
+    # the ItemList entries of category and car pages, the picture sitemap and og:image:alt (preview_alt) all carry
+    # display_name(p). The catalogue "name" stays on cards, in lists, in the cart and in orders.
     heading = display_name(p)
+    crumb_html, crumb_ld = breadcrumbs([("Home", "/"), (cat["name"], cat["url"]), (heading, p["url"])])
     title = product_title(heading)
     desc = product_meta_description(site, p)
     images = [abs_url(image_src(img)) for img in p["images"]]
@@ -1375,7 +1511,7 @@ def product_page(site: Site, p: dict) -> dict:
     product = {
         "@type": "Product",
         "@id": canonical + "#product",
-        "name": p["name"],
+        "name": heading,
         "sku": str(p["id"]),
     }
     # Decision 12 (audit CI-08): a brand only when it is printed on the box. No mpn: the shop's code is not a
@@ -1474,6 +1610,7 @@ def product_page(site: Site, p: dict) -> dict:
         {add_to_cart_form(p)}
         {ask_link}
       </div>
+      {share_row(p, heading, canonical)}
       {policy_line(site, [p])}{about_html}{video_html}
       <h2>Specifications</h2>
       <ul class="specs">{"".join(f"<li>{s}</li>" for s in specs)}</ul>
@@ -1496,11 +1633,13 @@ def product_page(site: Site, p: dict) -> dict:
                    if hero_webp else "")
     head_meta = (preload_tag
                  + f'\n  <meta property="product:price:amount" content="{p["price"]}">'
-                 '\n  <meta property="product:price:currency" content="PKR">' + BUTTON_CSS + (VIDEO_CSS if video_ld else ""))
+                 '\n  <meta property="product:price:currency" content="PKR">' + BUTTON_CSS + SHARE_CSS
+                 + (VIDEO_CSS if video_ld else ""))
     track = ('\n  <script>window.CarInteriorTracking && CarInteriorTracking.metaTrack("ViewContent", '
              + view + ");</script>")
     return page_shell(site, path=p["url"], kind="product", title=title, desc=desc, body=body, index=True,
-                      og_type="product", og_image=images[0], head_meta=head_meta,
+                      og_type="product", og_image=images[0],
+                      og_alt=preview_alt(p), head_meta=head_meta,
                       schema=[crumb_ld, product] + ([video_ld] if video_ld else [])
                       + ([faq_ld(faqs)] if faqs else []),
                       track=track)
@@ -1512,12 +1651,13 @@ def collection_ld(path: str, name: str, desc: str) -> dict:
 
 
 def itemlist_ld(items: list[dict]) -> dict:
-    """Build an ItemList schema node for product listings on category and car pages."""
+    """Build an ItemList schema node for product listings on category and car pages. Each entry carries the heading
+    name of its product page (one name for Google); the cards and tables a visitor sees keep the catalogue name."""
     return {
         "@type": "ItemList",
         "numberOfItems": len(items),
         "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "url": SITE + p["url"], "name": p["name"]}
+            {"@type": "ListItem", "position": i + 1, "url": SITE + p["url"], "name": display_name(p)}
             for i, p in enumerate(items)
         ],
     }
@@ -1615,7 +1755,7 @@ def category_page(site: Site, c: dict) -> dict:
     if faqs:
         schema_nodes.append(faq_ld(faqs))
     return page_shell(site, path=c["url"], kind="category", title=title, desc=desc, body=body, index=c["index"],
-                      og_image=og, schema=schema_nodes)
+                      og_image=og, og_alt=preview_alt(items[0]), schema=schema_nodes)
 
 
 def car_page(site: Site, m: dict) -> dict:
@@ -1681,8 +1821,9 @@ def car_page(site: Site, m: dict) -> dict:
 """
     og = abs_url(image_src(items[0]["images"][0]))
     return page_shell(site, path=m["url"], kind="car", title=title, desc=desc, body=body, index=m["index"],
-                      og_image=og, schema=[crumb_ld, collection_ld(m["url"], f"{m['name']} accessories", desc),
-                                           itemlist_ld(items)])
+                      og_image=og, og_alt=preview_alt(items[0]),
+                      schema=[crumb_ld, collection_ld(m["url"], f"{m['name']} accessories", desc),
+                              itemlist_ld(items)])
 
 
 def shop_page(site: Site, s: dict) -> dict:
@@ -1765,9 +1906,8 @@ def shop_page(site: Site, s: dict) -> dict:
     <p>CarInterior.pk is your point of contact for orders, returns and complaints: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
     {policy_line(site, items)}
 """
-    og = abs_url(image_src(items[0]["images"][0])) if items else ""
     return page_shell(site, path=s["url"], kind="shop", title=title, desc=desc, body=body, index=s["index"],
-                      og_image=og, schema=schema)
+                      og_image=abs_url(SITE_PREVIEW), og_alt=SITE_PREVIEW_ALT, schema=schema)
 
 
 def categories_directory(site: Site) -> dict:
@@ -1792,9 +1932,9 @@ def categories_directory(site: Site) -> dict:
     </table>
     {policy_line(site, site.products)}
 """
-    og = abs_url(image_src(site.products[0]["images"][0]))
     return page_shell(site, path=path, kind="directory", title=title, desc=desc, body=body, index=True,
-                      og_image=og, schema=[crumb_ld, collection_ld(path, "All categories", desc)])
+                      og_image=abs_url(SITE_PREVIEW), og_alt=SITE_PREVIEW_ALT,
+                      schema=[crumb_ld, collection_ld(path, "All categories", desc)])
 
 
 def cars_directory(site: Site) -> dict:
@@ -1820,9 +1960,9 @@ def cars_directory(site: Site) -> dict:
     <p>{right_fit_line(site.products)}</p>
     {policy_line(site, site.products)}
 """
-    og = abs_url(image_src(site.products[0]["images"][0]))
     return page_shell(site, path=path, kind="directory", title=title, desc=desc, body=body, index=True,
-                      og_image=og, schema=[crumb_ld, collection_ld(path, "Shop by car", desc)])
+                      og_image=abs_url(SITE_PREVIEW), og_alt=SITE_PREVIEW_ALT,
+                      schema=[crumb_ld, collection_ld(path, "Shop by car", desc)])
 
 
 def shops_directory(site: Site) -> dict:
@@ -1851,9 +1991,9 @@ def shops_directory(site: Site) -> dict:
     <p class="lead">Every product on CarInterior.pk is sold and delivered by an independent shop. You order here and pay cash on delivery; returns and complaints go through CarInterior.pk.</p>{blocks}
     {policy_line(site, site.products)}
 """
-    og = abs_url(image_src(site.products[0]["images"][0]))
     return page_shell(site, path=path, kind="directory", title=title, desc=desc, body=body, index=True,
-                      og_image=og, schema=[crumb_ld, collection_ld(path, "Shops on CarInterior.pk", desc)])
+                      og_image=abs_url(SITE_PREVIEW), og_alt=SITE_PREVIEW_ALT,
+                      schema=[crumb_ld, collection_ld(path, "Shops on CarInterior.pk", desc)])
 
 
 def build_pages(site: Site) -> list[dict]:
@@ -2165,7 +2305,7 @@ def image_sitemap_xml(site: "Site") -> str:
         lines.append(f"    <loc>{page_url}</loc>")
         for img in p.get("images", [])[:4]:
             img_url = esc(abs_url(image_src(img)))
-            img_title = esc(p["name"])
+            img_title = esc(display_name(p))  # the heading name of the product page (one name for Google)
             lines.append(f"    <image:image>")
             lines.append(f"      <image:loc>{img_url}</image:loc>")
             lines.append(f"      <image:title>{img_title}</image:title>")
@@ -2195,7 +2335,7 @@ def merchant_feed_xml(site: "Site") -> str:
         fee = 0 if site.is_free(p["price"]) else site.fee
         lines.append('    <item>')
         lines.append(f'      <g:id>{esc(p["sku"])}</g:id>')
-        lines.append(f'      <g:title>{esc(p["name"])}</g:title>')
+        lines.append(f'      <g:title>{esc(display_name(p))}</g:title>')
         lines.append(f'      <g:description>{esc(desc)}</g:description>')
         lines.append(f'      <g:link>{esc(SITE + p["url"])}</g:link>')
         lines.append(f'      <g:image_link>{esc(img_url)}</g:image_link>')
@@ -2584,10 +2724,109 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
                 errors.append(f"{rel}: must say {said!r} (seat covers are sold and llms.txt says it)")
 
     # 11 (written before 10 only because it is one line): every social profile the markup names (sameAs) is also a
-    #     link a visitor can press in the home page footer.
+    #     link a visitor can press in the home page footer, and in the "Follow us" row of every other page.
     for profile in SOCIAL_PROFILES:
         if f'<a href="{profile}"' not in index_html:
             errors.append(f"index.html: the footer must link to {profile} (it is in SOCIAL_PROFILES)")
+        for label, text in ([(pg["path"], pg["html"]) for pg in pages]
+                            + [(rel, region_text(text, "FOOTER")) for rel, text in hand_pages.items()]):
+            if f'<a href="{profile}"' not in text:
+                errors.append(f"{label}: the footer must link to {profile} (it is in SOCIAL_PROFILES)")
+
+    # 12. ONE NAME PER PRODUCT (26 Dec 2026). The H1, the Product markup, the last breadcrumb (visible and markup) and
+    #     the product feed title of a product are the same words, so Google never reads two names for one page. The
+    #     page's og:image:alt is the first photo's own note ("image_alt") or, without one, the same name.
+    feed = merchant_feed_xml(site)
+    feed_titles = {html_lib.unescape(link): html_lib.unescape(title) for title, link in
+                   re.findall(r"<g:title>(.*?)</g:title>.*?<g:link>(.*?)</g:link>", feed, re.S)}
+    h1_of: dict[str, str] = {}  # product page address -> the words of its H1
+
+    def og_alt_of(html: str) -> str:
+        m = re.search(r'<meta property="og:image:alt" content="([^"]*)">', html)
+        return html_lib.unescape(m.group(1)) if m else ""
+
+    def want_alt(url: str) -> str:
+        """The og:image:alt of a page that shows the first photo of the product at 'url': the photo's own note, else
+        the H1 name."""
+        p = site.by_url[url[len(SITE):]]
+        return (p.get("image_alt") or [""])[0].strip() or h1_of[url]
+
+    for pg in pages:
+        if pg["kind"] != "product":
+            continue
+        html, path = pg["html"], pg["path"]
+        nodes = ld_nodes(html, path, [])
+        h1 = plain_text((re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S) or ["", ""])[1])
+        crumb = plain_text((re.search(r'<span aria-current="page">(.*?)</span>', html, re.S) or ["", ""])[1])
+        names = {"H1": h1, "breadcrumb": crumb, "product feed title": feed_titles.get(SITE + path)}
+        names.update({"Product markup": n.get("name") for n in nodes if n.get("@type") == "Product"})
+        names.update({"breadcrumb markup": n["itemListElement"][-1].get("name") for n in nodes
+                      if n.get("@type") == "BreadcrumbList"})
+        if len(names) != 5 or len(set(names.values())) != 1 or not h1:
+            errors.append(f"{path}: one name per product, but found {names}")
+        h1_of[SITE + path] = h1
+        if og_alt_of(html) != want_alt(SITE + path):
+            errors.append(f"{path}: og:image:alt must be the first photo's own note or the H1 name "
+                          f"{want_alt(SITE + path)!r}, found {og_alt_of(html)!r}")
+    #     The same name in the three other places Google reads: the ItemList entries of category and car pages, the
+    #     og:image:alt of those pages (the first product's photo: its own note, else the H1 name) and the titles and
+    #     captions of the picture sitemap. The cards and tables a visitor sees keep the catalogue name.
+    for pg in pages:
+        if pg["kind"] not in ("category", "car"):
+            continue
+        entries = [e for n in ld_nodes(pg["html"], pg["path"], []) if n.get("@type") == "ItemList"
+                   for e in n.get("itemListElement", [])]
+        for e in entries:
+            if e.get("url") not in h1_of or e.get("name") != h1_of[e["url"]]:
+                errors.append(f"{pg['path']}: ItemList entry {e.get('url')} must carry the H1 name of that page "
+                              f"{h1_of.get(e.get('url'))!r}, found {e.get('name')!r}")
+        if not entries:
+            errors.append(f"{pg['path']}: no ItemList entries")
+        elif entries[0].get("url") in h1_of and og_alt_of(pg["html"]) != want_alt(entries[0]["url"]):
+            errors.append(f"{pg['path']}: og:image:alt must be the first photo's own note or the H1 name "
+                          f"{want_alt(entries[0]['url'])!r}, found {og_alt_of(pg['html'])!r}")
+    for block in re.findall(r"<url>(.*?)</url>", image_sitemap_xml(site), re.S):
+        loc = html_lib.unescape((re.search(r"<loc>(.*?)</loc>", block) or ["", ""])[1])
+        titles = [html_lib.unescape(t) for t in re.findall(r"<image:title>(.*?)</image:title>", block)]
+        captions = [html_lib.unescape(t) for t in re.findall(r"<image:caption>(.*?)</image:caption>", block)]
+        h1 = h1_of.get(loc)
+        if (not h1 or not titles or len(titles) != len(captions) or any(t != h1 for t in titles)
+                or any(not t.startswith(h1 + " \u2013 ") for t in captions)):
+            errors.append(f"sitemap-images.xml {loc}: every picture title must be the H1 name {h1!r} and every "
+                          f"caption must start with it, found {sorted(set(titles + captions))}")
+
+    # 13. LINK PREVIEWS (26 Dec 2026). Every og:image is a picture file of this site and the page says its real width
+    #     and height and a text for it, on generated pages (og_image_tags) and in the hand-written heads, where the
+    #     numbers are typed. The pages about the whole shop show SITE_PREVIEW, which is 1200 x 630.
+    preview_rel = SITE_PREVIEW.lstrip("/")
+    if not exact_file(preview_rel):
+        errors.append(f"{preview_rel}: missing; run python scripts/make-site-preview.py")
+    elif image_size(preview_rel) != (1200, 630):
+        errors.append(f"{preview_rel}: must be 1200 x 630 pixels, found {image_size(preview_rel)}")
+    whole_shop = (("/", "/about/", "/categories/", "/cars/", "/shops/")
+                  + tuple(f"/policies/{slug}/" for slug, _label in site.policies))
+    heads = [(pg["path"], pg["html"]) for pg in pages] + [("/", index_html)]
+    heads += [(hand_page_url(rel), text) for rel, text in hand_pages.items()]
+    for label, text in heads:
+        meta = {k: html_lib.unescape(v) for k, v in
+                re.findall(r'<meta (?:property|name)="((?:og|twitter):image(?::[a-z]+)?)" content="([^"]*)"', text)}
+        url = meta.get("og:image", "")
+        if not url:
+            if label in whole_shop or label.startswith(("/p/", "/guides/")):
+                errors.append(f"{label}: no og:image")
+            continue
+        rel = unquote(url[len(SITE):]).lstrip("/")
+        if not url.startswith(SITE + "/") or not exact_file(rel):
+            errors.append(f"{label}: og:image {url} is not a picture file of this site")
+            continue
+        if (meta.get("og:image:width"), meta.get("og:image:height")) != tuple(str(n) for n in image_size(rel)):
+            errors.append(f"{label}: og:image:width and og:image:height must be {image_size(rel)}, the size of {rel}")
+        if not meta.get("og:image:alt", "").strip():
+            errors.append(f"{label}: og:image:alt is missing")
+        if meta.get("twitter:image") != url:
+            errors.append(f"{label}: twitter:image must be the same picture as og:image")
+        if label in whole_shop and url != abs_url(SITE_PREVIEW):
+            errors.append(f"{label}: a page about the whole shop must show {SITE_PREVIEW} as its og:image")
 
     # 10. KITS SOLD PER SOCKET (owner, 25 Dec 2026). Every "fit" in the embedded catalogue is one of FIT_CLASSES, and
     #     a product marked fits_by_socket (and no other) has "socket". The page's script is hand-written: this only
