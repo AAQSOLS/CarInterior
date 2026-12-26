@@ -148,10 +148,14 @@ public static class RateListEndpoints
 
     static string Squash(string s) => new string(s.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
 
+    /// <summary>A word of only digits must be a whole number in the name ("4" finds "4 lens", not "S124" or "H-S48").</summary>
     internal static bool Matches(RateListRow i, string[] words)
     {
-        var hay = Squash(i.Name + " " + i.Unit);
-        return words.All(w => hay.Contains(w, StringComparison.Ordinal));
+        var text = (i.Name + " " + i.Unit).ToLowerInvariant();
+        var hay = Squash(text);
+        return words.All(w => w.All(char.IsAsciiDigit)
+            ? System.Text.RegularExpressions.Regex.IsMatch(text, "(?<![0-9])" + w + "(?![0-9])")
+            : hay.Contains(w, StringComparison.Ordinal));
     }
 
     internal static string Render(RateList list, RateListOptions opt, string? query = null)

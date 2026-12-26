@@ -480,6 +480,9 @@ public class RateListTests(PostgresFixture pg) : IAsyncLifetime
         Assert.Contains("1 item found", html);
         Assert.Contains($"Zq{tag} round lamp", await Page($"ZQ{tag} piece"));
         Assert.Contains("Nothing found", await Page($"zq{tag} nosuchword"));
+        // A number is a whole number: "22" finds J-C22, "2" does not.
+        Assert.Contains($"Zq{tag} J-C22 bar light", await Page($"zq{tag} 22"));
+        Assert.Contains("Nothing found", await Page($"zq{tag} 2"));
         // What the customer typed comes back as text, never markup.
         var echo = await Page("<script>x</script>");
         Assert.DoesNotContain("<script>", echo);
