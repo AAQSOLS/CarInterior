@@ -180,6 +180,8 @@ export interface StockItem {
 }
 
 export interface StockList {
+  /** The address customers are given for the rate list, when the server has one set. */
+  rate_list_url?: string | null;
   units: string[];
   channels: string[];
   total_value: number;

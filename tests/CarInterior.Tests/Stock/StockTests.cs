@@ -457,6 +457,36 @@ public class RateListTests(PostgresFixture pg) : IAsyncLifetime
 
         Assert.Equal(HttpStatusCode.OK, (await For(app).GetAsync("/rates/")).StatusCode);
     }
+
+    [SkippableFact]
+    public async Task The_customers_address_opens_the_list_at_its_front_door_and_other_addresses_go_to_the_panel()
+    {
+        Ready();
+        await using var app = TestApi.Create(pg).WithWebHostBuilder(b =>
+        {
+            b.UseSetting("RateList:Hosts:0", "rates.qa.test");
+            b.UseSetting("RateList:PublicUrl", "https://rates.qa.test/");
+        });
+        var http = app.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+
+        // Any other address: the front door leads to the panel, as it always did.
+        var panel = await http.GetAsync("/");
+        Assert.Equal(HttpStatusCode.Redirect, panel.StatusCode);
+        Assert.Equal("/panel/", panel.Headers.Location!.OriginalString);
+
+        // The customers' address: the front door is the rate list itself.
+        var req = new HttpRequestMessage(HttpMethod.Get, "/");
+        req.Headers.Host = "rates.qa.test";
+        var front = await http.SendAsync(req);
+        Assert.Equal(HttpStatusCode.OK, front.StatusCode);
+        Assert.Contains("<h1>Rate list</h1>", await front.Content.ReadAsStringAsync());
+        Assert.Contains("default-src 'none'", string.Join(" ", front.Headers.GetValues("Content-Security-Policy")));
+
+        // The owner's Stock screen is told which address to hand out.
+        var owner = await StockQa.OwnerAsync(app);
+        var list = await Json(await owner.GetAsync("/api/v1/owner/stock"));
+        Assert.Equal("https://rates.qa.test/", list.GetProperty("rate_list_url").GetString());
+    }
 }
 
 /// <summary>

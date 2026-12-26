@@ -10,7 +10,7 @@ import type { StockItem, StockItemDetail, StockList, StockMovement, StockPurchas
  * The customer rate list (/rates, no login) shows the name and the SELLING price of the items ticked here.
  */
 
-/** The customer page. It is served by the API itself, outside the panel. */
+/** The customer page on this server. It is served by the API itself, outside the panel. */
 const RATE_LIST_PATH = "/rates";
 
 type Dialog =
@@ -66,7 +66,7 @@ export function OwnerStock() {
         the website.
       </p>
       <ErrorBox error={list.error} />
-      {list.data && <RateListBar count={onRateList} />}
+      {list.data && <RateListBar count={onRateList} publicUrl={list.data.rate_list_url ?? null} />}
 
       <div className="stats">
         <div className="stat">
@@ -176,9 +176,10 @@ export function OwnerStock() {
 }
 
 /** Link to the page customers open without a login, with a button that copies its address. */
-function RateListBar({ count }: { count: number }) {
+function RateListBar({ count, publicUrl }: { count: number; publicUrl: string | null }) {
   const [copied, setCopied] = useState(false);
-  const url = window.location.origin + RATE_LIST_PATH;
+  // The customers' own address when the server has one (rates.example.com), else this server's /rates.
+  const url = publicUrl || window.location.origin + RATE_LIST_PATH;
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
@@ -197,9 +198,10 @@ function RateListBar({ count }: { count: number }) {
             ? "No item is on it yet. Open an item, press Edit, enter a selling price and tick the box."
             : `${count} item${count === 1 ? "" : "s"} on it. Customers open it without a login and see the name and the selling price only.`}
         </div>
+        <div className="muted small rate-list-url">{url}</div>
       </div>
       <div className="row gap">
-        <a className="btn small" href={RATE_LIST_PATH} target="_blank" rel="noopener">
+        <a className="btn small" href={url} target="_blank" rel="noopener">
           Open
         </a>
         <button type="button" className="btn small" onClick={copy}>

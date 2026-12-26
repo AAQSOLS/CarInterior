@@ -37,6 +37,10 @@ service settings (dashboard: service, Settings; or the `update-service` tool):
 - `Auth__KeysDirectory=/var/lib/carinterior/keys`, `CarInterior__LogDirectory=/var/lib/carinterior/logs` (on the volume)
 - `Auth__PanelUrl`, `Notifications__PanelUrl`: `https://${{RAILWAY_PUBLIC_DOMAIN}}/panel/`
 - `Notifications__WorkerEnabled=false` (no WhatsApp or email sender is configured here)
+- `RateList__Hosts__0`: the customers' host name for the rate list (for example `rates.carinterior.pk`). On that host the
+  front page is the rate list; on every other host it leads to the panel. Add the same name as a custom domain of the service.
+- `RateList__PublicUrl`: the full address customers are given (for example `https://rates.carinterior.pk/`). The owner's Stock
+  page shows and copies it. Optional: `RateList__Brand`, `RateList__OrderUrl`, `RateList__OrderText` change the heading and the button.
 - `Network__TrustedProxies__0..4`: Railway's internal ranges, so the API believes `X-Forwarded-Proto: https` from
   Railway's edge. Without them the panel's Secure-only cookies and antiforgery refuse every write.
 

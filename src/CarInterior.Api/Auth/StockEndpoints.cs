@@ -74,7 +74,8 @@ public static class StockEndpoints
     {
         var g = owner.MapGroup("/stock");
 
-        g.MapGet("", async (StockService stock, CancellationToken ct) => Results.Json(await stock.ListAsync(ct)));
+        g.MapGet("", async (StockService stock, IConfiguration config, CancellationToken ct) =>
+            Results.Json(await stock.ListAsync(ct, Endpoints.RateListOptions.CleanPublicUrl(config["RateList:PublicUrl"]))));
 
         g.MapGet("/items/{id:long}", async (long id, StockService stock, CancellationToken ct) => Json(await stock.ItemAsync(id, ct)));
 

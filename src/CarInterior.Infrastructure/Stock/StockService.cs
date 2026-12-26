@@ -69,7 +69,8 @@ public sealed class StockService(AppDbContext db, TimeProvider clock)
 
     // ------------------------------------------------------------------ reads
 
-    public async Task<object> ListAsync(CancellationToken ct)
+    /// <param name="rateListUrl">The address customers are given for the rate list, when one is configured (it is public).</param>
+    public async Task<object> ListAsync(CancellationToken ct, string? rateListUrl = null)
     {
         var items = await db.StockItems.AsNoTracking().OrderByDescending(i => i.Active).ThenBy(i => i.Code).ToListAsync(ct);
         var totals = await TotalsAsync(null, ct);
@@ -80,6 +81,7 @@ public sealed class StockService(AppDbContext db, TimeProvider clock)
             units = Units,
             channels = Channels,
             total_value = rows.Sum(r => r.Totals.Value),
+            rate_list_url = rateListUrl,
             items = rows.Select(r => ItemRow(r.Item, r.Totals)),
         };
     }

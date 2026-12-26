@@ -15,6 +15,15 @@ public sealed class RateListOptions
     /// <summary>Where the button under the list goes. Empty, or not an http(s) address = no button.</summary>
     public string OrderUrl { get; set; } = "https://www.carinterior.pk/";
     public string OrderText { get; set; } = "Order at www.carinterior.pk";
+    /// <summary>Host names whose front page ("/") IS the rate list, for example rates.carinterior.pk. Every other host goes to the panel.</summary>
+    public string[] Hosts { get; set; } = [];
+    /// <summary>The address customers are given. The owner's Stock screen shows and copies this one. Empty = this server's own /rates.</summary>
+    public string PublicUrl { get; set; } = "";
+
+    /// <summary><see cref="PublicUrl"/> when it is a real http(s) address, else null.</summary>
+    public static string? CleanPublicUrl(string? value) =>
+        Uri.TryCreate((value ?? "").Trim(), UriKind.Absolute, out var u) && (u.Scheme == Uri.UriSchemeHttps || u.Scheme == Uri.UriSchemeHttp)
+            ? u.AbsoluteUri : null;
 }
 
 /// <summary>
@@ -88,15 +97,23 @@ public static class RateListEndpoints
             })
             .RequireRateLimiting(WebSetup.PublicLimiter);
 
-        app.MapGet(PagePath, async (HttpContext ctx, RateListService rates, CancellationToken ct) =>
-            {
-                var list = await rates.GetAsync(ct);
-                var h = ctx.Response.Headers;
-                h.ContentSecurityPolicy = Csp;
-                h.CacheControl = "public, max-age=60";
-                h["X-Robots-Tag"] = "noindex, nofollow";
-                return Results.Content(Render(list, opt), "text/html; charset=utf-8");
-            })
+        async Task<IResult> Page(HttpContext ctx, RateListService rates, CancellationToken ct)
+        {
+            var list = await rates.GetAsync(ct);
+            var h = ctx.Response.Headers;
+            h.ContentSecurityPolicy = Csp;
+            h.CacheControl = "public, max-age=60";
+            h["X-Robots-Tag"] = "noindex, nofollow";
+            return Results.Content(Render(list, opt), "text/html; charset=utf-8");
+        }
+
+        app.MapGet(PagePath, Page).RequireRateLimiting(WebSetup.PublicLimiter);
+
+        // The front door. On the customers' address (RateList:Hosts) it is the rate list itself, so the link is short.
+        // On every other address it leads to the panel, as before.
+        var rateHosts = (opt.Hosts ?? []).Select(h => (h ?? "").Trim()).Where(h => h.Length > 0).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        app.MapGet("/", (HttpContext ctx, RateListService rates, CancellationToken ct) =>
+                rateHosts.Contains(ctx.Request.Host.Host) ? Page(ctx, rates, ct) : Task.FromResult(Results.Redirect("/panel/")))
             .RequireRateLimiting(WebSetup.PublicLimiter);
 
         return app;

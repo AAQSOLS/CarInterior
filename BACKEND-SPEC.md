@@ -71,6 +71,8 @@ purchase rate or supplier. `RateListService` selects those three columns only, t
 block and nothing more), it asks search engines not to index it, and both routes use the public rate limit. An item needs a selling price
 before it can be ticked; a hidden item or a price of 0 takes it off the list. The name is shown as the owner typed it, so private words
 belong in the note. `RateList:Brand`, `RateList:OrderUrl` and `RateList:OrderText` set the heading and the button under the list.
+`RateList:Hosts` names the customers' own host (rates.carinterior.pk): there the front page `/` is the list itself, on every other host
+`/` leads to the panel. `RateList:PublicUrl` is the address the owner's Stock page shows and copies.
 
 **Prices and `seller_id` come only from `products`.** `products.json` / `sellers.json` remain the build source for the storefront.
 Add a `scripts/import-catalog` command (or an admin "Sync catalog" button) that upserts them into PostgreSQL. **Fail the build if the API catalog and

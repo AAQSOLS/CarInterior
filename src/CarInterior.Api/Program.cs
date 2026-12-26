@@ -110,8 +110,7 @@ try
     app.MapRateListEndpoints();
     app.MapAuthEndpoints();
     app.MapPanelEndpoints();
-
-    app.MapGet("/", () => Results.Redirect("/panel/"));
+    // "/" is mapped by MapRateListEndpoints: the rate list on the customers' host, the panel everywhere else.
 
     await app.RunAsync();
 }
