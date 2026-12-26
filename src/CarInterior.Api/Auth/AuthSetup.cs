@@ -37,6 +37,8 @@ public sealed class AuthOptions
     public int LockoutMinutes { get; set; } = 15;
     public int MaxFailedAttempts { get; set; } = 5;
     public int SessionHours { get; set; } = 12;
+    /// <summary>true = the sign-in survives closing the browser (a persistent cookie) for SessionHours, renewed on each visit.</summary>
+    public bool RememberSignIn { get; set; }
     /// <summary>How quickly a disabled user / changed password ends existing sessions.</summary>
     public int SecurityStampMinutes { get; set; } = 5;
     public int InviteDays { get; set; } = 3;

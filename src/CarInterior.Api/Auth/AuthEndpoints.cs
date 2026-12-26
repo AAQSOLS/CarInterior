@@ -79,7 +79,7 @@ public static class AuthEndpoints
             return Results.Json(Me(ctx.User, await users.GetUserAsync(ctx.User)));
         });
 
-        g.MapPost("/login", async (HttpContext ctx, UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn, ILoggerFactory lf, CancellationToken ct) =>
+        g.MapPost("/login", async (HttpContext ctx, UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn, ILoggerFactory lf, IOptions<AuthOptions> opt, CancellationToken ct) =>
         {
             var log = lf.CreateLogger("CarInterior.Auth");
             var body = await JsonBody.ReadAsync<LoginRequest>(ctx.Request, 4096, ct);
@@ -125,7 +125,7 @@ public static class AuthEndpoints
             }
 
             var claims = mfa ? new[] { new Claim(PanelClaims.Amr, PanelClaims.Mfa) } : [];
-            await signIn.SignInWithClaimsAsync(user, isPersistent: false, claims);
+            await signIn.SignInWithClaimsAsync(user, isPersistent: opt.Value.RememberSignIn, claims);
             log.LogInformation("Panel login {UserId} (mfa={Mfa})", user.Id, mfa);
             var principal = await signIn.CreateUserPrincipalAsync(user);
             if (mfa) ((ClaimsIdentity)principal.Identity!).AddClaim(new Claim(PanelClaims.Amr, PanelClaims.Mfa));
@@ -156,7 +156,7 @@ public static class AuthEndpoints
             return Results.Json(new { ok = true, shared_key = key, otpauth_uri = uri });
         }).RequireAuthorization().AddEndpointFilter(AuthSetup.RequireCsrf);
 
-        g.MapPost("/2fa/enable", async (HttpContext ctx, UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn, CancellationToken ct) =>
+        g.MapPost("/2fa/enable", async (HttpContext ctx, UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn, IOptions<AuthOptions> opt, CancellationToken ct) =>
         {
             var user = await users.GetUserAsync(ctx.User);
             if (user == null) return Results.Unauthorized();
@@ -177,7 +177,7 @@ public static class AuthEndpoints
             await users.ResetAccessFailedCountAsync(user);
             await users.SetTwoFactorEnabledAsync(user, true); // also rotates the security stamp: other sessions end
             var recovery = await users.GenerateNewTwoFactorRecoveryCodesAsync(user, 8) ?? [];
-            await signIn.SignInWithClaimsAsync(user, isPersistent: false, [new Claim(PanelClaims.Amr, PanelClaims.Mfa)]);
+            await signIn.SignInWithClaimsAsync(user, isPersistent: opt.Value.RememberSignIn, [new Claim(PanelClaims.Amr, PanelClaims.Mfa)]);
             return Results.Json(new { ok = true, recovery_codes = recovery });
         }).RequireAuthorization().AddEndpointFilter(AuthSetup.RequireCsrf);
 

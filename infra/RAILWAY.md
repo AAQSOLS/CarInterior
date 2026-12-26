@@ -37,6 +37,8 @@ service settings (dashboard: service, Settings; or the `update-service` tool):
 - `Auth__KeysDirectory=/var/lib/carinterior/keys`, `CarInterior__LogDirectory=/var/lib/carinterior/logs` (on the volume)
 - `Auth__PanelUrl`, `Notifications__PanelUrl`: `https://${{RAILWAY_PUBLIC_DOMAIN}}/panel/`
 - `Notifications__WorkerEnabled=false` (no WhatsApp or email sender is configured here)
+- `Auth__RememberSignIn=true` and `Auth__SessionHours=720`: the owner stays signed in on a browser for 30 days, renewed on
+  each visit (owner's wish, 26 Dec 2026). Sign out in the panel ends it; a password or 2FA change ends it everywhere.
 - `RateList__Hosts__0`: the customers' host name for the rate list (for example `rates.carinterior.pk`). On that host the
   front page is the rate list; on every other host it leads to the panel. Add the same name as a custom domain of the service.
 - `RateList__PublicUrl`: the full address customers are given (for example `https://rates.carinterior.pk/`). The owner's Stock
