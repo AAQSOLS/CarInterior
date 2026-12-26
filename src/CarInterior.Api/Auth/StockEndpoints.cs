@@ -20,8 +20,10 @@ public static class StockEndpoints
         [JsonPropertyName("product_sku")] public string? ProductSku { get; set; }
         [JsonPropertyName("note")] public string? Note { get; set; }
         [JsonPropertyName("active")] public bool? Active { get; set; }
+        [JsonPropertyName("sale_price")] public int? SalePrice { get; set; }
+        [JsonPropertyName("on_rate_list")] public bool? OnRateList { get; set; }
 
-        public StockItemInput ToInput() => new(Code, Name, Unit, ProductSku, Note, Active);
+        public StockItemInput ToInput() => new(Code, Name, Unit, ProductSku, Note, Active, SalePrice, OnRateList);
     }
 
     public sealed class PurchaseLineRequest

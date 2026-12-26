@@ -612,10 +612,22 @@ namespace CarInterior.Infrastructure.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("note");
 
+                    b.Property<bool>("OnRateList")
+                        .HasColumnType("boolean")
+                        .HasColumnName("on_rate_list");
+
+                    b.Property<DateTimeOffset?>("PriceUpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("price_updated_at");
+
                     b.Property<string>("ProductSku")
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)")
                         .HasColumnName("product_sku");
+
+                    b.Property<int?>("SalePrice")
+                        .HasColumnType("integer")
+                        .HasColumnName("sale_price");
 
                     b.Property<string>("Unit")
                         .IsRequired()

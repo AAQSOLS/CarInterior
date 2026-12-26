@@ -8,7 +8,9 @@ using Npgsql;
 
 namespace CarInterior.Infrastructure.Stock;
 
-public sealed record StockItemInput(string? Code, string? Name, string? Unit, string? ProductSku, string? Note, bool? Active);
+/// <summary><paramref name="SalePrice"/>: null = leave as it is, 0 = no selling price (this also takes the item off the rate list).</summary>
+public sealed record StockItemInput(string? Code, string? Name, string? Unit, string? ProductSku, string? Note, bool? Active,
+    int? SalePrice = null, bool? OnRateList = null);
 
 /// <summary>One invoice line: an existing item (<see cref="ItemId"/>) or a new one made on the spot (<see cref="NewItem"/>).</summary>
 public sealed record StockPurchaseLineInput(long? ItemId, StockItemInput? NewItem, int Qty, int Rate);
@@ -24,6 +26,8 @@ public sealed record StockCorrectionInput(long ItemId, int Counted, string? Reas
 /// PRIVACY RULE: purchase rates and supplier names live only in these tables and are returned only by the owner endpoints
 /// (/api/v1/owner/stock, role owner + 2FA). They must never be added to Product, to data/*.json, to the storefront build,
 /// to the product feed, to a seller response or to audit_log. StockLeakGuardTests fails the build if that changes.
+/// The ONE thing that leaves without a login is the customer rate list (<see cref="RateListService"/>): the name, the unit
+/// and the SELLING price of the items the owner ticked. It reads those three columns only.
 /// </summary>
 public sealed class StockService(AppDbContext db, TimeProvider clock)
 {
@@ -161,7 +165,30 @@ public sealed class StockService(AppDbContext db, TimeProvider clock)
     {
         id = i.Id, code = i.Code, name = i.Name, unit = i.Unit, product_sku = i.ProductSku, note = i.Note, active = i.Active,
         on_hand = t.OnHand, last_rate = t.LastRate, avg_rate = t.AvgRate, value = t.Value,
+        sale_price = i.SalePrice, on_rate_list = i.OnRateList,
     };
+
+    /// <summary>
+    /// Selling price and the rate-list tick, for a new item and for an edit. Returns an error text, or "" when fine.
+    /// A ticked item must have a selling price: a customer list with an empty price is worse than no line at all.
+    /// </summary>
+    string ApplySelling(StockItem item, StockItemInput input)
+    {
+        var price = item.SalePrice;
+        var listed = item.OnRateList;
+        if (input.SalePrice != null)
+        {
+            if (input.SalePrice < 0 || input.SalePrice > MaxRupees) return "Selling price must be between 0 and " + MaxRupees;
+            price = input.SalePrice == 0 ? null : input.SalePrice;
+            if (price == null && input.OnRateList != true) listed = false;
+        }
+        if (input.OnRateList != null) listed = input.OnRateList.Value;
+        if (listed && price == null) return "Set a selling price before you show the item on the rate list";
+        if (price != item.SalePrice || listed != item.OnRateList) item.PriceUpdatedAt = clock.GetUtcNow();
+        item.SalePrice = price;
+        item.OnRateList = listed;
+        return "";
+    }
 
     async Task<int> OnHandAsync(long itemId, CancellationToken ct) =>
         await db.StockMovements.Where(m => m.StockItemId == itemId).SumAsync(m => (int?)m.Qty, ct) ?? 0;
@@ -182,11 +209,13 @@ public sealed class StockService(AppDbContext db, TimeProvider clock)
         if (!Units.Contains(unit)) return (null, "Unit must be pair or piece");
         var sku = TextClean.Line(input.ProductSku, 64);
         if (sku.Length > 0 && !await db.Products.AnyAsync(p => p.Sku == sku, ct)) return (null, "Website product not found: " + sku);
-        return (new StockItem
+        var item = new StockItem
         {
             Code = code, Name = name, Unit = unit, ProductSku = sku.Length == 0 ? null : sku,
             Note = TextClean.Line(input.Note, 200), Active = input.Active ?? true, CreatedAt = clock.GetUtcNow(),
-        }, "");
+        };
+        var selling = ApplySelling(item, input);
+        return selling.Length > 0 ? (null, selling) : (item, "");
     }
 
     public async Task<PanelResult> CreateItemAsync(StockItemInput input, Actor actor, CancellationToken ct)
@@ -216,7 +245,7 @@ public sealed class StockService(AppDbContext db, TimeProvider clock)
     {
         var item = await db.StockItems.SingleOrDefaultAsync(i => i.Id == id, ct);
         if (item == null) return Fail(404, "Stock item not found");
-        var before = new { item.Code, item.Unit, item.Active, item.ProductSku };
+        var before = new { item.Code, item.Unit, item.Active, item.ProductSku, item.SalePrice, item.OnRateList };
 
         if (input.Code != null)
         {
@@ -246,9 +275,12 @@ public sealed class StockService(AppDbContext db, TimeProvider clock)
         }
         if (input.Note != null) item.Note = TextClean.Line(input.Note, 200);
         if (input.Active != null) item.Active = input.Active.Value;
+        var selling = ApplySelling(item, input);
+        if (selling.Length > 0) return Fail(400, selling);
 
+        // The selling price is public information (it is on the rate list), so it may sit in the audit log.
         Audit.Add(db, actor, "stock.item.update", "stock_item", Id(item.Id), before,
-            new { item.Code, item.Unit, item.Active, item.ProductSku }, clock.GetUtcNow());
+            new { item.Code, item.Unit, item.Active, item.ProductSku, item.SalePrice, item.OnRateList }, clock.GetUtcNow());
         try
         {
             await db.SaveChangesAsync(ct);

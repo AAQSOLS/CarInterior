@@ -169,6 +169,9 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.Property(x => x.Note).HasColumnName("note").HasMaxLength(200);
             e.Property(x => x.Active).HasColumnName("active");
             e.Property(x => x.CreatedAt).HasColumnName("created_at");
+            e.Property(x => x.SalePrice).HasColumnName("sale_price");
+            e.Property(x => x.OnRateList).HasColumnName("on_rate_list");
+            e.Property(x => x.PriceUpdatedAt).HasColumnName("price_updated_at");
             e.HasIndex(x => x.Code).IsUnique();
             e.HasOne(x => x.Product).WithMany().HasForeignKey(x => x.ProductSku).OnDelete(DeleteBehavior.SetNull);
         });

@@ -146,6 +146,8 @@ th.num, td.num { text-align: right; }
 /* Stock counting (owner only) */
 .neg { color: var(--danger); font-weight: 700; }
 .stock-link { font-weight: 600; text-align: left; }
+.rate-list-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 0.8rem; margin-bottom: 0.8rem; }
+.rate-list-bar a.btn { text-decoration: none; }
 label.check { display: flex; align-items: center; gap: 0.5rem; }
 label.check input { width: auto; margin: 0; }
 .stock-line { border: 1px solid var(--line); border-radius: 8px; margin: 0.8rem 0; padding: 0.2rem 0.8rem 0.6rem; }

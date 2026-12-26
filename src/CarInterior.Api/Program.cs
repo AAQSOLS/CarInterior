@@ -107,6 +107,7 @@ try
 
     app.MapOrderEndpoints();
     app.MapPublicEndpoints();
+    app.MapRateListEndpoints();
     app.MapAuthEndpoints();
     app.MapPanelEndpoints();
 

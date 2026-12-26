@@ -7,7 +7,11 @@ import type { StockItem, StockItemDetail, StockList, StockMovement, StockPurchas
 /**
  * Stock counting. One shared count for the shop and the online orders, entered by the owner only.
  * Purchase rates and supplier names are shown here and nowhere else (the API serves them only to the owner).
+ * The customer rate list (/rates, no login) shows the name and the SELLING price of the items ticked here.
  */
+
+/** The customer page. It is served by the API itself, outside the panel. */
+const RATE_LIST_PATH = "/rates";
 
 type Dialog =
   | { kind: "purchase" }
@@ -38,6 +42,7 @@ export function OwnerStock() {
   const visible = items.filter((i) => showHidden || i.active);
   const hiddenCount = items.filter((i) => !i.active).length;
   const belowZero = items.filter((i) => i.on_hand < 0).length;
+  const onRateList = items.filter((i) => i.active && i.on_rate_list && i.sale_price != null).length;
   const backToItem = (id: number) => {
     refresh();
     setDialog({ kind: "item", id });
@@ -61,6 +66,7 @@ export function OwnerStock() {
         the website.
       </p>
       <ErrorBox error={list.error} />
+      {list.data && <RateListBar count={onRateList} />}
 
       <div className="stats">
         <div className="stat">
@@ -90,7 +96,8 @@ export function OwnerStock() {
                   <th>Item</th>
                   <th className="num">In stock</th>
                   <th className="num hide-sm">Last rate</th>
-                  <th className="num">Value</th>
+                  <th className="num hide-sm">Value</th>
+                  <th className="num">Selling price</th>
                 </tr>
               </thead>
               <tbody>
@@ -107,7 +114,11 @@ export function OwnerStock() {
                     </td>
                     <td className={"num" + (i.on_hand < 0 ? " neg" : "")}>{qtyText(i.on_hand, i.unit)}</td>
                     <td className="num hide-sm">{i.last_rate == null ? "–" : rs(i.last_rate)}</td>
-                    <td className="num">{rs(i.value)}</td>
+                    <td className="num hide-sm">{rs(i.value)}</td>
+                    <td className="num">
+                      {i.sale_price == null ? "–" : rs(i.sale_price)}
+                      {i.on_rate_list && i.sale_price != null && <div className="muted small">on rate list</div>}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -164,6 +175,41 @@ export function OwnerStock() {
   );
 }
 
+/** Link to the page customers open without a login, with a button that copies its address. */
+function RateListBar({ count }: { count: number }) {
+  const [copied, setCopied] = useState(false);
+  const url = window.location.origin + RATE_LIST_PATH;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt("Copy this address", url);
+    }
+  }
+  return (
+    <div className="rate-list-bar">
+      <div>
+        <strong>Customer rate list</strong>
+        <div className="muted small">
+          {count === 0
+            ? "No item is on it yet. Open an item, press Edit, enter a selling price and tick the box."
+            : `${count} item${count === 1 ? "" : "s"} on it. Customers open it without a login and see the name and the selling price only.`}
+        </div>
+      </div>
+      <div className="row gap">
+        <a className="btn small" href={RATE_LIST_PATH} target="_blank" rel="noopener">
+          Open
+        </a>
+        <button type="button" className="btn small" onClick={copy}>
+          {copied ? "Copied" : "Copy link"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function Sheet({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="dialog-backdrop" role="dialog" aria-modal="true" aria-label={title}>
@@ -202,6 +248,12 @@ function ItemSheet({ id, open, onClose }: { id: number; open: (d: Dialog) => voi
             <div className="stat">
               <span className="stat-value">{rs(item.value)}</span>
               <span className="stat-label">Value · average rate {rs(item.avg_rate)}</span>
+            </div>
+            <div className="stat">
+              <span className="stat-value">{item.sale_price == null ? "–" : rs(item.sale_price)}</span>
+              <span className="stat-label">
+                Selling price · {item.on_rate_list && item.sale_price != null ? "on the customer rate list" : "not on the rate list"}
+              </span>
             </div>
           </div>
           {item.on_hand < 0 && <p className="error small">The count is below zero. A purchase for this item is not entered yet.</p>}
@@ -275,7 +327,7 @@ function UndoDialog({ movementId, onDone, onCancel }: { movementId: number; onDo
 function SaleForm({ item, channels, onDone, onCancel }: { item: StockItem; channels: string[]; onDone: () => void; onCancel: () => void }) {
   const [qty, setQty] = useState("1");
   const [channel, setChannel] = useState(channels[0] ?? "shop");
-  const [price, setPrice] = useState("");
+  const [price, setPrice] = useState(item.sale_price == null ? "" : String(item.sale_price)); // starts at the selling price
   const [note, setNote] = useState("");
   const n = int(qty);
   const valid = n >= 1 && (price.trim() === "" || !Number.isNaN(int(price)));
@@ -377,13 +429,21 @@ function CountForm({ item, onDone, onCancel }: { item: StockItem; onDone: () => 
 
 function ItemForm({ item, units, onDone, onCancel }: { item?: StockItem; units: string[]; onDone: () => void; onCancel: () => void }) {
   const [form, setForm] = useState({ code: item?.code ?? "", name: item?.name ?? "", unit: item?.unit ?? "pair", note: item?.note ?? "", active: item?.active ?? true });
+  const [salePrice, setSalePrice] = useState(item?.sale_price == null ? "" : String(item.sale_price));
+  const [onRateList, setOnRateList] = useState(item?.on_rate_list ?? false);
+  const price = salePrice.trim() === "" ? 0 : int(salePrice); // 0 = no selling price
+  const priceBad = Number.isNaN(price);
+  const needsPrice = onRateList && price === 0;
   const save = useMutation({
-    mutationFn: () => (item ? api(`/owner/stock/items/${item.id}`, "PUT", form) : api("/owner/stock/items", "POST", form)),
+    mutationFn: () => {
+      const body = { ...form, sale_price: price, on_rate_list: onRateList };
+      return item ? api(`/owner/stock/items/${item.id}`, "PUT", body) : api("/owner/stock/items", "POST", body);
+    },
     onSuccess: onDone,
   });
   function submit(e: FormEvent) {
     e.preventDefault();
-    save.mutate();
+    if (!priceBad && !needsPrice) save.mutate();
   }
   return (
     <Sheet title={item ? "Edit item" : "New item"}>
@@ -407,9 +467,25 @@ function ItemForm({ item, units, onDone, onCancel }: { item?: StockItem; units: 
           </select>
         </label>
         <label>
-          Note (optional)
+          Note (optional, only you see it)
           <input value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} maxLength={200} />
         </label>
+        <label>
+          Selling price for 1 {form.unit} (Rs). You can leave this empty.
+          <input inputMode="numeric" value={salePrice} onChange={(e) => setSalePrice(e.target.value)} />
+        </label>
+        {priceBad && <p className="error small">Enter the price as a whole number, like 14500.</p>}
+        <label className="check">
+          <input type="checkbox" checked={onRateList} onChange={(e) => setOnRateList(e.target.checked)} />
+          Show on the customer rate list
+        </label>
+        {onRateList && (
+          <p className="muted small">
+            Customers will see the name exactly as you wrote it above, and the selling price. They never see the purchase rate, the note
+            or the count.
+          </p>
+        )}
+        {needsPrice && <p className="error small">Enter a selling price first.</p>}
         {item && (
           <label className="check">
             <input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} />
@@ -418,7 +494,7 @@ function ItemForm({ item, units, onDone, onCancel }: { item?: StockItem; units: 
         )}
         <ErrorBox error={save.error} />
         <div className="row gap">
-          <button className="btn primary" disabled={save.isPending}>
+          <button className="btn primary" disabled={save.isPending || priceBad || needsPrice}>
             {save.isPending ? "Saving…" : "Save"}
           </button>
           <button type="button" className="btn ghost" onClick={onCancel} disabled={save.isPending}>

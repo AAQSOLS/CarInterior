@@ -174,6 +174,9 @@ export interface StockItem {
   last_rate: number | null;
   avg_rate: number;
   value: number;
+  /** What a customer pays for one unit. Public once on_rate_list is on. */
+  sale_price: number | null;
+  on_rate_list: boolean;
 }
 
 export interface StockList {

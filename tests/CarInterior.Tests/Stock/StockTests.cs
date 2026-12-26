@@ -345,6 +345,120 @@ public class StockTests(PostgresFixture pg) : IAsyncLifetime
     }
 }
 
+/// <summary>The customer rate list: no login, the selling price only, and only what the owner ticked.</summary>
+[Collection(DbCollection.Name)]
+public class RateListTests(PostgresFixture pg) : IAsyncLifetime
+{
+    public async Task InitializeAsync()
+    {
+        if (!pg.IsReady) return;
+        await TestApi.EnsureCatalogAsync(pg);
+    }
+
+    public Task DisposeAsync() => Task.CompletedTask;
+
+    void Ready() => Skip.IfNot(pg.IsReady, pg.SkipReason ?? "PostgreSQL not available");
+
+    static async Task<long> IdAsync(PanelClient owner, string code) => (await StockQa.ItemAsync(owner, code)).GetProperty("id").GetInt64();
+
+    static Task<HttpResponseMessage> EditAsync(PanelClient owner, long id, object body) => owner.PutAsync($"/api/v1/owner/stock/items/{id}", body);
+
+    /// <summary>The public list, read with no cookie at all.</summary>
+    static async Task<List<JsonElement>> PublicAsync(WebApplicationFactory<Program> app)
+    {
+        var res = await For(app).GetAsync("/api/v1/rate-list");
+        Assert.Equal(HttpStatusCode.OK, res.StatusCode);
+        return (await Json(res)).GetProperty("items").EnumerateArray().ToList();
+    }
+
+    static bool Has(List<JsonElement> items, string code) => items.Any(i => i.GetProperty("name").GetString() == "QA " + code);
+
+    [SkippableFact]
+    public async Task Customers_see_only_the_ticked_items_with_the_selling_price()
+    {
+        Ready();
+        await using var app = TestApi.Create(pg);
+        var owner = await StockQa.OwnerAsync(app);
+        var shown = StockQa.Code("RL");
+        var priced = StockQa.Code("RL");
+        var plain = StockQa.Code("RL");
+        await StockQa.PurchaseAsync(owner, "QA Supplier",
+            StockQa.NewLine(shown, "pair", 3, 12000), StockQa.NewLine(priced, "piece", 6, 800), StockQa.NewLine(plain, "piece", 2, 500));
+        var shownId = await IdAsync(owner, shown);
+
+        // A tick needs a selling price, and a price must be a sane number.
+        Assert.Equal(HttpStatusCode.BadRequest, (await EditAsync(owner, await IdAsync(owner, plain), new { on_rate_list = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await EditAsync(owner, shownId, new { sale_price = -5 })).StatusCode);
+
+        Assert.Equal(HttpStatusCode.OK, (await EditAsync(owner, shownId, new { sale_price = 14500, on_rate_list = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await EditAsync(owner, await IdAsync(owner, priced), new { sale_price = 1300 })).StatusCode); // a price, no tick
+
+        var items = await PublicAsync(app);
+        var row = items.Single(i => i.GetProperty("name").GetString() == "QA " + shown);
+        Assert.Equal(14500, row.GetProperty("price").GetInt32());
+        Assert.Equal("pair", row.GetProperty("unit").GetString());
+        // Three public facts and nothing else: no code, no count, no rate.
+        Assert.Equal(new[] { "name", "price", "unit" }, row.EnumerateObject().Select(p => p.Name).Order().ToArray());
+        Assert.False(Has(items, priced), "an item without the tick is not on the list");
+        Assert.False(Has(items, plain));
+
+        // The owner's own list shows the price and the tick.
+        var mine = await StockQa.ItemAsync(owner, shown);
+        Assert.Equal(14500, mine.GetProperty("sale_price").GetInt32());
+        Assert.True(mine.GetProperty("on_rate_list").GetBoolean());
+
+        // A hidden item leaves the customer list, and comes back when it is shown again.
+        Assert.Equal(HttpStatusCode.OK, (await EditAsync(owner, shownId, new { active = false })).StatusCode);
+        Assert.False(Has(await PublicAsync(app), shown));
+        Assert.Equal(HttpStatusCode.OK, (await EditAsync(owner, shownId, new { active = true })).StatusCode);
+        Assert.True(Has(await PublicAsync(app), shown));
+
+        // An edit that does not mention the price leaves it alone.
+        Assert.Equal(HttpStatusCode.OK, (await EditAsync(owner, shownId, new { note = "recounted" })).StatusCode);
+        Assert.True(Has(await PublicAsync(app), shown));
+
+        // Price 0 means "no selling price": the item leaves the list and the tick goes off.
+        Assert.Equal(HttpStatusCode.OK, (await EditAsync(owner, shownId, new { sale_price = 0 })).StatusCode);
+        Assert.False(Has(await PublicAsync(app), shown));
+        mine = await StockQa.ItemAsync(owner, shown);
+        Assert.Equal(JsonValueKind.Null, mine.GetProperty("sale_price").ValueKind);
+        Assert.False(mine.GetProperty("on_rate_list").GetBoolean());
+    }
+
+    [SkippableFact]
+    public async Task The_page_opens_without_a_login_and_runs_no_script()
+    {
+        Ready();
+        await using var app = TestApi.Create(pg);
+        var owner = await StockQa.OwnerAsync(app);
+        var code = StockQa.Code("RLP");
+        await StockQa.PurchaseAsync(owner, "QA Supplier", StockQa.NewLine(code, "pair", 1, 9000));
+        var name = "QA <b>bold</b> & \"quote\" " + code;
+        Assert.Equal(HttpStatusCode.OK, (await EditAsync(owner, await IdAsync(owner, code), new { name, sale_price = 22500, on_rate_list = true })).StatusCode);
+
+        var res = await For(app).GetAsync("/rates");
+        Assert.Equal(HttpStatusCode.OK, res.StatusCode);
+        Assert.Equal("text/html", res.Content.Headers.ContentType!.MediaType);
+        var html = await res.Content.ReadAsStringAsync();
+        Assert.Contains("Rs 22,500", html);
+        // A name is text, never markup.
+        Assert.Contains("QA &lt;b&gt;bold&lt;/b&gt; &amp; &quot;quote&quot; " + code, html);
+        Assert.DoesNotContain("<b>bold</b>", html);
+        Assert.DoesNotContain("<script", html, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("noindex", html);
+
+        // Nothing may run or load except the page's own style block, and the policy names exactly that block.
+        var csp = string.Join(" ", res.Headers.GetValues("Content-Security-Policy"));
+        Assert.Contains("default-src 'none'", csp);
+        Assert.DoesNotContain("script-src", csp);
+        var style = html.Split("<style>")[1].Split("</style>")[0];
+        var hash = Convert.ToBase64String(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(style)));
+        Assert.Contains("'sha256-" + hash + "'", csp);
+
+        Assert.Equal(HttpStatusCode.OK, (await For(app).GetAsync("/rates/")).StatusCode);
+    }
+}
+
 /// <summary>
 /// The owner's hard rule: purchase rates and supplier names never appear outside the owner's stock screens.
 /// These tests fail the build if a later change breaks that.
@@ -401,6 +515,10 @@ public class StockLeakGuardTests(PostgresFixture pg) : IAsyncLifetime
         await owner.PostAsync("/api/v1/owner/stock/sales", new { item_id = id, qty = 1, price = 8000000 });
         await owner.PostAsync("/api/v1/owner/stock/corrections", new { item_id = id, counted = 5, reason = "recount" });
         await owner.PutAsync($"/api/v1/owner/stock/purchases/{purchase}", new { paid = false });
+        // The same item goes on the customer rate list, which anyone can read without a login.
+        var privateNote = "ZZ private note " + Guid.NewGuid().ToString("N")[..8];
+        Assert.Equal(HttpStatusCode.OK,
+            (await owner.PutAsync($"/api/v1/owner/stock/items/{id}", new { note = privateNote, sale_price = 8111111, on_rate_list = true })).StatusCode);
 
         // The owner's stock screens do show them (otherwise this test proves nothing).
         var stockPage = await (await owner.GetAsync("/api/v1/owner/stock")).Content.ReadAsStringAsync();
@@ -422,10 +540,16 @@ public class StockLeakGuardTests(PostgresFixture pg) : IAsyncLifetime
         await Add("owner dashboard", owner, "/api/v1/owner/dashboard");
         await Add("owner sellers", owner, "/api/v1/owner/sellers");
         await Add("health", For(app), "/api/v1/health");
+        await Add("rate list page", For(app), "/rates");
+        await Add("rate list json", For(app), "/api/v1/rate-list");
+        // The item is really on the public list (otherwise the two lines above prove nothing).
+        Assert.Contains("QA " + code, checks.Single(c => c.Where == "rate list page").Body);
+        Assert.Contains("8111111", checks.Single(c => c.Where == "rate list json").Body);
 
         foreach (var (where, body) in checks)
         {
             Assert.DoesNotContain(supplier, body);
+            Assert.DoesNotContain(privateNote, body);
             Assert.DoesNotContain(rate.ToString(), body);
             Assert.False(body.Contains("unit_cost", StringComparison.OrdinalIgnoreCase), where + " mentions unit_cost");
             Assert.False(body.Contains("supplier", StringComparison.OrdinalIgnoreCase), where + " mentions supplier");

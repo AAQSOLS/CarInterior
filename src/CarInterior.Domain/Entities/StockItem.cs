@@ -17,6 +17,12 @@ public class StockItem
     public string Note { get; set; } = "";
     public bool Active { get; set; } = true;
     public DateTimeOffset CreatedAt { get; set; }
+    /// <summary>What a customer pays for one unit, in rupees. PUBLIC once <see cref="OnRateList"/> is on. Never a purchase rate.</summary>
+    public int? SalePrice { get; set; }
+    /// <summary>The owner's tick: show this item (name, unit, selling price and nothing else) on the customer rate list.</summary>
+    public bool OnRateList { get; set; }
+    /// <summary>When the selling price or the tick last changed; the rate list shows the newest one as its date.</summary>
+    public DateTimeOffset? PriceUpdatedAt { get; set; }
 
     public Product? Product { get; set; }
     public ICollection<StockMovement> Movements { get; set; } = [];

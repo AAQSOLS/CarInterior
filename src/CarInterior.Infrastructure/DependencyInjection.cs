@@ -38,6 +38,7 @@ public static class DependencyInjection
         services.Configure<ApplicationOptions>(configuration.GetSection(ApplicationOptions.Section));
         services.AddScoped<SellerApplicationService>();
         services.AddScoped<StockService>();
+        services.AddScoped<RateListService>();
 
         return services;
     }
