@@ -459,6 +459,37 @@ public class RateListTests(PostgresFixture pg) : IAsyncLifetime
     }
 
     [SkippableFact]
+    public async Task Customers_can_search_the_list()
+    {
+        Ready();
+        await using var app = TestApi.Create(pg);
+        var owner = await StockQa.OwnerAsync(app);
+        var a = StockQa.Code("SRCH");
+        var b = StockQa.Code("SRCH");
+        await StockQa.PurchaseAsync(owner, "QA Supplier", StockQa.NewLine(a, "pair", 1, 9000), StockQa.NewLine(b, "piece", 1, 900));
+        var tag = Guid.NewGuid().ToString("N")[..6];
+        Assert.Equal(HttpStatusCode.OK, (await EditAsync(owner, await IdAsync(owner, a), new { name = $"Zq{tag} J-C22 bar light", sale_price = 2400, on_rate_list = true })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await EditAsync(owner, await IdAsync(owner, b), new { name = $"Zq{tag} round lamp", sale_price = 1300, on_rate_list = true })).StatusCode);
+
+        async Task<string> Page(string q) => await (await For(app).GetAsync("/rates?q=" + Uri.EscapeDataString(q))).Content.ReadAsStringAsync();
+
+        // Every word must match; spaces, dashes and case do not matter.
+        var html = await Page($"zq{tag} jc22");
+        Assert.Contains($"Zq{tag} J-C22 bar light", html);
+        Assert.DoesNotContain($"Zq{tag} round lamp", html);
+        Assert.Contains("1 item found", html);
+        Assert.Contains($"Zq{tag} round lamp", await Page($"ZQ{tag} piece"));
+        Assert.Contains("Nothing found", await Page($"zq{tag} nosuchword"));
+        // What the customer typed comes back as text, never markup.
+        var echo = await Page("<script>x</script>");
+        Assert.DoesNotContain("<script>", echo);
+        Assert.Contains("&lt;script&gt;", echo);
+        // The search form may submit to this page only.
+        var res = await For(app).GetAsync("/rates");
+        Assert.Contains("form-action 'self'", string.Join(" ", res.Headers.GetValues("Content-Security-Policy")));
+    }
+
+    [SkippableFact]
     public async Task The_customers_address_opens_the_list_at_its_front_door_and_other_addresses_go_to_the_panel()
     {
         Ready();

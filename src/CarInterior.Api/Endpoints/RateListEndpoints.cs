@@ -59,22 +59,31 @@ public static class RateListEndpoints
         .foot{margin:14px 2px 0;font-size:14px;color:#4b5563}
         .btn{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none}
         .btn:focus-visible{outline:3px solid #99f6e4;outline-offset:2px}
+        .search{display:flex;gap:8px;margin:0 0 12px}
+        .search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:inherit}
+        .search input:focus-visible{outline:3px solid #99f6e4;outline-offset:1px}
+        .search button{font:inherit;font-weight:700;padding:11px 16px;border:0;border-radius:10px;background:#0f766e;color:#fff;cursor:pointer}
+        .found{margin:0 2px 10px;font-size:14px;color:#4b5563}
+        .found a{color:#0f766e}
         @media (max-width:420px){h1{font-size:24px}th,td{padding:10px 10px}}
         @media (prefers-color-scheme:dark){
         body{background:#0b1220;color:#f3f4f6}
         .brand{color:#5eead4}
-        .date,.foot,.sub,.empty{color:#cbd5e1}
+        .date,.foot,.sub,.empty,.found{color:#cbd5e1}
+        .search input{background:#111827;border-color:#374151}
+        .search button{background:#14b8a6;color:#042f2e}
+        .found a{color:#5eead4}
         .card{background:#111827;border-color:#374151}
         th{background:#1f2937;color:#cbd5e1}
         th,td{border-bottom-color:#374151}
         .btn{background:#14b8a6;color:#042f2e}
         }
-        @media print{body{background:#fff}.btn{display:none}}
+        @media print{body{background:#fff}.btn,.search{display:none}}
         """;
 
     static readonly string Csp =
         "default-src 'none'; style-src 'sha256-" + Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(Css))) +
-        "'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+        "'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
     static readonly TimeSpan Pakistan = TimeSpan.FromHours(5); // no daylight saving
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -104,7 +113,7 @@ public static class RateListEndpoints
             h.ContentSecurityPolicy = Csp;
             h.CacheControl = "public, max-age=60";
             h["X-Robots-Tag"] = "noindex, nofollow";
-            return Results.Content(Render(list, opt), "text/html; charset=utf-8");
+            return Results.Content(Render(list, opt, ctx.Request.Query["q"].ToString()), "text/html; charset=utf-8");
         }
 
         app.MapGet(PagePath, Page).RequireRateLimiting(WebSetup.PublicLimiter);
@@ -123,7 +132,29 @@ public static class RateListEndpoints
 
     static string UnitText(string unit) => unit == "pair" ? "Price for a pair" : "Price for 1 piece";
 
-    internal static string Render(RateList list, RateListOptions opt)
+    /// <summary>
+    /// Search words a customer typed: lower case, at most 60 characters, at most 6 words. An item matches when its name
+    /// (or "pair"/"piece") holds every word; spaces and dashes are ignored, so "jc22", "j-c22" and "J C22" all find J-C22.
+    /// </summary>
+    internal static string[] Words(string? q) =>
+        TextOnly(q).Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(6).Select(Squash).Where(w => w.Length > 0).ToArray();
+
+    static string TextOnly(string? q)
+    {
+        var s = (q ?? "").Trim();
+        if (s.Length > 60) s = s[..60];
+        return new string(s.Select(c => char.IsControl(c) ? ' ' : c).ToArray());
+    }
+
+    static string Squash(string s) => new string(s.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
+
+    internal static bool Matches(RateListRow i, string[] words)
+    {
+        var hay = Squash(i.Name + " " + i.Unit);
+        return words.All(w => hay.Contains(w, StringComparison.Ordinal));
+    }
+
+    internal static string Render(RateList list, RateListOptions opt, string? query = null)
     {
         var brand = string.IsNullOrWhiteSpace(opt.Brand) ? "Rate list" : opt.Brand.Trim();
         var date = list.UpdatedAt?.ToOffset(Pakistan).ToString("d MMM yyyy", Inv);
@@ -141,15 +172,35 @@ public static class RateListEndpoints
           .Append("<p class=\"brand\">").Append(E(brand)).Append("</p>\n<h1>Rate list</h1>\n");
         sb.Append("<p class=\"date\">").Append(date != null ? "Rates as of " + E(date) : "No rates are listed yet").Append("</p>\n");
 
+        var q = TextOnly(query).Trim();
+        var words = Words(q);
+        var shown = words.Length == 0 ? list.Items : list.Items.Where(i => Matches(i, words)).ToList();
+        if (list.Items.Count > 0)
+        {
+            // A plain GET form: no script needed, and the result is a normal page (works on any phone, can be shared).
+            sb.Append("<form class=\"search\" method=\"get\" action=\"\" role=\"search\">")
+              .Append("<input type=\"search\" name=\"q\" maxlength=\"60\" placeholder=\"Search, e.g. 4 lens or J-C22\" aria-label=\"Search the rate list\" value=\"")
+              .Append(E(q)).Append("\"><button type=\"submit\">Search</button></form>\n");
+            if (words.Length > 0)
+            {
+                sb.Append("<p class=\"found\">").Append(shown.Count).Append(shown.Count == 1 ? " item" : " items").Append(" found for \u201c")
+                  .Append(E(q)).Append("\u201d \u00b7 <a href=\"?\">Show all</a></p>\n");
+            }
+        }
+
         sb.Append("<div class=\"card\">\n");
         if (list.Items.Count == 0)
         {
             sb.Append("<p class=\"empty\">The rate list is empty right now. Please look again later.</p>\n");
         }
+        else if (shown.Count == 0)
+        {
+            sb.Append("<p class=\"empty\">Nothing found. Try another word, or <a href=\"?\">show all items</a>.</p>\n");
+        }
         else
         {
             sb.Append("<table>\n<thead><tr><th scope=\"col\">Item</th><th scope=\"col\" class=\"num\">Price</th></tr></thead>\n<tbody>\n");
-            foreach (var i in list.Items)
+            foreach (var i in shown)
             {
                 // The unit sits under the name, so a phone shows it too (a third column does not fit there).
                 sb.Append("<tr><td class=\"name\">").Append(E(i.Name)).Append("<span class=\"sub\">").Append(UnitText(i.Unit))
