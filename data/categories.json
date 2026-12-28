@@ -8,18 +8,32 @@
     "fitment_mode": "part-size",
     "title": "H4 LED Headlight Price in Pakistan – From {from:headlights}",
     "h1": "H4 LED headlight price in Pakistan",
-    "meta": "H4 LED headlight price in Pakistan: {range:headlights} for {count:headlights} car kits. Compare REGO, MOTHER, KTM and CANBUS options. Cash on delivery.",
+    "meta": "H4 LED headlight price in Pakistan: {range:headlights} for {count:headlights} car kits. Compare M8 Pro, REGO, MOTHER, KTM and CANBUS options. Cash on delivery.",
     "price_heading": "H4 LED headlight price list",
     "answer": "H4 is one bulb for both high and low beam, so one H4 kit does both headlights. Every kit below is available for the H4 socket, and some also come in H11, 9005 or 9006.",
     "sections": [
       {
         "h2": "What you get at each price",
         "list": [
-          "Lowest price: M8 Pro ({price:1053}), a simple kit with a separate driver on each bulb.",
+          "Lowest price: M8 Pro ({price:1053}), a simple kit with a separate driver on each bulb. It has no warranty.",
      "Budget kits: KTM AI Bluetooth ({price:1005}) with colour control from your phone, and SH PRo M82 ({price:1011}) with two colours of light, white and golden yellow.",
           "Everyday kits: REGO Racing Collector's Tin Box ({price:1006}) and V-150 ({price:1009}).",
           "Middle range: REGO Racing Gold Edition ({price:1007}) in 6000K white, and B Pro 8 Copper ({price:1003}) with CANBUS built in.",
           "Top range: REGO Racing Rose Gold Edition ({price:1001}), MOTHER Green Racing Series ({price:1004}), Blaze ({price:1054}) with 4 copper pipes and CANBUS, MOTHER 6-Copper Professional ({price:1002}) with CANBUS resistors, and the wooden box kit ({price:1008})."
+        ],
+        "links": [
+          [
+            "{url:1053}",
+            "M8 Pro LED headlight (H4, H11, 9005): our lowest-priced kit"
+          ],
+          [
+            "{url:1054}",
+            "Blaze 18000W LED headlight kit"
+          ],
+          [
+            "/guides/cheap-led-headlights-pakistan/",
+            "Cheap LED headlights: the lowest-priced kits side by side"
+          ]
         ]
       },
       {
@@ -57,6 +71,10 @@
         "a": "On CarInterior.pk, H4 LED headlight kits cost {range:headlights}. All {count:headlights} kits are available for the H4 socket, and you pay cash on delivery anywhere in Pakistan."
       },
       {
+        "q": "Which is the cheapest LED headlight here?",
+        "a": "The M8 Pro LED headlight kit, at {price:1053} for a pair in H4, H11 or 9005. It has no warranty. Every other LED headlight kit in this category has a 1-year replacement warranty from the seller."
+      },
+      {
         "q": "Which LED headlight brands are listed?",
         "a": "Kits with the brand printed on the box: REGO Racing ({price:1001} for the Rose Gold Edition, {price:1006} for the Collector's Tin Box and {price:1007} for the Gold Edition), MOTHER ({price:1004} for the Green Racing Series, {price:1002} for the 6-Copper Professional), B Pro ({price:1003}), SH PRo M82 ({price:1011}) and KTM AI Bluetooth ({price:1005}). Blaze is {price:1054} and M8 Pro is {price:1053}. The V-150 kit is {price:1009}."
       },
@@ -77,6 +95,10 @@
       {
         "url": "/guides/led-headlights-price-pakistan/",
         "label": "Headlight bulb size guide: which LED bulb fits my car?"
+      },
+      {
+        "url": "/guides/cheap-led-headlights-pakistan/",
+        "label": "Cheap LED headlights: our lowest-priced kits"
       },
       {
         "url": "/guides/led-vs-halogen-headlights/",
@@ -134,17 +156,35 @@
     "fitment_mode": "universal",
     "title": "Car Fog Lights Price in Pakistan – White & Yellow LED",
     "h1": "Car fog lights in Pakistan",
-    "meta": "Car fog light price in Pakistan: LIU HJG 4-lens LED projector fog lights in white and yellow, {range:fog_lights} for the pair. Cash on delivery.",
+    "meta": "Car fog light price in Pakistan: LIU HJG 4 lens LED projector fog lights in white and yellow, {range:fog_lights} for the pair. Cash on delivery.",
     "intro": [
       "LED projector fog lights, also called grill lights, for cars, SUVs and pickups. They add white or yellow light for fog, motorways and dark roads.",
       "The LIU HJG pair has four lenses and four cooling fans in each light, a high beam and a dipper. The maker's box says IP68 waterproof and 12V to 80V.",
       "They go behind the front grille, so check the space there first. Nationwide cash on delivery."
+    ],
+    "sections": [
+      {
+        "h2": "HJG fog light price list: all LIU HJG models",
+        "text": [
+          "The 4 lens pair on this page is one of {hjg:count} LIU HJG lights you can order through CarInterior.pk, from {hjg:from} for one LED fog light to {hjg:to} for the 4 lens pair. The list also has 3 lens, dual projector and slim mini projector lights. Those models have no page of their own yet and are ordered on WhatsApp."
+        ],
+        "links": [
+          [
+            "/guides/liu-hjg-fog-lights-price-pakistan/",
+            "HJG fog light price in Pakistan: all LIU HJG models"
+          ]
+        ]
+      }
     ],
     "intro_checked": true,
     "faq": [
       {
         "q": "What is the price of LIU HJG fog lights in Pakistan?",
         "a": "The LIU HJG 4-lens LED fog light pair is {price:1052} on CarInterior.pk, with cash on delivery across Pakistan."
+      },
+      {
+        "q": "Do you have HJG 3 lens or mini projector lights?",
+        "a": "Yes. The LIU HJG price list on CarInterior.pk has {hjg:count} models from {hjg:from} to {hjg:to}, with 3 lens, dual projector and slim mini projector lights. Only the 4 lens pair has a product page; the others are ordered on WhatsApp from that list."
       },
       {
         "q": "What is a grill light?",
@@ -164,6 +204,10 @@
       }
     ],
     "guides": [
+      {
+        "url": "/guides/liu-hjg-fog-lights-price-pakistan/",
+        "label": "HJG fog light price list: all LIU HJG models"
+      },
       {
         "url": "/guides/led-vs-halogen-headlights/",
         "label": "White or yellow light in rain, fog and dust"

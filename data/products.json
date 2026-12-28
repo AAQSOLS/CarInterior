@@ -141,6 +141,7 @@
     "sku": "CI-HL-005",
     "status": "active",
     "name": "KTM AI Bluetooth Smart LED Headlight Kit",
+    "summary": "The only headlight kit here that you control from a phone: it connects over Bluetooth, and the app changes the colour and the brightness of the light.",
     "brand": "KTM",
     "seller_id": "S001",
     "category": "headlights",
@@ -174,6 +175,7 @@
     "sku": "CI-HL-007",
     "status": "active",
     "name": "REGO Racing H4 LED (Collector's Tin Box)",
+    "summary": "Two H4 bulbs with double copper cooling and their driver units on braided cables, packed in a black metal tin. No CANBUS parts are listed.",
     "url_name": "REGO Racing 6500W H4 LED (Collector's Tin Box)",
     "brand": "REGO Racing",
     "seller_id": "S001",
@@ -470,6 +472,7 @@
     "sku": "CI-HL-017",
     "status": "active",
     "name": "V-150 High Power Auto LED Headlight Kit",
+    "summary": "A pair of bulbs with gold accent rings and separate driver units, for an everyday car. It comes in H4, H11, 9005 and 9006.",
     "url_name": "V-150 High Power 6500W Auto LED Headlight Kit",
     "brand": "",
     "seller_id": "S001",
@@ -766,6 +769,7 @@
     "sku": "CI-HL-027",
     "status": "active",
     "name": "SH PRo M82 Two-Colour LED Headlight Kit",
+    "summary": "A two-colour LED headlight kit: 6000K white and 3000K golden yellow, changed with the car's own headlight switch.",
     "brand": "SH PRo",
     "seller_id": "S001",
     "category": "headlights",
@@ -1392,6 +1396,8 @@
     "sku": "CI-FL-001",
     "status": "active",
     "name": "LIU HJG 4-Lens LED Fog Light (Pair)",
+    "headline": "LIU HJG 4 Lens LED Fog Light (Pair)",
+    "meta": "HJG 4 lens fog light price in Pakistan: {price:1052} for the LIU HJG pair. White and yellow light, high beam and dipper, 4 cooling fans. Cash on delivery.",
     "brand": "LIU HJG",
     "seller_id": "S001",
     "category": "fog_lights",
@@ -1424,15 +1430,24 @@
       "Two types of mounting brackets and plug-in wiring units in the box"
     ],
     "description": [
-      "This is a pair of LIU HJG LED fog lights with four projector lenses in each light, one light for each side of the car. Many people call them grill lights, because they sit behind the front grille. They give white light, yellow light, or both together, and they have a high beam and a dipper.",
+      "This is the HJG 4 lens fog light from LIU HJG: a pair of LED fog lights with four projector lenses in each light, one light for each side of the car. Many people call them grill lights, because they sit behind the front grille. They give white light, yellow light, or both together, and they have a high beam and a dipper.",
       "Strong LEDs get hot, so each light has four small cooling fans built into its body. The box also holds two types of mounting brackets with bolts, plug-in wiring units and a LIU HJG warranty card. The light plugs into its wiring unit, so you do not join those wires by hand.",
       "The shop says they go in behind the front grille with no cutting. Measure the space behind your grille before you order, and leave a gap around each light so the fans get air. Let an auto electrician connect the power with a relay and a fuse of its own, not through the headlight wire. These lights are very bright: use the dipper, or switch them off, when another vehicle comes towards you."
     ],
     "cars": "Universal: any car with enough room behind the front grille",
     "spec_table": {
-      "Also called": "Grill light, projector fog light"
+      "Also called": "Grill light, projector fog light, HJG 4 lens light",
+      "Model on the shop's rate list": "H-P116"
     },
     "faq": [
+      {
+        "q": "What is the HJG 4 lens fog light price in Pakistan?",
+        "a": "The LIU HJG 4 lens fog light is {price:1052} for the pair on CarInterior.pk, with cash on delivery across Pakistan."
+      },
+      {
+        "q": "Do you have other HJG lights, such as 3 lens or mini projector lights?",
+        "a": "Yes. The LIU HJG price list on CarInterior.pk has {hjg:count} models from {hjg:from} to {hjg:to}, with 3 lens, dual projector and slim mini projector lights. The other models are ordered on WhatsApp from that list."
+      },
       {
         "q": "Is this the small HJG light for motorcycles?",
         "a": "No. HJG is also a well-known name for small motorcycle lights. This is the large 4-lens light for cars, and the price is for two lights."
@@ -1465,6 +1480,9 @@
     "sku": "CI-HL-028",
     "status": "active",
     "name": "M8 Pro LED Headlight Kit (Pair)",
+    "headline": "M8 Pro LED Headlight H4, H11, 9005 (Pair)",
+    "meta": "M8 Pro LED headlight price in Pakistan: {price:1053} for a pair of H4, H11 or 9005 bulbs. Our lowest-priced LED headlight kit, no warranty. Cash on delivery.",
+    "summary": "A simple LED headlight kit for changing from halogen bulbs on a small budget, with a separate driver on each bulb and a finned cooling base.",
     "no_warranty": true,
     "brand": "M8 Pro",
     "seller_id": "S001",
@@ -1493,12 +1511,24 @@
       "Tell the shop your socket on the confirmation call"
     ],
     "description": [
-      "The M8 Pro is the lowest-priced LED headlight kit in this shop. It is for drivers who want to change from halogen bulbs to LED on a small budget. Each bulb has its own separate driver. At this price the kit has no warranty.",
+      "The M8 Pro LED headlight is the lowest-priced LED headlight kit in this shop, sold for the H4, H11 or 9005 socket. It is for drivers who want to change from halogen bulbs to LED on a small budget. Each bulb has its own separate driver. At this price the kit has no warranty.",
       "It is sold as a separate kit for each socket: H4, H11 or 9005. One box holds one pair, which is two bulbs. One H4 pair gives both the low and the high beam, while an H11 or 9005 pair does one beam, low or high.",
       "The box carries large marketing numbers, so do not compare kits by them. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
     ],
     "cars": "Fit depends on the socket: H4, H11 or 9005. Tell us your car model and year, and the shop confirms the socket before dispatch",
     "faq": [
+      {
+        "q": "What is the M8 Pro LED headlight price in Pakistan?",
+        "a": "The M8 Pro LED headlight kit is {price:1053} for one pair on CarInterior.pk, in H4, H11 or 9005, with cash on delivery across Pakistan."
+      },
+      {
+        "q": "Does the M8 Pro LED headlight have a warranty?",
+        "a": "No. The M8 Pro kit has no warranty. If you want a warranty, look at the other LED headlight kits here, which have a 1-year replacement warranty from the seller."
+      },
+      {
+        "q": "How many watts is the M8 Pro LED headlight?",
+        "a": "We do not quote a watt figure for it. The box carries large marketing numbers, which are not the power the bulb uses, so do not compare kits by them."
+      },
       {
         "q": "Which socket should I order?",
         "a": "Read the code on your old bulb or look in the owner's manual. The M8 Pro comes in H4, H11 and 9005. If you are not sure, write your car model and year in the order and the shop confirms the socket by phone."
@@ -1514,6 +1544,7 @@
     "sku": "CI-HL-029",
     "status": "active",
     "name": "Blaze 18000W LED Headlight Kit (Pair)",
+    "meta": "Blaze 18000W LED headlight price in Pakistan: {price:1054} for a pair in H4, H11, 9005 or 9006. 4 copper pipes, CANBUS built in, 6000K white. Cash on delivery.",
     "brand": "Blaze",
     "seller_id": "S001",
     "category": "headlights",
@@ -1550,6 +1581,10 @@
     ],
     "cars": "Fit depends on the socket: H4, H11, 9005 or 9006. Tell us your car model and year, and the shop confirms the socket before dispatch",
     "faq": [
+      {
+        "q": "What is the Blaze LED headlight price in Pakistan?",
+        "a": "The Blaze 18000W LED headlight kit is {price:1054} for one pair on CarInterior.pk, in H4, H11, 9005 or 9006, with cash on delivery across Pakistan."
+      },
       {
         "q": "Is the Blaze really 18000 watts?",
         "a": "No. 18000W is a marketing figure printed on the box. The seller says the real power is about 220W."

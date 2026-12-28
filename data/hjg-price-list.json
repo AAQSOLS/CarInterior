@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-12-26",
+  "models": [
+    {"code": "H-P116", "type": "4 lens fog light", "unit": "pair", "product_id": 1052},
+    {"code": "JG-P107", "type": "dual projector fog light", "unit": "pair", "price": 16900},
+    {"code": "H-P115", "type": "3 lens fog light", "unit": "pair", "price": 14500},
+    {"code": "H-S48", "type": "3 lens fog light", "unit": "pair", "price": 14500},
+    {"code": "S124", "type": "3 lens fog light with fan", "unit": "pair", "price": 11900},
+    {"code": "H-S99", "type": "slim mini projector light", "unit": "pair", "price": 8500},
+    {"code": "J-JC34", "type": "LED fog light (10 LED)", "unit": "piece", "price": 3500},
+    {"code": "J-C22", "type": "LED fog light (5 LED)", "unit": "piece", "price": 2400},
+    {"code": "J-C21", "type": "LED fog light (4 LED)", "unit": "piece", "price": 2000},
+    {"code": "J-C20", "type": "LED fog light (3 LED)", "unit": "piece", "price": 1800},
+    {"code": "J-C10", "type": "LED fog light", "unit": "piece", "price": 1500},
+    {"code": "J-C11", "type": "LED fog light", "unit": "piece", "price": 1300}
+  ]
+}

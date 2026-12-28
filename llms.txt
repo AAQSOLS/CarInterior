@@ -47,6 +47,8 @@ In this file "we" means CarInterior.pk. The counts and prices are filled in from
 ## Guides
 - [LED vs halogen headlights](https://www.carinterior.pk/guides/led-vs-halogen-headlights/)
 - [Headlight bulb size guide (H4, H11)](https://www.carinterior.pk/guides/led-headlights-price-pakistan/)
+- [Cheap LED headlights: low price kits](https://www.carinterior.pk/guides/cheap-led-headlights-pakistan/)
+- [HJG fog light price list (all LIU HJG models)](https://www.carinterior.pk/guides/liu-hjg-fog-lights-price-pakistan/)
 - [How to choose car seat covers](https://www.carinterior.pk/guides/how-to-choose-car-seat-covers-pakistan/)
 - [Seat cover materials (poshish)](https://www.carinterior.pk/guides/car-seat-covers-price-pakistan/)
 - [5D & TPE floor mats guide](https://www.carinterior.pk/guides/5d-vs-7d-car-floor-mats-pakistan/)

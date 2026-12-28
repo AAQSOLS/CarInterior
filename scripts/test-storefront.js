@@ -402,5 +402,85 @@ for (const rel of ["index.html", ...handPages, ...builtPages]) {
 check(`link previews: each of the ${1 + handPages.length + builtPages.length} pages has an og:image that is a file in the repo, with the file's real width and height and a text`,
   previewProblems.length === 0, previewProblems.slice(0, 5).join("; "));
 
+// 9. The LIU HJG price list, the low-price LED list and "no warranty" (28 Dec 2026). The price list page shows every
+//    model of data/hjg-price-list.json with its price: a typed one, or the price of its product page. The order
+//    buttons carry no phone number (js/tracking.js builds the link on click, so the page loads it), and the page has
+//    no Product or Offer markup. The low-price page lists the lowest-priced LED headlight kits in price order. A kit
+//    without a warranty says so on its own page and on every guide and category page that links to it and speaks of
+//    a warranty.
+const hjgList = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "hjg-price-list.json"), "utf8").replace(/^\uFEFF/, ""));
+const HJG_PAGE = "guides/liu-hjg-fog-lights-price-pakistan/index.html", CHEAP_PAGE = "guides/cheap-led-headlights-pakistan/index.html";
+const hjgPage = read(HJG_PAGE), cheapPage = read(CHEAP_PAGE);
+const liveById = new Map(catalog.products.map(p => [p.id, p]));
+const mainOf = text => (/<main[\s\S]*<\/main>/.exec(text) || [""])[0];
+const plain = text => decode(text.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
+const hjgRows = new Map([...(/<!-- HJGTABLE:START[^>]*-->([\s\S]*?)<!-- HJGTABLE:END -->/.exec(hjgPage) || ["", ""])[1]
+  .matchAll(/<tr id="([^"]*)">([\s\S]*?)<\/tr>/g)].map(m => [m[1], m[2]]));
+const hjgProblems = [];
+const allowedKeys = new Set(["code", "type", "unit", "price", "product_id"]);
+for (const m of hjgList.models) {
+  const row = hjgRows.get(String(m.code).toLowerCase()) || "";
+  const product = m.product_id === undefined ? null : liveById.get(m.product_id);
+  const price = product ? product.price : m.price;
+  const buttons = row.match(/<button\b[^>]*data-wa-order[^>]*>/g) || [];
+  if (Object.keys(m).some(k => !allowedKeys.has(k))) hjgProblems.push(`${m.code}: a field that does not belong in this public file`);
+  else if ((m.price === undefined) === (m.product_id === undefined)) hjgProblems.push(`${m.code}: needs either price or product_id`);
+  else if (!row || !row.includes(`LIU HJG ${m.code}`)) hjgProblems.push(`${m.code}: no row in the price list`);
+  else if (!row.includes(ctx.formatRs(price)) || !row.includes(m.unit === "pair" ? "a pair" : "1 piece")) hjgProblems.push(`${m.code}: the row must show ${ctx.formatRs(price)} and "${m.unit}"`);
+  else if (product ? (buttons.length !== 0 || !row.includes(`href="${product.url}"`))
+    : (buttons.length !== 1 || !decode(buttons[0]).includes(`LIU HJG ${m.code} ${m.type}`) || !decode(buttons[0]).includes(ctx.formatRs(price))))
+    hjgProblems.push(`${m.code}: ${product ? "the row links to its product page and has no order button" : "the row needs one order button that names the model and its price"}`);
+}
+check(`LIU HJG price list: each of the ${hjgList.models.length} models of data/hjg-price-list.json has one row with its price (the product page's price where there is one) and a way to order`,
+  hjgList.models.length >= 12 && hjgRows.size === hjgList.models.length && hjgProblems.length === 0, hjgProblems.slice(0, 3).join("; "));
+const hjgNodes = ldNodes(hjgPage), hjgItems = hjgNodes.filter(n => n["@type"] === "ItemList");
+check("LIU HJG price list: no phone number in the page, the two scripts of the order buttons are loaded, and the markup is a plain ItemList, FAQPage and breadcrumb with no Product or Offer",
+  !phoneLike.test(hjgPage) && !/wa\.me\/\d/.test(hjgPage) && hjgPage.includes('<script src="/js/config.js"></script>') && hjgPage.includes('<script src="/js/tracking.js"></script>') &&
+  hjgItems.length === 1 && hjgItems[0].numberOfItems === hjgList.models.length && hjgNodes.some(n => n["@type"] === "FAQPage") &&
+  hjgNodes.some(n => n["@type"] === "BreadcrumbList") && !hjgNodes.some(n => n["@type"] === "Product" || n["@type"] === "Offer") && !hjgPage.includes('"offers"'),
+  hjgNodes.map(n => n["@type"]).join(", "));
+check("LIU HJG price list: js/tracking.js still turns a [data-wa-order] button into a WhatsApp link with the button's own text",
+  /querySelectorAll\("\[data-wa-order\]"\)/.test(read("js/tracking.js")) && /getAttribute\("data-wa-text"\)/.test(read("js/tracking.js")));
+const kits = catalog.products.filter(p => p.category === "headlights").sort((a, b) => a.price - b.price || a.id - b.id);
+const budgetLinks = [...(/<!-- BUDGET-headlights:START[^>]*-->([\s\S]*?)<!-- BUDGET-headlights:END -->/.exec(cheapPage) || ["", ""])[1]
+  .matchAll(/<div class="budget-kit">\s*<h3><a href="([^"]*)">[^<]*<\/a>: ([^<]*)<\/h3>/g)].map(m => `${m[1]} ${m[2]}`);
+const budgetWant = kits.slice(0, budgetLinks.length).map(p => `${p.url} ${ctx.formatRs(p.price)}`);
+check(`low-price LED page: its list is the ${budgetLinks.length} lowest-priced LED headlight kits of the catalogue, cheapest first, each with its catalogue price`,
+  budgetLinks.length >= 3 && budgetLinks.join("|") === budgetWant.join("|"), `${budgetLinks.join(" | ")} (expected ${budgetWant.join(" | ")})`);
+const noWarranty = sourceProducts.filter(p => p.no_warranty === true && p.status === "active").map(p => catalog.products.find(q => q.sku === p.sku)).filter(Boolean);
+const warrantyProblems = [];
+for (const p of noWarranty) {
+  const own = read(`${p.url.slice(1)}index.html`);
+  if (!own.includes("<li>No warranty on this kit</li>") || /1-year replacement warranty from the seller<\/li>/.test(own)) warrantyProblems.push(`${p.url}: its own page must say "No warranty on this kit" and no warranty line`);
+  for (const rel of [...pagesUnder("guides"), ...pagesUnder("categories")]) {
+    const text = read(rel), said = plain(mainOf(text));
+    if (text.includes(`href="${p.url}"`) && /warrant/i.test(said) && !/\bno warranty\b/i.test(said)) warrantyProblems.push(`${rel}: links to ${p.name} and speaks of a warranty without saying this kit has none`);
+  }
+  const block = (new RegExp(`<div class="budget-kit">\\s*<h3><a href="${p.url}">[\\s\\S]*?</div>`).exec(cheapPage) || [""])[0];
+  if (kits.slice(0, budgetLinks.length).includes(p) && !block.includes("No warranty on this kit")) warrantyProblems.push(`${CHEAP_PAGE}: the block of ${p.name} must say "No warranty on this kit"`);
+}
+check(`no warranty: each of the ${noWarranty.length} kits without a warranty says so on its own page, in the low-price list and on every guide and category page that links to it and speaks of a warranty`,
+  noWarranty.length >= 1 && warrantyProblems.length === 0, warrantyProblems.slice(0, 3).join("; "));
+const typedPrices = [];
+for (const [rel, text] of [[HJG_PAGE, hjgPage], [CHEAP_PAGE, cheapPage]]) {
+  // Everything the build fills is taken out; what is left must hold no rupee amount but the two of the delivery rule.
+  const bare = text.replace(/<!-- ([A-Z]+(?:-[a-z_]+)?):START[\s\S]*?<!-- \1:END -->/g, "").replace(/<span data-(?:price|range|count|hjg)="[^"]*">[^<]*<\/span>/g, "")
+    .replace(/<title>[\s\S]*?<\/title>|<meta (?:name="description"|property="og:(?:title|description)") content="[^"]*">/g, "");
+  for (const amount of bare.match(/\bRs\.?\s*[\d,]*\d/g) || [])
+    if (![ctx.formatRs(ctx.storeSettings.codDeliveryFee), ctx.formatRs(ctx.storeSettings.freeDeliveryFromPerSeller)].includes(amount.replace(/Rs\.?\s*/, "Rs. "))) typedPrices.push(`${rel}: ${amount}`);
+}
+check("new guides: no price is typed by hand (every amount is filled by the build from data/products.json or data/hjg-price-list.json)",
+  typedPrices.length === 0, typedPrices.slice(0, 5).join("; "));
+const linkedFrom = (rel, target) => mainOf(read(rel)).includes(`href="${target}"`);
+const hub = "/guides/liu-hjg-fog-lights-price-pakistan/", cheap = "/guides/cheap-led-headlights-pakistan/";
+const hjgProduct = catalog.products.find(p => hjgList.models.some(m => m.product_id === p.id));
+const linkGaps = [["categories/fog-lights/index.html", hub], [hjgProduct ? `${hjgProduct.url.slice(1)}index.html` : "", hub],
+  ["categories/led-headlights/index.html", cheap], ["guides/led-headlights-price-pakistan/index.html", cheap],
+  ...noWarranty.flatMap(p => [["categories/led-headlights/index.html", p.url], ["guides/led-headlights-price-pakistan/index.html", p.url], [CHEAP_PAGE, p.url]])]
+  .filter(([rel, target]) => !rel || !linkedFrom(rel, target)).map(([rel, target]) => `${rel} -> ${target}`);
+check("new guides: the fog light category and the LIU HJG product page link to the price list; the LED headlight category and the bulb size guide link to the low-price page and to the M8 Pro; the home page and llms.txt list both guides",
+  linkGaps.length === 0 && [hub, cheap].every(u => html.includes(`href="${u}"`) && read("llms.txt").includes(SITE + u) && read("sitemap.xml").includes(`<loc>${SITE + u}</loc>`)),
+  linkGaps.join("; "));
+
 console.log(`\n${passes} passed, ${failures} failed`);
 process.exit(failures ? 1 : 0);

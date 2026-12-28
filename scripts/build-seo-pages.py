@@ -9,13 +9,21 @@ Sources (edit these, never the generated files):
                          Optional "fits_by_socket": true, for a bulb kit that is sold as a separate kit for each
                          of two or more sockets: the home page then shows it for every car a visitor picks, and its
                          card names its sockets. The owner decides this per product (KTM kit, 25 Dec 2026).
-                         Optional "faq": [{"q", "a"}], questions shown on the product page.
+                         Optional "faq": [{"q", "a"}], questions shown on the product page; a price in them is a
+                         token ({price:1053}), as in data/categories.json.
+                         Optional "meta": the page's meta description, written by hand with the words people search
+                         (prices as tokens). Without it the description is built from the name, price and fit.
+                         Optional "summary": one plain sentence that says what the item is, taken from its
+                         description; the lowest-price list of a guide (BUDGET region) prints it.
                          Optional "video": {file, poster, heading, name, text, date, seconds}, a product video and its
                          cover picture in assets/videos/ (browsers keep them 7 days: a changed video needs a new name).
   data/sellers.json      shops (public fields only; phone and order contacts never live in the repo)
   data/categories.json   category slugs, names, titles, H1s, meta descriptions, intros, FAQs, fitment_mode and guides;
                          prices in that text are tokens ({price:1001}, {range:headlights}, ...), never typed (CI-01)
   data/car-models.json   car models that get a /cars/ page and the words that match them in a product's car list
+  data/hjg-price-list.json  the LIU HJG range with its public selling prices (see HJG PRICE LIST below); the one
+                         place such a price is typed. A model that has a product page takes its price from
+                         data/products.json instead ("product_id")
   js/config.js           delivery fee per shop and the free-delivery threshold (read only)
 
 Two kinds of lines are added by this script from one rule each, never typed per product (see CATEGORY LINES
@@ -62,6 +70,7 @@ PRODUCTS = DATA_DIR / "products.json"
 SELLERS = DATA_DIR / "sellers.json"
 CATEGORIES = DATA_DIR / "categories.json"
 CAR_MODELS = DATA_DIR / "car-models.json"
+HJG_PRICES = DATA_DIR / "hjg-price-list.json"
 LASTMOD_STATE = DATA_DIR / "sitemap-lastmod.json"
 SLUG_MAP = DATA_DIR / "product-slugs.json"
 INDEX = ROOT / "index.html"
@@ -96,6 +105,8 @@ ABOUT_PAGE = "about/index.html"  # who runs the site and how ordering works
 GUIDE_PAGES = (
     ("led-vs-halogen-headlights", "LED vs halogen headlights"),
     ("led-headlights-price-pakistan", "Headlight bulb size guide (H4, H11)"),
+    ("cheap-led-headlights-pakistan", "Cheap LED headlights: low price kits"),
+    ("liu-hjg-fog-lights-price-pakistan", "HJG fog light price list (all LIU HJG models)"),
     ("how-to-choose-car-seat-covers-pakistan", "How to choose car seat covers"),
     ("car-seat-covers-price-pakistan", "Seat cover materials (poshish)"),
     ("5d-vs-7d-car-floor-mats-pakistan", "5D & TPE floor mats guide"),
@@ -112,10 +123,50 @@ HAND_REGIONS = ("HEADER", "FOOTER")
 #   <!-- SOCKETS:START --> ... <!-- SOCKETS:END -->   bulb socket by car, from the shop's fitment notes (on hold, see
 #                                                     SOCKET_FINDER_CONFIRMED)
 #   <!-- FAQLD:START --> ... <!-- FAQLD:END -->   FAQPage markup built from the visible FAQ on the same page
+# Added 28 Dec 2026 (owner: pages for the HJG, M8 Pro and low-price LED searches):
+#   <span data-hjg="H-P115">...</span>   the price of one LIU HJG model from data/hjg-price-list.json; also
+#                                        data-hjg="from", "to", "count" and "as_of" (lowest and highest price, number
+#                                        of models, the date of the rate list)
+#   <!-- HJGTABLE:START --> ... <!-- HJGTABLE:END -->   the LIU HJG price list with its order buttons
+#   <!-- HJGLD:START --> ... <!-- HJGLD:END -->         the ItemList markup of that list (names only, no Offer)
+#   <!-- BUDGET-<category key>:START --> ...   the BUDGET_COUNT lowest-priced items of a category, cheapest first, each
+#                                              with its price, sockets, one sentence and its warranty line
+#   <!-- BUDGETLD-<category key>:START --> ... the ItemList markup of that list
+#   <!-- TITLE: ... --> and <!-- DESCRIPTION: ... -->   in the <head>: the page's title and meta description as a
+#                                              template with tokens ({from:headlights}, {hjg:count}, ...). The build
+#                                              fills them into <title>, og:title, the description and og:description,
+#                                              so a price in a guide's title is never typed either
 # The build fails when one of these names a product that is not live, or when a guide has a rupee amount outside them.
-GUIDE_SPAN_RE = re.compile(r'(<span data-(price|range|count)="([^"]+)">)([^<]*)(</span>)')
+GUIDE_SPAN_RE = re.compile(r'(<span data-(price|range|count|hjg)="([^"]+)">)([^<]*)(</span>)')
 GUIDE_LINK_RE = re.compile(r'(<a data-product=")(\d+)(" href=")([^"]*)(")')
-GUIDE_REGION_RE = re.compile(r"<!-- (TABLE-[a-z_]+|SOCKETS|FAQLD):START")
+GUIDE_REGION_RE = re.compile(r"<!-- (TABLE-[a-z_]+|SOCKETS|FAQLD|HJGTABLE|HJGLD|BUDGET-[a-z_]+|BUDGETLD-[a-z_]+):START")
+GUIDE_HEAD_RE = re.compile(r"<!-- (TITLE|DESCRIPTION): (.*?) -->")
+# The head tags a TITLE or DESCRIPTION template fills: (template, pattern with the content as group 2).
+GUIDE_HEAD_TAGS = (
+    ("TITLE", re.compile(r"(<title>)(.*?)(</title>)", re.S)),
+    ("TITLE", re.compile(r'(<meta property="og:title" content=")([^"]*)(")')),
+    ("DESCRIPTION", re.compile(r'(<meta name="description" content=")([^"]*)(")')),
+    ("DESCRIPTION", re.compile(r'(<meta property="og:description" content=")([^"]*)(")')),
+)
+# How many of a category's lowest-priced items a BUDGET region lists.
+BUDGET_COUNT = 5
+
+# HJG PRICE LIST (owner, 28 Dec 2026: every HJG search should find a page of ours). data/hjg-price-list.json holds
+# the LIU HJG range as the shop's public rate list has it: {"as_of": "YYYY-MM-DD", "models": [...]}. Each model has a
+# "code", a "type" (what the rate list calls it), a "unit" ("pair" or "piece") and either a "price" (the public
+# selling price in whole rupees) or a "product_id" (a live product: the price and the link then come from
+# data/products.json, so the two can never differ). No other field is allowed, so a purchase price or a supplier can
+# never be put in this public file by mistake. Nothing else is known about the models without a product page: the
+# pages must not state a wattage, colour, rating, warranty or fitting place for them.
+HJG_BRAND = "LIU HJG"
+HJG_GUIDE = "guides/liu-hjg-fog-lights-price-pakistan/index.html"
+HJG_MODEL_FIELDS = ("code", "type", "unit", "price", "product_id")
+HJG_UNITS = {"pair": "a pair", "piece": "1 piece"}
+HJG_CODE_RE = re.compile(r"[A-Z0-9]+(?:-[A-Z0-9]+)*")
+# A guide that says in its own words which kit is the lowest-priced one of a category: (guide, category key, product
+# id). The build fails when that product is no longer the single lowest-priced live item, so the sentence is rewritten
+# before it can be wrong. The product's own description and the category text say the same thing.
+LOWEST_PRICE_CLAIMS = (("guides/cheap-led-headlights-pakistan/index.html", "headlights", 1053),)
 # The socket-by-car table (SOCKETS region) is built from the product fitment notes, which were copied across products
 # and are not checked per model. keywords.md: socket facts for each model must be checked with the shop before a
 # finder is published. Set this to True only after the shop has confirmed the socket for each car in the table.
@@ -619,6 +670,64 @@ def load_json(path: Path) -> list[dict]:
     return data
 
 
+def load_hjg() -> dict:
+    """data/hjg-price-list.json as it is (an object, not a list). A missing file is an empty list of models."""
+    if not HJG_PRICES.exists():
+        return {"as_of": "", "models": []}
+    try:
+        data = json.loads(HJG_PRICES.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise BuildError(f"{HJG_PRICES.relative_to(ROOT)}: {e}")
+    if not isinstance(data, dict) or not isinstance(data.get("models"), list):
+        raise BuildError(f"{HJG_PRICES.relative_to(ROOT)}: expected {{\"as_of\": ..., \"models\": [...]}}")
+    return data
+
+
+def check_hjg(hjg: dict, products: list[dict]) -> list[str]:
+    """The rules of HJG PRICE LIST above."""
+    name = HJG_PRICES.name
+    errors = [f"{name}: unknown field {k!r} (only as_of and models)" for k in hjg if k not in ("as_of", "models")]
+    if not hjg["models"]:
+        return errors
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(hjg.get("as_of", ""))):
+        errors.append(f"{name}: as_of must be the date of the rate list (YYYY-MM-DD)")
+    else:
+        try:
+            date.fromisoformat(hjg["as_of"])
+        except ValueError:
+            errors.append(f"{name}: as_of is not a real date")
+    by_id = {p.get("id"): p for p in products}
+    codes = [m.get("code") if isinstance(m, dict) else None for m in hjg["models"]]
+    if len(set(codes)) != len(codes):
+        errors.append(f"{name}: a model code is listed twice")
+    for m in hjg["models"]:
+        if not isinstance(m, dict):
+            errors.append(f"{name}: every model must be an object")
+            continue
+        ref = f"{name} {m.get('code', '?')}"
+        for k in m:
+            if k not in HJG_MODEL_FIELDS:
+                errors.append(f"{ref}: unknown field {k!r}; this file is public and holds only "
+                              f"{', '.join(HJG_MODEL_FIELDS)}")
+        if not isinstance(m.get("code"), str) or not HJG_CODE_RE.fullmatch(m["code"]):
+            errors.append(f"{ref}: code must be capital letters and digits joined by hyphens, as on the rate list")
+        if not isinstance(m.get("type"), str) or not m["type"].strip() or re.search(r"\bRs\.?\s*\d", m["type"], re.I):
+            errors.append(f"{ref}: type must say what the rate list calls the light, without a price")
+        if m.get("unit") not in HJG_UNITS:
+            errors.append(f"{ref}: unit must be one of {', '.join(HJG_UNITS)}")
+        has_price, has_product = "price" in m, "product_id" in m
+        if has_price == has_product:
+            errors.append(f"{ref}: needs either price or product_id, never both (a model with a product page takes "
+                          "its price from data/products.json)")
+        elif has_price and (not isinstance(m["price"], int) or isinstance(m["price"], bool) or m["price"] <= 0):
+            errors.append(f"{ref}: price must be a positive whole number of rupees")
+        elif has_product:
+            p = by_id.get(m["product_id"])
+            if p is None or p.get("brand") != HJG_BRAND or p.get("price_sedan"):
+                errors.append(f"{ref}: product_id must be a {HJG_BRAND} product in data/products.json with one price")
+    return errors
+
+
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -750,6 +859,12 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
                 errors.append(f"{ref}: each faq item needs q and a")
             else:
                 errors += text_errors([item["a"]], f"{ref}: faq")
+        for field in ("meta", "summary"):
+            if field in p:
+                if not (isinstance(p[field], str) and p[field].strip()):
+                    errors.append(f"{ref}: {field} must be a non-empty string (or leave it out)")
+                else:
+                    errors += text_errors([p[field]], f"{ref}: {field}")
         v = p.get("video")
         if v is not None:
             if not (isinstance(v, dict) and all(isinstance(v.get(k), str) and v[k].strip()
@@ -808,7 +923,7 @@ class Site:
     groupings, index flags and the delivery rule."""
 
     def __init__(self, products: list[dict], sellers: list[dict], categories: list[dict], cars: list[dict],
-                 fee: int, free_from: int):
+                 fee: int, free_from: int, hjg: dict | None = None):
         self.fee = fee
         self.free_from = free_from
         self.year = date.today().year
@@ -852,6 +967,27 @@ class Site:
                 self.categories.append(c)
         self.live_by_id = {p["id"]: p for p in self.products}
         self.retired_names = [p["name"] for p in products if p["id"] not in self.live_by_id]
+        # HJG PRICE LIST: each model with its price and, when it has a product page, that product. A model whose
+        # product is not live is left out (its price is not typed in the list, and there is no page to send people to).
+        hjg = hjg or {"as_of": "", "models": []}
+        self.hjg_as_of = hjg.get("as_of", "")
+        self.hjg = []
+        for m in hjg["models"]:
+            product = self.live_by_id.get(m["product_id"]) if "product_id" in m else None
+            if "product_id" in m and product is None:
+                continue
+            self.hjg.append({"code": m["code"], "type": m["type"].strip(), "unit": m["unit"], "product": product,
+                             "price": product["price"] if product else m["price"],
+                             "name": f"{HJG_BRAND} {m['code']} {m['type'].strip()}"})
+        self.hjg_by_code = {m["code"]: m for m in self.hjg}
+        # Product FAQs and hand-written meta descriptions may carry price tokens, like the category texts.
+        for p in self.products:
+            where = f"data/products.json {p['sku']}"
+            if p.get("faq"):
+                p["faq"] = [{"q": self.fill(f["q"].strip(), where), "a": self.fill(f["a"].strip(), where)}
+                            for f in p["faq"]]
+            if p.get("meta"):
+                p["meta"] = self.fill(p["meta"].strip(), where)
         for c in categories:
             # Prices in intros and FAQs (visible and in the FAQPage markup) come from the catalogue (audit CI-01).
             where = f"data/categories.json {c['key']}"
@@ -916,7 +1052,7 @@ class Site:
         self.active_sellers = [s for s in sellers if s["status"] == "active"]
 
     # Prices written into hand-written text (categories.json intros and FAQs) come from the catalogue.
-    TOKEN_RE = re.compile(r"\{(price|name|url|range|from|count|delivery_rule)(?::([A-Za-z0-9_]+))?\}")
+    TOKEN_RE = re.compile(r"\{(price|name|url|range|from|count|delivery_rule|hjg)(?::([A-Za-z0-9_]+))?\}")
     TYPED_PRICE_RE = re.compile(r"\bRs\.?\s*\d", re.I)
 
     def live_product(self, ref: str, where: str) -> dict:
@@ -932,9 +1068,26 @@ class Site:
             raise BuildError(f"{where}: category {key!r} has no live products")
         return c
 
+    def hjg_value(self, ref: str, where: str) -> str:
+        """A fact of the LIU HJG price list: "from" and "to" (its lowest and highest price), "count" (how many models),
+        "as_of" (the date of the rate list, in words) or a model code (that model's price)."""
+        if not self.hjg:
+            raise BuildError(f"{where}: uses the LIU HJG price list, but {HJG_PRICES.name} has no models")
+        if ref in ("from", "to"):
+            return money((min if ref == "from" else max)(m["price"] for m in self.hjg))
+        if ref == "count":
+            return str(len(self.hjg))
+        if ref == "as_of":
+            d = date.fromisoformat(self.hjg_as_of)
+            return f"{d.day} {d.strftime('%B')} {d.year}"
+        if ref not in self.hjg_by_code:
+            raise BuildError(f"{where}: {ref!r} is not a model in {HJG_PRICES.name}")
+        return money(self.hjg_by_code[ref]["price"])
+
     def fill(self, text: str, where: str) -> str:
-        """Replace {price:1001}, {name:1001}, {url:1001}, {range:headlights}, {count:headlights} and {delivery_rule}
-        with today's values. Typed rupee amounts are refused, so a price can never go stale again."""
+        """Replace {price:1001}, {name:1001}, {url:1001}, {range:headlights}, {count:headlights}, {delivery_rule} and
+        {hjg:from}, {hjg:to}, {hjg:count} with today's values. Typed rupee amounts are refused, so a price can never
+        go stale again."""
         if self.TYPED_PRICE_RE.search(text):
             raise BuildError(f"{where}: typed price in {text[:70]!r}...; write {{price:<id>}} or {{range:<category>}} "
                              "so the build fills it from data/products.json")
@@ -946,6 +1099,8 @@ class Site:
             kind, ref = m.group(1), m.group(2) or ""
             if kind == "delivery_rule":
                 return self.delivery_fee_rule()
+            if kind == "hjg":
+                return self.hjg_value(ref, where)
             if kind in ("price", "name", "url"):
                 p = self.live_product(ref, where)
                 return {"price": price_text(p), "name": p["name"], "url": p["url"]}[kind]
@@ -1362,7 +1517,9 @@ def pad_desc(desc: str, extras: list[str]) -> str:
 
 def product_meta_description(site: Site, p: dict) -> str:
     """Name, price and delivery, then the fit: the car models the shop names (as many as fit in DESC_MAX), "most car
-    models" for items listed for most cars, or the socket."""
+    models" for items listed for most cars, or the socket. A product with a hand-written "meta" uses that."""
+    if p.get("meta"):
+        return pad_desc(p["meta"], [site.delivery_short()])
     if site.is_free(p["price"]):
         buy = f"{price_text(p)} with free delivery and cash on delivery across Pakistan."
     elif site.free_from > 0:
@@ -2203,6 +2360,125 @@ def guide_faq_ld(text: str, where: str) -> str:
     return ld_script({"@context": "https://schema.org", **faq_ld(faqs)})
 
 
+def hjg_order_text(m: dict) -> str:
+    """The WhatsApp message of a model's order button: the model by name, how it is sold and the listed price."""
+    return (f"Assalam o Alaikum, I want to order the {m['name']} ({HJG_UNITS[m['unit']]}), listed at "
+            f"{money(m['price'])} on CarInterior.pk.")
+
+
+def hjg_table(site: Site, where: str) -> str:
+    """The LIU HJG price list: one row for each model in data/hjg-price-list.json, in the file's order. A model with
+    a product page links to it and shows that page's price. Every other model has an "Order on WhatsApp" button: like
+    "Ask on WhatsApp" on a product page it carries no number (js/tracking.js builds the wa.me link from js/config.js
+    on click), so the page must load both scripts (check_build 14). Without a WhatsApp number the button is an e-mail
+    link."""
+    if not site.hjg:
+        raise BuildError(f"{where}: has a HJGTABLE region, but {HJG_PRICES.name} has no models")
+    wa = whatsapp_number()
+    rows = ""
+    for m in site.hjg:
+        label = f"{HJG_BRAND} {m['code']}"
+        p = m["product"]
+        if p:
+            model = f'<a href="{p["url"]}">{esc(label)}</a>'
+            order = f'<a class="btn-secondary" href="{p["url"]}">Photos and order</a>'
+        else:
+            model = esc(label)
+            if wa:
+                order = (f'<button class="btn-secondary" type="button" data-wa-order '
+                         f'data-wa-text="{esc(hjg_order_text(m))}" data-product="{esc(m["name"])}">'
+                         "Order on WhatsApp</button>")
+            else:
+                subject = quote(f"Order: {m['name']}")
+                order = f'<a class="btn-secondary" href="mailto:{EMAIL}?subject={subject}">Order by email</a>'
+        rows += (f'\n    <tr id="{esc(m["code"].lower())}"><td><strong>{model}</strong><br>{esc(capitalise(m["type"]))}</td>'
+                 f'<td class="num">{money(m["price"])}<br><span class="unit">{esc(HJG_UNITS[m["unit"]])}</span></td>'
+                 f"<td>{order}</td></tr>")
+    return f"""<table class="price-list hjg-prices">
+  <thead><tr><th scope="col">Model</th><th scope="col" class="num">Price</th><th scope="col">Order</th></tr></thead>
+  <tbody>{rows}
+  </tbody>
+</table>"""
+
+
+def hjg_itemlist_ld(site: Site, where: str) -> dict:
+    """The price list as a plain ItemList: the names of the models, and the address of the one that has a product
+    page (under the H1 name of that page). No Product or Offer markup: a model without a page has no photo, no
+    seller and no delivery terms to state."""
+    if not site.hjg:
+        raise BuildError(f"{where}: has a HJGLD region, but {HJG_PRICES.name} has no models")
+    entries = []
+    for i, m in enumerate(site.hjg, 1):
+        p = m["product"]
+        entry = {"@type": "ListItem", "position": i, "name": display_name(p) if p else m["name"]}
+        if p:
+            entry["url"] = SITE + p["url"]
+        entries.append(entry)
+    return {"@type": "ItemList", "name": f"{HJG_BRAND} lights price list", "numberOfItems": len(entries),
+            "itemListElement": entries}
+
+
+def product_line(p: dict) -> str:
+    """One plain sentence that says what the item is: its "summary", else the first sentence of its description."""
+    if p.get("summary"):
+        return p["summary"].strip()
+    first = (p.get("description") or [""])[0]
+    ends = [m.end() for m in SENTENCE_END_RE.finditer(first)]
+    return first[: ends[0]] if ends else first
+
+
+def warranty_line(p: dict) -> str:
+    """The warranty line of an LED light as its page prints it (CATEGORY LINES), or "" for other products."""
+    if p["category"] not in LED_WARRANTY_CATEGORIES:
+        return ""
+    return NO_WARRANTY_LINE if p.get("no_warranty") else LED_WARRANTY_LINE
+
+
+def budget_items(site: Site, key: str, where: str) -> list[dict]:
+    """The BUDGET_COUNT lowest-priced live items of a category, cheapest first (the category's own order)."""
+    return site.live_category(key, where)["items"][:BUDGET_COUNT]
+
+
+def budget_list(site: Site, items: list[dict]) -> str:
+    """The lowest-price list of a guide. Everything in it comes from the catalogue: which items, their order, the
+    prices, the sockets, the sentence and the warranty line, and which item is the lowest-priced with and without a
+    warranty. So the list stays true when a price changes or a cheaper item is added."""
+    c = items[0]["cat"]
+    total = len(c["items"])
+    lowest = [p for p in items if p["price"] == items[0]["price"]]
+    names = join_words([f'<a href="{p["url"]}">{esc(p["name"])}</a>' for p in lowest])
+    intro = (f"The lowest-priced {esc(c['one'])} on CarInterior.pk is the {names} at {money(lowest[0]['price'])}."
+             if len(lowest) == 1 else
+             f"The lowest-priced {esc(c['many'])} on CarInterior.pk are the {names} at {money(lowest[0]['price'])} each.")
+    if any(p.get("no_warranty") for p in lowest):
+        covered = [p for p in c["items"] if warranty_line(p) == LED_WARRANTY_LINE]
+        if covered:
+            first = [p for p in covered if p["price"] == covered[0]["price"]]
+            intro += (f" {'It has' if len(lowest) == 1 else 'They have'} no warranty. With the seller's 1-year "
+                      f"replacement warranty, prices start at {money(first[0]['price'])} ("
+                      + join_words([f'<a href="{p["url"]}">{esc(p["name"])}</a>' for p in first]) + ").")
+    shown = (f"These are the {len(items)} lowest-priced of the {total} {esc(c['many'])} listed, cheapest first."
+             if total > len(items) else f"All {total} {esc(c['many'])} listed, cheapest first.")
+    blocks = ""
+    for p in items:
+        facts = []
+        if socket_of(p):
+            facts.append(f"Sockets: {esc(socket_of(p))}")
+        if warranty_line(p):
+            w = esc(warranty_line(p))
+            facts.append("Warranty: " + (f"<strong>{w}</strong>" if p.get("no_warranty") else w))
+        facts.append(esc(site.delivery_long(p["price"])))
+        blocks += f"""
+  <div class="budget-kit">
+    <h3><a href="{p['url']}">{esc(p['name'])}</a>: {price_text(p)}</h3>
+    <p>{esc(product_line(p))}</p>
+    <p class="policy-line">{" · ".join(facts)}</p>
+  </div>"""
+    return f"""<p>{intro} {shown}</p>
+<div class="budget-list">{blocks}
+</div>"""
+
+
 def fill_guide(site: Site, rel: str, text: str) -> str:
     """The generated parts of a guide (see GUIDE_SPAN_RE above): prices, counts, product URLs, price tables, the
     socket table and the FAQ markup, all from today's catalogue."""
@@ -2210,6 +2486,8 @@ def fill_guide(site: Site, rel: str, text: str) -> str:
         kind, ref = m.group(2), m.group(3)
         if kind == "price":
             value = price_text(site.live_product(ref, rel))
+        elif kind == "hjg":
+            value = site.hjg_value(ref, rel)
         else:
             c = site.live_category(ref, rel)
             value = range_text(c["items"]) if kind == "range" else str(len(c["items"]))
@@ -2218,6 +2496,17 @@ def fill_guide(site: Site, rel: str, text: str) -> str:
     text = GUIDE_SPAN_RE.sub(span, text)
     text = GUIDE_LINK_RE.sub(lambda m: m.group(1) + m.group(2) + m.group(3)
                              + site.live_product(m.group(2), rel)["url"] + m.group(5), text)
+    # TITLE and DESCRIPTION templates: one of each at most, filled into the head tags that carry them.
+    templates = GUIDE_HEAD_RE.findall(text)
+    if len({name for name, _t in templates}) != len(templates):
+        raise BuildError(f"{rel}: more than one TITLE or DESCRIPTION template")
+    for name, template in templates:
+        value = esc(site.fill(html_lib.unescape(template.strip()), f"{rel} {name} template"))
+        for tag_of, rx in GUIDE_HEAD_TAGS:
+            if tag_of == name:
+                if len(rx.findall(text)) != 1:
+                    raise BuildError(f"{rel}: the {name} template needs exactly one tag matching {rx.pattern}")
+                text = rx.sub(lambda m: m.group(1) + value + m.group(3), text)
     names = list(dict.fromkeys(GUIDE_REGION_RE.findall(text)))
     for name in [n for n in names if n != "FAQLD"] + [n for n in names if n == "FAQLD"]:
         if name == "SOCKETS":
@@ -2227,6 +2516,16 @@ def fill_guide(site: Site, rel: str, text: str) -> str:
             inner = sockets_table(site)
         elif name == "FAQLD":
             inner = guide_faq_ld(text, rel)
+        elif name == "HJGTABLE":
+            inner = hjg_table(site, rel)
+        elif name == "HJGLD":
+            inner = ld_script({"@context": "https://schema.org", **hjg_itemlist_ld(site, rel)})
+        elif name.startswith("BUDGET-"):
+            inner = budget_list(site, budget_items(site, name[len("BUDGET-"):], rel))
+        elif name.startswith("BUDGETLD-"):
+            items = budget_items(site, name[len("BUDGETLD-"):], rel)
+            inner = ld_script({"@context": "https://schema.org", "name": "Lowest-priced " + in_sentence(items[0]["cat"]["name"]),
+                               **itemlist_ld(items)})
         else:
             c = site.live_category(name[len("TABLE-"):], rel)
             inner = price_table(c["items"], "Socket" if c["fitment_mode"] == "part-size" else "Type")
@@ -2607,6 +2906,10 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
         bare = GUIDE_SPAN_RE.sub("", text)
         for name in [n for n in dict.fromkeys(GUIDE_REGION_RE.findall(text))]:
             bare = bare.replace(region_text(bare, name), "")
+        for name in {n for n, _t in GUIDE_HEAD_RE.findall(text)}:  # filled by the build from the template
+            for tag_of, rx in GUIDE_HEAD_TAGS:
+                if tag_of == name:
+                    bare = rx.sub("", bare)
         for amount in sorted(set(re.findall(r"\bRs\.?\s*[\d,]+\d", bare))):
             if re.sub(r"Rs\.?\s*", "Rs. ", amount) not in allowed:
                 errors.append(f"{rel}: typed price {amount!r}; use <span data-price=\"<id>\"> or "
@@ -2855,6 +3158,88 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
             errors.append("index.html: shownForPickedCar must show a product whose fit is 'socket' for a picked car")
         if not re.search(r"const matchCar = [^;\n]*shownForPickedCar\(p, selectedCar\)", index_html):
             errors.append("index.html: renderProducts must use shownForPickedCar(p, selectedCar) for a picked car")
+
+    # 14. HJG PRICE LIST, LOW-PRICE LISTS and "NO WARRANTY" (28 Dec 2026).
+    #     a. The LIU HJG price list shows every model of data/hjg-price-list.json once, with its price. A model with
+    #        a product page links to it and has no order button; every other model has exactly one order button that
+    #        names it. The page holds no phone number, loads the two scripts the buttons need, and carries no Product
+    #        or Offer markup (the models without a page have no photo, seller or delivery terms to state).
+    def main_text(text: str) -> str:
+        m = re.search(r"<main\b.*?</main>", text, re.S)
+        return plain_text(m.group(0) if m else text)
+
+    hub = hand_pages.get(HJG_GUIDE)
+    if hub is not None and "<!-- HJGTABLE:START" in hub:
+        rows = re.findall(r'<tr id="([^"]*)">(.*?)</tr>', region_text(hub, "HJGTABLE"), re.S)
+        if [code for code, _r in rows] != [m["code"].lower() for m in site.hjg]:
+            errors.append(f"{HJG_GUIDE}: the price list must have one row for each model of {HJG_PRICES.name}, in "
+                          "the file's order")
+        for (_code, row), m in zip(rows, site.hjg):
+            buttons = re.findall(r"<button\b[^>]*\bdata-wa-order\b[^>]*>", row)
+            if money(m["price"]) not in row or HJG_UNITS[m["unit"]] not in row:
+                errors.append(f"{HJG_GUIDE}: the row of {m['code']} must show {money(m['price'])} {HJG_UNITS[m['unit']]}")
+            if m["product"]:
+                if buttons or f'href="{m["product"]["url"]}"' not in row:
+                    errors.append(f"{HJG_GUIDE}: {m['code']} has a product page, so its row links to it and has no "
+                                  "order button")
+            elif "mailto:" not in row and (len(buttons) != 1 or esc(m["name"]) not in buttons[0]
+                                           or esc(money(m["price"])) not in buttons[0]):
+                errors.append(f"{HJG_GUIDE}: the row of {m['code']} needs one order button that names the model and "
+                              "its price")
+        for what, rx in PRIVACY_PATTERNS:
+            if rx.search(hub):
+                errors.append(f"{HJG_GUIDE}: contains {what}")
+        types = [n.get("@type") for n in ld_nodes(hub, HJG_GUIDE, [])]
+        if "Product" in types or "Offer" in types or '"offers"' in hub:
+            errors.append(f"{HJG_GUIDE}: no Product or Offer markup on the price list")
+        lists = [n for n in ld_nodes(hub, HJG_GUIDE, []) if n.get("@type") == "ItemList"]
+        if len(lists) != 1 or lists[0].get("numberOfItems") != len(site.hjg):
+            errors.append(f"{HJG_GUIDE}: needs one ItemList with the {len(site.hjg)} models (HJGLD region)")
+        with_page = [m["product"] for m in site.hjg if m["product"]]
+        if (LED_WARRANTY_LINE in main_text(hub)
+                and not (with_page and all(warranty_line(p) == LED_WARRANTY_LINE for p in with_page))):
+            errors.append(f"{HJG_GUIDE}: says {LED_WARRANTY_LINE!r}, which no listed product page says")
+    #     b. An order button has no number in the page: js/tracking.js builds the link from js/config.js on click, so
+    #        a hand-written page with such a button must load both.
+    for rel, text in hand_pages.items():
+        if "data-wa-order" in text and not all(f'<script src="/js/{name}"></script>' in text
+                                                for name in ("config.js", "tracking.js")):
+            errors.append(f"{rel}: has a WhatsApp order button, so it must load /js/config.js and /js/tracking.js")
+    #     c. A BUDGET region lists the category's lowest-priced items in price order.
+    for rel, text in hand_pages.items():
+        for name in dict.fromkeys(GUIDE_REGION_RE.findall(text)):
+            if not name.startswith("BUDGET-"):
+                continue
+            want = [p["url"] for p in budget_items(site, name[len("BUDGET-"):], rel)]
+            found = re.findall(r'<h3><a href="([^"]*)">', region_text(text, name))
+            if found != want:
+                errors.append(f"{rel}: the {name} region must list the {len(want)} lowest-priced items, cheapest first")
+    #     d. A guide that says in its own words which kit is the lowest-priced, and that every other kit of the
+    #        category has the seller's warranty (LOWEST_PRICE_CLAIMS).
+    for rel, key, pid in LOWEST_PRICE_CLAIMS:
+        if rel not in hand_pages:
+            continue
+        items = (site.cat_by_key.get(key) or {}).get("items") or []
+        lowest = [p["id"] for p in items if p["price"] == min(q["price"] for q in items)]
+        if lowest != [pid]:
+            errors.append(f"{rel}: says product {pid} is the lowest-priced of {key}, but the lowest-priced now "
+                          f"{'is' if len(lowest) == 1 else 'are'} {', '.join(map(str, lowest)) or 'none'}; rewrite "
+                          "the page (and LOWEST_PRICE_CLAIMS)")
+        if [p["id"] for p in items if warranty_line(p) != LED_WARRANTY_LINE] != [pid]:
+            errors.append(f"{rel}: says product {pid} is the only one of {key} without the seller's warranty, which "
+                          "is no longer so; rewrite the page")
+    #     e. NO WARRANTY, said plainly (owner, 28 Dec 2026). A guide or a category page that links to a product
+    #        without a warranty and speaks of a warranty anywhere must also say that this product has none.
+    unwarranted = [p for p in site.products if p.get("no_warranty")]
+    texts = [(rel, text) for rel, text in hand_pages.items() if rel.startswith("guides/")]
+    texts += [(pg["path"], pg["html"]) for pg in pages if pg["kind"] == "category"]
+    for label, text in texts:
+        said = main_text(text)
+        for p in unwarranted:
+            if (f'href="{p["url"]}"' in text and re.search(r"warrant", said, re.I)
+                    and not re.search(r"\bno warranty\b", said, re.I)):
+                errors.append(f"{label}: links to {p['name']} and speaks of a warranty, so it must say that this kit "
+                              "has no warranty")
     return errors
 
 
@@ -2911,11 +3296,12 @@ def main() -> int:
     try:
         products, sellers = load_json(PRODUCTS), load_json(SELLERS)
         categories, cars = load_json(CATEGORIES), load_json(CAR_MODELS)
-        errors = check_data(products, sellers, categories, cars)
+        hjg = load_hjg()
+        errors = check_data(products, sellers, categories, cars) + check_hjg(hjg, products)
         if errors:
             raise BuildError("Catalogue errors:\n  " + "\n  ".join(errors))
         fee, free_from = delivery_rules()
-        site = Site(products, sellers, categories, cars, fee, free_from)
+        site = Site(products, sellers, categories, cars, fee, free_from, hjg)
         if not site.products:
             raise BuildError("no live products: nothing to build")
         pages = build_pages(site)
