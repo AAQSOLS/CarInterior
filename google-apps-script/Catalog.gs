@@ -205,6 +205,16 @@ var CATALOG = {
     "name": "LIU HJG 4-Lens LED Fog Light (Pair)",
     "price": 22500,
     "seller_id": "S001"
+  },
+  "CI-HL-028": {
+    "name": "M8 Pro LED Headlight Kit (Pair)",
+    "price": 2700,
+    "seller_id": "S001"
+  },
+  "CI-HL-029": {
+    "name": "Blaze 18000W LED Headlight Kit (Pair)",
+    "price": 13500,
+    "seller_id": "S001"
   }
 };
 

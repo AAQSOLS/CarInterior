@@ -174,7 +174,7 @@ FIT_CLASSES = ("listed", "universal", "socket", "other")
 SKU_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 
 # Decision 12: only brands printed on the box. Every other label is "" so no brand appears in markup.
-REAL_BRANDS = ("REGO Racing", "LENSO", "MOTHER", "KTM", "B Pro", "SH PRo", "LIU HJG")
+REAL_BRANDS = ("REGO Racing", "LENSO", "MOTHER", "KTM", "B Pro", "SH PRo", "LIU HJG", "M8 Pro", "Blaze")
 FIRST_PRODUCT_ID = 1001
 PRODUCT_STATUSES = ("active", "inactive")
 SELLER_STATUSES = ("active", "paused", "inactive")

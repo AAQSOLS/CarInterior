@@ -1459,5 +1459,108 @@
       "date": "2026-12-26",
       "seconds": 120
     }
+  },
+  {
+    "id": 1053,
+    "sku": "CI-HL-028",
+    "status": "active",
+    "name": "M8 Pro LED Headlight Kit (Pair)",
+    "brand": "M8 Pro",
+    "seller_id": "S001",
+    "category": "headlights",
+    "socket": "H4 / H11 / 9005",
+    "fits_by_socket": true,
+    "price": 2700,
+    "tier": "Standard",
+    "images": [
+      "images/048/m8-pro-led-headlight-pair.jpg",
+      "images/048/m8-pro-led-headlight-bulb-close-up.jpg",
+      "images/048/m8-pro-led-headlight-switched-on.jpg",
+      "images/048/m8-pro-led-headlight-box-h11.jpg"
+    ],
+    "image_alt": [
+      "Pair of M8 Pro LED headlight bulbs with H11 base, drivers and plugs",
+      "M8 Pro LED headlight bulb close up: LED chip, H11 collar and cooling fins",
+      "M8 Pro LED headlight bulbs switched on",
+      "Real photo of the M8 Pro LED headlight box with an H11 label"
+    ],
+    "specs": [
+      "Low-price LED headlight kit",
+      "Separate driver (ballast) on each bulb",
+      "Finned cooling base",
+      "One box holds one pair (2 bulbs)",
+      "Tell the shop your socket on the confirmation call"
+    ],
+    "description": [
+      "The M8 Pro is the lowest-priced LED headlight kit in this shop. It is for drivers who want to change from halogen bulbs to LED on a small budget. Each bulb has its own separate driver.",
+      "It is sold as a separate kit for each socket: H4, H11 or 9005. One box holds one pair, which is two bulbs. One H4 pair gives both the low and the high beam, while an H11 or 9005 pair does one beam, low or high.",
+      "The box carries large marketing numbers, so do not compare kits by them. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
+    ],
+    "cars": "Fit depends on the socket: H4, H11 or 9005. Tell us your car model and year, and the shop confirms the socket before dispatch",
+    "faq": [
+      {
+        "q": "Which socket should I order?",
+        "a": "Read the code on your old bulb or look in the owner's manual. The M8 Pro comes in H4, H11 and 9005. If you are not sure, write your car model and year in the order and the shop confirms the socket by phone."
+      },
+      {
+        "q": "Is the price for one bulb or two?",
+        "a": "The price is for one box with two bulbs, one for each side of the car."
+      }
+    ]
+  },
+  {
+    "id": 1054,
+    "sku": "CI-HL-029",
+    "status": "active",
+    "name": "Blaze 18000W LED Headlight Kit (Pair)",
+    "brand": "Blaze",
+    "seller_id": "S001",
+    "category": "headlights",
+    "socket": "H4 / H11 / 9005 / 9006",
+    "fits_by_socket": true,
+    "price": 13500,
+    "tier": "Premium",
+    "images": [
+      "images/049/blaze-18000w-led-headlight-pair.jpg",
+      "images/049/blaze-led-headlight-bulb-close-up.jpg",
+      "images/049/blaze-led-headlight-switched-on.jpg",
+      "images/049/blaze-led-headlight-case-open.jpg",
+      "images/049/blaze-18000-watt-led-headlight-box.jpg"
+    ],
+    "image_alt": [
+      "Pair of Blaze LED headlight bulbs with their drivers and plugs",
+      "Blaze LED headlight bulb close up: LED chip, copper pipes and cooling base",
+      "Blaze LED headlight bulbs switched on, white light",
+      "Open Blaze metal case with two bulbs and two drivers in foam",
+      "Real photo of the Blaze 18000 watt LED headlight case"
+    ],
+    "specs": [
+      "About 220W real power, says the seller (18000W is the figure on the box)",
+      "4 copper pipes to carry the heat away",
+      "CANBUS built in, made to avoid dashboard errors",
+      "6000K white light, DC 12V / 24V (cable label)",
+      "Metal carry case with one pair (2 bulbs, 2 drivers)",
+      "Tell the shop your socket on the confirmation call"
+    ],
+    "description": [
+      "The Blaze is a strong LED headlight kit in a blue metal carry case. The box says 18000W, but no car bulb uses that much power. The seller puts the real figure at about 220W, and that is the number to compare.",
+      "Four copper pipes and a finned base take the heat away from the LED chips. The driver is a separate metal unit with CANBUS built in, which is there to stop the bulb warning that some newer cars show after an LED change. The light is 6000K white.",
+      "It is sold as a separate kit for each socket: H4, H11, 9005 or 9006. One H4 pair gives both the low and the high beam, while an H11, 9005 or 9006 pair does one beam, low or high. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
+    ],
+    "cars": "Fit depends on the socket: H4, H11, 9005 or 9006. Tell us your car model and year, and the shop confirms the socket before dispatch",
+    "faq": [
+      {
+        "q": "Is the Blaze really 18000 watts?",
+        "a": "No. 18000W is a marketing figure printed on the box. The seller says the real power is about 220W."
+      },
+      {
+        "q": "Will it show an error on my dashboard?",
+        "a": "The kit has CANBUS built in to avoid the bulb warning on newer cars. Tell the shop your car model and year before dispatch, so it can check your car."
+      },
+      {
+        "q": "What is in the case?",
+        "a": "Two LED bulbs, two drivers and an instruction card, packed in foam in a metal carry case."
+      }
+    ]
   }
 ]
