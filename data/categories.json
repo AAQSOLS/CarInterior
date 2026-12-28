@@ -17,9 +17,9 @@
         "list": [
           "Lowest price: M8 Pro ({price:1053}), a simple kit with a separate driver on each bulb. It has no warranty.",
      "Budget kits: KTM AI Bluetooth ({price:1005}) with colour control from your phone, and SH PRo M82 ({price:1011}) with two colours of light, white and golden yellow.",
-          "Everyday kits: REGO Racing Collector's Tin Box ({price:1006}) and V-150 ({price:1009}).",
+          "Everyday kits: REGO Racing Collector's Tin Box ({price:1006}), V-150 ({price:1009}) and Blaze 2000 ({price:1055}), the smaller Blaze kit.",
           "Middle range: REGO Racing Gold Edition ({price:1007}) in 6000K white, and B Pro 8 Copper ({price:1003}) with CANBUS built in.",
-          "Top range: REGO Racing Rose Gold Edition ({price:1001}), MOTHER Green Racing Series ({price:1004}), Blaze ({price:1054}) with 4 copper pipes and CANBUS, MOTHER 6-Copper Professional ({price:1002}) with CANBUS resistors, and the wooden box kit ({price:1008})."
+          "Top range: REGO Racing Rose Gold Edition ({price:1001}), MOTHER Green Racing Series ({price:1004}), Blaze 18000W ({price:1054}) with 4 copper pipes and CANBUS, MOTHER 6-Copper Professional ({price:1002}) with CANBUS resistors, and the wooden box kit ({price:1008})."
         ],
         "links": [
           [
@@ -72,11 +72,11 @@
       },
       {
         "q": "Which is the cheapest LED headlight here?",
-        "a": "The M8 Pro LED headlight kit, at {price:1053} for a pair in H4, H11 or 9005. It has no warranty. Every other LED headlight kit in this category has a 1-year replacement warranty from the seller."
+        "a": "The M8 Pro LED headlight kit, at {price:1053} for a pair in H4, H11 or 9005. It has no warranty. The Blaze 2000 has no warranty either; the other LED headlight kits in this category have a 1-year replacement warranty from the seller."
       },
       {
         "q": "Which LED headlight brands are listed?",
-        "a": "Kits with the brand printed on the box: REGO Racing ({price:1001} for the Rose Gold Edition, {price:1006} for the Collector's Tin Box and {price:1007} for the Gold Edition), MOTHER ({price:1004} for the Green Racing Series, {price:1002} for the 6-Copper Professional), B Pro ({price:1003}), SH PRo M82 ({price:1011}) and KTM AI Bluetooth ({price:1005}). Blaze is {price:1054} and M8 Pro is {price:1053}. The V-150 kit is {price:1009}."
+        "a": "Kits with the brand printed on the box: REGO Racing ({price:1001} for the Rose Gold Edition, {price:1006} for the Collector's Tin Box and {price:1007} for the Gold Edition), MOTHER ({price:1004} for the Green Racing Series, {price:1002} for the 6-Copper Professional), B Pro ({price:1003}), SH PRo M82 ({price:1011}) and KTM AI Bluetooth ({price:1005}). Blaze is {price:1055} for the 2000 and {price:1054} for the 18000W, and M8 Pro is {price:1053}. The V-150 kit is {price:1009}."
       },
       {
         "q": "Do these LED headlights use the H4 socket?",
@@ -84,7 +84,7 @@
       },
       {
         "q": "Which kits stop the bulb-failure warning (CANBUS)?",
-        "a": "The B Pro 8 Copper kit ({price:1003}) has a CANBUS error canceller built in, and the MOTHER 6-Copper Professional kit ({price:1002}) comes with six external CANBUS resistor blocks. The Blaze kit ({price:1054}) also has CANBUS built in."
+        "a": "The B Pro 8 Copper kit ({price:1003}) has a CANBUS error canceller built in, and the MOTHER 6-Copper Professional kit ({price:1002}) comes with six external CANBUS resistor blocks. The Blaze 18000W kit ({price:1054}) also has CANBUS built in."
       },
       {
         "q": "Is fitting available for LED headlights?",

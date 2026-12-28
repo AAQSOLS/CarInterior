@@ -747,5 +747,23 @@
         <g:price>0 PKR</g:price>
       </g:shipping>
     </item>
+    <item>
+      <g:id>CI-HL-030</g:id>
+      <g:title>Blaze 2000 LED Headlight Kit (Pair)</g:title>
+      <g:description>LED headlights. Smaller and lower-priced Blaze headlight kit; 6500K white light, 12V (driver label, H4 kit); Separate driver (ballast) on each bulb.</g:description>
+      <g:link>https://www.carinterior.pk/p/blaze-2000-led-headlight-kit-pair-1055/</g:link>
+      <g:image_link>https://www.carinterior.pk/images-opt/og/050/blaze-2000-h4-led-headlight-two-sets.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>5500 PKR</g:price>
+      <g:brand>Blaze</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories</g:google_product_category>
+      <g:shipping>
+        <g:country>PK</g:country>
+        <g:service>Standard Express COD</g:service>
+        <g:price>0 PKR</g:price>
+      </g:shipping>
+    </item>
   </channel>
 </rss>

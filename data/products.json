@@ -1523,7 +1523,7 @@
       },
       {
         "q": "Does the M8 Pro LED headlight have a warranty?",
-        "a": "No. The M8 Pro kit has no warranty. If you want a warranty, look at the other LED headlight kits here, which have a 1-year replacement warranty from the seller."
+        "a": "No. The M8 Pro kit has no warranty. If you want a warranty, look at the other LED headlight kits here: all of them except the Blaze 2000 have a 1-year replacement warranty from the seller."
       },
       {
         "q": "How many watts is the M8 Pro LED headlight?",
@@ -1596,6 +1596,62 @@
       {
         "q": "What is in the case?",
         "a": "Two LED bulbs, two drivers and an instruction card, packed in foam in a metal carry case."
+      }
+    ]
+  },
+  {
+    "id": 1055,
+    "sku": "CI-HL-030",
+    "status": "active",
+    "name": "Blaze 2000 LED Headlight Kit (Pair)",
+    "no_warranty": true,
+    "brand": "Blaze",
+    "seller_id": "S001",
+    "category": "headlights",
+    "socket": "H4 / H11 / 9005 / 9006",
+    "fits_by_socket": true,
+    "price": 5500,
+    "tier": "Standard",
+    "images": [
+      "images/050/blaze-2000-h4-led-headlight-two-sets.jpg",
+      "images/050/blaze-2000-h4-led-bulb-real-photo.jpg",
+      "images/050/blaze-2000-h4-led-headlight-lights-on.jpg",
+      "images/050/blaze-2000-h4-led-bulb-driver-real-photo.jpg",
+      "images/050/blaze-2000w-led-headlight-box.jpg"
+    ],
+    "image_alt": [
+      "Two separate Blaze 2000 H4 LED headlight bulbs, each with its own driver",
+      "Real photo of the Blaze 2000 H4 LED bulb: two LED chips, H4 collar and black fins",
+      "Blaze 2000 H4 LED headlight bulbs switched on",
+      "Real photo of the Blaze 2000 LED bulb with its driver, label H4 12V 6500K",
+      "Real photo of the Blaze 2000W LED headlight box"
+    ],
+    "specs": [
+      "Smaller and lower-priced Blaze headlight kit",
+      "6500K white light, 12V (driver label, H4 kit)",
+      "Separate driver (ballast) on each bulb",
+      "Finned black cooling base",
+      "One box holds one pair (2 bulbs)",
+      "Tell the shop your socket on the confirmation call"
+    ],
+    "description": [
+      "The Blaze 2000 is the small brother of the Blaze 18000W kit. It costs much less and comes in a black and blue box. Each bulb has its own separate driver, and the light is 6500K white, as printed on the driver. This kit has no warranty.",
+      "It is sold as a separate kit for each socket: H4, H11, 9005 or 9006. The bulb in our photos is the H4 one. One H4 pair gives both the low and the high beam, while an H11, 9005 or 9006 pair does one beam, low or high.",
+      "The 2000W on the box is the maker's figure and not the power the bulb uses, so do not compare kits by it. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
+    ],
+    "cars": "Fit depends on the socket: H4, H11, 9005 or 9006. Tell us your car model and year, and the shop confirms the socket before dispatch",
+    "faq": [
+      {
+        "q": "What is the difference between the Blaze 2000 and the Blaze 18000W?",
+        "a": "The Blaze 2000 is the smaller, lower-priced kit in a printed box. The Blaze 18000W has 4 copper pipes, CANBUS built in, a metal carry case and a 1-year replacement warranty. The Blaze 2000 has no warranty."
+      },
+      {
+        "q": "Is the Blaze 2000 really 2000 watts?",
+        "a": "No. 2000W is the maker's figure printed on the box, not the power the bulb uses."
+      },
+      {
+        "q": "Is the price for one bulb or two?",
+        "a": "The price is for one box with two bulbs, one for each side of the car."
       }
     ]
   }

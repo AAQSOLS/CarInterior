@@ -215,6 +215,11 @@ var CATALOG = {
     "name": "Blaze 18000W LED Headlight Kit (Pair)",
     "price": 13500,
     "seller_id": "S001"
+  },
+  "CI-HL-030": {
+    "name": "Blaze 2000 LED Headlight Kit (Pair)",
+    "price": 5500,
+    "seller_id": "S001"
   }
 };
 

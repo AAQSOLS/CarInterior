@@ -165,8 +165,9 @@ HJG_UNITS = {"pair": "a pair", "piece": "1 piece"}
 HJG_CODE_RE = re.compile(r"[A-Z0-9]+(?:-[A-Z0-9]+)*")
 # A guide that says in its own words which kit is the lowest-priced one of a category: (guide, category key, product
 # id). The build fails when that product is no longer the single lowest-priced live item, so the sentence is rewritten
-# before it can be wrong. The product's own description and the category text say the same thing.
-LOWEST_PRICE_CLAIMS = (("guides/cheap-led-headlights-pakistan/index.html", "headlights", 1053),)
+# before it can be wrong. The product's own description and the category text say the same thing. The last field names
+# every product of the category that the guide says has no warranty (28 Dec 2026: M8 Pro and Blaze 2000).
+LOWEST_PRICE_CLAIMS = (("guides/cheap-led-headlights-pakistan/index.html", "headlights", 1053, (1053, 1055)),)
 # The socket-by-car table (SOCKETS region) is built from the product fitment notes, which were copied across products
 # and are not checked per model. keywords.md: socket facts for each model must be checked with the shop before a
 # finder is published. Set this to True only after the shop has confirmed the socket for each car in the table.
@@ -3215,8 +3216,8 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
             if found != want:
                 errors.append(f"{rel}: the {name} region must list the {len(want)} lowest-priced items, cheapest first")
     #     d. A guide that says in its own words which kit is the lowest-priced, and that every other kit of the
-    #        category has the seller's warranty (LOWEST_PRICE_CLAIMS).
-    for rel, key, pid in LOWEST_PRICE_CLAIMS:
+    #        category, except the ones it names, has the seller's warranty (LOWEST_PRICE_CLAIMS).
+    for rel, key, pid, bare in LOWEST_PRICE_CLAIMS:
         if rel not in hand_pages:
             continue
         items = (site.cat_by_key.get(key) or {}).get("items") or []
@@ -3225,9 +3226,9 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
             errors.append(f"{rel}: says product {pid} is the lowest-priced of {key}, but the lowest-priced now "
                           f"{'is' if len(lowest) == 1 else 'are'} {', '.join(map(str, lowest)) or 'none'}; rewrite "
                           "the page (and LOWEST_PRICE_CLAIMS)")
-        if [p["id"] for p in items if warranty_line(p) != LED_WARRANTY_LINE] != [pid]:
-            errors.append(f"{rel}: says product {pid} is the only one of {key} without the seller's warranty, which "
-                          "is no longer so; rewrite the page")
+        if {p["id"] for p in items if warranty_line(p) != LED_WARRANTY_LINE} != set(bare):
+            errors.append(f"{rel}: says only {', '.join(map(str, bare))} of {key} have no warranty from the seller, "
+                          "which is no longer so; rewrite the page (and LOWEST_PRICE_CLAIMS)")
     #     e. NO WARRANTY, said plainly (owner, 28 Dec 2026). A guide or a category page that links to a product
     #        without a warranty and speaks of a warranty anywhere must also say that this product has none.
     unwarranted = [p for p in site.products if p.get("no_warranty")]
