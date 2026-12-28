@@ -212,6 +212,9 @@ RIGHT_FIT_LINE = ("On the confirmation call, tell us your car. If the item does 
 #    a typed warranty spec on an LED product, so two different warranties cannot appear on one page.
 LED_WARRANTY_CATEGORIES = ("headlights", "interior_leds", "projectors", "fog_lights", "offroad_lights", "motorcycle_leds")
 LED_WARRANTY_LINE = "1-year replacement warranty from the seller"
+#    Exception (owner, 28 Dec 2026: "m8 pro no warranty"): "no_warranty": true in data/products.json gives an LED
+#    product NO_WARRANTY_LINE instead. policies/returns/index.html names the exception by hand.
+NO_WARRANTY_LINE = "No warranty on this kit"
 VIDEO_MAX_MB = 20  # a product video; the deploy build refuses any file over 25 MB
 # 2. Seat covers (poshish) are made to order: ready in 3 to 5 days, no change-of-mind returns, and a wrong fit or a
 #    fault is fixed or remade free. These products get their own handling time and return policy in the markup, and
@@ -776,6 +779,8 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
                 errors.append(f"{ref}: fits_by_socket is only for a bulb kit sold in two or more different sockets, written "
                               "in its 'socket' field as 'H4 / H11' (a category whose fitment_mode is part-size). A "
                               "kit that exists in one socket must not be shown for every car")
+        if "no_warranty" in p and (p["no_warranty"] is not True or p.get("category") not in LED_WARRANTY_CATEGORIES):
+            errors.append(f"{ref}: no_warranty must be true and is only for an LED light (or leave it out)")
         if p.get("category") in LED_WARRANTY_CATEGORIES and isinstance(p.get("specs", []), list):
             for line in p.get("specs", []):
                 if isinstance(line, str) and re.search(r"warrant", line, re.I):
@@ -827,7 +832,8 @@ class Site:
             p["car_slugs"] = []
             # CATEGORY LINES: the LED warranty is the last spec line; made-to-order terms are "notes".
             if p["category"] in LED_WARRANTY_CATEGORIES:
-                p["specs"] = [s for s in p.get("specs", []) if s.strip()] + [LED_WARRANTY_LINE]
+                p["specs"] = [s for s in p.get("specs", []) if s.strip()] + [
+                    NO_WARRANTY_LINE if p.get("no_warranty") else LED_WARRANTY_LINE]
             if made_to_order(p):
                 p["notes"] = [MADE_TO_ORDER_LINE, MADE_TO_ORDER_RETURNS]
         self.by_url = {p["url"]: p for p in self.products}
@@ -2685,9 +2691,12 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
             continue
         p, html, path = site.by_url[pg["path"]], pg["html"], pg["path"]
         q = embedded_by_url.get(path, {})
-        is_led = p["category"] in LED_WARRANTY_CATEGORIES
+        is_led = p["category"] in LED_WARRANTY_CATEGORIES and not p.get("no_warranty")
+        if p.get("no_warranty") and (f"<li>{esc(NO_WARRANTY_LINE)}</li>" not in html
+                                     or NO_WARRANTY_LINE not in q.get("specs", [])):
+            errors.append(f"{path}: must say {NO_WARRANTY_LINE!r} on the page and in the quick view")
         if (f"<li>{esc(LED_WARRANTY_LINE)}</li>" in html) != is_led or (LED_WARRANTY_LINE in q.get("specs", [])) != is_led:
-            errors.append(f"{path}: the LED warranty line must be on every LED light (page and quick view) and on "
+            errors.append(f"{path}: the LED warranty line must be on every LED light with a warranty (page and quick view) and on "
                           "no other product")
         offers = [n.get("offers") or {} for n in ld_nodes(html, path, []) if n.get("@type") == "Product"]
         offer = offers[0] if offers else {}

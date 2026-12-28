@@ -1465,6 +1465,7 @@
     "sku": "CI-HL-028",
     "status": "active",
     "name": "M8 Pro LED Headlight Kit (Pair)",
+    "no_warranty": true,
     "brand": "M8 Pro",
     "seller_id": "S001",
     "category": "headlights",
@@ -1492,7 +1493,7 @@
       "Tell the shop your socket on the confirmation call"
     ],
     "description": [
-      "The M8 Pro is the lowest-priced LED headlight kit in this shop. It is for drivers who want to change from halogen bulbs to LED on a small budget. Each bulb has its own separate driver.",
+      "The M8 Pro is the lowest-priced LED headlight kit in this shop. It is for drivers who want to change from halogen bulbs to LED on a small budget. Each bulb has its own separate driver. At this price the kit has no warranty.",
       "It is sold as a separate kit for each socket: H4, H11 or 9005. One box holds one pair, which is two bulbs. One H4 pair gives both the low and the high beam, while an H11 or 9005 pair does one beam, low or high.",
       "The box carries large marketing numbers, so do not compare kits by them. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
     ],
