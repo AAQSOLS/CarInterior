@@ -166,7 +166,8 @@ HJG_CODE_RE = re.compile(r"[A-Z0-9]+(?:-[A-Z0-9]+)*")
 # A guide that says in its own words which kit is the lowest-priced one of a category: (guide, category key, product
 # id). The build fails when that product is no longer the single lowest-priced live item, so the sentence is rewritten
 # before it can be wrong. The product's own description and the category text say the same thing. The last field names
-# every product of the category that the guide says has no warranty (28 Dec 2026: M8 Pro and Blaze 2000).
+# every product of the category that the guide names as not having the 1-year warranty (28 Dec 2026: M8 Pro has none,
+# Blaze 2000 has 6 months).
 LOWEST_PRICE_CLAIMS = (("guides/cheap-led-headlights-pakistan/index.html", "headlights", 1053, (1053, 1055)),)
 # The socket-by-car table (SOCKETS region) is built from the product fitment notes, which were copied across products
 # and are not checked per model. keywords.md: socket facts for each model must be checked with the shop before a
@@ -267,6 +268,8 @@ LED_WARRANTY_LINE = "1-year replacement warranty from the seller"
 #    Exception (owner, 28 Dec 2026: "m8 pro no warranty"): "no_warranty": true in data/products.json gives an LED
 #    product NO_WARRANTY_LINE instead. policies/returns/index.html names the exception by hand.
 NO_WARRANTY_LINE = "No warranty on this kit"
+#    A shorter warranty (owner, 28 Dec 2026: Blaze 2000, 6 months): "warranty_months": 6 gives SHORT_WARRANTY_LINE.
+SHORT_WARRANTY_LINE = "{months}-month warranty from the seller"
 VIDEO_MAX_MB = 20  # a product video; the deploy build refuses any file over 25 MB
 # 2. Seat covers (poshish) are made to order: ready in 3 to 5 days, no change-of-mind returns, and a wrong fit or a
 #    fault is fixed or remade free. These products get their own handling time and return policy in the markup, and
@@ -897,6 +900,10 @@ def check_data(products: list[dict], sellers: list[dict], categories: list[dict]
                               "kit that exists in one socket must not be shown for every car")
         if "no_warranty" in p and (p["no_warranty"] is not True or p.get("category") not in LED_WARRANTY_CATEGORIES):
             errors.append(f"{ref}: no_warranty must be true and is only for an LED light (or leave it out)")
+        if "warranty_months" in p and (type(p["warranty_months"]) is not int or not 1 <= p["warranty_months"] <= 11
+                                       or p.get("no_warranty") or p.get("category") not in LED_WARRANTY_CATEGORIES):
+            errors.append(f"{ref}: warranty_months must be 1 to 11, only for an LED light without no_warranty (or leave "
+                          "it out for the 1-year warranty)")
         if p.get("category") in LED_WARRANTY_CATEGORIES and isinstance(p.get("specs", []), list):
             for line in p.get("specs", []):
                 if isinstance(line, str) and re.search(r"warrant", line, re.I):
@@ -948,8 +955,7 @@ class Site:
             p["car_slugs"] = []
             # CATEGORY LINES: the LED warranty is the last spec line; made-to-order terms are "notes".
             if p["category"] in LED_WARRANTY_CATEGORIES:
-                p["specs"] = [s for s in p.get("specs", []) if s.strip()] + [
-                    NO_WARRANTY_LINE if p.get("no_warranty") else LED_WARRANTY_LINE]
+                p["specs"] = [s for s in p.get("specs", []) if s.strip()] + [warranty_line(p)]
             if made_to_order(p):
                 p["notes"] = [MADE_TO_ORDER_LINE, MADE_TO_ORDER_RETURNS]
         self.by_url = {p["url"]: p for p in self.products}
@@ -2432,6 +2438,8 @@ def warranty_line(p: dict) -> str:
     """The warranty line of an LED light as its page prints it (CATEGORY LINES), or "" for other products."""
     if p["category"] not in LED_WARRANTY_CATEGORIES:
         return ""
+    if p.get("warranty_months"):
+        return SHORT_WARRANTY_LINE.format(months=p["warranty_months"])
     return NO_WARRANTY_LINE if p.get("no_warranty") else LED_WARRANTY_LINE
 
 
@@ -2995,12 +3003,12 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
             continue
         p, html, path = site.by_url[pg["path"]], pg["html"], pg["path"]
         q = embedded_by_url.get(path, {})
-        is_led = p["category"] in LED_WARRANTY_CATEGORIES and not p.get("no_warranty")
-        if p.get("no_warranty") and (f"<li>{esc(NO_WARRANTY_LINE)}</li>" not in html
-                                     or NO_WARRANTY_LINE not in q.get("specs", [])):
-            errors.append(f"{path}: must say {NO_WARRANTY_LINE!r} on the page and in the quick view")
+        own_line = warranty_line(p)
+        is_led = own_line == LED_WARRANTY_LINE
+        if own_line and (f"<li>{esc(own_line)}</li>" not in html or own_line not in q.get("specs", [])):
+            errors.append(f"{path}: must say {own_line!r} on the page and in the quick view")
         if (f"<li>{esc(LED_WARRANTY_LINE)}</li>" in html) != is_led or (LED_WARRANTY_LINE in q.get("specs", [])) != is_led:
-            errors.append(f"{path}: the LED warranty line must be on every LED light with a warranty (page and quick view) and on "
+            errors.append(f"{path}: the LED warranty line must be on every LED light with the 1-year warranty (page and quick view) and on "
                           "no other product")
         offers = [n.get("offers") or {} for n in ld_nodes(html, path, []) if n.get("@type") == "Product"]
         offer = offers[0] if offers else {}
@@ -3227,7 +3235,7 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
                           f"{'is' if len(lowest) == 1 else 'are'} {', '.join(map(str, lowest)) or 'none'}; rewrite "
                           "the page (and LOWEST_PRICE_CLAIMS)")
         if {p["id"] for p in items if warranty_line(p) != LED_WARRANTY_LINE} != set(bare):
-            errors.append(f"{rel}: says only {', '.join(map(str, bare))} of {key} have no warranty from the seller, "
+            errors.append(f"{rel}: says only {', '.join(map(str, bare))} of {key} do not have the 1-year warranty, "
                           "which is no longer so; rewrite the page (and LOWEST_PRICE_CLAIMS)")
     #     e. NO WARRANTY, said plainly (owner, 28 Dec 2026). A guide or a category page that links to a product
     #        without a warranty and speaks of a warranty anywhere must also say that this product has none.

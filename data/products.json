@@ -1523,7 +1523,7 @@
       },
       {
         "q": "Does the M8 Pro LED headlight have a warranty?",
-        "a": "No. The M8 Pro kit has no warranty. If you want a warranty, look at the other LED headlight kits here: all of them except the Blaze 2000 have a 1-year replacement warranty from the seller."
+        "a": "No. The M8 Pro kit has no warranty. If you want a warranty, look at the other LED headlight kits here: the Blaze 2000 has a 6-month warranty, and the others have a 1-year replacement warranty from the seller."
       },
       {
         "q": "How many watts is the M8 Pro LED headlight?",
@@ -1604,7 +1604,7 @@
     "sku": "CI-HL-030",
     "status": "active",
     "name": "Blaze 2000 LED Headlight Kit (Pair)",
-    "no_warranty": true,
+    "warranty_months": 6,
     "brand": "Blaze",
     "seller_id": "S001",
     "category": "headlights",
@@ -1635,7 +1635,7 @@
       "Tell the shop your socket on the confirmation call"
     ],
     "description": [
-      "The Blaze 2000 is the small brother of the Blaze 18000W kit. It costs much less and comes in a black and blue box. Each bulb has its own separate driver, and the light is 6500K white, as printed on the driver. This kit has no warranty.",
+      "The Blaze 2000 is the small brother of the Blaze 18000W kit. It costs much less and comes in a black and blue box. Each bulb has its own separate driver, and the light is 6500K white, as printed on the driver. It has a 6-month warranty from the seller.",
       "It is sold as a separate kit for each socket: H4, H11, 9005 or 9006. The bulb in our photos is the H4 one. One H4 pair gives both the low and the high beam, while an H11, 9005 or 9006 pair does one beam, low or high.",
       "The 2000W on the box is the maker's figure and not the power the bulb uses, so do not compare kits by it. The order form does not ask for a socket, so write your car model and year in it and confirm the socket with the shop when it calls you before dispatch."
     ],
@@ -1643,7 +1643,7 @@
     "faq": [
       {
         "q": "What is the difference between the Blaze 2000 and the Blaze 18000W?",
-        "a": "The Blaze 2000 is the smaller, lower-priced kit in a printed box. The Blaze 18000W has 4 copper pipes, CANBUS built in, a metal carry case and a 1-year replacement warranty. The Blaze 2000 has no warranty."
+        "a": "The Blaze 2000 is the smaller, lower-priced kit in a printed box. The Blaze 18000W has 4 copper pipes, CANBUS built in, a metal carry case and a 1-year replacement warranty. The Blaze 2000 has a 6-month warranty."
       },
       {
         "q": "Is the Blaze 2000 really 2000 watts?",
