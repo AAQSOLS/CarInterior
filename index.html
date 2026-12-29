@@ -211,6 +211,9 @@
   <!-- Inter, served from our own site (SIL Open Font License). Preload + font-display:optional means the text never
        jumps: if the font is late on a slow phone, that one page view keeps the phone's own font. -->
   <link rel="preload" href="/assets/fonts/inter-latin-300-900.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The first Featured photo, the largest picture on a phone's first screen: fetched before the script draws the row.
+       Must be the first photo renderFeatured() draws (checked in scripts/test-storefront.js). -->
+  <link rel="preload" href="/images-opt/thumb/product%20001/001.webp" as="image" type="image/webp" media="(max-width: 600px)" fetchpriority="high">
   <noscript><style>.feat-section{display:none}</style></noscript>
 
   <script src="/js/config.js"></script>
@@ -4059,7 +4062,7 @@
     // Same layout and classes as home_card() in scripts/build-seo-pages.py (the pre-rendered cards): change both
     // together. The image and the title are real links to the product page; see the productGrid click handler.
     // No tier label (Premium / Ultra / ...): those words were not product facts (homepage pass, 2026-12-07).
-    // eager (true only for the first search results): the photo loads at once instead of waiting to come near the screen.
+    // eager (true only for the first search results and the first two Featured cards): the photo loads at once instead of waiting to come near the screen.
     function cardHtml(p, eager) {
         const url = esc(p.url || '#');
         const sku = esc(p.sku);
@@ -4103,7 +4106,7 @@
       const rail = document.getElementById('featuredRail');
       if (!rail) return;
       const picks = FEATURED_CATEGORIES.map(c => products.find(p => p.category === c)).filter(Boolean);
-      rail.innerHTML = picks.map(cardHtml).join('');
+      rail.innerHTML = picks.map((p, i) => cardHtml(p, i < 2)).join('');
     }
 
     // Card links open the product page for crawlers and for ctrl, shift, cmd or middle click (new tab or window).

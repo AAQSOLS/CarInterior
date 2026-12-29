@@ -197,6 +197,16 @@ const cardFitNote = vm.runInContext("cardFitNote", page), shownFor = vm.runInCon
     many.n > 2 && many.tail.startsWith("results for ") && many.few === "product-grid" &&
     none.tail === "products" && !none.lead && none.clear && none.few === "product-grid", JSON.stringify({ one, many, none }));
 }
+// The phone preload in the head must be the photo that renderFeatured() draws first; otherwise phones download a photo for nothing.
+{
+  const picks = /const FEATURED_CATEGORIES = \[[\s\S]*?\];/.exec(mainScript);
+  vm.runInContext(`${picks[0]}\n${extract("renderFeatured")}\nrenderFeatured();`, page);
+  const imgs = [...el("featuredRail").innerHTML.matchAll(/<img src="([^"]+)"[^>]*? loading="(\w+)"/g)];
+  const preload = (/<link rel="preload" href="([^"]+)" as="image"/.exec(html) || [])[1] || "none";
+  check("featured row: the photo preloaded for phones is the first photo of the row, and only the first two photos load at once",
+    imgs.length > 2 && decodeURI(preload).slice(1) === decode(imgs[0][1]) && imgs.every((m, i) => m[2] === (i < 2 ? "eager" : "lazy")),
+    `preload ${preload}, first photo ${imgs[0] && imgs[0][1]}, ${imgs.map(m => m[2]).join()}`);
+}
 const bootAt = mainScript.search(/^ {4}render(?:Featured|Products)\(\);/m);
 check("the page starts with no car picked, and the car-pick rule is declared before the page's first render",
   START_STATE.selectedCar === "" && START_STATE.finderCar === null && START_STATE.catalogExpanded === false && bootAt > 0 &&
