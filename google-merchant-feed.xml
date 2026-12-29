@@ -765,5 +765,59 @@
         <g:price>0 PKR</g:price>
       </g:shipping>
     </item>
+    <item>
+      <g:id>CI-FL-002</g:id>
+      <g:title>LIU HJG H-P115 3 Lens Fog Light (Pair)</g:title>
+      <g:description>Car fog lights. Sold as a pair: two lights with 3 projector lenses each; White, yellow and off-white light; Red parking light.</g:description>
+      <g:link>https://www.carinterior.pk/p/liu-hjg-h-p115-3-lens-led-fog-light-pair-1056/</g:link>
+      <g:image_link>https://www.carinterior.pk/images-opt/og/051/liu-hjg-h-p115-3-lens-fog-light-pair.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>15900 PKR</g:price>
+      <g:brand>LIU HJG</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories</g:google_product_category>
+      <g:shipping>
+        <g:country>PK</g:country>
+        <g:service>Standard Express COD</g:service>
+        <g:price>0 PKR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>CI-FL-003</g:id>
+      <g:title>LIU HJG S124 3 Lens Fog Light (Pair)</g:title>
+      <g:description>Car fog lights. Sold as a pair: two lights with 3 projector lenses each; White and yellow light; Slim, flat body with a cooling fan.</g:description>
+      <g:link>https://www.carinterior.pk/p/liu-hjg-s124-3-lens-led-fog-light-with-fan-pair-1057/</g:link>
+      <g:image_link>https://www.carinterior.pk/images-opt/og/052/liu-hjg-s124-3-lens-fog-light-pair.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>12900 PKR</g:price>
+      <g:brand>LIU HJG</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories</g:google_product_category>
+      <g:shipping>
+        <g:country>PK</g:country>
+        <g:service>Standard Express COD</g:service>
+        <g:price>0 PKR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>CI-BK-004</g:id>
+      <g:title>LIU HJG J-C20 Bike Light, 3 LED</g:title>
+      <g:description>Bike LED lights. Sold as one piece: one light with 3 lenses; Modes: parking, yellow, white, high and flasher; Red and blue parking light.</g:description>
+      <g:link>https://www.carinterior.pk/p/liu-hjg-j-c20-3-led-bike-light-1-piece-1058/</g:link>
+      <g:image_link>https://www.carinterior.pk/images-opt/og/053/liu-hjg-j-c20-bike-light.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>1800 PKR</g:price>
+      <g:brand>LIU HJG</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories</g:google_product_category>
+      <g:shipping>
+        <g:country>PK</g:country>
+        <g:service>Standard Express COD</g:service>
+        <g:price>250 PKR</g:price>
+      </g:shipping>
+    </item>
   </channel>
 </rss>

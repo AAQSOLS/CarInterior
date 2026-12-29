@@ -3205,9 +3205,15 @@ def check_build(site: Site, pages: list[dict], index_html: str, sitemap_urls: li
         if len(lists) != 1 or lists[0].get("numberOfItems") != len(site.hjg):
             errors.append(f"{HJG_GUIDE}: needs one ItemList with the {len(site.hjg)} models (HJGLD region)")
         with_page = [m["product"] for m in site.hjg if m["product"]]
-        if (LED_WARRANTY_LINE in main_text(hub)
-                and not (with_page and all(warranty_line(p) == LED_WARRANTY_LINE for p in with_page))):
+        # Since 29 Dec 2026 some listed lights have the warranty and some have none: the sentence may stand only when
+        # a listed product has it, and every model without a warranty must be named in a "no warranty" sentence.
+        said = main_text(hub)
+        if LED_WARRANTY_LINE in said and not any(warranty_line(p) == LED_WARRANTY_LINE for p in with_page):
             errors.append(f"{HJG_GUIDE}: says {LED_WARRANTY_LINE!r}, which no listed product page says")
+        bare_text = " ".join(s for s in re.split(r"(?<=[.!?])\s+", said) if re.search(r"\bno warranty\b", s, re.I))
+        for m in site.hjg:
+            if m["product"] and m["product"].get("no_warranty") and m["code"] not in bare_text:
+                errors.append(f"{HJG_GUIDE}: {m['code']} has no warranty, so the page must say so by its model code")
     #     b. An order button has no number in the page: js/tracking.js builds the link from js/config.js on click, so
     #        a hand-written page with such a button must load both.
     for rel, text in hand_pages.items():

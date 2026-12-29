@@ -488,7 +488,7 @@ const hub = "/guides/liu-hjg-fog-lights-price-pakistan/", cheap = "/guides/cheap
 const hjgProduct = catalog.products.find(p => hjgList.models.some(m => m.product_id === p.id));
 const linkGaps = [["categories/fog-lights/index.html", hub], [hjgProduct ? `${hjgProduct.url.slice(1)}index.html` : "", hub],
   ["categories/led-headlights/index.html", cheap], ["guides/led-headlights-price-pakistan/index.html", cheap],
-  ...noWarranty.flatMap(p => [["categories/led-headlights/index.html", p.url], ["guides/led-headlights-price-pakistan/index.html", p.url], [CHEAP_PAGE, p.url]])]
+  ...noWarranty.filter(p => p.category === "headlights").flatMap(p => [["categories/led-headlights/index.html", p.url], ["guides/led-headlights-price-pakistan/index.html", p.url], [CHEAP_PAGE, p.url]])]
   .filter(([rel, target]) => !rel || !linkedFrom(rel, target)).map(([rel, target]) => `${rel} -> ${target}`);
 check("new guides: the fog light category and the LIU HJG product page link to the price list; the LED headlight category and the bulb size guide link to the low-price page and to the M8 Pro; the home page and llms.txt list both guides",
   linkGaps.length === 0 && [hub, cheap].every(u => html.includes(`href="${u}"`) && read("llms.txt").includes(SITE + u) && read("sitemap.xml").includes(`<loc>${SITE + u}</loc>`)),

@@ -220,6 +220,21 @@ var CATALOG = {
     "name": "Blaze 2000 LED Headlight Kit (Pair)",
     "price": 5500,
     "seller_id": "S001"
+  },
+  "CI-FL-002": {
+    "name": "LIU HJG H-P115 3-Lens LED Fog Light (Pair)",
+    "price": 15900,
+    "seller_id": "S001"
+  },
+  "CI-FL-003": {
+    "name": "LIU HJG S124 3-Lens LED Fog Light with Fan (Pair)",
+    "price": 12900,
+    "seller_id": "S001"
+  },
+  "CI-BK-004": {
+    "name": "LIU HJG J-C20 3-LED Bike Light (1 Piece)",
+    "price": 1800,
+    "seller_id": "S001"
   }
 };
 

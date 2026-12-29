@@ -1446,11 +1446,11 @@
       },
       {
         "q": "Do you have other HJG lights, such as 3 lens or mini projector lights?",
-        "a": "Yes. The LIU HJG price list on CarInterior.pk has {hjg:count} models from {hjg:from} to {hjg:to}, with 3 lens, dual projector and slim mini projector lights. The other models are ordered on WhatsApp from that list."
+        "a": "Yes. The 3 lens pairs are the H-P115 at {price:1056} and the slim S124 at {price:1057}. The LIU HJG price list on CarInterior.pk shows all {hjg:count} models, from {hjg:from} to {hjg:to}; models without a page of their own are ordered on WhatsApp from that list."
       },
       {
         "q": "Is this the small HJG light for motorcycles?",
-        "a": "No. HJG is also a well-known name for small motorcycle lights. This is the large 4-lens light for cars, and the price is for two lights."
+        "a": "No. This is the large 4-lens light for cars, and the price is for two lights. The small HJG light for motorcycles is the J-C20, at {price:1058} for one piece."
       },
       {
         "q": "Should I use white or yellow light in fog?",
@@ -1652,6 +1652,202 @@
       {
         "q": "Is the price for one bulb or two?",
         "a": "The price is for one box with two bulbs, one for each side of the car."
+      }
+    ]
+  },
+  {
+    "id": 1056,
+    "sku": "CI-FL-002",
+    "status": "active",
+    "name": "LIU HJG H-P115 3-Lens LED Fog Light (Pair)",
+    "headline": "LIU HJG H-P115 3 Lens Fog Light (Pair)",
+    "meta": "LIU HJG H-P115 3 lens fog light price in Pakistan: {price:1056} a pair. White and yellow light, red parking light, 3 cooling fans. Cash on delivery.",
+    "no_warranty": true,
+    "brand": "LIU HJG",
+    "seller_id": "S001",
+    "category": "fog_lights",
+    "socket": "Universal",
+    "price": 15900,
+    "tier": "Premium",
+    "images": [
+      "images/051/liu-hjg-h-p115-3-lens-fog-light-pair.jpg",
+      "images/051/liu-hjg-h-p115-red-parking-light.jpg",
+      "images/051/liu-hjg-h-p115-yellow-light-on.jpg",
+      "images/051/liu-hjg-h-p115-three-cooling-fans.jpg",
+      "images/051/liu-hjg-h-p115-box-200w.jpg"
+    ],
+    "image_alt": [
+      "Pair of LIU HJG H-P115 3-lens LED fog lights",
+      "Real photo of the LIU HJG H-P115 with its red parking light on",
+      "Real photo of the LIU HJG H-P115 giving yellow light",
+      "Real photo of the three cooling fans on the LIU HJG H-P115",
+      "Real photo of the LIU HJG box: the 3-lens light on it is marked 200W"
+    ],
+    "specs": [
+      "Sold as a pair: two lights with 3 projector lenses each",
+      "White, yellow and off-white light",
+      "Red parking light",
+      "3 cooling fans in each light",
+      "Maker's box rating for the 3-lens light: 200W, IP68 waterproof",
+      "Runs on DC 12V to 80V",
+      "Two types of mounting brackets and plug-in wiring units in the box"
+    ],
+    "description": [
+      "The LIU HJG H-P115 is the 3-lens version of our big 4-lens HJG fog light. You get two lights, one for each side of the car, with three projector lenses in each. They give white, yellow or off-white light, and they also have a red parking light.",
+      "Strong LEDs get hot, so each light has three small cooling fans built into its body. The box also holds two types of mounting brackets and plug-in wiring units, so you do not join the wires of the light by hand.",
+      "These lights have no warranty. The 200W on the box is the maker's rating. Measure the space where the lights will go before you order, leave a gap around them so the fans get air, and let an auto electrician connect the power with a relay and a fuse of its own."
+    ],
+    "cars": "Universal: any car with enough room behind the grille or on the bumper",
+    "spec_table": {
+      "Model": "H-P115",
+      "Also called": "HJG 3 lens light, grill light, projector fog light"
+    },
+    "faq": [
+      {
+        "q": "What is the HJG 3 lens fog light price in Pakistan?",
+        "a": "The LIU HJG H-P115 3 lens fog light is {price:1056} for the pair on CarInterior.pk. The S124, the lower-priced 3 lens pair, is {price:1057}. Both come with cash on delivery across Pakistan."
+      },
+      {
+        "q": "What is the difference between the 3 lens and the 4 lens HJG light?",
+        "a": "The H-P115 has 3 lenses and 3 fans in each light, and the 4 lens H-P116 has 4 of each. The maker's box marks them 200W and 240W. The 4 lens pair is {price:1052} and has a 1-year replacement warranty; the H-P115 has no warranty."
+      },
+      {
+        "q": "Is the price for one light or two?",
+        "a": "The price is for the pair: two lights, one for each side of the car."
+      },
+      {
+        "q": "Is the LIU HJG H-P115 waterproof?",
+        "a": "The maker's box says IP68 waterproof. Keep the wiring unit and the plugs where water does not collect."
+      }
+    ]
+  },
+  {
+    "id": 1057,
+    "sku": "CI-FL-003",
+    "status": "active",
+    "name": "LIU HJG S124 3-Lens LED Fog Light with Fan (Pair)",
+    "headline": "LIU HJG S124 3 Lens Fog Light (Pair)",
+    "meta": "LIU HJG S124 3 lens fog light with fan, price in Pakistan: {price:1057} a pair. Slim body, white and yellow light. Cash on delivery.",
+    "no_warranty": true,
+    "brand": "LIU HJG",
+    "seller_id": "S001",
+    "category": "fog_lights",
+    "socket": "Universal",
+    "price": 12900,
+    "tier": "Premium",
+    "images": [
+      "images/052/liu-hjg-s124-3-lens-fog-light-pair.jpg",
+      "images/052/liu-hjg-s124-white-light-on-car.jpg",
+      "images/052/liu-hjg-s124-yellow-light-on-car.jpg",
+      "images/052/liu-hjg-s124-3-lens-real-photo.jpg",
+      "images/052/liu-hjg-s124-box.jpg"
+    ],
+    "image_alt": [
+      "Pair of LIU HJG S124 3-lens LED fog lights",
+      "Real photo: LIU HJG S124 fog lights on a car at night, white light",
+      "Real photo: LIU HJG S124 fog lights on a car at night, yellow light",
+      "Real photo of the LIU HJG S124: three wide lenses and its wiring",
+      "Real photo of the LIU HJG S124 box"
+    ],
+    "specs": [
+      "Sold as a pair: two lights with 3 projector lenses each",
+      "White and yellow light",
+      "Slim, flat body with a cooling fan",
+      "Maker's box rating: 100W, IP68 waterproof",
+      "Runs on DC 9V to 36V",
+      "Mounting brackets with bolts and plug-in wiring units in the box"
+    ],
+    "description": [
+      "The LIU HJG S124 is the lower-priced 3-lens pair in the HJG range. Its body is flat and slim, with three wide lenses on the front edge, so it needs less height than the square H-P115. You get two lights, one for each side of the car.",
+      "The night photos are real: the pair is fitted low at the front of a Honda City, first with white light and then with yellow. Many drivers find yellow easier on the eyes in fog and rain, and use white on a clear night.",
+      "These lights have no warranty. Measure the space on your car before you order, leave a gap so the fan gets air, and let an auto electrician connect the power with a relay and a fuse of its own."
+    ],
+    "cars": "Universal: any car with enough room behind the grille or on the bumper",
+    "spec_table": {
+      "Model": "S124 (H-S124 on the box)",
+      "Also called": "HJG 3 lens light with fan, slim HJG fog light"
+    },
+    "faq": [
+      {
+        "q": "What is the LIU HJG S124 price in Pakistan?",
+        "a": "The LIU HJG S124 is {price:1057} for the pair on CarInterior.pk, with cash on delivery across Pakistan."
+      },
+      {
+        "q": "S124 or H-P115: which HJG 3 lens light should I choose?",
+        "a": "The S124 ({price:1057}) is slim and marked 100W on its box. The H-P115 ({price:1056}) is a taller light with 3 fans, a red parking light and a 200W mark on its box. Choose by the space on your car and your budget."
+      },
+      {
+        "q": "Is the price for one light or two?",
+        "a": "The price is for the pair: two lights, one for each side of the car."
+      },
+      {
+        "q": "Does the S124 have a warranty?",
+        "a": "No. The S124 has no warranty."
+      }
+    ]
+  },
+  {
+    "id": 1058,
+    "sku": "CI-BK-004",
+    "status": "active",
+    "name": "LIU HJG J-C20 3-LED Bike Light (1 Piece)",
+    "headline": "LIU HJG J-C20 Bike Light, 3 LED",
+    "meta": "LIU HJG J-C20 bike light price in Pakistan: {price:1058} for one piece. 3 LED lenses, yellow and white light, flasher, 12V to 80V. Cash on delivery.",
+    "no_warranty": true,
+    "brand": "LIU HJG",
+    "seller_id": "S001",
+    "category": "motorcycle_leds",
+    "socket": "Universal 12V to 80V",
+    "price": 1800,
+    "tier": "Standard",
+    "images": [
+      "images/053/liu-hjg-j-c20-bike-light.jpg",
+      "images/053/liu-hjg-j-c20-real-photo.jpg",
+      "images/053/liu-hjg-j-c20-yellow-light-on.jpg",
+      "images/053/liu-hjg-j-c20-red-blue-parking-light.jpg",
+      "images/053/liu-hjg-j-c20-box.jpg"
+    ],
+    "image_alt": [
+      "LIU HJG J-C20 3-LED motorcycle light with its bracket",
+      "Real photo of the LIU HJG J-C20 bike light in the hand",
+      "Real photo of the LIU HJG J-C20 giving yellow light",
+      "Real photo of the LIU HJG J-C20 red and blue parking light",
+      "Real photo of the LIU HJG J-C20 box"
+    ],
+    "specs": [
+      "Sold as one piece: one light with 3 lenses",
+      "Modes: parking, yellow, white, high and flasher",
+      "Red and blue parking light",
+      "Runs on DC 12V to 80V",
+      "Maker's box rating: 30 to 40W, 4000 lumens",
+      "Metal bracket on the light"
+    ],
+    "description": [
+      "The LIU HJG J-C20 is the small HJG light for motorcycles. It has three lenses in a black metal body and it is light enough for a bike. The price is for one piece.",
+      "One light does five jobs: a red and blue parking light, yellow light, white light, high beam and a flasher. Yellow is easier on the eyes in fog and rain, and white suits a clear night.",
+      "This light has no warranty. The 4000 lumens and 30 to 40W on the box are the maker's figures. Let an electrician connect it with a switch and a fuse, and dip it or switch it off when another vehicle comes towards you."
+    ],
+    "cars": "Universal for motorcycles with a 12V to 80V system",
+    "spec_table": {
+      "Model": "J-C20",
+      "Also called": "HJG bike light, HJG 3 LED light"
+    },
+    "faq": [
+      {
+        "q": "What is the HJG bike light price in Pakistan?",
+        "a": "The LIU HJG J-C20 3 LED bike light is {price:1058} for one piece on CarInterior.pk, with cash on delivery across Pakistan."
+      },
+      {
+        "q": "Is the price for one light or a pair?",
+        "a": "One light. If you want one on each side of the bike, order two."
+      },
+      {
+        "q": "Does the switch come with the light?",
+        "a": "We do not promise a switch. Ask the shop on the confirmation call what is in the box and let your electrician add a switch."
+      },
+      {
+        "q": "Does the J-C20 have a warranty?",
+        "a": "No. The J-C20 has no warranty."
       }
     ]
   }
