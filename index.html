@@ -3765,6 +3765,30 @@
     document.addEventListener('DOMContentLoaded', initCarFinder);
 
     // 3. Render Product Cards & Filters
+    // The text a search looks in: both names, brand, category, socket, specs and cars. Hyphens count as spaces,
+    // so "4 lens" finds "4-Lens".
+    function searchText(p) {
+      if (!p._searchText) {
+        p._searchText = [p.name, p.headline, p.brand, String(p.category || '').replace(/_/g, ' '), p.socket, (p.specs || []).join(' '), p.cars]
+          .filter(Boolean).join(' ').toLowerCase().replace(/[-/]+/g, ' ');
+      }
+      return p._searchText;
+    }
+    function searchWords(q) {
+      return q.toLowerCase().replace(/[-/]+/g, ' ').split(/\s+/).filter(Boolean);
+    }
+    // The search box sits at the top and the product list far below it: bring the list into view,
+    // or the visitor types and sees nothing happen.
+    let searchScrollTimer = null;
+    function showSearchResults() {
+      clearTimeout(searchScrollTimer);
+      if (searchQuery === '') return;
+      const section = document.getElementById('catalogSection');
+      if (!section) return;
+      const top = section.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.5) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function renderProducts() {
       const grid = document.getElementById('productGrid');
       
@@ -3772,13 +3796,8 @@
         const matchCat = currentCategory === 'all' || p.category === currentCategory;
         const matchCar = finderCar ? shownForFinderCar(p) : shownForPickedCar(p, selectedCar);
         const matchSeller = selectedSeller === '' || p.seller_id === selectedSeller || p.seller === selectedSeller;
-        const matchSearch = searchQuery === '' ||
-          p.name.toLowerCase().includes(searchQuery) ||
-          p.brand.toLowerCase().includes(searchQuery) ||
-          p.category.replace('_', ' ').toLowerCase().includes(searchQuery) ||
-          p.socket.toLowerCase().includes(searchQuery) ||
-          (p.specs || []).some(s => s.toLowerCase().includes(searchQuery)) ||
-          p.cars.toLowerCase().includes(searchQuery);
+        // Every word typed must be found somewhere in the item, in any order ("fog light hjg" finds the LIU HJG light).
+        const matchSearch = searchQuery === '' || searchWords(searchQuery).every(w => searchText(p).includes(w));
 
         const matchSocket = selectedSockets.length === 0 || selectedSockets.some(s => p.socket.toUpperCase().includes(s.toUpperCase()));
 
@@ -3912,6 +3931,11 @@
     document.getElementById('searchInput').addEventListener('input', (e) => {
       searchQuery = e.target.value.toLowerCase().trim();
       renderProducts();
+      clearTimeout(searchScrollTimer);
+      searchScrollTimer = setTimeout(showSearchResults, 600);
+    });
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); showSearchResults(); }
     });
     document.getElementById('sortSelect').addEventListener('change', (e) => {
       currentSort = e.target.value;

@@ -157,7 +157,7 @@ vm.runInContext(["initialProducts", "sellers", "products", "CATALOG_CAP", "catal
 // only when the page still has them, so removing that code one day does not stop the build.
 const finderOnly = ["shownForFinderCar", "finderStatusText"].filter(name => mainScript.includes(`function ${name}(`));
 vm.runInContext(["esc", "numberOr", "deliveryFeeFor", "formatRs", "imgVariant", "imgFallback", "photoAlt", "sellerById", "pickIsKnownCar",
-  "shownForPickedCar", "socketList", "cardFitNote", "listedForFinderCar", "setFinderCar", "updateFinderStatus", "cardHtml",
+  "shownForPickedCar", "socketList", "cardFitNote", "searchText", "searchWords", "listedForFinderCar", "setFinderCar", "updateFinderStatus", "cardHtml",
   "renderProducts", "quickFilterCar", "applyDeepLinkParams", ...finderOnly].map(extract).join("\n"), page);
 const START_STATE = JSON.parse(vm.runInContext("JSON.stringify({ selectedCar, currentCategory, currentSort, searchQuery, selectedSeller, selectedPrice, selectedSockets, finderCar, catalogExpanded })", page));
 const CAP = vm.runInContext("CATALOG_CAP", page);
@@ -169,6 +169,18 @@ const shownNow = () => ({ counter: Number(el("productsCount").textContent),
     .map(card => ({ p: byUrl.get((/<a href="([^"]+)"/.exec(card) || [])[1]), note: noteIn(card) })) });
 const render = state => { setState(Object.assign({}, START_STATE, state)); vm.runInContext("renderProducts()", page); return shownNow(); };
 const cardFitNote = vm.runInContext("cardFitNote", page), shownFor = vm.runInContext("shownForPickedCar", page);
+// The search box: every word typed must be in the item, in any order, and a hyphen counts as a space.
+{
+  const found = q => render({ searchQuery: q, catalogExpanded: true }).cards.map(c => String(c.p && c.p.id));
+  const hjg = found("hjg");
+  if (!hjg.includes("1052")) throw new Error(`search "hjg" does not find the LIU HJG light: ${hjg}`);
+  for (const q of ["fog light hjg", "hjg 4 lens", "4 lens fog"]) {
+    if (!found(q).includes("1052")) throw new Error(`search "${q}" does not find the LIU HJG light`);
+  }
+  if (!found("m8 pro").includes("1053")) throw new Error(`search "m8 pro" does not find the M8 Pro kit`);
+  if (found("zzzz nothing").length) throw new Error("a search for nonsense words shows products");
+  console.log("PASS  search: words in any order find the item, nonsense finds nothing");
+}
 const bootAt = mainScript.search(/^ {4}render(?:Featured|Products)\(\);/m);
 check("the page starts with no car picked, and the car-pick rule is declared before the page's first render",
   START_STATE.selectedCar === "" && START_STATE.finderCar === null && START_STATE.catalogExpanded === false && bootAt > 0 &&
@@ -214,7 +226,7 @@ for (const selectedSeller of [...new Set(catalog.products.map(p => p.seller_id))
 const pickProblems = [];
 for (const pick of picks) for (const filters of filterStates) {
   const s = Object.assign({}, START_STATE, filters, { selectedCar: pick });
-  const shown = render(s), ids = shown.cards.map(c => c.p && c.p.id);
+  const shown = render(s), ids = shown.cards.map(c => String(c.p && c.p.id));
   const where = `${pick} / ${JSON.stringify(filters)}`;
   if (ids.includes(undefined) || new Set(ids).size !== ids.length || shown.counter !== ids.length) pickProblems.push(`${where}: counter ${shown.counter}, cards ${ids.length}`);
   else if (!sameList(ids, expected(pick, s), s)) pickProblems.push(`${where}: shown ${ids.join()}`);
