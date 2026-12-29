@@ -151,7 +151,7 @@ const declared = name => {
   if (!m) throw new Error(`index.html: no one-line declaration of ${name}`);
   return m[0];
 };
-vm.runInContext(["initialProducts", "sellers", "products", "CATALOG_CAP", "catalogExpanded", "currentCategory", "searchQuery", "selectedCar",
+vm.runInContext(["initialProducts", "sellers", "products", "CATALOG_CAP", "catalogExpanded", "SEARCH_SUGGESTIONS", "currentCategory", "searchQuery", "selectedCar",
   "selectedSeller", "selectedPrice", "selectedSockets", "currentSort", "finderCars", "finderCar"].map(declared).join("\n"), page);
 // shownForFinderCar and finderStatusText belong to the make / model finder, which no visitor reaches: they are loaded
 // only when the page still has them, so removing that code one day does not stop the build.
@@ -180,6 +180,22 @@ const cardFitNote = vm.runInContext("cardFitNote", page), shownFor = vm.runInCon
   if (!found("m8 pro").includes("1053")) throw new Error(`search "m8 pro" does not find the M8 Pro kit`);
   if (found("zzzz nothing").length) throw new Error("a search for nonsense words shows products");
   console.log("PASS  search: words in any order find the item, nonsense finds nothing");
+  // The "no results" box offers the page's own suggested searches; each must find something, and the box must
+  // show the typed words escaped.
+  const suggestions = vm.runInContext("SEARCH_SUGGESTIONS", page);
+  const emptyBox = (render({ searchQuery: "zzzz <b>" }), el("productGrid").innerHTML);
+  const chips = [...emptyBox.matchAll(/class="suggest-chip"[^>]*>([^<]*)</g)].map(m => decode(m[1]));
+  check(`search with no results: the typed words are shown escaped, with ${suggestions.length} suggested searches that each find a product (${suggestions.join(", ")})`,
+    suggestions.length >= 4 && suggestions.length <= 6 && chips.join() === suggestions.join() && emptyBox.includes("zzzz &lt;b&gt;") && !emptyBox.includes("<b>") &&
+    suggestions.every(q => found(q.toLowerCase()).length > 0), suggestions.map(q => `${q}: ${found(q.toLowerCase()).length}`).join("; "));
+  // The results line: "N results for “words”" (one result: "result") with Clear search; without a search, as before.
+  const line = q => (render({ searchQuery: q, catalogExpanded: true }), { tail: el("countTail").innerHTML, lead: el("countLead").hidden, clear: el("clearSearchBtn").hidden,
+    n: Number(el("productsCount").textContent), few: el("productGrid").className });
+  const one = line("volcano"), many = line("led"), none = line("");
+  check("results line: singular and plural, the typed words, Clear search only while searching, full-width cards for one or two results",
+    one.n === 1 && /^result for <span class="search-term">&ldquo;volcano&rdquo;<\/span>$/.test(one.tail) && one.lead && !one.clear && one.few === "product-grid is-few" &&
+    many.n > 2 && many.tail.startsWith("results for ") && many.few === "product-grid" &&
+    none.tail === "products" && !none.lead && none.clear && none.few === "product-grid", JSON.stringify({ one, many, none }));
 }
 const bootAt = mainScript.search(/^ {4}render(?:Featured|Products)\(\);/m);
 check("the page starts with no car picked, and the car-pick rule is declared before the page's first render",

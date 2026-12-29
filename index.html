@@ -705,6 +705,24 @@
     }
     .catalog-counter { font-size: 0.95rem; color: var(--muted); }
     .catalog-counter strong { color: var(--ink); font-weight: 800; }
+    /* Search results header: "3 results for “hjg”" and Clear search. The row keeps one height with and without the
+       button, so the list below does not jump when a search starts or ends. */
+    .catalog-result { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.9rem; min-height: 44px; min-width: 0; }
+    .catalog-result:focus { outline: none; }
+    .catalog-result:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
+    .catalog-counter.is-search { font-size: 1.15rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; line-height: 1.3; }
+    .catalog-counter.is-search strong { font-weight: 900; }
+    .search-term { font-weight: 800; overflow-wrap: anywhere; background: linear-gradient(transparent 62%, var(--lime) 62%); }
+    .search-clear {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      min-height: 36px; padding: 0 0.95rem;
+      background: var(--white); border: 1.5px solid var(--line-strong); color: var(--ink);
+      border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap;
+    }
+    .search-clear[hidden] { display: none; } /* the flex rule above would otherwise beat the hidden attribute */
+    .search-clear:hover { border-color: var(--ink); }
+    .search-clear svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .sort-wrap { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--muted); }
 
     .product-grid {
@@ -722,23 +740,38 @@
       flex-direction: column;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       position: relative;
+      box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 10px 24px -18px rgba(10, 10, 10, 0.22);
     }
-    .product-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--ink);
-      box-shadow: var(--shadow-md);
+    /* The lift is for a mouse only: on a touch screen a hover state sticks to the last card tapped. */
+    @media (hover: hover) and (pointer: fine) {
+      .product-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--line-strong);
+        box-shadow: 0 2px 4px rgba(10, 10, 10, 0.05), 0 22px 40px -22px rgba(10, 10, 10, 0.32);
+      }
+      .product-card:hover .card-img-wrap img { transform: scale(1.03); }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .product-card:hover, .product-card:hover .card-img-wrap img { transform: none; }
+    }
+    /* Every photo box in the product list has one shape, set before the photo loads, so the list never jumps: 4:3
+       here, square in the two-column phone list (see the phone rules). Wide photos fill the box; a square or upright
+       photo (class is-tall, set when it loads) is shown whole instead of losing its top and bottom. */
     .card-img-wrap {
       position: relative;
       width: 100%;
-      height: 220px;
+      aspect-ratio: 4 / 3;
       background: var(--paper);
+      border-bottom: 1px solid var(--line);
       overflow: hidden;
       cursor: pointer;
     }
     .card-img-wrap > a { display: block; width: 100%; height: 100%; }
-    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-    .product-card:hover .card-img-wrap img { transform: scale(1.05); }
+    .card-img-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .card-img-wrap img.is-tall { object-fit: contain; }
+    /* The Featured row under the hero keeps its own fixed photo height and fills the box with every photo. */
+    .feat-rail .card-img-wrap { aspect-ratio: auto; height: 220px; }
+    .feat-rail .card-img-wrap img.is-tall { object-fit: cover; }
     /* The tier and socket labels sit on the photo; clicks go through them to the product link underneath. */
     .card-img-wrap .card-tag, .card-img-wrap .card-socket { pointer-events: none; }
 
@@ -782,7 +815,7 @@
     }
 
     .card-body { padding: 1rem 1rem 1.05rem; display: flex; flex-direction: column; flex: 1; }
-    .card-brand { font-size: 0.68rem; color: var(--ink); text-transform: uppercase; font-weight: 800; letter-spacing: 0.1em; margin-bottom: 0.15rem; }
+    .card-brand { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.12em; margin-bottom: 0.2rem; }
     .card-brand:empty { display: none; } /* most products have no real box brand (decision 12) */
     .card-title {
       font-size: 0.95rem;
@@ -797,7 +830,8 @@
       overflow: hidden;
       min-height: 2.55rem;
     }
-    .card-fitment { font-size: 0.76rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .card-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .card-fitment { font-size: 0.76rem; line-height: 1.45; color: var(--muted); margin-bottom: 0.85rem; }
     .card-footer {
       margin-top: auto;
       display: flex;
@@ -807,9 +841,10 @@
       padding-top: 0.75rem;
       border-top: 1px solid var(--line);
     }
-    .card-price { font-size: 1.12rem; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-    .card-price small { font-size: 0.68rem; color: var(--lime-ink); display: block; font-weight: 700; letter-spacing: 0; margin-top: -1px; }
-    .card-actions { display: flex; gap: 0.4rem; }
+    .card-price { font-size: 1.2rem; line-height: 1.2; font-weight: 900; color: var(--ink); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; min-width: 0; }
+    .card-price small { font-size: 0.68rem; line-height: 1.35; color: var(--lime-ink); display: block; font-weight: 600; letter-spacing: 0; margin-top: 0.1rem; }
+    .card-actions { display: flex; gap: 0.4rem; flex: none; }
+    .card-actions .btn-view, .card-actions .btn-add { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; }
     .btn-view {
       background: var(--white);
       border: 1.5px solid var(--line-strong);
@@ -838,8 +873,19 @@
       background: var(--paper);
       border-radius: var(--radius);
     }
-    .empty-state h3 { font-weight: 900; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+    .empty-state h3 { font-weight: 900; letter-spacing: -0.02em; margin-bottom: 0.25rem; overflow-wrap: anywhere; }
     .empty-state p { color: var(--muted); font-size: 0.9rem; }
+    /* No match for a search: a few searches that do find products (SEARCH_SUGGESTIONS in the script). */
+    .empty-state.is-search { padding: 2.5rem 1.25rem; border: 1px solid var(--line); }
+    .empty-state.is-search h3 { font-size: 1.25rem; }
+    .empty-state.is-search p { max-width: 30rem; margin: 0 auto; }
+    .suggest-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.1rem auto 0.35rem; max-width: 34rem; }
+    .suggest-chip {
+      min-height: 44px; padding: 0 1.05rem;
+      background: var(--white); border: 1.5px solid var(--line-strong); color: var(--ink);
+      border-radius: 999px; font-size: 0.86rem; font-weight: 700;
+    }
+    .suggest-chip:hover { border-color: var(--ink); background: var(--lime); }
 
     /* Modals & Drawers */
     .modal-overlay {
@@ -1124,16 +1170,42 @@
       .hero { padding: 2.75rem 0 3.5rem; }
       .finder-field .filter-select { font-size: 16px; }
 
-      /* Product grid: taller images, refined cards */
+      /* Product grid: two columns with square photo boxes (a 4:3 box is too low in a narrow column), refined cards */
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-      .card-img-wrap { height: 170px; }
-      .card-body { padding: 0.75rem; }
+      .product-grid .card-img-wrap { aspect-ratio: 1 / 1; }
+      .feat-rail .card-img-wrap { height: 170px; }
+      .card-body { padding: 0.8rem 0.75rem 0.75rem; }
       .product-card { border-radius: 14px; }
       .product-card .seller-badge { display: none; }
-      .card-title { font-size: 0.82rem; min-height: 2.3rem; letter-spacing: -0.01em; line-height: 1.35; }
-      .card-footer { flex-direction: column; align-items: stretch; gap: 0.5rem; }
-      .card-actions { display: grid; grid-template-columns: 1fr 1fr; }
-      .card-actions .btn-view, .card-actions .btn-add { text-align: center; padding: 0.5rem 0; font-size: 0.78rem; }
+      .card-socket { bottom: 0.5rem; right: 0.5rem; max-width: calc(100% - 1rem); font-size: 0.64rem; line-height: 1.3; text-align: right; border-radius: 10px; }
+      .card-brand { font-size: 0.62rem; }
+      .card-title { font-size: 0.86rem; min-height: 2.25rem; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 0.35rem; overflow-wrap: anywhere; }
+      .card-fitment { font-size: 0.72rem; line-height: 1.4; margin-bottom: 0.7rem; }
+      .card-footer { flex-direction: column; align-items: stretch; gap: 0.6rem; padding-top: 0.65rem; }
+      .card-price { font-size: 1.1rem; }
+      .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+      .card-actions .btn-view, .card-actions .btn-add { text-align: center; padding: 0; min-height: 44px; font-size: 0.82rem; }
+
+      /* Results header: the count and Clear search share the first line, the sort list takes the second. */
+      .catalog-header { gap: 0.6rem 1rem; margin-bottom: 1rem; }
+      .catalog-result { flex: 1 1 100%; justify-content: space-between; }
+      .catalog-counter.is-search { font-size: 1.05rem; }
+      .search-clear { min-height: 44px; }
+
+      /* A search with one or two results: each result takes the full width with a large photo, instead of one
+         narrow card beside an empty column. Class is-few is set by renderProducts(). */
+      .product-grid.is-few { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .product-grid.is-few .card-img-wrap { aspect-ratio: 4 / 3; }
+      .product-grid.is-few .card-body { padding: 1rem; }
+      .product-grid.is-few .seller-badge { display: inline-flex; }
+      .product-grid.is-few .card-brand { font-size: 0.66rem; }
+      .product-grid.is-few .card-title { font-size: 1.05rem; min-height: 0; margin-bottom: 0.4rem; }
+      .product-grid.is-few .card-fitment { font-size: 0.8rem; margin-bottom: 0.9rem; }
+      .product-grid.is-few .card-footer { flex-direction: row; align-items: center; gap: 0.75rem; padding-top: 0.85rem; }
+      .product-grid.is-few .card-price { font-size: 1.3rem; }
+      .product-grid.is-few .card-actions { grid-template-columns: auto auto; }
+      .product-grid.is-few .card-actions .btn-view, .product-grid.is-few .card-actions .btn-add { padding: 0 1.15rem; }
+      .empty-state.is-search { padding: 2rem 1rem; }
 
       /* Premium section spacing */
       .section-header { margin: 2.5rem auto 1.25rem; }
@@ -1841,9 +1913,19 @@
       <!-- Products Grid -->
       <main>
         <div class="catalog-header">
-          <div class="catalog-counter">
-            Showing <strong id="productsCount">all</strong> products
+          <!-- renderProducts() rewrites the words around the number: "Showing N products", or "N results for “words”"
+               with the Clear search button while the search box has text. Focus lands here after a suggested search. -->
+          <div class="catalog-result" id="catalogResult" tabindex="-1">
+            <div class="catalog-counter" id="catalogCounter">
+              <span id="countLead">Showing</span> <strong id="productsCount">all</strong> <span id="countTail">products</span>
+            </div>
+            <button type="button" class="search-clear" id="clearSearchBtn" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+              Clear search
+            </button>
           </div>
+          <!-- Read out by screen readers when typing stops; keyboard focus stays in the search box. -->
+          <div class="sr-only" id="searchLive" role="status" aria-live="polite" aria-atomic="true"></div>
           <div class="sort-wrap">
             <span>Sort by:</span>
             <select class="filter-select" id="sortSelect" style="width: auto;" aria-label="Sort products">
@@ -3477,6 +3559,8 @@
     // Home page catalogue: first view shows CATALOG_CAP cards until "Show all" (see renderProducts).
     const CATALOG_CAP = 12;
     let catalogExpanded = false;
+    // Shown as buttons when a search finds nothing. Each must find at least one product (checked in scripts/test-storefront.js).
+    const SEARCH_SUGGESTIONS = ['LED headlight', 'Fog light', 'Seat covers', 'Floor mats', 'Top cover', 'Curtains'];
 
     // Web-sized images built by scripts/optimize-images.py:
     //   images/x/y.jpg -> images-opt/thumb/x/y.webp (720px) | images-opt/full/x/y.webp (1400px)
@@ -3858,8 +3942,17 @@
     // The search box sits at the top and the product list far below it: bring the list into view,
     // or the visitor types and sees nothing happen.
     let searchScrollTimer = null;
+    // Screen readers hear the result count when typing stops (not on every letter); focus stays where it is.
+    function announceResults() {
+      const live = document.getElementById('searchLive'), count = document.getElementById('productsCount');
+      if (!live || !count) return;
+      const n = Number(count.textContent) || 0;
+      live.textContent = searchQuery === '' ? `Showing ${n} ${n === 1 ? 'product' : 'products'}`
+        : `${n} ${n === 1 ? 'result' : 'results'} for ${document.getElementById('searchInput').value.trim()}`;
+    }
     function showSearchResults() {
       clearTimeout(searchScrollTimer);
+      announceResults();
       if (searchQuery === '') return;
       const section = document.getElementById('catalogSection');
       if (!section) return;
@@ -3900,14 +3993,43 @@
       document.getElementById('productsCount').textContent = filtered.length;
       updateFinderStatus(filtered);
 
+      // Results header: "Showing N products", or "N results for “words”" with Clear search while a search is on.
+      const searching = searchQuery !== '';
+      const box = document.getElementById('searchInput');
+      const typed = (box && box.value.trim()) || searchQuery; // the words as typed; the filter itself uses lower case
+      const counter = document.getElementById('catalogCounter');
+      if (counter) {
+        counter.className = 'catalog-counter' + (searching ? ' is-search' : '');
+        document.getElementById('countLead').hidden = searching;
+        document.getElementById('countTail').innerHTML = !searching ? (filtered.length === 1 ? 'product' : 'products')
+          : `${filtered.length === 1 ? 'result' : 'results'} for <span class="search-term">&ldquo;${esc(typed)}&rdquo;</span>`;
+        document.getElementById('clearSearchBtn').hidden = !searching;
+      }
+      // One or two search results get the full width on a phone (.product-grid.is-few in the styles).
+      grid.className = 'product-grid' + (searching && filtered.length > 0 && filtered.length <= 2 ? ' is-few' : '');
+      // The grid is rebuilt only when what it shows changes. Typing a letter that leaves the same results used to
+      // replace every card, and each photo went back to an empty grey box until it was drawn again.
+      const show = html => { if (grid.shownHtml !== html) { grid.innerHTML = html; grid.shownHtml = html; } };
+
       if (filtered.length === 0) {
-        grid.innerHTML = `
+        const showAllWrap = document.getElementById('showAllWrap');
+        if (showAllWrap) showAllWrap.hidden = true;
+        const otherFilters = currentCategory !== 'all' || !!finderCar || selectedCar !== '' || selectedSeller !== '' ||
+          selectedSockets.length > 0 || selectedPrice !== 'all';
+        show(searching ? `
+          <div class="empty-state is-search">
+            <h3>No results for <span class="search-term">&ldquo;${esc(typed)}&rdquo;</span></h3>
+            <p>${otherFilters ? 'Nothing matches these words with the filters you have set.' : 'Check the spelling or try a shorter word.'} Or try one of these searches:</p>
+            <div class="suggest-chips">${SEARCH_SUGGESTIONS.map(s => `<button type="button" class="suggest-chip" onclick="searchFor(this.textContent)">${esc(s)}</button>`).join('')}</div>
+            <button class="btn-primary" onclick="resetFilters()" style="margin-top: 1rem; font-size: 0.85rem; padding: 0.5rem 1.25rem;">Reset All Filters</button>
+          </div>
+        ` : `
           <div class="empty-state">
             <h3>No matching products found</h3>
             <p>Try clearing your filters or selecting another car model.</p>
             <button class="btn-primary" onclick="resetFilters()" style="margin-top: 1rem; font-size: 0.85rem; padding: 0.5rem 1.25rem;">Reset All Filters</button>
           </div>
-        `;
+        `);
         return;
       }
 
@@ -3923,20 +4045,24 @@
         if (btn) btn.textContent = `Show all ${filtered.length} products`;
       }
       const shown = capped ? filtered.slice(0, CATALOG_CAP) : filtered;
-      grid.innerHTML = shown.map(cardHtml).join('');
+      // The first search results load their photo at once: they are what the page scrolls to.
+      show(shown.map((p, i) => cardHtml(p, searching && i < 4)).join(''));
     }
 
     // Same layout and classes as home_card() in scripts/build-seo-pages.py (the pre-rendered cards): change both
     // together. The image and the title are real links to the product page; see the productGrid click handler.
     // No tier label (Premium / Ultra / ...): those words were not product facts (homepage pass, 2026-12-07).
-    function cardHtml(p) {
+    // eager (true only for the first search results): the photo loads at once instead of waiting to come near the screen.
+    function cardHtml(p, eager) {
         const url = esc(p.url || '#');
         const sku = esc(p.sku);
         const fee = deliveryFeeFor(p.price);
+        const thumb = imgVariant(p.images[0], 'thumb');
+        const tall = window.ciTallPhotos && window.ciTallPhotos[thumb] ? ' class="is-tall"' : '';
         return `
         <div class="product-card">
           <div class="card-img-wrap">
-            <a href="${url}" data-quick-view="${sku}"><img src="${esc(imgVariant(p.images[0], 'thumb'))}" alt="${esc(photoAlt(p, 0))}" loading="lazy" decoding="async" onerror="${esc(imgFallback(p.images[0]))}"></a>
+            <a href="${url}" data-quick-view="${sku}"><img src="${esc(thumb)}"${tall} alt="${esc(photoAlt(p, 0))}" loading="${eager === true ? 'eager' : 'lazy'}" decoding="async" onerror="${esc(imgFallback(p.images[0]))}"></a>
             <span class="card-socket">${esc(p.socket)}</span>
           </div>
           <div class="card-body">
@@ -3985,6 +4111,16 @@
         openProductModal(link.getAttribute('data-quick-view'));
       });
     });
+    // The photo boxes are 4:3 or square. A square or upright photo is shown whole in its box (class is-tall) instead of losing
+    // its top and bottom; the answer is remembered per photo, so a card drawn again starts in the right shape.
+    window.ciTallPhotos = {};
+    document.addEventListener('load', (e) => {
+      const img = e.target;
+      if (!img || img.tagName !== 'IMG' || !img.naturalHeight || !img.closest('.card-img-wrap')) return;
+      const tall = img.naturalWidth / img.naturalHeight < 1.15;
+      window.ciTallPhotos[img.getAttribute('src')] = tall;
+      img.classList.toggle('is-tall', tall);
+    }, true);
     renderFeatured();
     document.getElementById('showAllBtn').addEventListener('click', () => {
       catalogExpanded = true;
@@ -4015,6 +4151,29 @@
     document.getElementById('searchInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); showSearchResults(); }
     });
+    // Clear search: empties the box, shows the list as it was before the search (other filters stay) and puts the
+    // cursor back in the box. The button itself disappears, so focus must not be left on it.
+    function clearSearch() {
+      clearTimeout(searchScrollTimer);
+      const box = document.getElementById('searchInput');
+      box.value = '';
+      searchQuery = '';
+      renderProducts();
+      announceResults();
+      box.focus({ preventScroll: true });
+    }
+    document.getElementById('clearSearchBtn').addEventListener('click', clearSearch);
+    // A suggested search from the "no results" box: every other filter is cleared first, so the suggestion is sure to
+    // find its products. The button pressed is gone afterwards; focus goes to the results line.
+    function searchFor(words) {
+      resetFilters();
+      document.getElementById('searchInput').value = words;
+      searchQuery = String(words).toLowerCase().trim();
+      renderProducts();
+      announceResults();
+      const head = document.getElementById('catalogResult');
+      if (head) head.focus({ preventScroll: true });
+    }
     document.getElementById('sortSelect').addEventListener('change', (e) => {
       currentSort = e.target.value;
       renderProducts();
