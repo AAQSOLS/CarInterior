@@ -208,16 +208,20 @@
   </script>
   <!-- JSONLD:END -->
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Inter, served from our own site (SIL Open Font License). Preload + font-display:optional means the text never
+       jumps: if the font is late on a slow phone, that one page view keeps the phone's own font. -->
+  <link rel="preload" href="/assets/fonts/inter-latin-300-900.woff2" as="font" type="font/woff2" crossorigin>
+  <noscript><style>.feat-section{display:none}</style></noscript>
 
   <script src="/js/config.js"></script>
   <script src="/js/tracking.js"></script>
   <!-- Online payment (Safepay) is disabled until a server-side checkout + webhook exists. See audit C2. -->
 
   <style>
+    @font-face {
+      font-family: 'Inter'; font-style: normal; font-weight: 300 900; font-display: optional;
+      src: url('/assets/fonts/inter-latin-300-900.woff2') format('woff2');
+    }
     /* CarInterior.pk theme: white, black and lime (owner's choice, 27 Nov 2026).
        How the three colours are used: the page is white and the text is black. Lime is a FILL (the top bar,
        the hero, chips and highlights) with black text on it; it is never used as text on white, where it is
@@ -1567,7 +1571,9 @@
     .feat-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 1rem; overflow-x: auto;
       scroll-snap-type: x mandatory; padding-bottom: 0.5rem; scrollbar-width: thin; }
     .feat-rail .product-card { scroll-snap-align: start; }
-    .feat-rail:empty { display: none; }
+    /* Before the script fills the row, hold its final height so the page below does not jump down.
+       If the product card changes height, measure #featuredRail again (computer and phone). */
+    .feat-rail:empty { height: 564px; }
     a.cat-tile { color: inherit; text-decoration: none; padding: 0 0 0.9rem; overflow: hidden; justify-content: flex-start; }
     .cat-tiles-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .cat-tile-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper);
@@ -1597,6 +1603,7 @@
       .hero-ctas .btn-secondary { display: none; }
       .feat-head h2 { font-size: 1.2rem; }
       .feat-rail { grid-auto-columns: 62vw; gap: 0.75rem; }
+      .feat-rail:empty { height: 425px; }
       .feat-rail .seller-badge { display: none; }
       .cat-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
       a.cat-tile { padding: 0 0 0.7rem; }
@@ -1612,7 +1619,7 @@
   <div class="top-bar" id="topPromoBar">
     <div class="container">
       <strong id="topPromoText">NATIONWIDE CASH ON DELIVERY — ORDER ONLINE IN 2 MINUTES</strong>
-      <span class="badge-promo" id="topPromoBadge">CAR INTERIOR ACCESSORIES IN STOCK</span>
+      <span class="badge-promo" id="topPromoBadge"><span style="visibility:hidden" aria-hidden="true">00</span> CAR ACCESSORIES IN STOCK</span>
     </div>
   </div>
 
@@ -1713,7 +1720,7 @@
     </header>
 
     <!-- Featured row: one product from each main category, drawn by renderFeatured() from the catalogue,
-         so a phone visitor sees products on the first screen. Empty (and hidden) without JavaScript. -->
+         so a phone visitor sees products on the first screen. Hidden without JavaScript (noscript style in the head). -->
     <section class="container feat-section" aria-labelledby="featTitle">
       <div class="feat-head">
         <div>
